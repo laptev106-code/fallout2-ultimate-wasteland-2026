@@ -17,6 +17,10 @@
 > 📡 **ПРАВИЛО СИНХРОНИЗАЦИИ:** Перед началом работы каждый агент (Основной чат и Вспомогательный чат) ОБЯЗАН прочитать этот журнал и свериться с [PATCHES_REGISTRY.md](file:///E:/FALLOUT%20Ult%20pjt/PATCHES_REGISTRY.md), чтобы видеть актуальный статус и не дублировать задачи!
 
 ### Журнал обмена статусами (Live Sync Log):
+- **[2026-11-30 02:34] Исправление инверсии MapBlurFX и локализации Hero Appearance (`FIX-93`)**:
+  - **[ГОТОВО]** Исправлена инверсия размытия экрана в `tools/gl_map_blur_fx.ssl` (`DB_MapBlurFX.dat`): в sFall `set_shader_mode(shader, mask)` задаёт список *исключённых* режимов, поэтому связка `set_shader_mode(mask) + activate_shader` размывала саму игру и отключалась при нажатии Escape / открытии меню. Заменено на `HOOK_GAMEMODECHANGE` (`gamemode_handler`): `activate_shader` вызывается строго при `get_game_mode bwand active_mask`, а на карте/в бою вызывается `deactivate_shader`. Перекомпилирован `gl_map_blur_fx.int`, пересобран `DB_MapBlurFX.dat` (`1345` Б) во всех 4 копиях, обновлены 4 манифеста `checksums.json`.
+  - **[ГОТОВО]** В `appearance/APPEARANCE.DAT`, `hmr01s00.dat` и `HMR01S01.DAT` обоих профилей (`Fallout2_Gameplay`, `Fallout2_HD`) добавлена отсутствовавшая папка `text\russian\game\*.msg` (ранее русские `.msg` лежали только в `text\english\game\`). Проверены валидность DAT2/FRM в `hmr00s01.dat`, `hmr00s02.dat`, `hmr02s00.dat` и отсутствие конфликтующих `_hmjmps*` в `mods/` и `data/`.
+  - Пройдены `engine_full_audit.py --profile` **46/46 GREEN** (оба профиля) и `verify_engine_launch.py` OK.
 - **[2026-11-30 01:58] Lead CTO & Release Engineer (Antigravity)**:
   - **[ГОТОВО] Релизная приёмка и сборка дистрибутива v1.0 (`FIX-92`, Release Freeze)**:
     1. *Чистые пути (`launcher_nextgen/main.py`, `tools/verify_engine_launch.py`)*: убрана жёсткая синхронизация в `E:\Fallout2_Ultimate` из `save_config()`, dev-путь вынесен только под `not getattr(sys, 'frozen', False)`; в `verify_engine_launch.py` добавлены `--profile` и `--exe`; профили `Fallout2_Gameplay` и `Fallout2_HD` очищены от 29 остаточных логов и `.bak`/`.bak448`; пересобран `Fallout2_NextGen_Launcher.exe` (97 874 872 Б).

@@ -8,9 +8,30 @@
 #define INI_FILE "mods\\gl_map_blur_fx.ini"
 
 variable shader := -1;
+variable active_mask := 0;
+variable shader_active := 0;
+
+procedure gamemode_handler begin
+   variable mode;
+   if (shader < 0) then return;
+
+   mode := get_game_mode;
+   if (mode bwand active_mask) then begin
+      if (not shader_active) then begin
+         activate_shader(shader);
+         shader_active := 1;
+      end
+   end
+   else begin
+      if (shader_active) then begin
+         deactivate_shader(shader);
+         shader_active := 0;
+      end
+   end
+end
 
 procedure start begin
-   variable val, mask;
+   variable val;
    if game_loaded then begin
       if (sfall_ver_major < 4) then return;
       if (not graphics_funcs_available) then return;
@@ -19,38 +40,40 @@ procedure start begin
       val := get_ini_setting(INI_FILE + "|Settings|Enable");
       if (val == 0) then return;
 
-      mask := 0;
+      active_mask := 0;
       val := get_ini_setting(INI_FILE + "|Settings|Inventory");
-      if (val < 0 or val == 1) then mask := mask bwor INVENTORY;
+      if (val < 0 or val == 1) then active_mask := active_mask bwor INVENTORY;
 
       val := get_ini_setting(INI_FILE + "|Settings|Containers");
-      if (val < 0 or val == 1) then mask := mask bwor INTFACELOOT;
+      if (val < 0 or val == 1) then active_mask := active_mask bwor INTFACELOOT;
 
       val := get_ini_setting(INI_FILE + "|Settings|Barter");
-      if (val < 0 or val == 1) then mask := mask bwor BARTER;
+      if (val < 0 or val == 1) then active_mask := active_mask bwor BARTER;
 
       val := get_ini_setting(INI_FILE + "|Settings|UseScreen");
-      if (val < 0 or val == 1) then mask := mask bwor INTFACEUSE;
+      if (val < 0 or val == 1) then active_mask := active_mask bwor INTFACEUSE;
 
       val := get_ini_setting(INI_FILE + "|Settings|Dialog");
-      if (val < 0 or val == 1) then mask := mask bwor (DIALOG bwor DIALOGVIEW);
+      if (val < 0 or val == 1) then active_mask := active_mask bwor (DIALOG bwor DIALOGVIEW);
 
       val := get_ini_setting(INI_FILE + "|Settings|Pause");
-      if (val < 0 or val == 1) then mask := mask bwor (ESCMENU bwor OPTIONS bwor SAVEGAME bwor LOADGAME bwor PAUSEWIN);
+      if (val < 0 or val == 1) then active_mask := active_mask bwor (ESCMENU bwor OPTIONS bwor SAVEGAME bwor LOADGAME bwor PAUSEWIN);
 
       val := get_ini_setting(INI_FILE + "|Settings|CharacterScreen");
-      if (val < 0 or val == 1) then mask := mask bwor CHARSCREEN;
+      if (val < 0 or val == 1) then active_mask := active_mask bwor CHARSCREEN;
 
       val := get_ini_setting(INI_FILE + "|Settings|PipBoy");
-      if (val < 0 or val == 1) then mask := mask bwor PIPBOY;
+      if (val < 0 or val == 1) then active_mask := active_mask bwor PIPBOY;
 
-      if (not mask) then return;
+      if (not active_mask) then return;
 
       shader := load_shader("mapblur.fx");
       if (shader < 0) then shader := load_shader("MapBlur.fx");
       if (shader < 0) then return;
 
-      set_shader_mode(shader, mask);
-      activate_shader(shader);
+      shader_active := 0;
+      deactivate_shader(shader);
+      register_hook_proc(HOOK_GAMEMODECHANGE, gamemode_handler);
+      call gamemode_handler;
    end
 end
