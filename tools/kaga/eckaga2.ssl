@@ -335,7 +335,7 @@ procedure doSequence begin
    Face_Critter(dude_obj, self_obj);
    Face_Critter(self_obj, dude_obj);
 
-   start_gdialog(NAME,self_obj,4,-1,-1);
+   start_gdialog(NAME,self_obj,4,123,21);
    gSay_Start;
       call Node001;
    gSay_End;

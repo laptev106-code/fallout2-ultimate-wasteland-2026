@@ -100,42 +100,42 @@
           <!-- VIEW 1: ЗАПУСК -->
           <section id="view-launch" class="view-page active">
             <div class="launch-grid">
-              <!-- PROFILE 1: GAMEPLAY ULTIMATE -->
+              <!-- PROFILE 1: ULTIMATE / EXPANDED -->
               <div class="profile-card">
                 <div class="profile-hero">
-                  <img class="profile-poster-img" src="assets/new_reno_hero.png" alt="Gameplay Ultimate">
-                  <div class="profile-badge-overlay" id="badge-gameplay-mods">МАКСИМАЛЬНОЕ КОЛИЧЕСТВО МОДОВ (28 МОДУЛЕЙ)</div>
+                  <img class="profile-poster-img" src="assets/new_reno_hero.png" alt="Ultimate / Expanded">
+                  <div class="profile-badge-overlay" id="badge-gameplay-mods">ECCO + АВТОРСКИЕ МОДЫ (28 МОДУЛЕЙ)</div>
                 </div>
                 <div class="profile-content">
-                  <div class="profile-title">GAMEPLAY ULTIMATE</div>
-                  <div class="profile-subtitle">Полная переработка и восстановленный контент на движке sFall 5.1.5.1 + EcCo</div>
+                  <div class="profile-title">ULTIMATE / EXPANDED</div>
+                  <div class="profile-subtitle">RPU v28 + ребаланс EcCo + авторские моды (sFall 5.1.5.1)</div>
                   <div class="profile-story">
-                    <p class="story-lead">В такой Fallout вы ещё не играли.</p>
-                    <p id="gameplay-story-desc">Глобальная переработка классической Пустоши, объединяющая 36 модификаций и каноничных модулей в единую стабильную систему. Возвращены вырезанные локации (Аббатство, АЗОС, Деревня Дикарей, Лагерь работорговцев) и незаконченные квесты, добавлены 247 говорящих голов, живые голоса поселений, смена брони напарников, тактический ИИ и студийный саундтрек 44.1 кГц.</p>
-                    <p class="story-tail">Без цензуры 1С — в духе оригинала 1998 года.</p>
+                    <p class="story-lead">Полный расширенный режим с ребалансом экономики и тактики.</p>
+                    <p id="gameplay-story-desc">К Restoration Project добавлены 28 модулей: экономика и крафт EcCo (44 рецепта), баллистика YAAM/Glovz, динамическое воровство [ТЕСТИРУЕТСЯ], тактический ИИ Last Stand [ТЕСТИРУЕТСЯ], живые голоса Пустоши, 248 говорящих голов и саундтрек 44.1 кГц.</p>
+                    <p class="story-tail">Перевод без цензуры 1С — в духе оригинала 1998 года.</p>
                   </div>
                   <button id="btn-launch-gameplay" class="btn-launch">
-                    <span>▶ ЗАПУСК GAMEPLAY ULTIMATE</span>
+                    <span>▶ ЗАПУСК ULTIMATE / EXPANDED</span>
                   </button>
                 </div>
               </div>
 
-              <!-- PROFILE 2: HD COMMUNITY EDITION -->
+              <!-- PROFILE 2: CANON / CLEAN -->
               <div class="profile-card">
                 <div class="profile-hero">
-                  <img class="profile-poster-img" src="assets/posters/dustlight.png" alt="HD Visual">
-                  <div class="profile-badge-overlay" style="border-color: var(--amber-primary); color: var(--amber-primary);">УЛУЧШЕННАЯ ГРАФИКА И ЧИСТЫЙ КАНОН</div>
+                  <img class="profile-poster-img" src="assets/posters/dustlight.png" alt="Canon / Clean">
+                  <div class="profile-badge-overlay" style="border-color: var(--amber-primary); color: var(--amber-primary);">RPU БЕЗ ECCO // CANON &amp; CLEAN</div>
                 </div>
                 <div class="profile-content">
-                  <div class="profile-title">REWORK HD (COMMUNITY EDITION)</div>
-                  <div class="profile-subtitle">Реставрированная классика на современном движке SDL2</div>
+                  <div class="profile-title">CANON / CLEAN (REWORK HD)</div>
+                  <div class="profile-subtitle">Чистый RPU v28 без EcCo и экспериментальных надстроек</div>
                   <div class="profile-story">
-                    <p class="story-lead">Бережно сохранённый Fallout на фундаменте Restoration Project.</p>
-                    <p>Здесь устранены баги оригинала, но оставлен нетронутым каноничный баланс оригинальной игры без усложнения лишними механиками. Главный акцент сделан на графике и технологиях: открытый C++ движок SDL2, нативная поддержка высоких разрешений 2K и 4K, динамическое лучевое освещение Dustlight, субпиксельная плавность движения камеры и высокая герцовка без микрофризов.</p>
-                    <p class="story-tail">И многое, многое другое.</p>
+                    <p class="story-lead">Оригинальный баланс Fallout 2 на фундаменте Restoration Project.</p>
+                    <p>Исправления багов оригинала, перевод 18+ без цензуры, 248 говорящих голов, саундтрек 44.1 кГц и базовое удобство (колесо мыши, подсветка по Shift). Без ребаланса EcCo, без крафта, без Last Stand AI, живых голосов и динамического воровства.</p>
+                    <p class="story-tail">Для пуристов классического баланса 1998 года.</p>
                   </div>
                   <button id="btn-launch-hd" class="btn-launch" style="background: var(--amber-primary); color: #0a0e0a;">
-                    <span>▶ ЗАПУСК REWORK HD</span>
+                    <span>▶ ЗАПУСК CANON / CLEAN</span>
                   </button>
                 </div>
               </div>
@@ -182,6 +182,13 @@
                       <div class="qol-label-desc">
                         <span class="qol-label-text">Линия видимости (CheckLOS)</span>
                         <span class="qol-subtext">Честный режим: скрывать подсветку за глухими стенами без рентгена</span>
+                      </div>
+                    </label>
+                    <label style="display: flex; align-items: flex-start; gap: 8px; cursor: pointer;">
+                      <input type="checkbox" id="quick-toggle-hl-critters" class="qol-checkbox" checked style="width: 18px; height: 18px; margin-top: 2px; accent-color: var(--green-primary); cursor: pointer;">
+                      <div class="qol-label-desc">
+                        <span class="qol-label-text">Враги и существа заранее (Shift / Caps)</span>
+                        <span class="qol-subtext">Оранжевый контур живых целей в прямой видимости ещё до начала боя</span>
                       </div>
                     </label>
                   </div>
@@ -302,8 +309,8 @@
                   </div>
                   <select id="select-reshade" class="form-select">
                     <option value="off" selected>Выключено (Оригинал 1998 / Чистый Direct3D 9, максимальная чёткость шрифтов)</option>
-                    <option value="soft">Мягкий ReShade (Пресет #163 — деликатный блум NeoBloom, сглаживание FXAA)</option>
-                    <option value="cinema">Атмосферный ReShade (Пресет #88 — глубокий контраст, объёмные тени)</option>
+                    <option value="soft">Мягкий ReShade (Пресет #163 — сглаживание FXAA, мягкий Bloom, LUT)</option>
+                    <option value="cinema">Атмосферный ReShade (Пресет #88 — глубокий контраст LUT, FXAA, Bloom)</option>
                   </select>
                 </div>
 
@@ -404,14 +411,21 @@
                 <div class="form-group">
                   <label class="diag-checkbox-label" style="margin-top: 8px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
                     <input id="toggle-wasteland-voices" type="checkbox" checked style="width: 18px; height: 18px; accent-color: var(--green-primary);">
-                    <span style="font-size: 13px; color: var(--text-main);">Живые голоса Пустоши — фоновые реплики жителей городов и напарников</span>
+                    <span style="font-size: 13px; color: var(--text-main);">Живые голоса Пустоши — фоновые реплики жителей и напарников (только Ultimate / Expanded)</span>
                   </label>
                 </div>
 
                 <div class="form-group">
                   <label class="diag-checkbox-label" style="margin-top: 8px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
                     <input id="toggle-laststand-surrender" type="checkbox" checked style="width: 18px; height: 18px; accent-color: var(--green-primary);">
-                    <span style="font-size: 13px; color: var(--text-main);">Тактический ИИ Last Stand: раненые враги могут сдаться или пойти в отчаянную атаку</span>
+                    <span style="font-size: 13px; color: var(--text-main);">Тактический ИИ Last Stand [ТЕСТИРУЕТСЯ]: сдача раненых и отчаянные атаки (только Ultimate / Expanded)</span>
+                  </label>
+                </div>
+
+                <div class="form-group">
+                  <label class="diag-checkbox-label" style="margin-top: 8px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input id="toggle-dynamic-theft" type="checkbox" checked style="width: 18px; height: 18px; accent-color: var(--green-primary);">
+                    <span style="font-size: 13px; color: var(--text-main);">Динамическое воровство и свидетели [ТЕСТИРУЕТСЯ] (только Ultimate / Expanded)</span>
                   </label>
                 </div>
 
@@ -455,8 +469,12 @@
                     <span style="font-size: 13px; color: var(--text-main);">Линия видимости (без рентгена сквозь стены)</span>
                   </label>
                   <label class="diag-checkbox-label" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
-                    <input id="toggle-hl-skipempty" type="checkbox" checked style="width: 17px; height: 17px; accent-color: var(--green-primary);">
-                    <span style="font-size: 13px; color: var(--text-main);">Пропускать пустые ящики (fo2tweaks)</span>
+                    <input id="toggle-hl-critters" type="checkbox" checked style="width: 17px; height: 17px; accent-color: var(--green-primary);">
+                    <span style="font-size: 13px; color: var(--text-main);">Враги и существа заранее до боя (Оранжевый)</span>
+                  </label>
+                  <label class="diag-checkbox-label" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input id="toggle-hl-skipempty" type="checkbox" style="width: 17px; height: 17px; accent-color: var(--green-primary);">
+                    <span style="font-size: 13px; color: var(--text-main);">Скрывать пустые ящики и тела (без серого)</span>
                   </label>
                   <label class="diag-checkbox-label" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
                     <input id="toggle-hl-items" type="checkbox" checked style="width: 17px; height: 17px; accent-color: var(--green-primary);">
@@ -480,7 +498,7 @@
                   </label>
                   <label class="diag-checkbox-label" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
                     <input id="toggle-hl-scenery" type="checkbox" checked style="width: 17px; height: 17px; accent-color: var(--green-primary);">
-                    <span style="font-size: 13px; color: var(--text-main);">Терминалы и объекты (Фиолетовый)</span>
+                    <span style="font-size: 13px; color: var(--text-main);">Терминалы, лестницы и люки (Фиолетовый)</span>
                   </label>
                   <label class="diag-checkbox-label" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
                     <input id="toggle-hl-doors" type="checkbox" checked style="width: 17px; height: 17px; accent-color: var(--green-primary);">
@@ -509,10 +527,10 @@
                     <div style="color: var(--green-primary); font-weight: bold; margin-bottom: 6px;">СОХРАНЕНИЯ &amp; ПРИКАЗЫ СПУТНИКАМ</div>
                     <div><b style="color: #fff;">F5:</b> Быстрое сохранение (QuickSave)</div>
                     <div><b style="color: #fff;">F8:</b> Быстрая загрузка (QuickLoad)</div>
-                    <div><b style="color: #fff;">F9 / F1:</b> Меню сохранения / Справка движка</div>
+                    <div><b style="color: #fff;">F9 / F1 / K:</b> Загрузка / Помощь / Памятка</div>
                     <div><b style="color: #fff;">H:</b> Приказ напарникам убрать оружие</div>
                     <div><b style="color: #fff;">F / G:</b> Лечиться / Обыскать трупы</div>
-                    <div><b style="color: #fff;">R / X / T:</b> Ко мне / Рассредоточиться / Лутать землю</div>
+                    <div><b style="color: #fff;">R / X / Ctrl+T:</b> Ко мне / Рассредоточиться / Лутать землю</div>
                     <div><b style="color: #fff;">Ctrl + B:</b> Смена типа патронов у напарников (ББ / Эксп)</div>
                   </div>
                 </div>
@@ -528,8 +546,8 @@
           <!-- VIEW 4: СОХРАНЕНИЯ -->
           <section id="view-saves" class="view-page">
             <div class="saves-profile-bar" style="display: flex; gap: 10px; margin-bottom: 14px;">
-              <button id="btn-saves-profile-gameplay" class="filter-pill active" data-profile="gameplay">ПРОФИЛЬ: GAMEPLAY ULTIMATE</button>
-              <button id="btn-saves-profile-hd" class="filter-pill" data-profile="hd">ПРОФИЛЬ: REWORK HD</button>
+              <button id="btn-saves-profile-gameplay" class="filter-pill active" data-profile="gameplay">РЕЖИМ: ULTIMATE / EXPANDED</button>
+              <button id="btn-saves-profile-hd" class="filter-pill" data-profile="hd">РЕЖИМ: CANON / CLEAN</button>
             </div>
             <div class="saves-actions-bar">
               <button id="btn-backup-saves" class="btn-primary">📦 СОЗДАТЬ РЕЗЕРВНУЮ КОПИЮ (ZIP)</button>
@@ -563,7 +581,7 @@
                   <span style="font-size: 18px;">↗</span>
                 </a>
 
-                <a class="channel-card" data-url="https://t.me/fallout2_support_bot">
+                <a class="channel-card" data-url="https://t.me/fallout2_ult_support_bot">
                   <div class="channel-info">
                     <h4>🤖 TELEGRAM SUPPORT BOT</h4>
                     <p>Прямая отправка логов, вылетов и предложений в бот разработчика</p>
@@ -616,10 +634,10 @@
                 </div>
 
                 <div>
-                  <label class="form-label" style="margin-bottom: 6px;">ПРОФИЛЬ СБОРКИ:</label>
+                  <label class="form-label" style="margin-bottom: 6px;">ПРОФИЛЬ И РЕЖИМ СБОРКИ:</label>
                   <select id="report-profile" class="form-select" style="width: 100%;">
-                    <option value="Gameplay Ultimate (sFall 5.1.5.1 + RPU + EcCo)">Gameplay Ultimate (sFall 5.1.5.1 + RPU + EcCo)</option>
-                    <option value="HD Community Edition (sFall 5.1.5.1 + SDL2)">HD Community Edition (sFall 5.1.5.1 + SDL2)</option>
+                    <option value="Ultimate / Expanded (sFall 5.1.5.1 + RPU + EcCo + авторские моды)">Ultimate / Expanded (sFall 5.1.5.1 + RPU + EcCo + авторские моды)</option>
+                    <option value="Canon / Clean (RPU без EcCo — чистый баланс 1998)">Canon / Clean (RPU без EcCo — чистый баланс 1998)</option>
                   </select>
                 </div>
 
@@ -628,9 +646,20 @@
                   <textarea id="report-text" class="form-textarea" placeholder="Опишите, в какой локации произошла ошибка, какие действия привели к ней, или поделитесь впечатлениями..."></textarea>
                 </div>
 
+                <div id="report-passport-box" class="passport-preview-box">
+                  <div class="passport-header">
+                    <span class="passport-title">ПАСПОРТ ПРОХОЖДЕНИЯ (АКТИВНЫЕ .DAT)</span>
+                    <div class="passport-meta">
+                      <span id="passport-mode-badge" class="passport-badge">ОПРЕДЕЛЕНИЕ...</span>
+                      <span id="passport-dat-count" class="passport-count">0 .DAT</span>
+                    </div>
+                  </div>
+                  <pre id="report-passport-preview" class="passport-body">Чтение mods_order.txt выбранного профиля...</pre>
+                </div>
+
                 <label class="diag-checkbox-label">
                   <input id="report-attach-diag" type="checkbox" checked>
-                  <span>Автоматически прикрепить диагностику экрана (2560x1440) и конфигов</span>
+                  <span>Прикрепить расширенную телеметрию (конфиги и логи движка); паспорт .dat добавляется всегда</span>
                 </label>
 
                 <div style="display: flex; gap: 12px; margin-top: 8px;">
@@ -646,7 +675,7 @@
             <div class="feedback-layout" style="display: flex; flex-direction: column; gap: 12px; height: 100%;">
               <div class="panel-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-muted); padding-bottom: 8px;">
                 <div>
-                  <div class="section-title glow-text" style="font-size: 15px; margin-bottom: 3px;">ЖУРНАЛ ИЗМЕНЕНИЙ // РЕЕСТР ФИКСОВ FIX-01 .. FIX-74</div>
+                  <div class="section-title glow-text" style="font-size: 15px; margin-bottom: 3px;">ЖУРНАЛ ИЗМЕНЕНИЙ // РЕЕСТР ИНЖЕНЕРНЫХ ФИКСОВ</div>
                   <div class="section-desc" style="font-size: 11px;">Полный аудит всех инженерных правок, сюжетных развилок, баланса EcCo и тактического ИИ 2026.</div>
                 </div>
                 <div style="display: flex; gap: 8px;">

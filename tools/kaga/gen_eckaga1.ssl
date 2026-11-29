@@ -112,7 +112,7 @@ procedure doSequence begin
 
       game_ui_enable;
 
-      start_gdialog(NAME,self_obj,4,-1,-1);
+      start_gdialog(NAME,self_obj,4,123,21);
       gSay_Start;
          call Node001;
       gSay_End;

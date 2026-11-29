@@ -104,7 +104,7 @@ def collect_foxx_assets():
 
     # 2. Extract Foxx direct fixes (crowbar, pariah dog, tribal ending, EPA map & scripts)
     direct_foxx_files = [
-        ("proto\\items\\00000455.pro", os.path.join(DATA_DIR, "proto", "items", "00000455.pro")),
+        # Removed 00000455.pro (Car Trunk, was wrongly overriding EcCo 300 capacity with vanilla 250)
         ("scripts\\ecpariah.int", os.path.join(DATA_DIR, "scripts", "ecpariah.int")),
         ("scripts\\tribec7.int", os.path.join(DATA_DIR, "scripts", "tribec7.int")),
         ("scripts\\epac1.int", os.path.join(DATA_DIR, "scripts", "epac1.int")),

@@ -109,11 +109,13 @@ procedure mouseclick_handler begin
    // If container is now empty, automatically close the loot window!
    if (pressed == 0 and (gmode bwand INTFACELOOT)) then begin
       if (cfg_auto_close_empty or cfg_take_all_close) then begin
-         l_obj := loot_obj;
-         if (l_obj != 0) then begin
-            if (inven_ptr(l_obj, 0) == 0) then begin
-               tap_key(1); // Close container
-               return;
+         if (mx >= wx and mx <= (wx + eff_ww) and my >= wy and my <= (wy + eff_wh)) then begin
+            l_obj := loot_obj;
+            if (l_obj != 0) then begin
+               if (inven_ptr(l_obj, 0) == 0) then begin
+                  tap_key(1); // Close container
+                  return;
+               end
             end
          end
       end
@@ -163,8 +165,8 @@ procedure keypress_handler begin
    call load_config;
    gmode := get_game_mode;
 
-   // 1. Hotkey 'D' (scancode 32): Take All in Container Loot screen
-   if (scancode == 32 and (gmode bwand INTFACELOOT)) then begin
+   // 1. Hotkey 'A' (scancode 30): Take All in Container Loot screen ('D'/32 is InvenFilter DropAllButtonKey)
+   if (scancode == 30 and (gmode bwand INTFACELOOT)) then begin
       if (cfg_auto_close_empty or cfg_take_all_close) then begin
          l_obj := loot_obj;
          if (l_obj != 0) then begin

@@ -717,7 +717,7 @@ procedure Node020 begin
        NOption(180,Node022,004);
    if ((dude_trait(TRAIT_drug_addict)) or (drug_influence(dude_obj))) then begin
        NOption(181,Node021,004);
-       if ((has_skill(dude_obj, SKILL_DOCTOR) >= 60) or (dude_iq >= 7)) then
+       if (((local_var(LVAR_Flags) bwand 512) == 0) and ((has_skill(dude_obj, SKILL_DOCTOR) >= 60) or (dude_iq >= 7))) then
            NOption(750, Node021a, 004);
    end
    NOption(182,Node999,004);
@@ -730,7 +730,7 @@ procedure Node021 begin
    //if (global_var(GVAR_VAULT_JET_SOURCE) > 0) then
    if ( jet_source > jet_source_none ) then
        NOption(185,Node022,004);
-   if ((has_skill(dude_obj, SKILL_DOCTOR) >= 60) or (dude_iq >= 7)) then
+   if (((local_var(LVAR_Flags) bwand 512) == 0) and ((has_skill(dude_obj, SKILL_DOCTOR) >= 60) or (dude_iq >= 7))) then
        NOption(750, Node021a, 004);
    NOption(186,Node999,004);
 end
@@ -1573,9 +1573,11 @@ end
 //xxxxxxxxxxxxxxxxxxxx
 
 procedure Node021a begin
-   give_xp(500);
-   inc_general_rep(5);
-   set_local_var(LVAR_Flags, local_var(LVAR_Flags) bwor 512);
+   if ((local_var(LVAR_Flags) bwand 512) == 0) then begin
+      give_xp(500);
+      inc_general_rep(5);
+      set_local_var(LVAR_Flags, local_var(LVAR_Flags) bwor 512);
+   end
    Reply(751);
    NOption(752, Node044, 004);
    NOption(753, Node999, 004);

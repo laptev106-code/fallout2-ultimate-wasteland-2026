@@ -7,13 +7,14 @@
 
 #define INI_FILE "mods\\gl_map_blur_fx.ini"
 
-variable shader := 0;
+variable shader := -1;
 
 procedure start begin
    variable val, mask;
    if game_loaded then begin
       if (sfall_ver_major < 4) then return;
       if (not graphics_funcs_available) then return;
+      if (get_shader_version < 30) then return;
 
       val := get_ini_setting(INI_FILE + "|Settings|Enable");
       if (val == 0) then return;
@@ -46,9 +47,10 @@ procedure start begin
       if (not mask) then return;
 
       shader := load_shader("mapblur.fx");
-      if (not shader) then shader := load_shader("MapBlur.fx");
-      if (not shader) then return;
+      if (shader < 0) then shader := load_shader("MapBlur.fx");
+      if (shader < 0) then return;
 
       set_shader_mode(shader, mask);
+      activate_shader(shader);
    end
 end

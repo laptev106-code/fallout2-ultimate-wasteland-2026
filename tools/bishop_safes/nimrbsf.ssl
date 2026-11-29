@@ -53,6 +53,7 @@ procedure NodeScience;
 
 #define gave_exp_bit                         bit_10
 #define found_trap_bit                       bit_11
+#define unlock_xp_bit                        bit_12
 
 #define gave_exp                             lvar_bit(LVAR_Flags, gave_exp_bit)
 #define set_gave_exp                         if (gave_exp == false) then begin            \
@@ -62,6 +63,8 @@ procedure NodeScience;
 
 #define found_trap                           ((lvar_bit(LVAR_Flags, found_trap_bit)) or (get_boomw(boomw_trapped)) or (mrs_bishop_warning))
 #define set_found_trap                       set_lvar_bit_on(LVAR_Flags, found_trap_bit)
+#define unlock_xp_given                      lvar_bit(LVAR_Flags, unlock_xp_bit)
+#define set_unlock_xp_given                  set_lvar_bit_on(LVAR_Flags, unlock_xp_bit)
 
 #define boomw_none                           (0)
 #define boomw_boom                           (1)
@@ -386,8 +389,10 @@ procedure Node001 begin
          NOption(512, NodeComboUnlock, 004);
       end
       if (found_trap) then begin
-         NOption(513, NodeDisarmTrap, 004);
-         NOption(514, NodeRewireTrap, 004);
+         if (get_boomw(boomw_none)) then begin
+            NOption(513, NodeDisarmTrap, 004);
+            NOption(514, NodeRewireTrap, 004);
+         end
       end else begin
          NOption(515, NodeInspectTraps, 004);
       end
@@ -408,7 +413,7 @@ end
 
 procedure NodeStupidSpin begin
    if (random(1, 100) <= dude_luck) then begin
-      give_xp(200);
+      if (unlock_xp_given == false) then begin give_xp(200); set_unlock_xp_given; end
       obj_unlock(self_obj);
       obj_open(self_obj);
       Reply(525);
@@ -422,7 +427,7 @@ procedure NodeStupidSpin begin
 end
 
 procedure NodeComboUnlock begin
-   give_xp(100);
+   if (unlock_xp_given == false) then begin give_xp(100); set_unlock_xp_given; end
    obj_unlock(self_obj);
    obj_open(self_obj);
    Reply(535);
@@ -433,8 +438,10 @@ procedure NodeInspectTraps begin
    variable the_roll;
    the_roll := roll_vs_skill(dude_obj, SKILL_TRAPS, -15);
    if ((is_success(the_roll)) or (mrs_bishop_warning)) then begin
+      if (lvar_bit(LVAR_Flags, found_trap_bit) == false) then begin
+         give_xp(150);
+      end
       set_found_trap;
-      give_xp(150);
       Reply(540);
       NOption(542, NodeDisarmTrap, 004);
       NOption(543, NodeRewireTrap, 004);
@@ -447,6 +454,11 @@ end
 
 procedure NodeDisarmTrap begin
    variable the_roll;
+   if (get_boomw(boomw_none) == false) then begin
+      Reply(550);
+      NOption(552, Node001, 004);
+      return;
+   end
    the_roll := roll_vs_skill(dude_obj, SKILL_TRAPS, -20);
    if (is_success(the_roll)) then begin
       set_boomw(boomw_disarmed);
@@ -462,6 +474,11 @@ procedure NodeDisarmTrap begin
 end
 
 procedure NodeRewireTrap begin
+   if (get_boomw(boomw_none) == false) then begin
+      Reply(560);
+      NOption(562, Node001, 004);
+      return;
+   end
    if ((has_skill(dude_obj, SKILL_REPAIR) >= 70) or (has_skill(dude_obj, SKILL_TRAPS) >= 70)) then begin
       set_boomw(boomw_trapped);
       give_xp(350);
@@ -491,7 +508,7 @@ procedure NodeLockpick begin
       end
       the_roll := roll_vs_skill(dude_obj, SKILL_LOCKPICK, -20 + bonus);
       if (is_success(the_roll)) then begin
-         give_xp(250);
+         if (unlock_xp_given == false) then begin give_xp(250); set_unlock_xp_given; end
          obj_unlock(self_obj);
          obj_open(self_obj);
          Reply(580);
@@ -505,7 +522,7 @@ end
 
 procedure NodeSpinRandom begin
    if (random(1, 100) <= dude_luck) then begin
-      give_xp(150);
+      if (unlock_xp_given == false) then begin give_xp(150); set_unlock_xp_given; end
       obj_unlock(self_obj);
       obj_open(self_obj);
       Reply(585);
@@ -527,7 +544,7 @@ procedure NodeScience begin
    end else begin
       the_roll := roll_vs_skill(dude_obj, SKILL_SCIENCE, -15);
       if (is_success(the_roll)) then begin
-         give_xp(250);
+         if (unlock_xp_given == false) then begin give_xp(250); set_unlock_xp_given; end
          obj_unlock(self_obj);
          obj_open(self_obj);
          Reply(595);

@@ -62,12 +62,12 @@ class LauncherApp {
 
     const badgeOverlay = document.getElementById('badge-gameplay-mods');
     if (badgeOverlay) {
-      badgeOverlay.textContent = `МАКСИМАЛЬНОЕ КОЛИЧЕСТВО МОДОВ (${count} МОДУЛЕЙ)`;
+      badgeOverlay.textContent = `ECCO + АВТОРСКИЕ МОДЫ (${count} МОДУЛЕЙ)`;
     }
 
     const storyDesc = document.getElementById('gameplay-story-desc');
     if (storyDesc) {
-      storyDesc.textContent = storyDesc.textContent.replace(/\b\d+\s*модификац/g, `${count} модификаций`);
+      storyDesc.textContent = storyDesc.textContent.replace(/\b\d+\s*модул/g, `${count} модулей`);
     }
 
     const filterAll = document.querySelector('.filter-pill[data-filter="ALL"]');
@@ -221,6 +221,7 @@ class LauncherApp {
       { quick: 'quick-toggle-temple-tutorial', full: 'toggle-temple-tutorial', key: 'templeTutorial' },
       { quick: 'quick-toggle-hl-master', full: 'toggle-hl-master', key: 'hlMaster' },
       { quick: 'quick-toggle-hl-checklos', full: 'toggle-hl-checklos', key: 'hlCheckLOS' },
+      { quick: 'quick-toggle-hl-critters', full: 'toggle-hl-critters', key: 'hlCritters' },
       { quick: 'quick-toggle-qol-clickoutside', full: 'toggle-qol-clickoutside', key: 'qolClickOutside' }
     ];
 
@@ -247,7 +248,8 @@ class LauncherApp {
       { id: 'toggle-autodoors', key: 'autoDoors' },
       { id: 'toggle-mapblur', key: 'mapBlurFx' },
       { id: 'toggle-wasteland-voices', key: 'wastelandVoices' },
-      { id: 'toggle-laststand-surrender', key: 'lastStandSurrender' }
+      { id: 'toggle-laststand-surrender', key: 'lastStandSurrender' },
+      { id: 'toggle-dynamic-theft', key: 'dynamicTheft' }
     ].forEach(({ id, key }) => {
       const el = document.getElementById(id);
       el?.addEventListener('change', (e) => {
@@ -271,9 +273,25 @@ class LauncherApp {
       const el = document.getElementById(id);
       el?.addEventListener('change', (e) => {
         this.config[key] = e.target.checked;
+        if ((key === 'hlEmptyContainers' || key === 'hlEmptyCorpses') && e.target.checked) {
+          const skipEl = document.getElementById('toggle-hl-skipempty');
+          if (skipEl) skipEl.checked = false;
+          this.config.hlSkipEmpty = false;
+        }
         if (window.pipAudio) window.pipAudio.playSwitchSnap();
         this.saveCurrentSettings(true);
       });
+    });
+
+    document.getElementById('toggle-hl-skipempty')?.addEventListener('change', (e) => {
+      if (e.target.checked) {
+        const ec = document.getElementById('toggle-hl-empty-cont');
+        const ecp = document.getElementById('toggle-hl-empty-corp');
+        if (ec) ec.checked = false;
+        if (ecp) ecp.checked = false;
+        this.config.hlEmptyContainers = false;
+        this.config.hlEmptyCorpses = false;
+      }
     });
 
     // Sliders: update label on input, persist to INI on change (avoids 30x/sec disk writes)
@@ -324,6 +342,9 @@ class LauncherApp {
     });
 
     // Bug Report & Feedback
+    document.getElementById('report-profile')?.addEventListener('change', () => {
+      this.refreshModPassport();
+    });
     document.getElementById('btn-submit-report')?.addEventListener('click', () => {
       this.submitBugReport();
     });
@@ -437,6 +458,7 @@ class LauncherApp {
     this.switchPipBoyChannel(viewId);
     if (viewId === 'feedback') {
       this.runSmartHealthCheck(true);
+      this.refreshModPassport();
     }
     if (viewId === 'changelog') {
       this.loadChangelog();
@@ -784,12 +806,18 @@ class LauncherApp {
     if (chkHlMaster) chkHlMaster.checked = hlMasterVal;
     if (quickHlMaster) quickHlMaster.checked = hlMasterVal;
 
-    // CheckLOS line-of-sight check
+    // CheckLOS & Critters pre-combat highlighting
     const checkLOSVal = this.config.hlCheckLOS !== false;
     const chkLOS = document.getElementById('toggle-hl-checklos');
     const quickLOS = document.getElementById('quick-toggle-hl-checklos');
     if (chkLOS) chkLOS.checked = checkLOSVal;
     if (quickLOS) quickLOS.checked = checkLOSVal;
+
+    const crittersVal = this.config.hlCritters !== false;
+    const chkCritters = document.getElementById('toggle-hl-critters');
+    const quickCritters = document.getElementById('quick-toggle-hl-critters');
+    if (chkCritters) chkCritters.checked = crittersVal;
+    if (quickCritters) quickCritters.checked = crittersVal;
 
     // Click outside closes inventory
     const clickOutsideVal = this.config.qolClickOutside !== false;
@@ -800,7 +828,7 @@ class LauncherApp {
 
     // Skip empty containers, Close on Take All, and mod toggles
     const chkSkipEmpty = document.getElementById('toggle-hl-skipempty');
-    if (chkSkipEmpty) chkSkipEmpty.checked = this.config.hlSkipEmpty !== false;
+    if (chkSkipEmpty) chkSkipEmpty.checked = !!this.config.hlSkipEmpty;
 
     const chkTakeAll = document.getElementById('toggle-qol-closeontakeall');
     if (chkTakeAll) chkTakeAll.checked = this.config.qolCloseOnTakeAll !== false;
@@ -816,6 +844,9 @@ class LauncherApp {
 
     const chkSurrender = document.getElementById('toggle-laststand-surrender');
     if (chkSurrender) chkSurrender.checked = this.config.lastStandSurrender !== false;
+
+    const chkTheft = document.getElementById('toggle-dynamic-theft');
+    if (chkTheft) chkTheft.checked = this.config.dynamicTheft !== false;
 
     // Highlighting category toggles
     const hlKeys = [
@@ -862,6 +893,7 @@ class LauncherApp {
     const chkTutorial = document.getElementById('toggle-temple-tutorial') || document.getElementById('quick-toggle-temple-tutorial');
     const chkHlMaster = document.getElementById('toggle-hl-master') || document.getElementById('quick-toggle-hl-master');
     const chkLOS = document.getElementById('toggle-hl-checklos') || document.getElementById('quick-toggle-hl-checklos');
+    const chkCritters = document.getElementById('toggle-hl-critters') || document.getElementById('quick-toggle-hl-critters');
     const chkClickOut = document.getElementById('toggle-qol-clickoutside') || document.getElementById('quick-toggle-qol-clickoutside');
     const chkSkipEmpty = document.getElementById('toggle-hl-skipempty');
     const chkTakeAll = document.getElementById('toggle-qol-closeontakeall');
@@ -869,12 +901,14 @@ class LauncherApp {
     const chkMapBlur = document.getElementById('toggle-mapblur');
     const chkVoices = document.getElementById('toggle-wasteland-voices');
     const chkSurrender = document.getElementById('toggle-laststand-surrender');
+    const chkTheft = document.getElementById('toggle-dynamic-theft');
 
     if (chkReload) this.config.autoReload = chkReload.checked;
     if (chkRun) this.config.alwaysRun = chkRun.checked;
     if (chkTutorial) this.config.templeTutorial = chkTutorial.checked;
     if (chkHlMaster) this.config.hlMaster = chkHlMaster.checked;
     if (chkLOS) this.config.hlCheckLOS = chkLOS.checked;
+    if (chkCritters) this.config.hlCritters = chkCritters.checked;
     if (chkClickOut) this.config.qolClickOutside = chkClickOut.checked;
     if (chkSkipEmpty) this.config.hlSkipEmpty = chkSkipEmpty.checked;
     if (chkTakeAll) this.config.qolCloseOnTakeAll = chkTakeAll.checked;
@@ -882,6 +916,7 @@ class LauncherApp {
     if (chkMapBlur) this.config.mapBlurFx = chkMapBlur.checked;
     if (chkVoices) this.config.wastelandVoices = chkVoices.checked;
     if (chkSurrender) this.config.lastStandSurrender = chkSurrender.checked;
+    if (chkTheft) this.config.dynamicTheft = chkTheft.checked;
 
     const hlKeysSave = [
       { id: 'toggle-hl-items', key: 'hlItems' },
@@ -1022,7 +1057,7 @@ class LauncherApp {
       alert("Выберите файл архива из списка для восстановления.");
       return;
     }
-    const targetLabel = this.savesProfile === 'gameplay' ? 'GAMEPLAY ULTIMATE' : 'REWORK HD';
+    const targetLabel = this.savesProfile === 'gameplay' ? 'ULTIMATE / EXPANDED' : 'CANON / CLEAN';
     if (!confirm(`Восстановить сохранения из архива "${zipName}" в профиль ${targetLabel}?\n\nВнимание: перед перезаписью будет автоматически сделан резервный снапшот текущих сохранений.`)) {
       return;
     }
@@ -1055,14 +1090,46 @@ class LauncherApp {
     }
   }
 
+  async refreshModPassport() {
+    const badge = document.getElementById('passport-mode-badge');
+    const countEl = document.getElementById('passport-dat-count');
+    const preview = document.getElementById('report-passport-preview');
+    const profileSel = document.getElementById('report-profile');
+    if (!preview) return;
+
+    const profile = profileSel ? profileSel.value : 'Ultimate / Expanded';
+    try {
+      if (window.pywebview && window.pywebview.api && window.pywebview.api.get_mod_passport) {
+        const res = await window.pywebview.api.get_mod_passport(profile);
+        if (res && res.status === 'success') {
+          if (badge) {
+            badge.textContent = res.profileKey === 'canon' ? 'CANON / CLEAN' : 'ULTIMATE / EXPANDED';
+            badge.classList.toggle('canon', res.profileKey === 'canon');
+          }
+          if (countEl) {
+            countEl.textContent = `${res.activeCount} СЛОЁВ VFS`;
+          }
+          preview.textContent = res.passportText || '';
+          return;
+        }
+      }
+      if (badge) badge.textContent = profile.toLowerCase().includes('canon') ? 'CANON / CLEAN' : 'ULTIMATE / EXPANDED';
+      if (countEl) countEl.textContent = 'PREVIEW';
+      preview.textContent = 'Паспорт активных .dat формируется автоматически при запуске десктопного лаунчера.';
+    } catch (e) {
+      preview.textContent = `Не удалось прочитать mods_order.txt: ${e.message || e}`;
+    }
+  }
+
   async getDiagnosticReportContent() {
     const type = document.getElementById('report-type').value;
     const profile = document.getElementById('report-profile').value;
     const msg = document.getElementById('report-text').value.trim();
+    const attachDiag = document.getElementById('report-attach-diag')?.checked ?? true;
 
     try {
       if (window.pywebview && window.pywebview.api) {
-        const res = await window.pywebview.api.generate_diagnostic_report(msg, type, profile);
+        const res = await window.pywebview.api.generate_diagnostic_report(msg, type, profile, attachDiag);
         if (res.status === 'success') {
           return {
             text: res.reportText,
@@ -1075,14 +1142,19 @@ class LauncherApp {
     }
 
     // Client-side fallback
-    let text = `🚨 [ОТЧЕТ FALLOUT 2 ULTIMATE 2026]\n`;
+    const passportPreview = document.getElementById('report-passport-preview')?.textContent || '';
+    let text = `[ОТЧЕТ FALLOUT 2 ULTIMATE 2026]\n`;
     text += `Тип: ${type}\n`;
     text += `Профиль: ${profile}\n`;
     text += `Сообщение: ${msg || 'Без пояснений'}\n`;
-    text += `\n--- ДИАГНОСТИКА СИСТЕМЫ ---\n`;
-    text += `Экран: ${window.screen.width}x${window.screen.height} (DPI ${window.devicePixelRatio})\n`;
-    text += `Конфиг: ${this.config.resolution} (${this.config.mode}, ${this.config.scale}, ${this.config.filtering})\n`;
-    text += `Движок: WebView2 Hardware Accelerated\n`;
+    if (passportPreview) {
+      text += `\n--- ПАСПОРТ ПРОХОЖДЕНИЯ ---\n${passportPreview}\n`;
+    }
+    if (attachDiag) {
+      text += `\n--- ДИАГНОСТИКА СИСТЕМЫ ---\n`;
+      text += `Экран: ${window.screen.width}x${window.screen.height} (DPI ${window.devicePixelRatio})\n`;
+      text += `Конфиг: ${this.config.resolution} (${this.config.mode}, ${this.config.scale}, ${this.config.filtering})\n`;
+    }
     return { text, path: null };
   }
 
@@ -1102,9 +1174,9 @@ class LauncherApp {
     if (diag.path) {
       alertMsg += `\nФайл отчета сохранен на диск: ${diag.path}`;
     }
-    alertMsg += "\nСейчас откроется Telegram-канал для связи с автором.";
+    alertMsg += "\nСейчас откроется Telegram-бот поддержки для отправки отчета.";
     alert(alertMsg);
-    this.openExternal("https://t.me/fallout2_ultimate_wasteland");
+    this.openExternal("https://t.me/fallout2_ult_support_bot");
   }
 
   async copyReportToClipboard() {

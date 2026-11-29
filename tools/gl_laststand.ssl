@@ -1,7 +1,6 @@
 /*
-   Tactical Combat AI: Desperation Last Stand & Cautious Retreat (Hardened Edition)
+   Tactical Combat AI: Desperation Last Stand, Cautious Retreat, Surrender & Escape
    Fallout 2: Ultimate Wasteland Edition (2026)
-   Standalone Release for Nexus Mods / Modding Community
 */
 
 #pragma sce
@@ -9,6 +8,7 @@
 
 #include "headers/define.h"
 #include "headers/command.h"
+#include "headers/maps.h"
 #include "headers/sfall/sfall.h"
 #include "headers/sfall/define_extra.h"
 #include "headers/sfall/lib.arrays.h"
@@ -17,40 +17,75 @@
 #define INI_FILE "mods\\gl_laststand.ini"
 
 variable enraged_list;
+variable surrendered_list;
+variable surrender_rolled_list;
+variable laststand_rolled_list;
+variable escaped_list;
+
 variable cfg_loaded;
+variable cfg_enabled;
 variable cfg_kite_dist;
 variable cfg_base_chance;
 variable cfg_fearless_brutes;
 variable cfg_float_msg;
+variable cfg_enable_surrender;
+variable cfg_surrender_chance;
+variable cfg_enable_escape;
+variable cfg_escape_dist;
+variable cfg_edge_dist;
+variable is_english;
 
 procedure start;
 procedure load_config;
 procedure combatturn_handler;
 procedure trigger_last_stand(variable cr);
+procedure trigger_surrender(variable cr);
+procedure trigger_map_escape(variable cr);
 procedure get_last_stand_phrase;
+procedure get_surrender_phrase;
 procedure get_closest_player_target(variable cr);
 procedure has_usable_ranged_weapon(variable cr);
 procedure is_civilian_or_coward(variable cr);
+procedure is_fanatic_or_boss(variable cr);
+procedure is_random_encounter_map;
+procedure drop_held_weapon(variable cr, variable slot);
 
 procedure load_config begin
-   variable val;
+   variable val, lang;
    if (cfg_loaded) then return;
 
-   // Default: Kiting distance 12 hexes
+   val := get_ini_setting(INI_FILE + "|Settings|Enabled");
+   if (val >= 0) then cfg_enabled := val; else cfg_enabled := 1;
+
    val := get_ini_setting(INI_FILE + "|Settings|KitingDistance");
    if (val > 0) then cfg_kite_dist := val; else cfg_kite_dist := 12;
 
-   // Default: Base 8% chance for Last Stand
    val := get_ini_setting(INI_FILE + "|Settings|LastStandBaseChance");
    if (val >= 0) then cfg_base_chance := val; else cfg_base_chance := 8;
 
-   // Default: Fearless Super Mutants, Robots, Deathclaws (1 = on, 0 = off)
    val := get_ini_setting(INI_FILE + "|Settings|FearlessBrutes");
    if (val >= 0) then cfg_fearless_brutes := val; else cfg_fearless_brutes := 1;
 
-   // Default: Red floating combat cry above head (1 = on, 0 = off)
    val := get_ini_setting(INI_FILE + "|Settings|FloatCombatMessages");
    if (val >= 0) then cfg_float_msg := val; else cfg_float_msg := 1;
+
+   val := get_ini_setting(INI_FILE + "|Settings|EnableSurrender");
+   if (val >= 0) then cfg_enable_surrender := val; else cfg_enable_surrender := 1;
+
+   val := get_ini_setting(INI_FILE + "|Settings|SurrenderBaseChance");
+   if (val >= 0) then cfg_surrender_chance := val; else cfg_surrender_chance := 25;
+
+   val := get_ini_setting(INI_FILE + "|Settings|EnableMapEscape");
+   if (val >= 0) then cfg_enable_escape := val; else cfg_enable_escape := 1;
+
+   val := get_ini_setting(INI_FILE + "|Settings|EscapeDistance");
+   if (val > 0) then cfg_escape_dist := val; else cfg_escape_dist := 14;
+
+   val := get_ini_setting(INI_FILE + "|Settings|EdgeDistance");
+   if (val > 0) then cfg_edge_dist := val; else cfg_edge_dist := 16;
+
+   lang := get_ini_string("fallout2.cfg|system|language");
+   is_english := (lang == "english");
 
    cfg_loaded := 1;
 end
@@ -59,8 +94,13 @@ procedure start begin
    if game_loaded then begin
       if (sfall_ver_major < 4) then return;
       enraged_list := 0;
+      surrendered_list := 0;
+      surrender_rolled_list := 0;
+      laststand_rolled_list := 0;
+      escaped_list := 0;
       cfg_loaded := 0;
       call load_config;
+      if (cfg_enabled == 0) then return;
       register_hook_proc(HOOK_COMBATTURN, combatturn_handler);
    end
 end
@@ -68,6 +108,20 @@ end
 procedure get_last_stand_phrase begin
    variable r;
    r := random(1, 12);
+   if (is_english) then begin
+      if (r == 1) then return "I won't die alone! Come get some!";
+      if (r == 2) then return "To hell with running! Let's finish this!";
+      if (r == 3) then return "Nothing left to lose! I'll tear you apart!";
+      if (r == 4) then return "Think I'll run?! Die, bastard!";
+      if (r == 5) then return "You're hitting the dirt before I do!";
+      if (r == 6) then return "You can't kill us all! Take this!";
+      if (r == 7) then return "No retreat! Eat lead!";
+      if (r == 8) then return "I'll take you with me!";
+      if (r == 9) then return "My last fight, and you're joining me!";
+      if (r == 10) then return "Aaaargh! Die!";
+      if (r == 11) then return "Not one step back!";
+      return "Go ahead and shoot! I'll still reach your throat!";
+   end
    if (r == 1) then return "Живым не сдамся! Я заберу тебя с собой!";
    if (r == 2) then return "К черту все! Сдохнем вместе!";
    if (r == 3) then return "Мне уже нечего терять! На куски разорву!";
@@ -80,6 +134,21 @@ procedure get_last_stand_phrase begin
    if (r == 10) then return "А-а-а-а! Сдохни-и-и!";
    if (r == 11) then return "Ни шагу назад! Убью!";
    return "Давай, стреляй! Я все равно доберусь до твоей глотки!";
+end
+
+procedure get_surrender_phrase begin
+   variable r;
+   r := random(1, 4);
+   if (is_english) then begin
+      if (r == 1) then return "Don't shoot! I'm dropping my gun!";
+      if (r == 2) then return "I surrender! Take the weapon and let me go!";
+      if (r == 3) then return "Enough! I'm done fighting!";
+      return "Mercy! My gun's on the ground!";
+   end
+   if (r == 1) then return "Не стреляй! Я бросаю оружие!";
+   if (r == 2) then return "Я сдаюсь! Забирай ствол и отпусти!";
+   if (r == 3) then return "Хватит! Я больше не воюю!";
+   return "Пощади! Оружие на земле!";
 end
 
 procedure get_closest_player_target(variable cr) begin
@@ -111,11 +180,9 @@ procedure has_usable_ranged_weapon(variable cr) begin
    end
    if (item == 0 or obj_item_subtype(item) != item_type_weapon) then return false;
 
-   // Check weapon range (melee is <= 2)
    range := get_proto_data(obj_pid(item), PROTO_WP_RANGE_1);
    if (range <= 2) then return false;
 
-   // Check if weapon uses ammo and has ammo loaded
    mag_size := get_proto_data(obj_pid(item), PROTO_WP_MAG_SIZE);
    if (mag_size > 0) then begin
       ammo_cnt := get_weapon_ammo_count(item);
@@ -135,43 +202,117 @@ procedure is_civilian_or_coward(variable cr) begin
    return false;
 end
 
+procedure is_fanatic_or_boss(variable cr) begin
+   variable ai;
+   ai := has_trait(TRAIT_OBJECT, cr, OBJECT_AI_PACKET);
+   if (ai == AI_ENCLAVE_PATROL or ai == AI_END_BOSS or ai == AI_NAV_GUARD) then return true;
+   return false;
+end
+
+procedure is_random_encounter_map begin
+   variable area;
+   area := cur_town;
+   if ((area >= AREA_RND_DESERT and area <= AREA_RND_COAST) or area == AREA_CARAVAN_ENCOUNTER) then return true;
+   return false;
+end
+
+procedure drop_held_weapon(variable cr, variable slot) begin
+   variable item;
+   item := critter_inven_obj(cr, slot);
+   if (item != 0 and obj_item_subtype(item) == item_type_weapon) then begin
+      rm_obj_from_inven(cr, item);
+      move_to(item, tile_num(cr), elevation(cr));
+   end
+end
+
 procedure trigger_last_stand(variable cr) begin
    variable phrase;
-   // Cancel panic/flee state immediately - native engine AI takes over combat
    critter_set_flee_state(cr, 0);
 
-   // Optional red desperate battle cry above enemy head
    if (cfg_float_msg) then begin
       phrase := get_last_stand_phrase;
       float_msg(cr, phrase, FLOAT_MSG_RED);
    end
 end
 
+procedure trigger_surrender(variable cr) begin
+   variable phrase;
+   inven_unwield(cr);
+   call drop_held_weapon(cr, INVEN_TYPE_RIGHT_HAND);
+   call drop_held_weapon(cr, INVEN_TYPE_LEFT_HAND);
+   critter_add_trait(cr, TRAIT_OBJECT, OBJECT_AI_PACKET, AI_COWARD);
+   critter_set_flee_state(cr, 1);
+
+   if (cfg_float_msg) then begin
+      phrase := get_surrender_phrase;
+      float_msg(cr, phrase, FLOAT_MSG_YELLOW);
+   end
+end
+
+procedure trigger_map_escape(variable cr) begin
+   variable xp;
+   xp := get_proto_data(obj_pid(cr), PROTO_CR_KILL_EXP);
+   if (xp > 0) then begin
+      xp := xp / 2;
+      if (xp > 0) then begin
+         give_exp_points(xp);
+         if (is_english) then
+            display_msg("An enemy fled into the wastes (+" + xp + " XP).");
+         else
+            display_msg("Противник скрылся в Пустоши (+" + xp + " ОО).");
+      end
+   end
+   set_obj_visibility(cr, 1);
+end
+
 procedure combatturn_handler begin
-   variable event_type, cr, ktype, cur_hp, max_hp, hp_percent, dist, roll, chance, target, c_state;
+   variable event_type, cr, ktype, cur_hp, max_hp, hp_percent, dist, roll, chance, target, c_state, cr_tile, tx, ty, who;
    event_type := get_sfall_arg;
    cr := get_sfall_arg;
 
-   // Combat ends (-1 or -2): clean up memory
+   // Combat ends (-1 or -2): clean up arrays and safely remove escaped random-encounter critters
    if (event_type < 0) then begin
+      if (escaped_list != 0) then begin
+         foreach (who in escaped_list) begin
+            if (who != 0) then destroy_object(who);
+         end
+         free_array(escaped_list);
+         escaped_list := 0;
+      end
       if (enraged_list != 0) then begin
          free_array(enraged_list);
          enraged_list := 0;
       end
+      if (surrendered_list != 0) then begin
+         free_array(surrendered_list);
+         surrendered_list := 0;
+      end
+      if (surrender_rolled_list != 0) then begin
+         free_array(surrender_rolled_list);
+         surrender_rolled_list := 0;
+      end
+      if (laststand_rolled_list != 0) then begin
+         free_array(laststand_rolled_list);
+         laststand_rolled_list := 0;
+      end
       return;
    end
 
-   // Only evaluate at the start of a critter turn (event_type == 1)
    if (event_type != 1 or cr == 0 or cr == dude_obj) then return;
    if (is_critter_dead(cr)) then return;
 
-   // Ignore player party members
+   // Skip turn cleanly for enemies that already escaped off the map edge
+   if (escaped_list != 0) then begin
+      if (scan_array(escaped_list, cr) != -1) then begin
+         set_sfall_return(-1);
+         return;
+      end
+   end
+
    if (party_member_obj(obj_pid(cr)) != 0) then return;
 
-   // Ensure config is loaded
    call load_config;
 
-   // Get critter species/kill type
    ktype := get_proto_data(obj_pid(cr), PROTO_CR_KILL_TYPE);
 
    // Fearless entities: Super Mutants (3), Robots (10), Deathclaws (13), Aliens (16) NEVER flee
@@ -184,44 +325,77 @@ procedure combatturn_handler begin
 
    // Humanoid combatants: men (0), women (1), ghouls (4)
    if (ktype == 0 or ktype == 1 or ktype == 4) then begin
-      // Exclude mindless creatures/children/low IQ
       if (get_critter_stat(cr, STAT_iq) < 4) then return;
 
-      // Filter out non-combatants, peasants, prostitutes, and cowards
+      target := get_closest_player_target(cr);
+      dist := tile_distance_objs(cr, target);
+
+      // MAP EDGE ESCAPE (Random encounters only, preserves town quests/loot)
+      if (cfg_enable_escape and critter_is_fleeing(cr) and is_random_encounter_map and (not is_fanatic_or_boss(cr))) then begin
+         if (dist >= cfg_escape_dist) then begin
+            cr_tile := tile_num(cr);
+            tx := cr_tile % 200;
+            ty := cr_tile / 200;
+            if (tx <= cfg_edge_dist or tx >= (199 - cfg_edge_dist) or ty <= cfg_edge_dist or ty >= (199 - cfg_edge_dist)) then begin
+               if (escaped_list == 0) then begin escaped_list := create_array(0, 0); fix_array(escaped_list); end
+               call array_push(escaped_list, cr);
+               call trigger_map_escape(cr);
+               set_sfall_return(-1);
+               return;
+            end
+         end
+      end
+
       if (is_civilian_or_coward(cr)) then return;
 
-      // Check severe physical disability: blindness or both arms crippled
       c_state := critter_state(cr);
       if (c_state bwand DAM_BLIND) then return;
       if ((c_state bwand DAM_CRIP_ARM_LEFT) and (c_state bwand DAM_CRIP_ARM_RIGHT)) then return;
+
+      // Skip further checks if already surrendered
+      if (surrendered_list != 0) then begin
+         if (scan_array(surrendered_list, cr) != -1) then return;
+      end
 
       cur_hp := get_critter_stat(cr, STAT_current_hp);
       max_hp := get_critter_stat(cr, STAT_max_hp);
       if (max_hp <= 0) then return;
       hp_percent := (cur_hp * 100) / max_hp;
 
-      // Only applies when critically injured (HP <= 22% or cur_hp <= 15)
       if (hp_percent <= 22 or cur_hp <= 15) then begin
-         target := get_closest_player_target(cr);
-         dist := tile_distance_objs(cr, target);
+         // SURRENDER: wounded fleeing non-fanatics with intact legs can drop weapon & flee
+         if (cfg_enable_surrender and critter_is_fleeing(cr) and critter_is_armed(cr) and (not is_fanatic_or_boss(cr))) then begin
+            if ((c_state bwand (DAM_CRIP_LEG_LEFT bwor DAM_CRIP_LEG_RIGHT)) == 0) then begin
+               if (enraged_list == 0 or scan_array(enraged_list, cr) == -1) then begin
+                  if (surrender_rolled_list == 0) then begin surrender_rolled_list := create_array(0, 0); fix_array(surrender_rolled_list); end
+                  if (scan_array(surrender_rolled_list, cr) == -1) then begin
+                     call array_push(surrender_rolled_list, cr);
+                     if (random(1, 100) <= cfg_surrender_chance) then begin
+                        if (surrendered_list == 0) then begin surrendered_list := create_array(0, 0); fix_array(surrendered_list); end
+                        call array_push(surrendered_list, cr);
+                        call trigger_surrender(cr);
+                        return;
+                     end
+                  end
+               end
+            end
+         end
 
-         // CAUTIOUS RETREAT: If enemy already retreated to safe firing distance (>= cfg_kite_dist hexes),
-         // AND has a functional ranged weapon with loaded ammo,
-         // stop fleeing endlessly across the map; take position and fight from a distance!
+         // CAUTIOUS RETREAT: armed ranged enemies stop running endlessly once at safe distance
          if (dist >= cfg_kite_dist and critter_is_fleeing(cr)) then begin
             if (has_usable_ranged_weapon(cr)) then begin
                critter_set_flee_state(cr, 0);
                return;
             end
-            // If enemy is melee or out of ammo, let them continue retreating!
          end
 
-         // LAST STAND (BERZERK / DESPERATION COUNTER-ATTACK):
-         // Ensure each critter can only trigger Last Stand once per combat
+         // LAST STAND: rare desperation counter-attack (rolled once per critter per combat)
          if (enraged_list == 0) then begin enraged_list := create_array(0, 0); fix_array(enraged_list); end
          if (scan_array(enraged_list, cr) != -1) then return;
+         if (laststand_rolled_list == 0) then begin laststand_rolled_list := create_array(0, 0); fix_array(laststand_rolled_list); end
+         if (scan_array(laststand_rolled_list, cr) != -1) then return;
+         call array_push(laststand_rolled_list, cr);
 
-         // Rare chance: Base cfg_base_chance (8%)
          chance := cfg_base_chance;
          if (get_critter_stat(cr, STAT_st) >= 7) then chance := chance + 2;
          if (get_critter_stat(cr, STAT_en) >= 7) then chance := chance + 2;

@@ -41,3 +41,6 @@ launcher_config.json
 
 !launcher_nextgen/presets/
 !launcher_nextgen/presets/**
+
+tools/bug_reporter_bot/config.json
+bugs_inbox/

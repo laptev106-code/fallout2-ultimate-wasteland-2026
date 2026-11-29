@@ -203,14 +203,30 @@ class EngineAuditor:
             with open(ddraw_ini, 'r', encoding='utf-8-sig', errors='ignore') as f:
                 content = f.read()
             
-            # Check GraphicsMode
-            m = re.search(r'^\s*GraphicsMode\s*=\s*(\d+)', content, re.MULTILINE | re.IGNORECASE)
-            if m:
-                gm = int(m.group(1))
-                if gm == 2:
-                    self.log_pass('L0_GFX_MODE', 'ddraw.ini GraphicsMode=2 (Direct3D 9 with hardware shader support).')
+            # Check Graphics Mode (sFall 5.x DX9 modes: 4=Fullscreen, 5=Windowed, 6=Borderless)
+            m_mode = re.search(r'^\s*Mode\s*=\s*(\d+)', content, re.MULTILINE | re.IGNORECASE)
+            if m_mode:
+                mode_val = int(m_mode.group(1))
+                if mode_val in (4, 5, 6):
+                    self.log_pass('L0_GFX_MODE', f'ddraw.ini Mode={mode_val} (Direct3D 9 active).')
                 else:
-                    self.log_warn('L0_GFX_MODE', f'ddraw.ini GraphicsMode={gm} (recommended: 2 for D3D9/shaders).')
+                    self.log_warn('L0_GFX_MODE', f'ddraw.ini Mode={mode_val} (recommended: 4 or 6 for DX9).')
+
+            # Check LimitFPS (in sFall 5.1.5.1, LimitFPS>0 forces GetDeviceState Refresh + 8ms post-EndScene skip; must be 0 with NVIDIA DRS/CPU_USAGE_FIX)
+            m_lfps = re.search(r'^\s*LimitFPS\s*=\s*(\d+)', content, re.MULTILINE | re.IGNORECASE)
+            if m_lfps:
+                lfps = int(m_lfps.group(1))
+                if lfps == 0:
+                    self.log_pass('L0_LIMIT_FPS', 'ddraw.ini LimitFPS=0 (Avoids sFall 5.1.5.1 GetDeviceState busy-render; uses driver FRL/VSync).')
+                else:
+                    self.log_warn('L0_LIMIT_FPS', f'ddraw.ini LimitFPS={lfps} (sFall 5.1.5.1 renders 2560x1440 before 8ms skip, heating GPU; set 0).')
+
+            # Check [System] ProcessorIdle in sFall 5.1.5.1
+            sys_sec_m = re.search(r'\[System\](.*?)(?:\n\[|\Z)', content, re.DOTALL | re.IGNORECASE)
+            if sys_sec_m and re.search(r'^\s*ProcessorIdle\s*=\s*[1-9]\d*', sys_sec_m.group(1), re.MULTILINE | re.IGNORECASE):
+                self.log_pass('L0_SYS_IDLE', 'ddraw.ini [System] ProcessorIdle>=1 (Main loop idle active).')
+            else:
+                self.log_warn('L0_SYS_IDLE', 'ddraw.ini missing [System] ProcessorIdle>=1 (sFall 5.1.5.1 ignores ProcessorIdle in [Misc]).')
 
             # Check TimeLimit
             m = re.search(r'^\s*TimeLimit\s*=\s*(-?\d+)', content, re.MULTILINE | re.IGNORECASE)
@@ -268,9 +284,25 @@ class EngineAuditor:
                 else:
                     self.log_warn('L0_RESOLUTION', f'f2_res.ini Resolution {w}x{h} is below 720p standard.')
 
+            # CPU_USAGE_FIX (must stay 0 when [System] ProcessorIdle=1 is active to avoid double idle slowdowns in run/scroll loops)
+            m_cpu = re.search(r'^\s*CPU_USAGE_FIX\s*=\s*(\d+)', res_content, re.MULTILINE | re.IGNORECASE)
+            if m_cpu and int(m_cpu.group(1)) == 0:
+                self.log_pass('L0_CPU_IDLE_FIX', 'f2_res.ini CPU_USAGE_FIX=0 (No double slowdown conflict with [System] ProcessorIdle=1).')
+            else:
+                self.log_warn('L0_CPU_IDLE_FIX', 'f2_res.ini CPU_USAGE_FIX is non-zero (causes slow run/scroll alongside ProcessorIdle).')
+
     def check_level1_vfs_order(self, vfs, collisions, order):
         """Check VFS loading order rules and banned watchdog scripts."""
         order_lower = [x.lower() for x in order]
+
+        # Rule 0: Verify active mods_order.txt entries exist on disk
+        mods_dir = os.path.join(self.profile, 'mods')
+        missing_entries = [
+            entry for entry in order
+            if not os.path.exists(os.path.join(mods_dir, entry))
+        ]
+        if missing_entries:
+            self.log_warn('L1_MISSING_MOD_ENTRY', f'Active entries in mods_order.txt not found on disk: {missing_entries}')
 
         # Rule 1: rpu.dat must be early (base)
         if 'rpu.dat' in order_lower:
@@ -539,7 +571,7 @@ class EngineAuditor:
         else:
             self.log_warn('L2_SCRIPTS_LST', 'scripts.lst not in loose mods (contained in master dat).')
 
-    def check_level7_linguistic_and_mechanics(self, vfs):
+    def check_level7_linguistic_and_mechanics(self, vfs, has_ecco=True):
         """Verify zero English leaks in Russian 7700+ dialogue lines and EcCo mechanics dialogue integrity."""
         ru_dialogs = [k for k in vfs if k.startswith('text\\russian\\dialog\\') and k.endswith('.msg')]
         leaks = []
@@ -581,10 +613,12 @@ class EngineAuditor:
             if not txt or not re.search(rf'\{{{line_num}\}}', txt):
                 missing_ecco.append((desc, line_num))
 
-        if missing_ecco:
+        if not missing_ecco:
+            self.log_pass('L7_ECCO_INTEGRITY', f'All {len(ecco_checks)} EcCo gameplay dialogue mechanics lines verified present in VFS.')
+        elif has_ecco:
             self.log_fail('L7_ECCO_LINES_MISSING', f'EcCo dialogue lines missing in VFS: {missing_ecco}')
         else:
-            self.log_pass('L7_ECCO_INTEGRITY', f'All {len(ecco_checks)} EcCo gameplay dialogue mechanics lines verified present in VFS.')
+            self.log_pass('L7_CANON_NO_ECCO', 'Canon/Clean profile without rpu_y_ecco.dat (EcCo dialogue check skipped).')
 
         # Verify Scenery descriptions translation (pro_scen.msg)
         scen_info = vfs.get(r'text\russian\game\pro_scen.msg')
@@ -636,7 +670,8 @@ class EngineAuditor:
             with open(inv_ini, 'r', encoding='cp1251', errors='ignore') as f:
                 inv_txt = f.read()
             m_tools = re.search(r'ToolGroupPids\s*=\s*([^\r\n]+)', inv_txt)
-            if m_tools and any(bad in m_tools.group(1).split(',') for bad in ['393', '647', '556', '247']):
+            tool_pids = [p.strip() for p in m_tools.group(1).split(',')] if m_tools else []
+            if any(bad in tool_pids for bad in ['393', '647', '556', '247']):
                 self.log_fail('L7_INVEN_FILTER_DIRTY', f'InvenFilter.ini contains non-tool weapons or drugs: {m_tools.group(1)}')
             else:
                 self.log_pass('L7_INVEN_FILTER_CLEAN', 'InvenFilter.ini ToolGroupPids verified clean of weapons and drugs.')
@@ -720,23 +755,43 @@ class EngineAuditor:
             self.log_pass('L8_INI_INTEGRITY', 'All INI/CFG files intact with zero null bytes and valid sections.')
 
         # 2. ddraw.ini critical invariants (ExtraCRC, WorldMapSlots=21, BackgroundMouse=1, InstantWeaponEquip=0, Foxx skill cursors 478..484)
-        dd_txt = open(os.path.join(self.profile, 'ddraw.ini'), encoding='cp1251', errors='ignore').read()
-        if ('0xffd65e6d' in dd_txt
-                and re.search(r'^\s*WorldMapSlots\s*=\s*21\b', dd_txt, re.M)
-                and re.search(r'^\s*BackgroundMouse\s*=\s*1\b', dd_txt, re.M)
-                and re.search(r'^\s*InstantWeaponEquip\s*=\s*0\b', dd_txt, re.M)
-                and re.search(r'^\s*Lockpick\s*=\s*478\b', dd_txt, re.M)
-                and re.search(r'^\s*Repair\s*=\s*484\b', dd_txt, re.M)):
-            self.log_pass('L8_DDRAW_LOCKS', 'ddraw.ini locks verified (ExtraCRC, WorldMapSlots=21, BackgroundMouse=1, InstantWeaponEquip=0, SkillCursors=478..484).')
+        dd_path = os.path.join(self.profile, 'ddraw.ini')
+        if os.path.isfile(dd_path):
+            dd_txt = open(dd_path, encoding='cp1251', errors='ignore').read()
+            if ('0xffd65e6d' in dd_txt
+                    and re.search(r'^\s*WorldMapSlots\s*=\s*21\b', dd_txt, re.M)
+                    and re.search(r'^\s*BackgroundMouse\s*=\s*1\b', dd_txt, re.M)
+                    and re.search(r'^\s*InstantWeaponEquip\s*=\s*0\b', dd_txt, re.M)
+                    and re.search(r'^\s*Lockpick\s*=\s*478\b', dd_txt, re.M)
+                    and re.search(r'^\s*Repair\s*=\s*484\b', dd_txt, re.M)):
+                self.log_pass('L8_DDRAW_LOCKS', 'ddraw.ini locks verified (ExtraCRC, WorldMapSlots=21, BackgroundMouse=1, InstantWeaponEquip=0, SkillCursors=478..484).')
+            else:
+                self.log_fail('L8_DDRAW_LOCKS', 'ddraw.ini missing ExtraCRC, WorldMapSlots=21, BackgroundMouse=1, InstantWeaponEquip=0, or SkillCursors=478..484.')
         else:
-            self.log_fail('L8_DDRAW_LOCKS', 'ddraw.ini missing ExtraCRC, WorldMapSlots=21, BackgroundMouse=1, InstantWeaponEquip=0, or SkillCursors=478..484.')
+            self.log_fail('L8_DDRAW_LOCKS', 'ddraw.ini missing from profile!')
 
-        # 3. fallout2.cfg language=russian, player_speedup=1, cycle_speed_factor=1.55
-        cfg_txt = open(os.path.join(self.profile, 'fallout2.cfg'), encoding='cp1251', errors='ignore').read()
-        if re.search(r'^\s*language\s*=\s*russian\b', cfg_txt, re.M) and re.search(r'^\s*player_speedup\s*=\s*1\b', cfg_txt, re.M) and re.search(r'^\s*cycle_speed_factor\s*=\s*1\.55', cfg_txt, re.M):
-            self.log_pass('L8_CFG_SPEED_LANG', 'fallout2.cfg verified (language=russian, player_speedup=1, cycle_speed_factor=1.550000).')
+        # 3. fallout2.cfg language=russian, player_speedup=1, cycle_speed_factor=1.55, music paths
+        cfg_path = os.path.join(self.profile, 'fallout2.cfg')
+        if os.path.isfile(cfg_path):
+            cfg_txt = open(cfg_path, encoding='cp1251', errors='ignore').read()
+            if re.search(r'^\s*language\s*=\s*russian\b', cfg_txt, re.M) and re.search(r'^\s*player_speedup\s*=\s*1\b', cfg_txt, re.M) and re.search(r'^\s*cycle_speed_factor\s*=\s*1\.55', cfg_txt, re.M):
+                self.log_pass('L8_CFG_SPEED_LANG', 'fallout2.cfg verified (language=russian, player_speedup=1, cycle_speed_factor=1.550000).')
+            else:
+                self.log_fail('L8_CFG_SPEED_LANG', 'fallout2.cfg regression (expected language=russian, player_speedup=1, cycle_speed_factor=1.55).')
+
+            music_dir = os.path.join(self.profile, 'data', 'sound', 'music')
+            has_acm = os.path.isdir(music_dir) and any(fn.lower().endswith('.acm') for fn in os.listdir(music_dir))
+            has_mus_cfg = (
+                re.search(r'^\s*music\s*=\s*1\b', cfg_txt, re.M)
+                and re.search(r'^\s*music_path1\s*=\s*data\\sound\\music\\', cfg_txt, re.M | re.I)
+            )
+            has_dd_mus = bool(os.path.isfile(dd_path) and re.search(r'^\s*OverrideMusicDir\s*=\s*2\b', open(dd_path, encoding='cp1251', errors='ignore').read(), re.M))
+            if has_acm and has_mus_cfg and has_dd_mus:
+                self.log_pass('L8_MUSIC_CONFIG', 'Music paths and sFall OverrideMusicDir=2 verified (data\\sound\\music\\ active).')
+            else:
+                self.log_fail('L8_MUSIC_CONFIG', f'Music playback config broken (has_acm={has_acm}, cfg_music_path={bool(has_mus_cfg)}, OverrideMusicDir=2:{has_dd_mus})!')
         else:
-            self.log_fail('L8_CFG_SPEED_LANG', 'fallout2.cfg regression (expected language=russian, player_speedup=1, cycle_speed_factor=1.55).')
+            self.log_fail('L8_CFG_SPEED_LANG', 'fallout2.cfg missing from profile!')
 
         # 4. Skill cursors in art/intrface/intrface.lst (485+ lines, CURScrak..CURSrepr)
         ilst_key = r'art\intrface\intrface.lst'
@@ -771,6 +826,25 @@ class EngineAuditor:
         else:
             self.log_pass('L8_NO_LOOSE_MSG', 'Zero loose .msg files in data/text/ (no VFS shadowing).')
 
+        # 7. Balance & Profile Isolation Lock (EcCo sfall INIs vs Canon clean VFS)
+        is_ecco_profile = any(os.path.isfile(os.path.join(self.profile, 'mods', 'rpu_y_ecco.dat')) and
+                              r'scripts\gl_pbs_damage_mod.int' in vfs for _ in [0])
+        if os.path.isfile(dd_path):
+            dd_txt2 = open(dd_path, encoding='cp1251', errors='ignore').read()
+            ecco_keys = ('DerivedStats', 'SkillsFile', 'PerksFile', 'BooksFile', 'DrugsFile')
+            active_ecco_keys = [k for k in ecco_keys if re.search(rf'^\s*{k}\s*=', dd_txt2, re.M | re.I)]
+            if is_ecco_profile:
+                if len(active_ecco_keys) == len(ecco_keys):
+                    self.log_pass('L8_ECCO_SFALL_INIS', 'ddraw.ini activates all 5 EcCo sfall INIs (Stats/Skills/Perks/Books/Drugs).')
+                else:
+                    self.log_fail('L8_ECCO_SFALL_INIS', f'EcCo profile missing active sfall INIs in ddraw.ini: {sorted(set(ecco_keys) - set(active_ecco_keys))}')
+            else:
+                leaked = [k for k in vfs if k.startswith('scripts\\gl_pbs_') or k == 'scripts\\gl_expforkill_mod.int']
+                if leaked or active_ecco_keys:
+                    self.log_fail('L8_CANON_ISOLATION', f'Canon profile leaked EcCo scripts ({leaked[:3]}) or sfall INIs ({active_ecco_keys})!')
+                else:
+                    self.log_pass('L8_CANON_ISOLATION', 'Canon profile cleanly isolated (0 EcCo scripts, 0 EcCo sfall INIs).')
+
     def run_all(self):
         """Execute full test suite."""
         print(f"\n{'='*75}")
@@ -785,6 +859,9 @@ class EngineAuditor:
         # Build VFS
         print(f"[*] Parsing VFS layers and priority order from mods/mods_order.txt...")
         vfs, collisions, order, source_stats = build_profile_vfs(self.profile)
+        has_ecco = any(entry.lower() == 'rpu_y_ecco.dat' for entry in order)
+        mode_label = "Ultimate / Expanded (EcCo)" if has_ecco else "Canon / Clean (RPU without EcCo)"
+        print(f"    - Mode: {mode_label}")
         print(f"    - Indexed {len(vfs)} unique files across {len(order)} layered archives and mod folders.")
         print(f"    - Detected {len([k for k, v in collisions.items() if len(v) > 1])} layered overrides.")
 
@@ -811,7 +888,7 @@ class EngineAuditor:
         self.check_level6_deep_linter(vfs)
 
         print(f"[*] Running Level 7: Linguistic Integrity & EcCo Mechanics...")
-        self.check_level7_linguistic_and_mechanics(vfs)
+        self.check_level7_linguistic_and_mechanics(vfs, has_ecco=has_ecco)
 
         print(f"[*] Running Level 8: Regression Lock (Approved Invariants)...")
         self.check_level8_regression_lock(vfs)
@@ -837,18 +914,60 @@ class EngineAuditor:
             return True
 
 
+def resolve_default_profiles(root_override=None):
+    """Discover game profile directories relative to --root, cwd, repo, or default E:\\Fallout2_Ultimate."""
+    profile_names = ("Fallout2_Gameplay", "Fallout2_HD")
+    if root_override:
+        base = os.path.abspath(root_override)
+        found = [os.path.join(base, name) for name in profile_names if os.path.isdir(os.path.join(base, name))]
+        return found if found else [base]
+
+    repo_root = Path(__file__).resolve().parent.parent
+    candidate_roots = [
+        Path.cwd(),
+        repo_root,
+        repo_root.parent,
+        repo_root.parent / "Fallout2_Ultimate",
+        Path(r"E:\Fallout2_Ultimate"),
+    ]
+    for base in candidate_roots:
+        found = [str(base / name) for name in profile_names if (base / name).is_dir()]
+        if found:
+            return found
+
+    return [
+        r"E:\Fallout2_Ultimate\Fallout2_Gameplay",
+        r"E:\Fallout2_Ultimate\Fallout2_HD",
+    ]
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Fallout 2 Ultimate Wasteland Edition Automated Engine Auditor")
-    parser.add_argument('--profile', type=str, help="Path to specific profile to audit (e.g. Fallout2_Gameplay)")
+    if hasattr(sys.stdout, 'reconfigure'):
+        try:
+            sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+            sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+        except Exception:
+            pass
+
+    parser = argparse.ArgumentParser(
+        description="Fallout 2 Ultimate Wasteland Edition Automated Engine Auditor",
+        epilog='Example: py tools/engine_full_audit.py --profile "D:\\Games\\Fallout2_Gameplay"'
+    )
+    parser.add_argument(
+        '--profile',
+        action='append',
+        type=str,
+        help="Path to a specific profile directory to audit (can be passed multiple times)"
+    )
+    parser.add_argument(
+        '--root',
+        type=str,
+        help="Path to build root containing Fallout2_Gameplay and/or Fallout2_HD"
+    )
     parser.add_argument('--auto-fix', action='store_true', help="Automatically repair detected inconsistencies")
     args = parser.parse_args()
 
-    default_profiles = [
-        r"E:\Fallout2_Ultimate\Fallout2_Gameplay",
-        r"E:\Fallout2_Ultimate\Fallout2_HD"
-    ]
-
-    profiles_to_audit = [args.profile] if args.profile else default_profiles
+    profiles_to_audit = [os.path.abspath(p) for p in args.profile] if args.profile else resolve_default_profiles(args.root)
 
     overall_success = True
     for p in profiles_to_audit:

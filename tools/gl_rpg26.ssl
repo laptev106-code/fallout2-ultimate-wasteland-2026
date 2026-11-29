@@ -1,0 +1,281 @@
+/*
+   [TESTING] RPG Foundation 2026 (Run 1: Charisma Leadership, Endurance Stun Resilience & Book Study Limits)
+   Fallout 2: Ultimate Wasteland Edition (Dual-Engine Safe, EcCo Gameplay Profile Only)
+*/
+
+#pragma sce
+#define SCRIPT_REALNAME "gl_rpg26"
+
+#include "headers/define.h"
+#include "headers/command.h"
+#include "headers/sfall/sfall.h"
+#include "headers/sfall/define_extra.h"
+#include "headers/sfall/lib.math.h"
+
+#define INI_PRIMARY     "mods\\rpg_balance_2026.ini"
+#define INI_FALLBACK    "rpg_balance_2026.ini"
+
+// 8-char sfall globals packing 4x 4-bit book counters each (max 15 per skill)
+#define SGVAR_BOOKS_A   "RPG_BK_A"
+#define SGVAR_BOOKS_B   "RPG_BK_B"
+
+// Skill Book Item PIDs
+#define PID_BK_SCIENCE      (73)
+#define PID_BK_REPAIR       (76)
+#define PID_BK_FIRST_AID    (80)
+#define PID_BK_OUTDOORS     (86)
+#define PID_BK_SMALL_GUNS   (102)
+#define PID_BK_DOCTOR       (539)
+#define PID_BK_TRAPS        (635)
+#define PID_BK_BARTER       (636)
+
+procedure start;
+procedure load_config;
+procedure rpg26_str(variable msg_num);
+procedure tohit_handler;
+procedure combatdamage_handler;
+procedure useobj_handler;
+procedure get_slot_mult(variable slot);
+procedure get_packed_nibble(variable packed_val, variable slot);
+procedure set_packed_nibble(variable packed_val, variable slot, variable new_val);
+
+variable ini_path := INI_PRIMARY;
+variable rpg_msg_id := -1;
+
+variable cfg_enabled := 0;
+variable cfg_show_msgs := 1;
+
+// Charisma Leadership
+variable cfg_ch_enabled := 1;
+variable cfg_ch_aura_range := 12;
+variable cfg_ch_bonus_per_pt := 2;
+variable cfg_ch_low_penalty := 3;
+
+// Endurance Stun/Knockdown Resilience
+variable cfg_en_enabled := 1;
+variable cfg_en_stun_min := 7;
+variable cfg_en_stun_per_pt := 10;
+
+// Book Study Cap
+variable cfg_books_enabled := 1;
+variable cfg_max_books := 5;
+variable cfg_comp_extra := 2;
+variable cfg_book_max_skill := 85;
+
+procedure read_ini_int(variable sect, variable key, variable def_val) begin
+   variable val := get_ini_setting(ini_path + "|" + sect + "|" + key);
+   if (val < 0) then return def_val;
+   return val;
+end
+
+procedure load_config begin
+   variable val := get_ini_setting(INI_PRIMARY + "|General|Enabled");
+   if (val < 0) then begin
+      ini_path := INI_FALLBACK;
+      val := get_ini_setting(INI_FALLBACK + "|General|Enabled");
+   end else begin
+      ini_path := INI_PRIMARY;
+   end
+
+   if (val < 0) then cfg_enabled := 0; else cfg_enabled := val;
+   if (cfg_enabled == 0) then return;
+
+   cfg_show_msgs       := read_ini_int("General", "ShowMessages", 1);
+
+   cfg_ch_enabled      := read_ini_int("CharismaLeadership", "Enabled", 1);
+   cfg_ch_aura_range   := read_ini_int("CharismaLeadership", "AuraRange", 12);
+   cfg_ch_bonus_per_pt := read_ini_int("CharismaLeadership", "HitBonusPerPoint", 2);
+   cfg_ch_low_penalty  := read_ini_int("CharismaLeadership", "LowCharismaPenaltyPerPoint", 3);
+
+   cfg_en_enabled      := read_ini_int("EnduranceResilience", "Enabled", 1);
+   cfg_en_stun_min     := read_ini_int("EnduranceResilience", "MinEnduranceForResist", 7);
+   cfg_en_stun_per_pt  := read_ini_int("EnduranceResilience", "StunResistPerPoint", 10);
+
+   cfg_books_enabled   := read_ini_int("BooksLimit", "Enabled", 1);
+   cfg_max_books       := read_ini_int("BooksLimit", "MaxBooksPerSkill", 5);
+   cfg_comp_extra      := read_ini_int("BooksLimit", "ComprehensionExtraBooks", 2);
+   cfg_book_max_skill  := read_ini_int("BooksLimit", "MaxBaseSkillCap", 85);
+end
+
+procedure rpg26_str(variable msg_num) begin
+   if (rpg_msg_id >= 0) then begin
+      return message_str_game(rpg_msg_id, msg_num);
+   end
+   return mstr_custom(msg_num);
+end
+
+procedure tohit_handler begin
+   variable hit_chance, attacker, target, bodypart, src_tile, atk_type, ranged, raw_chance;
+   variable ch, delta, new_hit;
+
+   if (cfg_ch_enabled == 0) then return;
+
+   hit_chance := get_sfall_arg;
+   attacker   := get_sfall_arg;
+   target     := get_sfall_arg;
+   bodypart   := get_sfall_arg;
+   src_tile   := get_sfall_arg;
+   atk_type   := get_sfall_arg;
+   ranged     := get_sfall_arg;
+   raw_chance := get_sfall_arg;
+
+   if (not attacker or not target) then return;
+   if (attacker == dude_obj or not obj_in_party(attacker)) then return;
+   if (tile_distance_objs(dude_obj, attacker) > cfg_ch_aura_range) then return;
+
+   ch := get_critter_stat(dude_obj, STAT_ch);
+   delta := 0;
+   if (ch >= 6) then begin
+      delta := (ch - 5) * cfg_ch_bonus_per_pt;
+   end else if (ch <= 2) then begin
+      delta := -(3 - ch) * cfg_ch_low_penalty;
+   end
+
+   if (delta != 0 and raw_chance > 0) then begin
+      new_hit := math_clamp(raw_chance + delta, 5, 95);
+      set_sfall_return(new_hit);
+      set_sfall_arg(0, new_hit);
+      set_sfall_arg(7, raw_chance + delta);
+   end
+end
+
+procedure combatdamage_handler begin
+   variable target, attacker, dmg_target, dmg_attacker, flags_target, flags_attacker;
+   variable weapon, bodypart, dmg_mult, rounds, knockback;
+   variable en, resist_chance, new_flags;
+
+   if (cfg_en_enabled == 0) then return;
+
+   target         := get_sfall_arg;
+   attacker       := get_sfall_arg;
+   dmg_target     := get_sfall_arg;
+   dmg_attacker   := get_sfall_arg;
+   flags_target   := get_sfall_arg;
+   flags_attacker := get_sfall_arg;
+   weapon         := get_sfall_arg;
+   bodypart       := get_sfall_arg;
+   dmg_mult       := get_sfall_arg;
+   rounds         := get_sfall_arg;
+   knockback      := get_sfall_arg;
+
+   if (target != dude_obj) then return;
+   if (flags_target bwand DAM_DEAD) then return;
+   if (not (flags_target bwand (DAM_KNOCKED_DOWN bwor DAM_KNOCKED_OUT))) then return;
+
+   en := get_critter_stat(dude_obj, STAT_en);
+   if (en >= cfg_en_stun_min) then begin
+      resist_chance := (en - (cfg_en_stun_min - 1)) * cfg_en_stun_per_pt;
+      if (resist_chance > 80) then resist_chance := 80;
+      if (random(1, 100) <= resist_chance) then begin
+         new_flags := flags_target bwand bwnot(DAM_KNOCKED_DOWN bwor DAM_KNOCKED_OUT);
+         set_sfall_return(dmg_target);
+         set_sfall_return(dmg_attacker);
+         set_sfall_return(new_flags);
+         set_sfall_return(flags_attacker);
+         set_sfall_return(knockback);
+         set_sfall_arg(4, new_flags);
+         if (cfg_show_msgs) then display_msg(rpg26_str(102));
+      end
+   end
+end
+
+procedure get_slot_mult(variable slot) begin
+   if (slot == 0) then return 1;
+   if (slot == 1) then return 16;
+   if (slot == 2) then return 256;
+   return 4096;
+end
+
+procedure get_packed_nibble(variable packed_val, variable slot) begin
+   variable mult := get_slot_mult(slot);
+   return (packed_val / mult) bwand 0xF;
+end
+
+procedure set_packed_nibble(variable packed_val, variable slot, variable new_val) begin
+   variable mult := get_slot_mult(slot);
+   variable cleared := packed_val bwand bwnot(0xF * mult);
+   return cleared bwor ((new_val bwand 0xF) * mult);
+end
+
+procedure useobj_handler begin
+   variable user, item, pid;
+   variable is_b := 0, slot := -1, skill_id := -1;
+   variable packed_val, cur_cnt, max_allowed, cur_skill;
+
+   if (cfg_books_enabled == 0) then return;
+
+   user := get_sfall_arg;
+   item := get_sfall_arg;
+
+   if (user != dude_obj or not item) then return;
+   if (combat_is_initialized) then return;
+   if (get_critter_stat(dude_obj, STAT_iq) <= 1) then return;
+
+   pid := obj_pid(item);
+   if (pid == PID_BK_SMALL_GUNS) then begin
+      is_b := 0; slot := 0; skill_id := SKILL_SMALL_GUNS;
+   end else if (pid == PID_BK_FIRST_AID) then begin
+      is_b := 0; slot := 1; skill_id := SKILL_FIRST_AID;
+   end else if (pid == PID_BK_DOCTOR) then begin
+      is_b := 0; slot := 2; skill_id := SKILL_DOCTOR;
+   end else if (pid == PID_BK_TRAPS) then begin
+      is_b := 0; slot := 3; skill_id := SKILL_TRAPS;
+   end else if (pid == PID_BK_SCIENCE) then begin
+      is_b := 1; slot := 0; skill_id := SKILL_SCIENCE;
+   end else if (pid == PID_BK_REPAIR) then begin
+      is_b := 1; slot := 1; skill_id := SKILL_REPAIR;
+   end else if (pid == PID_BK_BARTER) then begin
+      is_b := 1; slot := 2; skill_id := SKILL_BARTER;
+   end else if (pid == PID_BK_OUTDOORS) then begin
+      is_b := 1; slot := 3; skill_id := SKILL_OUTDOORSMAN;
+   end else begin
+      return;
+   end
+
+   if (is_b == 0) then
+      packed_val := get_sfall_global_int(SGVAR_BOOKS_A);
+   else
+      packed_val := get_sfall_global_int(SGVAR_BOOKS_B);
+
+   cur_cnt := get_packed_nibble(packed_val, slot);
+   max_allowed := cfg_max_books + ((has_trait(TRAIT_PERK, dude_obj, PERK_comprehension_perk) > 0) * cfg_comp_extra);
+   if (max_allowed > 15) then max_allowed := 15;
+
+   cur_skill := has_skill(dude_obj, skill_id);
+
+   if (cur_cnt >= max_allowed) then begin
+      if (cfg_show_msgs) then display_msg(rpg26_str(100));
+      set_sfall_return(0);
+      return;
+   end
+
+   if (cur_skill >= cfg_book_max_skill) then begin
+      if (cfg_show_msgs) then display_msg(rpg26_str(101));
+      set_sfall_return(0);
+      return;
+   end
+
+   packed_val := set_packed_nibble(packed_val, slot, cur_cnt + 1);
+   if (is_b == 0) then
+      set_sfall_global(SGVAR_BOOKS_A, packed_val);
+   else
+      set_sfall_global(SGVAR_BOOKS_B, packed_val);
+
+   if (cfg_show_msgs) then display_msg(string_format2(rpg26_str(103), cur_cnt + 1, max_allowed));
+end
+
+procedure start begin
+   if (game_loaded) then begin
+      call load_config;
+      if (cfg_enabled == 0) then return;
+
+      rpg_msg_id := add_extra_msg_file("rpg26.msg");
+
+      if (cfg_ch_enabled) then
+         register_hook_proc(HOOK_TOHIT, tohit_handler);
+      if (cfg_en_enabled) then
+         register_hook_proc_spec(HOOK_COMBATDAMAGE, combatdamage_handler);
+      if (cfg_books_enabled) then
+         register_hook_proc(HOOK_USEOBJ, useobj_handler);
+   end
+end

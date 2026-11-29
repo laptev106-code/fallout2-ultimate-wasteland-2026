@@ -1,0 +1,122 @@
+/*
+   FO2tweaks gl_g_auto_reload (NULL-safe fixed build for Ultimate Wasteland Edition 2026)
+   Fixes: Script Error: scripts\gl_g_auto_reload.int: op_obj_pid: obj is NULL
+   Guards `weapon == 0` BEFORE calling obj_pid(weapon) for Solar Scorcher & ammo checks.
+*/
+
+#define SCRIPT_REALNAME "gl_g_auto_reload"
+
+#include "headers/define.h"
+#include "headers/command.h"
+#include "headers/itempid.h"
+#include "headers/sfall.h"
+#include "headers/sfall/define_extra.h"
+
+#define FO2TWEAKS_INI "mods\\fo2tweaks.ini"
+
+procedure start;
+procedure auto_reload;
+procedure actual_ammo_count(variable crit, variable obj);
+procedure set_item_count(variable target, variable item, variable newCount);
+procedure set_actual_ammo_count(variable target, variable item, variable newCount);
+procedure inc_ammo_count(variable target, variable ammoPid, variable inc);
+
+procedure actual_ammo_count(variable crit, variable obj) begin
+   variable pid := obj_pid(obj);
+   variable packsize := get_proto_data(pid, PROTO_AM_PACK_SIZE);
+   if (packsize <= 0) then packsize := 1;
+   return (obj_is_carrying_obj_pid(crit, pid) - 1) * packsize + get_weapon_ammo_count(obj);
+end
+
+procedure set_item_count(variable target, variable item, variable newCount) begin
+   variable pid := obj_pid(item);
+   variable count := obj_is_carrying_obj_pid(target, pid);
+   variable newitem, ignored;
+   if (newCount > count) then begin
+      newitem := create_object_sid(pid, 0, 0, -1);
+      add_mult_objs_to_inven(target, newitem, newCount - count);
+   end else if (newCount < count) then begin
+      ignored := rm_mult_objs_from_inven(target, item, count - newCount);
+      destroy_object(item);
+   end
+end
+
+procedure set_actual_ammo_count(variable target, variable item, variable newCount) begin
+   variable pid, packsize, need_stacks, rem;
+   if (newCount < 0) then newCount := 0;
+   pid := obj_pid(item);
+   packsize := get_proto_data(pid, PROTO_AM_PACK_SIZE);
+   if (packsize <= 0) then packsize := 1;
+   if (newCount <= 0) then
+      need_stacks := 0;
+   else
+      need_stacks := (newCount + packsize - 1) / packsize;
+   call set_item_count(target, item, need_stacks);
+   item := obj_carrying_pid_obj(target, pid);
+   if (item != 0) then begin
+      rem := newCount % packsize;
+      if (rem > 0) then
+         set_weapon_ammo_count(item, rem);
+   end
+end
+
+procedure inc_ammo_count(variable target, variable ammoPid, variable inc) begin
+   variable item := obj_carrying_pid_obj(target, ammoPid);
+   if (item == 0) then begin
+      item := create_object_sid(ammoPid, 0, 0, -1);
+      add_obj_to_inven(target, item);
+   end
+   call set_actual_ammo_count(target, item, actual_ammo_count(target, item) + inc);
+end
+
+procedure auto_reload begin
+   variable i, weapon, ammopid, ammo, magsize, cur_ammo, avail;
+   variable old_mode := get_sfall_arg_at(1);
+
+   if (combat_is_initialized) then return;
+   if ((old_mode bwand COMBAT) == 0) then return;
+
+   for (i := 1; i <= 2; i++) begin
+      weapon := critter_inven_obj2(dude_obj, i);
+      if (weapon == 0) then continue;
+      if (obj_item_subtype(weapon) != item_type_weapon) then continue;
+
+      if (obj_pid(weapon) == PID_SOLAR_SCORCHER and get_light_level == 65536) then begin
+         magsize := get_proto_data(obj_pid(weapon), PROTO_WP_MAG_SIZE);
+         set_weapon_ammo_count(weapon, magsize);
+         continue;
+      end
+
+      ammopid := get_weapon_ammo_pid(weapon);
+      if (ammopid == -1) then continue;
+
+      magsize := get_proto_data(obj_pid(weapon), PROTO_WP_MAG_SIZE);
+      cur_ammo := get_weapon_ammo_count(weapon);
+
+      if (magsize > cur_ammo) then begin
+         ammo := obj_carrying_pid_obj(dude_obj, ammopid);
+         if (ammo != 0) then begin
+            call inc_ammo_count(dude_obj, ammopid, cur_ammo);
+            ammo := obj_carrying_pid_obj(dude_obj, ammopid);
+            if (ammo != 0) then begin
+               set_weapon_ammo_pid(weapon, ammopid);
+               avail := actual_ammo_count(dude_obj, ammo);
+               if (avail < magsize) then magsize := avail;
+               set_weapon_ammo_count(weapon, magsize);
+               call inc_ammo_count(dude_obj, ammopid, -magsize);
+               reg_anim_clear(dude_obj);
+               animate_stand_obj(dude_obj);
+            end
+         end
+      end
+   end
+   intface_redraw;
+end
+
+procedure start begin
+   if (game_loaded) then begin
+      if (get_ini_setting(FO2TWEAKS_INI + "|main|auto_reload") == 1) then begin
+         register_hook_proc(HOOK_GAMEMODECHANGE, auto_reload);
+      end
+   end
+end

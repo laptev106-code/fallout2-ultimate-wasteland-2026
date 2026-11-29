@@ -685,7 +685,7 @@ procedure Node024 begin
          NOption(552, Node979, 004);
       end
    end
-   if ((has_skill(dude_obj, SKILL_REPAIR) >= 70) or (has_skill(dude_obj, SKILL_SCIENCE) >= 70)) then begin
+   if ((get_super_car == false) and ((has_skill(dude_obj, SKILL_REPAIR) >= 70) or (has_skill(dude_obj, SKILL_SCIENCE) >= 70))) then begin
       NOption(2020, NodeTuningEng, 004);
    end
    NOption(554, Node027, 004);

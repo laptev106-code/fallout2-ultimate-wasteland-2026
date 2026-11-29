@@ -99,16 +99,26 @@ procedure load_config begin
    cfg_loaded := 1;
 end
 
+procedure is_extended_area(variable t) begin
+   return (t == AREA_ABBEY or t == AREA_PRIMITIVE_TRIBE or t == AREA_EPA or t == AREA_VAULT_VILLAGE or t == AREA_RENO_STABLES or t == AREA_SLAVER_CAMP or t == AREA_RANGER_SAFE1 or t == AREA_RANGER_SAFE2 or t == AREA_RANGER_SAFE3 or t == AREA_SAN_FRAN_SUB);
+end
+
 procedure is_generic_ext_critter(variable cr) begin
-   variable ai, pid;
+   variable ai, pid, ktype;
    if (cr == 0 or cr == dude_obj) then return false;
    if (is_critter_dead(cr)) then return false;
+
+   ktype := critter_kill_type(cr);
+   if (ktype != KILL_TYPE_men_kills and ktype != KILL_TYPE_women_kills and ktype != KILL_TYPE_super_mutant_kills and ktype != KILL_TYPE_ghoul_kills) then return false;
 
    pid := obj_pid(cr);
    if (party_member_obj(pid) != 0) then return false;
    if (pid == PID_SULIK or pid == PID_VIC or pid == PID_MYRON or pid == PID_JOHN_MACRAE) then return false;
    if (pid == PID_MARCUS or pid == PID_LENNY or pid == PID_GORIS or pid == PID_MIRIA) then return false;
    if (pid == PID_DAVIN or pid == PID_ROBOBRAIN or pid == PID_CYBERDOG or pid == PID_DOGMEAT) then return false;
+   if (pid == PID_DOC or pid == PID_K9 or pid == PID_BESS or pid == PID_LADDIE or pid == PID_PARIAH_DOG) then return false;
+   if (pid == PID_KITSUNE or pid == PID_DEX or pid == PID_CAT_JULES) then return false;
+   if (pid == PID_ROBOBRAIN_HUMAN or pid == PID_ROBOBRAIN_ABNORMAL or pid == PID_ROBOBRAIN_CHIMP) then return false;
 
    ai := has_trait(TRAIT_OBJECT, cr, OBJECT_AI_PACKET);
 
@@ -228,6 +238,7 @@ procedure ext_stdprocedure_handler begin
 
    call load_config;
    if (not cfg_enabled or not cfg_extended) then return;
+   if (not is_extended_area(cur_town)) then return;
 
    if (is_generic_ext_critter(self)) then begin
       line_id := get_extended_line_id;

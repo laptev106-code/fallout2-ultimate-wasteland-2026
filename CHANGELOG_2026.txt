@@ -1,21 +1,27 @@
 ================================================================================
  FALLOUT 2: ULTIMATE WASTELAND EDITION 2026 // ПОЛНЫЙ АУДИТ И ЖУРНАЛ ИЗМЕНЕНИЙ
  Режиссерская версия и ремастер: Tim Cain, Leonard Boyarsky, Chris Avellone,
- killap (RPU/UPU), Foxx (ReBuild), phobos2077 (EcCo), genix106 & Antigravity Lead Team
- Версия: 2026.1 Gold Master // Дата релиза: Ноябрь 2026
+ killap (RPU/UPU), Foxx (ReBuild), phobos2077 (EcCo), genix106
+ Версия: v1.0 Director's Cut (Release Freeze, FIX-91) // Ноябрь 2026
 ================================================================================
 
 КРАТКАЯ СВОДКА ПРОЕКТА:
-  * Всего зафиксированных и протестированных исправлений: 65 (FIX-01 .. FIX-65)
-  * Архитектурных уровней верификации VFS: 8 (L0 .. L7, 34/34 GREEN assertions)
-  * Говорящих 3D-голов: 248 (14 оригинальных + 233 из модов, 100% Lip-Sync)
-  * Диалоговых файлов проверено: 1039 (0 синтаксических ошибок, 0 CP1251 повреждений)
+  * Актуальный статус: Release Freeze v1.0 (FIX-01 .. FIX-91)
+  * Архитектурных уровней верификации VFS: 9 (L0 .. L8, 46/46 GREEN assertions)
+  * Контроль целостности файлов (checksums.json): 28/28 SHA-256 PASS
+  * Говорящих 3D-голов: 248 (100% Lip-Sync и паритет Talking Heads)
+  * Диалоговых файлов проверено: 1039+ (0 синтаксических ошибок, чистый CP1251)
   * Уникальных файлов в виртуальной файловой системе: ~29,800+
-  * Авторские модули с маркировкой [ТЕСТИРУЕТСЯ]:
+  * Профили сборки:
+      - Ultimate / Expanded (Fallout2_Gameplay): RPU v28 + EcCo + авторские моды
+      - Canon / Clean (Fallout2_HD): чистый RPU v28 без EcCo и авторских модов
+  * Авторские модули с маркировкой [ТЕСТИРУЕТСЯ] (только в Ultimate / Expanded):
       - Tactical Combat AI: Desperation Last Stand & Cautious Retreat (v1.0)
-      - Dynamic Stealth & Witness System (v1.2.0)
-      - Zero-Flicker Object Radar & Highlighting (v1.1, Shift / Caps Lock)
-      - Safe Barter & QoL Interface Fast-Exit (v1.1, клик вне окна + ГОТОВО)
+      - Dynamic Theft & Witness System (v1.2.0)
+      - RPG Balance 2026 (gl_rpg26, лидерство CH / стойкость EN / лимит книг)
+      - Zero-Flicker Object Radar & Highlighting (Shift / Caps Lock)
+      - Safe Barter & QoL Interface Fast-Exit (клик вне окна + ГОТОВО)
+      - Wasteland Voices (живые реплики жителей и спутников)
 
 ================================================================================
  РАЗДЕЛ I: АРХИТЕКТУРА ДВИЖКА, СТАБИЛЬНОСТЬ И СИСТЕМНЫЕ ФИКСЫ

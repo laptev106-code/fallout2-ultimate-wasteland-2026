@@ -11,7 +11,9 @@ import zipfile
 import subprocess
 import webbrowser
 import shutil
+import re
 import ctypes
+import struct
 from datetime import datetime
 
 # Mandatory imports for PyInstaller bundled pywebview HTTP runtime
@@ -98,21 +100,281 @@ class LauncherBridge:
             except Exception:
                 pass
 
+    def _is_canon_profile_dir(self, target_dir: str) -> bool:
+        """True если целевой каталог относится к чистому режиму Canon / Clean (Fallout2_HD)."""
+        if not target_dir or not self.hd_dir or self.hd_dir == self.gameplay_dir:
+            return False
+        return os.path.normcase(os.path.abspath(target_dir)) == os.path.normcase(os.path.abspath(self.hd_dir))
+
+    def _sync_ecco_ddraw_inis(self, ddraw_path: str, enable: bool):
+        """Включает или комментирует sfall INI конфиги EcCo строго в секции [Misc] ddraw.ini."""
+        if not os.path.exists(ddraw_path):
+            return
+        keys = {
+            "DerivedStats": r"sfall\Stats.ini",
+            "SkillsFile": r"sfall\Skills.ini",
+            "PerksFile": r"sfall\Perks.ini",
+            "BooksFile": r"sfall\Books.ini",
+            "DrugsFile": r"sfall\Drugs.ini",
+        }
+        try:
+            with open(ddraw_path, "r", encoding="cp1251", errors="ignore") as f:
+                lines = f.readlines()
+            new_lines = []
+            changed = False
+            for line in lines:
+                s = line.strip()
+                matched = False
+                for k, val in keys.items():
+                    if re.match(rf"^;?\s*{k}\s*=", s, re.IGNORECASE):
+                        target_line = f"{'' if enable else ';'}{k}={val}\n"
+                        if line.rstrip("\r\n") + "\n" != target_line:
+                            changed = True
+                        new_lines.append(target_line)
+                        matched = True
+                        break
+                if not matched:
+                    new_lines.append(line.rstrip("\r\n") + "\n")
+            if changed:
+                tmp_p = ddraw_path + ".tmp"
+                with open(tmp_p, "w", encoding="cp1251", errors="ignore", newline="\r\n") as f:
+                    f.writelines(new_lines)
+                os.replace(tmp_p, ddraw_path)
+        except Exception as e:
+            print(f"EcCo ddraw INI sync warning for {ddraw_path}: {e}")
+
+    def enforce_canon_isolation(self, target_dir: str):
+        """Гарантирует изоляцию режима Canon / Clean от EcCo и авторских геймплейных модов."""
+        if not self._is_canon_profile_dir(target_dir):
+            return
+        mods_dir = os.path.join(target_dir, "mods")
+        order_path = os.path.join(mods_dir, "mods_order.txt")
+        canon_excluded = {"rpu_y_ecco.dat", "ecco_top_compat.dat", "wasteland_voices.dat", "dynamic_theft.dat"}
+        if os.path.isfile(order_path):
+            try:
+                with open(order_path, "r", encoding="utf-8-sig", errors="ignore") as f:
+                    lines = f.readlines()
+                changed = False
+                new_lines = []
+                for line in lines:
+                    s = line.strip()
+                    if s and not s.startswith(";") and s.lower() in canon_excluded:
+                        new_lines.append(f"; [Canon/Clean disabled] {s}\n")
+                        changed = True
+                    else:
+                        new_lines.append(line)
+                if changed:
+                    tmp_p = order_path + ".tmp"
+                    with open(tmp_p, "w", encoding="utf-8") as f:
+                        f.writelines(new_lines)
+                    os.replace(tmp_p, order_path)
+            except Exception as e:
+                print(f"Canon mods_order isolation warning: {e}")
+
+        self._sync_ecco_ddraw_inis(os.path.join(target_dir, "ddraw.ini"), enable=False)
+        for ini_name, kv in [
+            ("wasteland_voices.ini", {"EnableMod": 0}),
+            ("dynamic_theft.ini", {"Enabled": 0}),
+            ("gl_laststand.ini", {"Enabled": 0, "EnableSurrender": 0, "EnableMapEscape": 0}),
+        ]:
+            ini_p = os.path.join(mods_dir, ini_name)
+            if os.path.isfile(ini_p):
+                self._safe_write_ini_key(ini_p, kv, encoding="utf-8")
+
+    def _normalize_ddraw_sections(self, ddraw_path: str):
+        """Приводит ddraw.ini к схеме sFall 5.1.5.1: переносит [System]-ключи и убирает устаревшие."""
+        if not os.path.exists(ddraw_path):
+            return
+        sys_keys = {"singlecore", "processoridle", "overrideartcachesize"}
+        dead_keys = {"graphicsmode", "gpusync"}
+        try:
+            with open(ddraw_path, "r", encoding="cp1251", errors="ignore") as f:
+                lines = f.readlines()
+
+            current_sec = ""
+            has_system = False
+            cleaned = []
+            changed = False
+
+            for line in lines:
+                raw = line.rstrip("\r\n")
+                s = raw.strip()
+                if s.startswith("[") and s.endswith("]"):
+                    current_sec = s.lower()
+                    if current_sec == "[system]":
+                        has_system = True
+                    cleaned.append(raw + "\n")
+                    continue
+
+                if "=" in s and not s.startswith(";"):
+                    k = s.split("=", 1)[0].strip().lower()
+                    if k in dead_keys:
+                        changed = True
+                        continue
+                    if k in sys_keys and current_sec != "[system]":
+                        changed = True
+                        continue
+                cleaned.append(raw + "\n")
+
+            if not has_system:
+                final_lines = []
+                inserted = False
+                for ln in cleaned:
+                    if not inserted and ln.strip().lower() == "[misc]":
+                        final_lines.append("[System]\n")
+                        final_lines.append("SingleCore=0\n")
+                        final_lines.append("ProcessorIdle=1\n")
+                        final_lines.append("OverrideArtCacheSize=1\n\n")
+                        inserted = True
+                    final_lines.append(ln)
+                if not inserted:
+                    final_lines.append("\n[System]\nSingleCore=0\nProcessorIdle=1\nOverrideArtCacheSize=1\n")
+                cleaned = final_lines
+                changed = True
+
+            if changed:
+                tmp_p = ddraw_path + ".tmp"
+                with open(tmp_p, "w", encoding="cp1251", errors="ignore", newline="\r\n") as f:
+                    f.writelines(cleaned)
+                os.replace(tmp_p, ddraw_path)
+        except Exception as e:
+            print(f"Normalize ddraw sections warning for {ddraw_path}: {e}")
+
+    def _ensure_nvidia_drs_profile(self, fps_cap: int = 60):
+        """Настраивает профиль драйвера NVIDIA (Frame Rate Limiter + VSync) для предотвращения перегрева GPU."""
+        try:
+            nvapi = ctypes.WinDLL("nvapi64.dll")
+        except Exception:
+            return
+        try:
+            nvapi.nvapi_QueryInterface.restype = ctypes.c_void_p
+            nvapi.nvapi_QueryInterface.argtypes = [ctypes.c_uint32]
+
+            def fn(qid, restype, argtypes):
+                a = nvapi.nvapi_QueryInterface(qid)
+                return ctypes.CFUNCTYPE(restype, *argtypes)(a) if a else None
+
+            init = fn(0x0150E828, ctypes.c_int, [])
+            create_sess = fn(0x0694D52E, ctypes.c_int, [ctypes.POINTER(ctypes.c_void_p)])
+            load = fn(0x375DBD6B, ctypes.c_int, [ctypes.c_void_p])
+            save = fn(0xFCBC7E14, ctypes.c_int, [ctypes.c_void_p])
+            find_prof = fn(0x7E4A9A0B, ctypes.c_int, [ctypes.c_void_p, ctypes.c_wchar_p, ctypes.POINTER(ctypes.c_void_p)])
+            create_prof = fn(0xCC176068, ctypes.c_int, [ctypes.c_void_p, ctypes.c_void_p, ctypes.POINTER(ctypes.c_void_p)])
+            create_app = fn(0x4347A9DE, ctypes.c_int, [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p])
+            find_app = fn(0xEEE566B2, ctypes.c_int, [ctypes.c_void_p, ctypes.c_wchar_p, ctypes.POINTER(ctypes.c_void_p), ctypes.c_void_p])
+            get_setting = fn(0x73BF8338, ctypes.c_int, [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint32, ctypes.c_void_p])
+            set_setting = fn(0x577DD202, ctypes.c_int, [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p])
+            if not all([init, create_sess, load, save, find_prof, create_prof, create_app, find_app, get_setting, set_setting]):
+                return
+
+            if init() != 0:
+                return
+            h = ctypes.c_void_p()
+            if create_sess(ctypes.byref(h)) != 0 or load(h) != 0:
+                return
+
+            class NVDRS_PROFILE_V1(ctypes.Structure):
+                _fields_ = [
+                    ("version", ctypes.c_uint32),
+                    ("profileName", ctypes.c_wchar * 2048),
+                    ("gpuSupport", ctypes.c_uint32),
+                    ("isPredefined", ctypes.c_uint32, 1),
+                    ("reserved", ctypes.c_uint32, 31),
+                    ("numOfApps", ctypes.c_uint32),
+                    ("numOfSettings", ctypes.c_uint32),
+                ]
+
+            APP_SZ = 12296
+            SET_SZ = 12320
+            prof_name = "Fallout 2 Ultimate Wasteland"
+            prof = ctypes.c_void_p()
+            dirty = False
+
+            if find_prof(h, prof_name, ctypes.byref(prof)) != 0:
+                pinfo = NVDRS_PROFILE_V1()
+                pinfo.version = (1 << 16) | ctypes.sizeof(NVDRS_PROFILE_V1)
+                pinfo.profileName = prof_name
+                if create_prof(h, ctypes.byref(pinfo), ctypes.byref(prof)) != 0:
+                    return
+                dirty = True
+
+            for exe in ("fallout2.exe", "dustlight.exe", "fallout2-ce.exe"):
+                ab = (ctypes.c_ubyte * APP_SZ)()
+                struct.pack_into("<I", ab, 0, (1 << 16) | APP_SZ)
+                p_ex = ctypes.c_void_p()
+                if find_app(h, exe, ctypes.byref(p_ex), ctypes.byref(ab)) != 0:
+                    ab_new = (ctypes.c_ubyte * APP_SZ)()
+                    struct.pack_into("<I", ab_new, 0, (1 << 16) | APP_SZ)
+                    enc1 = exe.encode("utf-16le")
+                    ab_new[8:8 + len(enc1)] = enc1
+                    enc2 = prof_name.encode("utf-16le")
+                    ab_new[4104:4104 + len(enc2)] = enc2
+                    if create_app(h, prof, ctypes.byref(ab_new)) == 0:
+                        dirty = True
+
+            target_frl = max(120, int(fps_cap)) if fps_cap and int(fps_cap) > 0 else 0
+            # Vertical Sync оставляем 0x60925292 (App Controlled): Force On (0x47814940) в синхронном 2D DX9 цикле Fallout 2
+            # тормозит бег, скролл и курсор до 20-30 FPS, тогда как FRL 120 FPS (8.3 мс) убирает разгон GPU без лагов.
+            target_vsync = 0x60925292
+            desired = [
+                (0x10835002, target_frl),      # Frame Rate Limiter
+                (0x00A879CF, target_vsync),    # Vertical Sync (App Controlled)
+                (0x1057EB71, 5),               # Power management mode = Normal
+            ]
+            for sid, val in desired:
+                rb = (ctypes.c_ubyte * SET_SZ)()
+                struct.pack_into("<I", rb, 0, (1 << 16) | SET_SZ)
+                rc_g = get_setting(h, prof, sid, ctypes.byref(rb))
+                cur = struct.unpack_from("<I", bytes(rb), 8220)[0] if rc_g == 0 else None
+                if rc_g != 0 or cur != val:
+                    sb = (ctypes.c_ubyte * SET_SZ)()
+                    struct.pack_into("<I", sb, 0, (1 << 16) | SET_SZ)
+                    struct.pack_into("<I", sb, 4100, sid)
+                    struct.pack_into("<I", sb, 8220, val)
+                    if set_setting(h, prof, ctypes.byref(sb)) == 0:
+                        dirty = True
+
+            if dirty:
+                save(h)
+        except Exception as e:
+            print(f"NVIDIA DRS profile sync warning: {e}")
+
     def enforce_hardware_thermal_guards(self, target_dir: str):
         """Аппаратный сторож: автовосстановление эталонных INI и фиксация защиты от перегрева GPU перед запуском."""
         self._validate_and_heal_ini(target_dir)
+        self.enforce_canon_isolation(target_dir)
         try:
             ddraw_path = os.path.join(target_dir, "ddraw.ini")
             if os.path.exists(ddraw_path):
+                self._normalize_ddraw_sections(ddraw_path)
                 self._safe_write_ini_key(ddraw_path, {
-                    "GPUSync": 0,
-                    "LimitFPS": 1,
+                    "LimitFPS": 0,
+                    "SingleCore": 0,
                     "ProcessorIdle": 1,
                     "OverrideArtCacheSize": 1,
                     "AnimationsAtOnceLimit": 120,
                     "TimeLimit": -3,
-                    "AllowUnsafeScripting": 2
-                }, encoding="cp1251")
+                    "AllowUnsafeScripting": 2,
+                    "EnableMusicInDialogue": 1,
+                    "OverrideMusicDir": 2,
+                    "NumSoundBuffers": 32,
+                    "AllowDShowSound": 0
+                }, encoding="cp1251", section_hints={
+                    "LimitFPS": "[Graphics]",
+                    "SingleCore": "[System]",
+                    "ProcessorIdle": "[System]",
+                    "OverrideArtCacheSize": "[System]"
+                })
+            fallout_cfg_path = os.path.join(target_dir, "fallout2.cfg")
+            if os.path.exists(fallout_cfg_path):
+                self._safe_write_ini_key(fallout_cfg_path, {
+                    "language": "russian",
+                    "music": 1,
+                    "sounds": 1,
+                    "speech": 1,
+                    "music_path1": "data\\sound\\music\\",
+                    "music_path2": "data\\sound\\music\\"
+                }, encoding="utf-8")
             f2_res_path = os.path.join(target_dir, "f2_res.ini")
             if os.path.exists(f2_res_path):
                 self._safe_write_ini_key(f2_res_path, {
@@ -120,11 +382,25 @@ class LauncherBridge:
                     "ALT_MOUSE_INPUT": 0,
                     "CPU_USAGE_FIX": 0
                 }, encoding="cp1251")
+            fps_cap = 60
+            if os.path.exists(self.config_file):
+                try:
+                    with open(self.config_file, "r", encoding="utf-8") as cf:
+                        raw_lock = str(json.load(cf).get("fpsLock", "60"))
+                        fps_cap = int(raw_lock) if raw_lock.isdigit() else 60
+                except Exception:
+                    pass
+            self._ensure_nvidia_drs_profile(fps_cap)
+            is_canon = self._is_canon_profile_dir(target_dir)
+            if not is_canon and os.path.isfile(ddraw_path):
+                has_ecco_sfall = os.path.isfile(os.path.join(target_dir, "sfall", "perks.ini"))
+                self._sync_ecco_ddraw_inis(ddraw_path, enable=has_ecco_sfall)
             fo2tweaks_path = os.path.join(target_dir, "mods", "fo2tweaks.ini")
             if os.path.exists(fo2tweaks_path):
-                self._safe_write_ini_key(fo2tweaks_path, {
-                    "highlighting": 0
-                }, encoding="utf-8")
+                f2t_guards = {"highlighting": 0}
+                if not is_canon and os.path.isfile(os.path.join(target_dir, "mods", "rpu_y_ecco.dat")):
+                    f2t_guards.update({"no_drop_items_on_death": 0, "no_scope_penalty": 0})
+                self._safe_write_ini_key(fo2tweaks_path, f2t_guards, encoding="utf-8")
         except Exception as e:
             print(f"Thermal guard enforcement warning for {target_dir}: {e}")
 
@@ -187,9 +463,16 @@ class LauncherBridge:
 
     def read_config(self) -> dict:
         """Считывание сохраненных настроек из launcher_config.json с синхронизацией из INI при первом запуске."""
-        # Определение нативного разрешения монитора Windows
+        # Определение физического разрешения монитора Windows (с учетом DPI scaling)
         native_res = "1920x1080"
         try:
+            try:
+                ctypes.windll.shcore.SetProcessDpiAwareness(1)
+            except Exception:
+                try:
+                    ctypes.windll.user32.SetProcessDPIAware()
+                except Exception:
+                    pass
             user32 = ctypes.windll.user32
             sw = user32.GetSystemMetrics(0)
             sh = user32.GetSystemMetrics(1)
@@ -214,12 +497,14 @@ class LauncherBridge:
             "mapBlurFx": True,
             "wastelandVoices": True,
             "lastStandSurrender": True,
+            "dynamicTheft": True,
             "reshade": "off",
             "fpsLock": "60",
             "targetHighlight": 2,
             "hlMaster": True,
             "hlCheckLOS": True,
-            "hlSkipEmpty": True,
+            "hlCritters": True,
+            "hlSkipEmpty": False,
             "qolClickOutside": True,
             "qolCloseOnTakeAll": True,
             "hlItems": True,
@@ -254,10 +539,10 @@ class LauncherBridge:
                         line_s = line.strip()
                         if line_s.startswith("music_volume="):
                             val = line_s.split("=")[1].strip()
-                            if val.isdigit(): cfg["musicVol"] = int((int(val) / 32767.0) * 100)
+                            if val.isdigit(): cfg["musicVol"] = min(100, round((int(val) / 32767.0) * 100))
                         elif line_s.startswith("sndfx_volume="):
                             val = line_s.split("=")[1].strip()
-                            if val.isdigit(): cfg["sfxVol"] = int((int(val) / 32767.0) * 100)
+                            if val.isdigit(): cfg["sfxVol"] = min(100, round((int(val) / 32767.0) * 100))
                         elif line_s.startswith("running="):
                             cfg["alwaysRun"] = (line_s.split("=")[1].strip() == "1")
                         elif line_s.startswith("target_highlight="):
@@ -302,16 +587,70 @@ class LauncherBridge:
                         if line_s.startswith("ClickOutsideClosesInventory="):
                             val = line_s.split("=")[1].strip()
                             cfg["qolClickOutside"] = (val == "1")
-                        elif line_s.startswith("CloseOnTakeAllKey="):
+                        elif line_s.startswith("AutoCloseEmptyContainers=") or line_s.startswith("CloseOnTakeAllKey="):
                             val = line_s.split("=")[1].strip()
                             cfg["qolCloseOnTakeAll"] = (val == "1")
             except Exception:
                 pass
 
-        # ddraw.ini (TempleTutorial, AutoQuickSave)
+        # gl_highlighting.ini
+        hl_cfg = os.path.join(self.gameplay_dir, "mods", "gl_highlighting.ini")
+        if os.path.exists(hl_cfg):
+            try:
+                hl_map = {
+                    "Items": "hlItems",
+                    "Containers": "hlContainers",
+                    "EmptyContainers": "hlEmptyContainers",
+                    "Corpses": "hlCorpses",
+                    "EmptyCorpses": "hlEmptyCorpses",
+                    "Scenery": "hlScenery",
+                    "Doors": "hlDoors",
+                    "CheckLOS": "hlCheckLOS",
+                    "Critters": "hlCritters",
+                    "SkipEmpty": "hlSkipEmpty",
+                }
+                with open(hl_cfg, "r", encoding="utf-8", errors="ignore") as f:
+                    for line in f:
+                        line_s = line.strip()
+                        if "=" in line_s and not line_s.startswith(";"):
+                            k, v = line_s.split("=", 1)
+                            k = k.strip()
+                            if k in hl_map:
+                                cfg[hl_map[k]] = (v.strip() == "1")
+            except Exception:
+                pass
+
+        # f2_res.ini (scale, mode)
+        f2_res_cfg = os.path.join(self.gameplay_dir, "f2_res.ini")
+        if os.path.exists(f2_res_cfg):
+            try:
+                f2_vals = {}
+                with open(f2_res_cfg, "r", encoding="cp1251", errors="ignore") as f:
+                    for line in f:
+                        line_s = line.strip()
+                        if "=" in line_s and not line_s.startswith(";"):
+                            k, v = line_s.split("=", 1)
+                            f2_vals[k.strip()] = v.strip()
+                sc = f2_vals.get("SCALE_2X", "1")
+                cfg["scale"] = "4x" if sc == "2" else ("2x" if sc == "1" else "1x")
+                if f2_vals.get("WINDOWED_FULLSCREEN") == "1":
+                    cfg["mode"] = "borderless"
+                elif f2_vals.get("WINDOWED") == "1":
+                    cfg["mode"] = "windowed"
+                else:
+                    cfg["mode"] = "fullscreen"
+                if f2_vals.get("REFRESH_RATE", "").isdigit():
+                    rr = f2_vals["REFRESH_RATE"]
+                    if rr in ("0", "60", "120", "144"):
+                        cfg["fpsLock"] = rr
+            except Exception:
+                pass
+
+        # ddraw.ini (TempleTutorial, AutoQuickSave, TextureFilter, GraphicsWidth/Height, LimitFPS)
         ddraw_cfg = os.path.join(self.gameplay_dir, "ddraw.ini")
         if os.path.exists(ddraw_cfg):
             try:
+                gw = gh = None
                 with open(ddraw_cfg, "r", encoding="cp1251", errors="ignore") as f:
                     for line in f:
                         line_s = line.strip()
@@ -322,6 +661,14 @@ class LauncherBridge:
                             val = line_s.split("=")[1].strip()
                             if val in ("0", "7", "8", "9"):
                                 cfg["autoQuickSave"] = val
+                        elif line_s.startswith("TextureFilter="):
+                            cfg["filtering"] = "bilinear" if line_s.split("=")[1].strip() == "2" else "point"
+                        elif line_s.startswith("GraphicsWidth="):
+                            gw = line_s.split("=")[1].strip()
+                        elif line_s.startswith("GraphicsHeight="):
+                            gh = line_s.split("=")[1].strip()
+                if gw and gh and gw.isdigit() and gh.isdigit() and int(gw) > 0 and int(gh) > 0:
+                    cfg["resolution"] = f"{gw}x{gh}"
             except Exception:
                 pass
 
@@ -364,6 +711,19 @@ class LauncherBridge:
             except Exception:
                 pass
 
+        # dynamic_theft.ini
+        theft_cfg = os.path.join(self.gameplay_dir, "mods", "dynamic_theft.ini")
+        if os.path.exists(theft_cfg):
+            try:
+                with open(theft_cfg, "r", encoding="utf-8", errors="ignore") as f:
+                    for line in f:
+                        line_s = line.strip()
+                        if line_s.startswith("Enabled=") or line_s.startswith("Enabled ="):
+                            cfg["dynamicTheft"] = (line_s.split("=")[1].strip() == "1")
+                            break
+            except Exception:
+                pass
+
         # Сохраняем первично сформированный JSON, чтобы он был стабилен
         try:
             with open(self.config_file, "w", encoding="utf-8") as f:
@@ -373,8 +733,24 @@ class LauncherBridge:
 
         return cfg
 
-    def _safe_write_ini_key(self, file_path: str, key_values: dict, encoding="utf-8"):
-        """Безопасная запись параметров в INI: обновление существующих ключей или добавление отсутствующих."""
+    def _ensure_ini_section(self, file_path: str, section_header: str, encoding="utf-8"):
+        """Гарантирует наличие заголовка секции в INI (исправляет плоские INI без секции)."""
+        os.makedirs(os.path.dirname(file_path), exist_ok=True)
+        if not os.path.exists(file_path):
+            with open(file_path, "w", encoding=encoding, newline="\r\n") as f:
+                f.write(f"{section_header}\n")
+            return
+        with open(file_path, "r", encoding=encoding, errors="ignore") as f:
+            raw = f.read()
+        if section_header.lower() not in raw.lower():
+            cleaned_lines = [ln.rstrip("\r\n") for ln in raw.splitlines() if ln.strip() and not ln.strip().startswith("; Added by Fallout 2 Next-Gen Launcher")]
+            with open(file_path, "w", encoding=encoding, errors="ignore", newline="\r\n") as f:
+                f.write(f"{section_header}\n")
+                for ln in cleaned_lines:
+                    f.write(ln + "\n")
+
+    def _safe_write_ini_key(self, file_path: str, key_values: dict, encoding="utf-8", section_hints: dict = None):
+        """Безопасная запись параметров в INI: обновление существующих ключей или вставка в нужную секцию."""
         if not os.path.exists(file_path):
             return
 
@@ -390,11 +766,12 @@ class LauncherBridge:
         if not lines:
             return
 
-        unhandled_keys = set(key_values.keys())
+        unhandled_keys = list(key_values.keys())
         new_lines = []
 
         for line in lines:
-            stripped = line.strip()
+            clean_line = line.rstrip("\r\n")
+            stripped = clean_line.strip()
             replaced = False
             for k, v in key_values.items():
                 if stripped.startswith(f"{k}=") or stripped.startswith(f"{k} ="):
@@ -404,15 +781,41 @@ class LauncherBridge:
                     replaced = True
                     break
             if not replaced:
-                new_lines.append(line)
+                new_lines.append(clean_line + "\n")
 
         if unhandled_keys:
-            new_lines.append("\n; Added by Fallout 2 Next-Gen Launcher\n")
+            section_hints = section_hints or {}
+            remaining = []
             for k in unhandled_keys:
-                new_lines.append(f"{k}={key_values[k]}\n")
+                target_sec = section_hints.get(k)
+                inserted = False
+                if target_sec:
+                    sec_low = target_sec.strip().lower()
+                    sec_idx = None
+                    for idx, ln in enumerate(new_lines):
+                        if ln.strip().lower() == sec_low:
+                            sec_idx = idx
+                            break
+                    if sec_idx is not None:
+                        insert_at = len(new_lines)
+                        for j in range(sec_idx + 1, len(new_lines)):
+                            s_j = new_lines[j].strip()
+                            if s_j.startswith("[") and s_j.endswith("]"):
+                                insert_at = j
+                                break
+                        while insert_at > sec_idx + 1 and new_lines[insert_at - 1].strip() == "":
+                            insert_at -= 1
+                        new_lines.insert(insert_at, f"{k}={key_values[k]}\n")
+                        inserted = True
+                if not inserted:
+                    remaining.append(k)
+            if remaining:
+                new_lines.append("\n; Added by Fallout 2 Next-Gen Launcher\n")
+                for k in remaining:
+                    new_lines.append(f"{k}={key_values[k]}\n")
 
         tmp_path = file_path + ".tmp"
-        with open(tmp_path, "w", encoding=encoding, errors="ignore") as f:
+        with open(tmp_path, "w", encoding=encoding, errors="ignore", newline="\r\n") as f:
             f.writelines(new_lines)
         os.replace(tmp_path, file_path)
 
@@ -435,11 +838,12 @@ class LauncherBridge:
             scale_choice = cfg.get("scale", "2x")
             mode = cfg.get("mode", "fullscreen")
             fps_choice = str(cfg.get("fpsLock", "60"))
+            # sFall 5.1.5.1 LimitFPS=1 держит 8мс (125 FPS) пост-фактум и рендерит DX9 на каждом GetDeviceState();
+            # держим LimitFPS=0 в ddraw.ini, а реальное ограничение задаём через REFRESH_RATE и драйвер NVIDIA DRS.
+            limit_fps_val = 0
             if fps_choice == "0":
-                limit_fps_val = 0
                 refresh_rate_val = 0
             else:
-                limit_fps_val = 1
                 try:
                     refresh_rate_val = int(fps_choice)
                 except Exception:
@@ -471,17 +875,23 @@ class LauncherBridge:
                 f2_borderless = 0
                 ddraw_mode = 5
                 cfg_windowed = 1
-            elif f2_w < 1280:
+                gfx_w = 0
+                gfx_h = 0
+            elif mode == "borderless" or f2_w < 1280:
                 # В режиме Mode=4 видеокарта не поддерживает нестандартные половинные режимы вроде 960x540
                 f2_windowed = 1
                 f2_borderless = 1
                 ddraw_mode = 6
                 cfg_windowed = 0
+                gfx_w = w
+                gfx_h = h
             else:  # fullscreen (эксклюзивный DX9 Mode=4 для аппаратного VSync 60 FPS без перегрева GPU)
                 f2_windowed = 0
                 f2_borderless = 0
                 ddraw_mode = 4
                 cfg_windowed = 0
+                gfx_w = w
+                gfx_h = h
 
             auto_reload_val = 1 if cfg.get("autoReload", False) else 0
             running_val = 1 if cfg.get("alwaysRun", True) else 0
@@ -492,21 +902,18 @@ class LauncherBridge:
             map_blur_val = 1 if cfg.get("mapBlurFx", True) else 0
             wasteland_voices_val = 1 if cfg.get("wastelandVoices", True) else 0
             last_stand_surrender_val = 1 if cfg.get("lastStandSurrender", True) else 0
+            dynamic_theft_val = 1 if cfg.get("dynamicTheft", True) else 0
             target_highlight_val = int(cfg.get("targetHighlight", 2))
             hl_master_val = 1 if cfg.get("hlMaster", True) else 0
             hl_checklos_val = 1 if cfg.get("hlCheckLOS", True) else 0
-            hl_skipempty_val = 1 if cfg.get("hlSkipEmpty", True) else 0
+            hl_critters_val = 1 if cfg.get("hlCritters", True) else 0
+            hl_skipempty_val = 1 if cfg.get("hlSkipEmpty", False) else 0
             qol_clickoutside_val = 1 if cfg.get("qolClickOutside", True) else 0
             qol_closeontakeall_val = 1 if cfg.get("qolCloseOnTakeAll", True) else 0
 
             target_dirs = [self.gameplay_dir]
             if os.path.exists(self.hd_dir) and self.hd_dir not in target_dirs:
                 target_dirs.append(self.hd_dir)
-
-            # Синхронизация в боевые профили на E:\Fallout2_Ultimate
-            for ext_profile in [r"E:\Fallout2_Ultimate\Fallout2_Gameplay", r"E:\Fallout2_Ultimate\Fallout2_HD"]:
-                if os.path.exists(ext_profile) and ext_profile not in target_dirs:
-                    target_dirs.append(ext_profile)
 
             for target_dir in target_dirs:
                 # 1. f2_res.ini
@@ -528,19 +935,23 @@ class LauncherBridge:
 
                 # 2. ddraw.ini
                 ddraw_path = os.path.join(target_dir, "ddraw.ini")
+                self._normalize_ddraw_sections(ddraw_path)
                 self._safe_write_ini_key(ddraw_path, {
                     "Mode": ddraw_mode,
                     "LimitFPS": limit_fps_val,
-                    "GPUSync": 0,
+                    "SingleCore": 0,
                     "ProcessorIdle": 1,
                     "OverrideArtCacheSize": 1,
                     "AnimationsAtOnceLimit": 120,
                     "TimeLimit": -3,
                     "AllowUnsafeScripting": 2,
                     "EnableMusicInDialogue": 1,
+                    "OverrideMusicDir": 2,
+                    "NumSoundBuffers": 32,
+                    "AllowDShowSound": 0,
                     "ExpandInventory": 1,
-                    "GraphicsWidth": 0,
-                    "GraphicsHeight": 0,
+                    "GraphicsWidth": gfx_w,
+                    "GraphicsHeight": gfx_h,
                     "TextureFilter": filter_val,
                     "WindowData": 0,
                     "BackgroundKeyboard": 1,
@@ -564,12 +975,24 @@ class LauncherBridge:
                     "HiResMode": 1,
                     "TempleTutorial": temple_tut_val,
                     "AutoQuickSave": auto_quicksave_val
-                }, encoding="cp1251")
+                }, encoding="cp1251", section_hints={
+                    "LimitFPS": "[Graphics]",
+                    "SingleCore": "[System]",
+                    "ProcessorIdle": "[System]",
+                    "OverrideArtCacheSize": "[System]",
+                    "TempleTutorial": "[Misc]",
+                    "AutoQuickSave": "[Misc]"
+                })
 
                 # 3. fallout2.cfg
                 fallout_cfg = os.path.join(target_dir, "fallout2.cfg")
-                self._safe_write_ini_key(fallout_cfg, {
+                cfg_updates = {
                     "language": "russian",
+                    "music": 1,
+                    "sounds": 1,
+                    "speech": 1,
+                    "music_path1": "data\\sound\\music\\",
+                    "music_path2": "data\\sound\\music\\",
                     "music_volume": music_vol,
                     "sndfx_volume": sfx_vol,
                     "speech_volume": sfx_vol,
@@ -577,13 +1000,22 @@ class LauncherBridge:
                     "player_speedup": 1,
                     "cycle_speed_factor": "1.550000",
                     "running": running_val,
-                    "resolution_x": w,
-                    "resolution_y": h,
-                    "scale": ce_scale,
-                    "windowed": cfg_windowed,
                     "target_highlight": target_highlight_val,
                     "item_highlight": hl_master_val
-                }, encoding="utf-8")
+                }
+                if os.path.exists(fallout_cfg):
+                    try:
+                        raw_cfg_txt = open(fallout_cfg, "r", encoding="utf-8", errors="ignore").read()
+                        if "[screen]" in raw_cfg_txt.lower():
+                            cfg_updates.update({
+                                "resolution_x": w,
+                                "resolution_y": h,
+                                "scale": ce_scale,
+                                "windowed": cfg_windowed,
+                            })
+                    except Exception:
+                        pass
+                self._safe_write_ini_key(fallout_cfg, cfg_updates, encoding="utf-8")
 
                 # 4. fo2tweaks.ini
                 fo2tweaks_path = os.path.join(target_dir, "mods", "fo2tweaks.ini")
@@ -598,6 +1030,7 @@ class LauncherBridge:
 
                 # 4.1. gl_highlighting.ini (Настройка категорий подсветки)
                 gl_high_path = os.path.join(target_dir, "mods", "gl_highlighting.ini")
+                self._ensure_ini_section(gl_high_path, "[Highlighting]", encoding="utf-8")
                 master_mult = 1 if cfg.get("hlMaster", True) else 0
                 hl_settings = {
                     "Items": (1 if cfg.get("hlItems", True) else 0) * master_mult,
@@ -606,17 +1039,26 @@ class LauncherBridge:
                     "Corpses": (1 if cfg.get("hlCorpses", True) else 0) * master_mult,
                     "EmptyCorpses": (1 if cfg.get("hlEmptyCorpses", True) else 0) * master_mult,
                     "Scenery": (1 if cfg.get("hlScenery", True) else 0) * master_mult,
-                    "Doors": (1 if cfg.get("hlDoors", True) else 0) * master_mult
+                    "Doors": (1 if cfg.get("hlDoors", True) else 0) * master_mult,
+                    "CheckLOS": hl_checklos_val,
+                    "Critters": hl_critters_val * master_mult,
+                    "SkipEmpty": hl_skipempty_val
                 }
-                self._safe_write_ini_key(gl_high_path, hl_settings, encoding="utf-8")
+                self._safe_write_ini_key(gl_high_path, hl_settings, encoding="utf-8", section_hints={k: "[Highlighting]" for k in hl_settings})
 
                 # 4.2. gl_qol_interface.ini (Закрытие кликом вне окна и быстрый забор)
                 gl_qol_path = os.path.join(target_dir, "mods", "gl_qol_interface.ini")
                 if os.path.exists(gl_qol_path):
+                    self._ensure_ini_section(gl_qol_path, "[Settings]", encoding="utf-8")
                     self._safe_write_ini_key(gl_qol_path, {
                         "ClickOutsideClosesInventory": qol_clickoutside_val,
+                        "AutoCloseEmptyContainers": qol_closeontakeall_val,
                         "CloseOnTakeAllKey": qol_closeontakeall_val
-                    }, encoding="utf-8")
+                    }, encoding="utf-8", section_hints={
+                        "ClickOutsideClosesInventory": "[Settings]",
+                        "AutoCloseEmptyContainers": "[Settings]",
+                        "CloseOnTakeAllKey": "[Settings]"
+                    })
 
                 # 4.3. gl_map_blur_fx.ini (Размытие фона в окнах)
                 blur_path = os.path.join(target_dir, "mods", "gl_map_blur_fx.ini")
@@ -625,19 +1067,38 @@ class LauncherBridge:
                         "Enable": map_blur_val
                     }, encoding="utf-8")
 
-                # 4.4. wasteland_voices.ini (Живые голоса Пустоши)
+                is_canon = self._is_canon_profile_dir(target_dir)
+
+                # 4.4. wasteland_voices.ini (только для Ultimate / Expanded)
                 voices_path = os.path.join(target_dir, "mods", "wasteland_voices.ini")
                 if os.path.exists(voices_path):
                     self._safe_write_ini_key(voices_path, {
-                        "EnableMod": wasteland_voices_val
+                        "EnableMod": 0 if is_canon else wasteland_voices_val
                     }, encoding="utf-8")
 
-                # 4.5. gl_laststand.ini (Тактика ИИ и сдача раненых)
+                # 4.5. gl_laststand.ini (только для Ultimate / Expanded)
                 laststand_path = os.path.join(target_dir, "mods", "gl_laststand.ini")
                 if os.path.exists(laststand_path):
                     self._safe_write_ini_key(laststand_path, {
-                        "EnableSurrender": last_stand_surrender_val
+                        "Enabled": 0 if is_canon else 1,
+                        "EnableSurrender": 0 if is_canon else last_stand_surrender_val,
+                        "EnableMapEscape": 0 if is_canon else 1
                     }, encoding="utf-8")
+
+                # 4.6. dynamic_theft.ini (только для Ultimate / Expanded)
+                theft_path = os.path.join(target_dir, "mods", "dynamic_theft.ini")
+                if os.path.exists(theft_path):
+                    self._safe_write_ini_key(theft_path, {
+                        "Enabled": 0 if is_canon else dynamic_theft_val
+                    }, encoding="utf-8")
+
+                if is_canon:
+                    self.enforce_canon_isolation(target_dir)
+                elif os.path.isfile(ddraw_path):
+                    self._sync_ecco_ddraw_inis(ddraw_path, enable=os.path.isfile(os.path.join(target_dir, "sfall", "perks.ini")))
+
+            # 4.9. Профиль драйвера NVIDIA (Frame Rate Limiter + VSync)
+            self._ensure_nvidia_drs_profile(refresh_rate_val)
 
             # 5. Управление ReShade для Direct3D 9 в Gameplay-профиле
             reshade_choice = cfg.get("reshade", "off")
@@ -684,9 +1145,15 @@ class LauncherBridge:
 
                 src_shaders = os.path.join(presets_reshade, "reshade-shaders")
                 dest_shaders = os.path.join(self.gameplay_dir, "reshade-shaders")
-                if os.path.exists(src_shaders) and not os.path.exists(dest_shaders):
+                if os.path.exists(src_shaders):
                     try:
-                        shutil.copytree(src_shaders, dest_shaders)
+                        os.makedirs(dest_shaders, exist_ok=True)
+                        shutil.copytree(src_shaders, dest_shaders, dirs_exist_ok=True)
+                        lut_src_name = "lut_cinema.png" if reshade_choice == "cinema" else "lut_soft.png"
+                        lut_src = os.path.join(src_shaders, "Textures", lut_src_name)
+                        lut_dst = os.path.join(dest_shaders, "Textures", "lut.png")
+                        if os.path.isfile(lut_src):
+                            shutil.copy2(lut_src, lut_dst)
                     except Exception:
                         pass
 
@@ -859,28 +1326,127 @@ class LauncherBridge:
         except Exception as e:
             return {"status": "error", "message": f"Сбой восстановления: {str(e)}"}
 
-    def generate_diagnostic_report(self, user_text: str, category: str, profile: str) -> dict:
-        """Генерация комплексного пакета телеметрии и диагностики для быстрой поддержки."""
-        try:
-            target_dir = self.gameplay_dir if "gameplay" in profile.lower() else self.hd_dir
-            
-            # Проверка наличия ключевых файлов
-            files_status = {}
-            for f in ["fallout2.exe", "ddraw.dll", "ddraw.ini", "f2_res.ini", "fallout2.cfg", "dustlight.exe"]:
-                fp = os.path.join(target_dir, f)
-                files_status[f] = "ЕСТЬ" if os.path.exists(fp) else "ОТСУТСТВУЕТ"
+    def _resolve_profile_dir(self, profile: str) -> tuple:
+        """Возвращает (target_dir, normalized_key) для Ultimate/Expanded или Canon/Clean."""
+        p_low = (profile or "").lower()
+        if "canon" in p_low or "clean" in p_low or p_low == "hd" or "hd community" in p_low or "rework hd" in p_low:
+            return self.hd_dir, "canon"
+        return self.gameplay_dir, "ultimate"
 
-            # Сбор последних строк логов
-            log_lines = []
-            for log_name in ["ddraw.log", "debug.log", "f2_res.log"]:
-                lp = os.path.join(target_dir, log_name)
-                if os.path.exists(lp):
-                    try:
-                        with open(lp, "r", encoding="utf-8", errors="ignore") as lf:
-                            last_lines = lf.readlines()[-15:]
-                            log_lines.append(f"=== {log_name} (последние {len(last_lines)} строк) ===\n" + "".join(last_lines))
-                    except Exception:
-                        pass
+    @staticmethod
+    def _read_ini_flag(ini_path: str, key: str, default: str = "n/a") -> str:
+        if not os.path.isfile(ini_path):
+            return default
+        try:
+            with open(ini_path, "r", encoding="utf-8", errors="ignore") as f:
+                for line in f:
+                    s = line.strip()
+                    if not s or s.startswith(";"):
+                        continue
+                    if s.startswith(f"{key}=") or s.startswith(f"{key} ="):
+                        return s.split("=", 1)[1].strip()
+        except Exception:
+            pass
+        return default
+
+    def get_mod_passport(self, profile: str = "ultimate") -> dict:
+        """Формирует паспорт прохождения: режим, список активных .dat из mods_order.txt и статусы модов."""
+        try:
+            target_dir, profile_key = self._resolve_profile_dir(profile)
+            mods_dir = os.path.join(target_dir, "mods")
+            order_path = os.path.join(mods_dir, "mods_order.txt")
+
+            active_mods = []
+            disabled_mods = []
+            if os.path.isfile(order_path):
+                with open(order_path, "r", encoding="utf-8-sig", errors="ignore") as f:
+                    for raw in f:
+                        line = raw.strip()
+                        if not line:
+                            continue
+                        if line.startswith(";"):
+                            cand = line.lstrip(";").strip()
+                            if cand.lower().endswith(".dat") or "[canon/clean disabled]" in cand.lower():
+                                disabled_mods.append(cand.replace("[Canon/Clean disabled]", "").strip())
+                            continue
+                        entry_path = os.path.join(mods_dir, line)
+                        exists = os.path.exists(entry_path)
+                        is_dir = os.path.isdir(entry_path)
+                        if is_dir:
+                            size_label = "DIR"
+                        elif exists:
+                            sz = os.path.getsize(entry_path)
+                            size_label = f"{sz / (1024 * 1024):.1f} МБ" if sz >= 1024 * 1024 else f"{max(1, sz // 1024)} КБ"
+                        else:
+                            size_label = "ОТСУТСТВУЕТ"
+                        active_mods.append({
+                            "name": line,
+                            "exists": exists,
+                            "isDir": is_dir,
+                            "size": size_label
+                        })
+
+            active_names_lower = {m["name"].lower() for m in active_mods}
+            has_ecco = "rpu_y_ecco.dat" in active_names_lower
+
+            wv_flag = self._read_ini_flag(os.path.join(mods_dir, "wasteland_voices.ini"), "EnableMod", "n/a")
+            dt_flag = self._read_ini_flag(os.path.join(mods_dir, "dynamic_theft.ini"), "Enabled", "n/a")
+            ls_en = self._read_ini_flag(os.path.join(mods_dir, "gl_laststand.ini"), "Enabled", "1")
+            ls_sur = self._read_ini_flag(os.path.join(mods_dir, "gl_laststand.ini"), "EnableSurrender", "n/a")
+            hl_items = self._read_ini_flag(os.path.join(mods_dir, "gl_highlighting.ini"), "Items", "n/a")
+
+            if has_ecco or ("wasteland_voices.dat" in active_names_lower) or ("dynamic_theft.dat" in active_names_lower):
+                mode_label = "Ultimate / Expanded (EcCo + авторские моды)" if has_ecco else "Expanded (без EcCo + авторские моды)"
+            else:
+                mode_label = "Canon / Clean (RPU без EcCo)"
+
+            scripts_dir = os.path.join(target_dir, "DATA", "scripts")
+            loose_scripts = []
+            if os.path.isdir(scripts_dir):
+                loose_scripts = sorted([f for f in os.listdir(scripts_dir) if f.lower().endswith(".int")])
+
+            lines = [
+                f"Режим: {mode_label}",
+                f"Профиль: {os.path.basename(target_dir)} ({target_dir})",
+                f"Активные слои VFS ({len(active_mods)} из mods_order.txt):"
+            ]
+            for idx, m in enumerate(active_mods, 1):
+                mark = "OK" if m["exists"] else "MISSING"
+                lines.append(f"  {idx:02d}. {m['name']} [{m['size']}] ({mark})")
+            lines.append(
+                f"Авторские модули [INI]: WastelandVoices={wv_flag}, DynamicTheft={dt_flag}, "
+                f"LastStand={ls_en} (Surrender={ls_sur}), HighlightItems={hl_items}"
+            )
+            lines.append(
+                f"Loose-скрипты DATA/scripts: {'чисто (0 шт.)' if not loose_scripts else ', '.join(loose_scripts)}"
+            )
+
+            return {
+                "status": "success",
+                "profileKey": profile_key,
+                "mode": mode_label,
+                "hasEcco": has_ecco,
+                "activeCount": len(active_mods),
+                "activeMods": active_mods,
+                "disabledMods": disabled_mods,
+                "looseScripts": loose_scripts,
+                "iniFlags": {
+                    "wastelandVoices": wv_flag,
+                    "dynamicTheft": dt_flag,
+                    "lastStandEnabled": ls_en,
+                    "lastStandSurrender": ls_sur,
+                    "highlightItems": hl_items
+                },
+                "passportText": "\n".join(lines)
+            }
+        except Exception as e:
+            return {"status": "error", "message": str(e), "passportText": f"Ошибка формирования паспорта: {e}"}
+
+    def generate_diagnostic_report(self, user_text: str, category: str, profile: str, attach_diag: bool = True) -> dict:
+        """Генерация комплексного пакета телеметрии и паспорта прохождения для поддержки."""
+        try:
+            target_dir, _ = self._resolve_profile_dir(profile)
+            passport = self.get_mod_passport(profile)
 
             report = [
                 "============================================================",
@@ -891,17 +1457,40 @@ class LauncherBridge:
                 f"Выбранный профиль: {profile}",
                 f"Сообщение игрока: {user_text.strip() or 'Без комментария'}",
                 "",
-                "--- СОСТОЯНИЕ ФАЙЛОВОЙ СИСТЕМЫ ---",
-                *[f"  [{status}] {name}" for name, status in files_status.items()],
-                "",
-                "--- СРЕЗ КОНФИГУРАЦИИ ---",
-                json.dumps(self.read_config(), indent=2, ensure_ascii=False),
-                "",
-                "--- ЖУРНАЛЫ И ЛОГИ СИСТЕМЫ ---",
-                *(log_lines if log_lines else ["(Логи пусты или еще не сформированы движком)"]),
-                "============================================================"
+                "--- ПАСПОРТ ПРОХОЖДЕНИЯ (АКТИВНЫЕ .DAT И РЕЖИМ) ---",
+                passport.get("passportText", "(Паспорт недоступен)"),
             ]
 
+            if attach_diag:
+                files_status = {}
+                for f in ["fallout2.exe", "ddraw.dll", "ddraw.ini", "f2_res.ini", "fallout2.cfg", "dustlight.exe"]:
+                    fp = os.path.join(target_dir, f)
+                    files_status[f] = "ЕСТЬ" if os.path.exists(fp) else "ОТСУТСТВУЕТ"
+
+                log_lines = []
+                for log_name in ["sfall-log.txt", "ddraw.log", "debug.log", "f2_res.log"]:
+                    lp = os.path.join(target_dir, log_name)
+                    if os.path.exists(lp):
+                        try:
+                            with open(lp, "r", encoding="utf-8", errors="ignore") as lf:
+                                last_lines = lf.readlines()[-15:]
+                                log_lines.append(f"=== {log_name} (последние {len(last_lines)} строк) ===\n" + "".join(last_lines))
+                        except Exception:
+                            pass
+
+                report.extend([
+                    "",
+                    "--- СОСТОЯНИЕ ФАЙЛОВОЙ СИСТЕМЫ ---",
+                    *[f"  [{status}] {name}" for name, status in files_status.items()],
+                    "",
+                    "--- СРЕЗ КОНФИГУРАЦИИ ---",
+                    json.dumps(self.read_config(), indent=2, ensure_ascii=False),
+                    "",
+                    "--- ЖУРНАЛЫ И ЛОГИ СИСТЕМЫ ---",
+                    *(log_lines if log_lines else ["(Логи пусты или еще не сформированы движком)"]),
+                ])
+
+            report.append("============================================================")
             full_text = "\n".join(report)
             report_path = os.path.join(self.backups_dir, "diagnostic_report.txt")
             with open(report_path, "w", encoding="utf-8") as rf:
@@ -910,7 +1499,8 @@ class LauncherBridge:
             return {
                 "status": "success",
                 "reportText": full_text,
-                "savedPath": report_path
+                "savedPath": report_path,
+                "passport": passport
             }
         except Exception as e:
             return {"status": "error", "message": str(e)}
@@ -1303,8 +1893,9 @@ def main():
     possible_roots = [
         exe_dir,
         os.path.abspath(os.path.join(exe_dir, "..")),
-        r"E:\Fallout2_Ultimate"
     ]
+    if not getattr(sys, 'frozen', False):
+        possible_roots.append(os.path.abspath(os.path.join(exe_dir, "..", "..", "Fallout2_Ultimate")))
     root_dir = exe_dir
     for r in possible_roots:
         if os.path.exists(os.path.join(r, "Fallout2_Gameplay")) or os.path.exists(os.path.join(r, "master.dat")):

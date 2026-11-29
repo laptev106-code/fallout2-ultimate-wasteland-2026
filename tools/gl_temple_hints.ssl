@@ -11,7 +11,7 @@
 #include "sfall.h"
 
 #define MAP_ARROYO_TEMPLE       (126)
-#define SGVAR_TEMPLE_TUT_FLAGS  "SGVAR_TEMPLE_TUT_FLAGS"
+#define SGVAR_TEMPLE_TUT_FLAGS  "GL_TMPLT"
 
 #define FLAG_ENTRANCE_SEEN      (1)
 #define FLAG_COMBAT_SEEN        (2)
@@ -75,7 +75,7 @@ procedure combatturn_handler begin
             if (lang == "english") then begin
                display_msg("Every action in combat costs Action Points (AP). Hit and move: strike the beast, then step back so it wastes its turn reaching you.");
             end else begin
-               display_msg("В бою каждое действие стоит Очков Действия (ОД). Бей и отходи: ударил тварь — сделай шаг назад, пусть тратит ход, чтобы до тебя доползти.");
+               display_msg("В бою каждое действие стоит Очков Действия (ОД). Бей и отходи: ударил тварь - сделай шаг назад, пусть тратит ход, чтобы до тебя доползти.");
             end
          end
       end
@@ -100,7 +100,7 @@ procedure map_update_p_proc begin
          if (lang == "english") then begin
             display_msg("Watch your step! Raised floor plates mean spring-loaded dart traps. Step around them carefully or disarm with the Traps skill.");
          end else begin
-            display_msg("Смотри под ноги! Приподнятые каменные плиты в полу — верный признак ловушки. Обходи их по стеночке или обезвреживай навыком «Ловушки».");
+            display_msg("Смотри под ноги! Приподнятые каменные плиты в полу - верный признак ловушки. Обходи их по стеночке или обезвреживай навыком 'Ловушки'.");
          end
       end
 
@@ -114,7 +114,7 @@ procedure map_update_p_proc begin
             if (lang == "english") then begin
                display_msg("Fists aren't the only law in the wastes. You can talk your way past the guardian with Speech or lift the key right out of his pocket.");
             end else begin
-               display_msg("Кулаки — не единственный аргумент в Пустошах. С хранителем можно договориться словом через Красноречие или незаметно вытащить ключ из кармана.");
+               display_msg("Кулаки - не единственный аргумент в Пустошах. С хранителем можно договориться словом через Красноречие или незаметно вытащить ключ из кармана.");
             end
          end
       end
