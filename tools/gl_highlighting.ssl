@@ -293,6 +293,15 @@ procedure KeyPressHandler begin
    variable scanCode := get_sfall_arg;
    variable gmode;
 
+   // Always clear temporary Shift hold on key release, even if a modal menu opened mid-hold
+   if ((scanCode == 42 or scanCode == 54) and not pressed) then begin
+      if (shift_hold_active) then begin
+         shift_hold_active := 0;
+         if (not persistent_active) then call ClearAllOutlines;
+      end
+      return;
+   end
+
    // Block keypress during modal blocking screens
    gmode := get_game_mode;
    if (gmode bwand (WORLDMAP bwor DIALOG bwor ESCMENU bwor SAVEGAME bwor LOADGAME bwor OPTIONS bwor HELP bwor CHARSCREEN bwor PIPBOY bwor AUTOMAP bwor BARTER)) then return;
@@ -336,7 +345,9 @@ end
 
 procedure InventoryMoveHandler begin
    // Clear outline when an item is picked up (slot 7 = ground pickup)
-   if ((persistent_active or shift_hold_active) and get_sfall_arg == 7) then begin
-      set_outline(get_sfall_arg, 0);
+   variable slot := get_sfall_arg_at(0);
+   variable itm  := get_sfall_arg_at(1);
+   if ((persistent_active or shift_hold_active) and slot == 7 and itm != 0) then begin
+      set_outline(itm, 0);
    end
 end

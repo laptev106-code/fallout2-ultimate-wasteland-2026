@@ -132,7 +132,9 @@ procedure tohit_handler begin
    end
 
    if (delta != 0 and raw_chance > 0) then begin
-      new_hit := math_clamp(raw_chance + delta, 5, 95);
+      variable min_cap := 5 if (raw_chance + delta) >= 5 else math_min(hit_chance, 5);
+      if (min_cap < 0) then min_cap := 0;
+      new_hit := math_clamp(raw_chance + delta, min_cap, 95);
       set_sfall_return(new_hit);
       set_sfall_arg(0, new_hit);
       set_sfall_arg(7, raw_chance + delta);
@@ -141,7 +143,7 @@ end
 
 procedure combatdamage_handler begin
    variable target, attacker, dmg_target, dmg_attacker, flags_target, flags_attacker;
-   variable weapon, bodypart, dmg_mult, rounds, knockback;
+   variable weapon, bodypart, dmg_mult, rounds, knockback, atk_type, ctd, main_ctd;
    variable en, resist_chance, new_flags;
 
    if (cfg_en_enabled == 0) then return;
@@ -157,8 +159,13 @@ procedure combatdamage_handler begin
    dmg_mult       := get_sfall_arg;
    rounds         := get_sfall_arg;
    knockback      := get_sfall_arg;
+   atk_type       := get_sfall_arg;
+   ctd            := get_sfall_arg;
 
    if (target != dude_obj) then return;
+   if ((flags_attacker bwand DAM_HIT) == 0) then return;
+   main_ctd := combat_data;
+   if (main_ctd != 0 and ctd != main_ctd) then return;
    if (flags_target bwand DAM_DEAD) then return;
    if (not (flags_target bwand (DAM_KNOCKED_DOWN bwor DAM_KNOCKED_OUT))) then return;
 

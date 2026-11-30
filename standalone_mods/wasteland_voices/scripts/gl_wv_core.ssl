@@ -335,13 +335,25 @@ procedure get_companion_shout_crit(variable comp_obj) begin
 end
 
 procedure combatdamage_handler begin
-   variable target, attacker, damage, flags, comp, shout_id;
-   target   := get_sfall_arg;
-   attacker := get_sfall_arg;
-   damage   := get_sfall_arg;
-   flags    := get_sfall_arg;
+   variable target, attacker, damage, dmg_src, flags, flags_src, wpn, bpart, dmult, rds, kb, atype, ctd, main_ctd, comp, shout_id;
+   target    := get_sfall_arg;
+   attacker  := get_sfall_arg;
+   damage    := get_sfall_arg;
+   dmg_src   := get_sfall_arg;
+   flags     := get_sfall_arg;
+   flags_src := get_sfall_arg;
+   wpn       := get_sfall_arg;
+   bpart     := get_sfall_arg;
+   dmult     := get_sfall_arg;
+   rds       := get_sfall_arg;
+   kb        := get_sfall_arg;
+   atype     := get_sfall_arg;
+   ctd       := get_sfall_arg;
 
    if (target == 0 or attacker == 0) then return;
+   if ((flags_src bwand DAM_HIT) == 0) then return;
+   main_ctd := combat_data;
+   if (main_ctd != 0 and ctd != main_ctd) then return;
 
    // «ащита от спама: не чаще 1 выкрика за 40 тиков (4 секунды)
    if (game_time - last_shout_time < 40) then return;

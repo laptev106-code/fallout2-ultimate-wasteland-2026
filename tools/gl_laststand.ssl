@@ -236,10 +236,18 @@ procedure trigger_last_stand(variable cr) begin
 end
 
 procedure trigger_surrender(variable cr) begin
-   variable phrase;
+   variable phrase, r_wpn, l_wpn;
+   r_wpn := critter_inven_obj(cr, INVEN_TYPE_RIGHT_HAND);
+   l_wpn := critter_inven_obj(cr, INVEN_TYPE_LEFT_HAND);
    inven_unwield(cr);
-   call drop_held_weapon(cr, INVEN_TYPE_RIGHT_HAND);
-   call drop_held_weapon(cr, INVEN_TYPE_LEFT_HAND);
+   if (r_wpn != 0 and obj_item_subtype(r_wpn) == item_type_weapon) then begin
+      rm_obj_from_inven(cr, r_wpn);
+      move_to(r_wpn, tile_num(cr), elevation(cr));
+   end
+   if (l_wpn != 0 and l_wpn != r_wpn and obj_item_subtype(l_wpn) == item_type_weapon) then begin
+      rm_obj_from_inven(cr, l_wpn);
+      move_to(l_wpn, tile_num(cr), elevation(cr));
+   end
    critter_add_trait(cr, TRAIT_OBJECT, OBJECT_AI_PACKET, AI_COWARD);
    critter_set_flee_state(cr, 1);
 

@@ -26,9 +26,12 @@ variable cfg_expanded_done := 1;
 variable cfg_auto_close_empty := 1;
 variable cfg_take_all_close := 1;
 variable cfg_space_combat_toggle := 1;
+variable loot_had_items_mouse := 0;
+variable loot_had_items_key := 0;
 
 procedure start;
 procedure load_config;
+procedure is_lootable_container_or_corpse(variable l_obj);
 procedure mouseclick_handler;
 procedure keypress_handler;
 procedure invenmove_handler;
@@ -55,13 +58,19 @@ procedure load_config begin
    cfg_loaded := 1;
 end
 
+procedure is_lootable_container_or_corpse(variable l_obj) begin
+   if (l_obj == 0) then return 0;
+   // Living critters in INTFACELOOT are Steal/Pickpocket targets — never auto-close!
+   if (obj_type(l_obj) == OBJ_TYPE_CRITTER and not(is_critter_dead(l_obj))) then return 0;
+   return 1;
+end
+
 procedure start begin
    if game_loaded then begin
       if (sfall_ver_major < 4) then return;
       call load_config;
       register_hook_proc(HOOK_MOUSECLICK, mouseclick_handler);
       register_hook_proc(HOOK_KEYPRESS, keypress_handler);
-      register_hook_proc(HOOK_INVENTORYMOVE, invenmove_handler);
    end
 end
 
@@ -105,24 +114,33 @@ procedure mouseclick_handler begin
    eff_wh := wh;
    if (eff_wh < 376) then eff_wh := 376;
 
-   // When mouse button is RELEASED (pressed == 0) on Take All button in container:
-   // If container is now empty, automatically close the loot window!
+   // When mouse button is RELEASED (pressed == 0) in container/corpse loot:
+   // Auto-close ONLY if the container/corpse was non-empty on click AND is now empty (never Steal or pre-empty storage!)
    if (pressed == 0 and (gmode bwand INTFACELOOT)) then begin
-      if (cfg_auto_close_empty or cfg_take_all_close) then begin
+      if (loot_had_items_mouse and (cfg_auto_close_empty or cfg_take_all_close)) then begin
+         loot_had_items_mouse := 0;
          if (mx >= wx and mx <= (wx + eff_ww) and my >= wy and my <= (wy + eff_wh)) then begin
             l_obj := loot_obj;
-            if (l_obj != 0) then begin
+            if (is_lootable_container_or_corpse(l_obj)) then begin
                if (inven_ptr(l_obj, 0) == 0) then begin
-                  tap_key(1); // Close container
+                  tap_key(1); // Close newly emptied container/corpse
                   return;
                end
             end
          end
       end
+      loot_had_items_mouse := 0;
       return;
    end
 
    if (pressed != 1) then return;
+
+   if (gmode bwand INTFACELOOT) then begin
+      l_obj := loot_obj;
+      loot_had_items_mouse := (is_lootable_container_or_corpse(l_obj) and inven_ptr(l_obj, 0) != 0);
+   end else begin
+      loot_had_items_mouse := 0;
+   end
 
    // 1. Click outside the inventory/loot window bounds -> Close immediately
    // Safe margins protect:
@@ -160,23 +178,28 @@ procedure keypress_handler begin
    pressed  := get_sfall_arg;
    scancode := get_sfall_arg;
 
-   if (pressed != 1) then return;
-
    call load_config;
    gmode := get_game_mode;
 
-   // 1. Hotkey 'A' (scancode 30): Take All in Container Loot screen ('D'/32 is InvenFilter DropAllButtonKey)
+   // 1. Hotkey 'A' (scancode 30): Take All in Container/Corpse Loot screen ('D'/32 is InvenFilter DropAllButtonKey)
    if (scancode == 30 and (gmode bwand INTFACELOOT)) then begin
       if (cfg_auto_close_empty or cfg_take_all_close) then begin
          l_obj := loot_obj;
-         if (l_obj != 0) then begin
-            if (inven_ptr(l_obj, 0) == 0) then begin
-               tap_key(1); // Close container if already empty
+         if (pressed == 1) then begin
+            loot_had_items_key := (is_lootable_container_or_corpse(l_obj) and inven_ptr(l_obj, 0) != 0);
+         end else if (pressed == 0 and loot_had_items_key) then begin
+            loot_had_items_key := 0;
+            if (is_lootable_container_or_corpse(l_obj) and inven_ptr(l_obj, 0) == 0) then begin
+               tap_key(1); // Close container/corpse right after Take All empties it
             end
+         end else begin
+            loot_had_items_key := 0;
          end
       end
       return;
    end
+
+   if (pressed != 1) then return;
 
    // 2. Spacebar (scancode 57):
    // In combat -> engine naturally ends turn (COMBAT or PCOMBAT flag active).
@@ -194,25 +217,6 @@ procedure keypress_handler begin
          tap_key(30);
          set_sfall_return(0); // Intercept spacebar so it doesn't double-trigger
          return;
-      end
-   end
-end
-
-procedure invenmove_handler begin
-   variable source, item, slot, gmode, l_obj;
-   source := get_sfall_arg;
-   item   := get_sfall_arg;
-   slot   := get_sfall_arg;
-
-   if (not cfg_auto_close_empty) then return;
-
-   gmode := get_game_mode;
-   if (gmode bwand INTFACELOOT) then begin
-      l_obj := loot_obj;
-      if (l_obj != 0) then begin
-         if (inven_ptr(l_obj, 0) == 0) then begin
-            tap_key(1);
-         end
       end
    end
 end
