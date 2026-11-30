@@ -309,7 +309,19 @@ procedure combatturn_handler begin
       end
    end
 
-   if (party_member_obj(obj_pid(cr)) != 0) then return;
+   if (party_member_obj(obj_pid(cr)) != 0) then begin
+      if (critter_is_fleeing(cr)) then begin
+         cur_hp := get_critter_stat(cr, STAT_current_hp);
+         max_hp := get_critter_stat(cr, STAT_max_hp);
+         c_state := critter_state(cr);
+         if (max_hp > 0 and ((cur_hp * 100) / max_hp) > 30) then begin
+            if ((c_state bwand (DAM_CRIP_LEG_LEFT bwor DAM_CRIP_LEG_RIGHT bwor DAM_CRIP_ARM_LEFT bwor DAM_CRIP_ARM_RIGHT bwor DAM_BLIND)) == 0) then begin
+               critter_set_flee_state(cr, 0);
+            end
+         end
+      end
+      return;
+   end
 
    call load_config;
 
