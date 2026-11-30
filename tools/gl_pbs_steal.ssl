@@ -1,20 +1,23 @@
 /*
-   Steal mechanic tweaks.
+   Steal mechanic tweaks + [ТЕСТИРУЕТСЯ] Guard Armed Weapon & Loaded Magazine Stealing (FIX-96).
 
    - If catch roll failed but steal roll also failed, then "silently" fail steal instead of succeeding (printing new message).
    - Reduce town reputation on steal attempts (successful or when caught).
    - Moved various constants into ini.
    - Take quantity into account for item size penalty.
    - Optional penalty for sizeless items based on cost (such as money).
+   - Guard Stealing: on SKILL_STEAL (outside combat, non-party humanoid), temporarily expose equipped hand weapon(s) and loaded magazine rounds into Steal inventory, enforcing size/skill/facing realism and restoring un-stolen gear cleanly on exit.
 */
 
 #include "../sfall/sfall.h"
 #include "../sfall/define_lite.h"
+#include "../sfall/define_extra.h"
 #include "../sfall/command_lite.h"
 
 #include "../sfall/lib.strings.h"
 #include "../sfall/lib.math.h"
 #include "../sfall/lib.obj.h"
+#include "../sfall/lib.inven.h"
 
 #define SCRIPT_REALNAME    "gl_pbs_steal"
 #include "../_pbs_headers/engine_funcs.h"
@@ -26,6 +29,9 @@
 #define INI_FILE        INI_MISC
 #define INI_SECTION     "STEAL"
 
+#define MSG_ID_TOO_HEAVY    (104)
+#define MSG_ID_LOW_SKILL    (105)
+
 variable
    ini_town_rep_caught,
    ini_town_rep_steal_price_mult,
@@ -36,19 +42,254 @@ variable
    ini_target_agility_offset,
    ini_catch_perception_mult,
    ini_sizeless_chance_cost_mod_mult,
-   ini_exp_mult;
+   ini_exp_mult,
+   ini_allow_equipped_steal,
+   ini_allow_loaded_ammo_steal,
+   ini_equip_max_size_awake,
+   ini_equip_min_skill_base,
+   ini_equip_min_skill_per_size,
+   ini_equip_steal_penalty_front,
+   ini_equip_steal_penalty_behind,
+   ini_loaded_ammo_penalty;
 
 variable
    steal_count,
    steal_size,
    steal_success_count,
    steal_price,
-   pickup_proc_skip_target;
+   pickup_proc_skip_target,
+   rpg_msg_id := -1,
+   stashed_target := 0,
+   stashed_rhand := 0,
+   stashed_lhand := 0,
+   stashed_r_pid := 0,
+   stashed_l_pid := 0,
+   stashed_mag_slot := 0,
+   stashed_mag_pid := 0,
+   stashed_mag_cnt := 0,
+   stashed_loose_before := 0;
 
 procedure is_in_front(variable thief, variable target) begin
    variable diff = get_cur_rot(thief) - get_cur_rot(target);
    if (diff < 0) then diff = -diff;
    return diff != 0 and diff != 1 and diff != 5;
+end
+
+procedure is_target_prone(variable target) begin
+   if (not target) then return 0;
+   if (is_critter_prone(target)) then return 1;
+   return ((get_object_data(target, OBJ_DATA_DAMAGE_FLAGS) bwand (DAM_KNOCKED_OUT bwor DAM_KNOCKED_DOWN)) != 0);
+end
+
+procedure is_humanoid_target(variable target) begin
+   variable kt;
+   if (not target) then return 0;
+   if (obj_type(target) != OBJ_TYPE_CRITTER) then return 0;
+   kt := critter_kill_type(target);
+   return (kt == KILL_TYPE_men_kills or kt == KILL_TYPE_women_kills or kt == KILL_TYPE_super_mutant_kills or kt == KILL_TYPE_ghoul_kills or kt == KILL_TYPE_children_kills);
+end
+
+procedure item_in_critter_inven(variable cr, variable target_item) begin
+   variable i := 0, it;
+   if (cr == 0 or target_item == 0) then return 0;
+   while (true) do begin
+      it := inven_ptr(cr, i);
+      if (not it) then break;
+      if (it == target_item) then return 1;
+      i++;
+   end
+   return 0;
+end
+
+procedure count_ammo_rounds(variable cr, variable ammo_pid) begin
+   variable i := 0, it, qty, pack_sz, total := 0, last_cnt;
+   if (cr == 0 or ammo_pid <= 0) then return 0;
+   pack_sz := get_proto_data(ammo_pid, PROTO_AM_PACK_SIZE);
+   if (pack_sz <= 0) then pack_sz := 1;
+   while (true) do begin
+      it := inven_ptr(cr, i);
+      if (not it) then break;
+      if (obj_pid(it) == ammo_pid) then begin
+         qty := obj_is_carrying_obj(cr, it);
+         last_cnt := get_weapon_ammo_count(it);
+         if (last_cnt < 0) then last_cnt := 0;
+         if (qty > 0) then
+            total += (qty - 1) * pack_sz + last_cnt;
+      end
+      i++;
+   end
+   return total;
+end
+
+procedure add_ammo_rounds(variable cr, variable ammo_pid, variable rounds) begin
+   variable pack_sz, chunk, obj;
+   if (cr == 0 or ammo_pid <= 0 or rounds <= 0) then return;
+   pack_sz := get_proto_data(ammo_pid, PROTO_AM_PACK_SIZE);
+   if (pack_sz <= 0) then pack_sz := 1;
+   while (rounds > 0) do begin
+      chunk := pack_sz if rounds >= pack_sz else rounds;
+      obj := create_object_sid(ammo_pid, 0, 0, -1);
+      if (obj) then begin
+         set_weapon_ammo_count(obj, chunk);
+         add_obj_to_inven(cr, obj);
+      end
+      rounds -= chunk;
+   end
+end
+
+procedure remove_ammo_rounds(variable cr, variable ammo_pid, variable rounds) begin
+   variable total, remain;
+   if (cr == 0 or ammo_pid <= 0 or rounds <= 0) then return;
+   total := count_ammo_rounds(cr, ammo_pid);
+   if (total <= 0) then return;
+   remain := total - rounds;
+   if (remain < 0) then remain := 0;
+   call remove_all_items_pid(cr, ammo_pid);
+   if (remain > 0) then begin
+      call add_ammo_rounds(cr, ammo_pid, remain);
+   end
+end
+
+procedure steal_msg(variable msg_num, variable fallback_str) begin
+   variable txt;
+   if (rpg_msg_id < 0) then
+      rpg_msg_id := add_extra_msg_file("rpg26.msg");
+   if (rpg_msg_id >= 0) then begin
+      txt := message_str_game(rpg_msg_id, msg_num);
+      if (txt != "" and txt != "Error") then return txt;
+   end
+   return fallback_str;
+end
+
+procedure restore_stashed_target begin
+   variable target, r_obj, l_obj, mag_wpn, loose_now, put_back;
+   if (stashed_target == 0) then return;
+
+   target := stashed_target;
+   r_obj := stashed_rhand;
+   l_obj := stashed_lhand;
+
+   if (obj_type(target) == OBJ_TYPE_CRITTER and not(is_critter_dead(target))) then begin
+      // Resolve potential stack merge fallback by PID if direct pointer vanished while PID still present
+      if (r_obj != 0 and not(item_in_critter_inven(target, r_obj)) and stashed_r_pid > 0) then begin
+         if (obj_is_carrying_obj_pid(target, stashed_r_pid) > 0) then
+            r_obj := obj_carrying_pid_obj(target, stashed_r_pid);
+         else
+            r_obj := 0;
+      end
+      if (l_obj != 0 and not(item_in_critter_inven(target, l_obj)) and stashed_l_pid > 0) then begin
+         if (obj_is_carrying_obj_pid(target, stashed_l_pid) > 0) then
+            l_obj := obj_carrying_pid_obj(target, stashed_l_pid);
+         else
+            l_obj := 0;
+      end
+
+      // Restore remaining extracted magazine rounds into its weapon (whether stayed on guard or stolen by player)
+      if (stashed_mag_cnt > 0 and stashed_mag_pid > 0) then begin
+         loose_now := count_ammo_rounds(target, stashed_mag_pid);
+         put_back := loose_now - stashed_loose_before;
+         if (put_back < 0) then put_back := 0;
+         if (put_back > stashed_mag_cnt) then put_back := stashed_mag_cnt;
+
+         if (put_back > 0) then begin
+            mag_wpn := r_obj if (stashed_mag_slot == 1) else l_obj;
+            if (mag_wpn != 0) then begin
+               call remove_ammo_rounds(target, stashed_mag_pid, put_back);
+               set_weapon_ammo_pid(mag_wpn, stashed_mag_pid);
+               set_weapon_ammo_count(mag_wpn, put_back);
+            end else if (dude_obj != 0) then begin
+               // Player stole the weapon directly without stealing the extracted ammo -> return loaded rounds into stolen gun
+               variable stolen_wpn := stashed_rhand if (stashed_mag_slot == 1) else stashed_lhand;
+               if (stolen_wpn != 0 and item_in_critter_inven(dude_obj, stolen_wpn)) then begin
+                  call remove_ammo_rounds(target, stashed_mag_pid, put_back);
+                  set_weapon_ammo_pid(stolen_wpn, stashed_mag_pid);
+                  set_weapon_ammo_count(stolen_wpn, put_back);
+               end
+            end
+         end
+      end
+
+      if (l_obj != 0 and r_obj == 0) then begin
+         wield_obj_critter(target, l_obj);
+      end else if (r_obj != 0) then begin
+         wield_obj_critter(target, r_obj);
+      end
+   end
+
+   stashed_target := 0;
+   stashed_rhand := 0;
+   stashed_lhand := 0;
+   stashed_r_pid := 0;
+   stashed_l_pid := 0;
+   stashed_mag_slot := 0;
+   stashed_mag_pid := 0;
+   stashed_mag_cnt := 0;
+   stashed_loose_before := 0;
+end
+
+procedure useskillon_hook begin
+   variable
+      user := get_sfall_arg,
+      target := get_sfall_arg,
+      skill := get_sfall_arg;
+
+   if (skill != SKILL_STEAL or user != dude_obj) then return;
+
+   call restore_stashed_target;
+
+   if (combat_is_initialized) then return;
+   if (target == 0 or is_critter_dead(target)) then return;
+   if (not is_humanoid_target(target)) then return;
+   if (party_member_obj(obj_pid(target))) then return;
+   if (ini_allow_equipped_steal <= 0 and ini_allow_loaded_ammo_steal <= 0) then return;
+
+   variable
+      rhand := critter_inven_obj(target, INVEN_TYPE_RIGHT_HAND),
+      lhand := critter_inven_obj(target, INVEN_TYPE_LEFT_HAND),
+      r_valid := 0,
+      l_valid := 0;
+
+   if (rhand != 0 and obj_item_subtype(rhand) == item_type_weapon and get_proto_data(obj_pid(rhand), PROTO_IT_COST) > 0) then
+      r_valid := 1;
+   if (lhand != 0 and obj_item_subtype(lhand) == item_type_weapon and get_proto_data(obj_pid(lhand), PROTO_IT_COST) > 0) then
+      l_valid := 1;
+
+   if (not r_valid and not l_valid) then return;
+
+   stashed_target := target;
+   if (r_valid) then begin
+      stashed_rhand := rhand;
+      stashed_r_pid := obj_pid(rhand);
+   end
+   if (l_valid) then begin
+      stashed_lhand := lhand;
+      stashed_l_pid := obj_pid(lhand);
+   end
+
+   // Extract loaded ammo from primary equipped weapon (or offhand if primary empty/unarmed)
+   if (ini_allow_loaded_ammo_steal > 0) then begin
+      variable mag_wpn := 0, mag_slot := 0;
+      if (r_valid and get_weapon_ammo_count(rhand) > 0 and get_weapon_ammo_pid(rhand) > 0) then begin
+         mag_wpn := rhand;
+         mag_slot := 1;
+      end else if (l_valid and get_weapon_ammo_count(lhand) > 0 and get_weapon_ammo_pid(lhand) > 0) then begin
+         mag_wpn := lhand;
+         mag_slot := 2;
+      end
+
+      if (mag_wpn != 0) then begin
+         stashed_mag_slot := mag_slot;
+         stashed_mag_pid := get_weapon_ammo_pid(mag_wpn);
+         stashed_mag_cnt := get_weapon_ammo_count(mag_wpn);
+         stashed_loose_before := count_ammo_rounds(target, stashed_mag_pid);
+         set_weapon_ammo_count(mag_wpn, 0);
+         call add_ammo_rounds(target, stashed_mag_pid, stashed_mag_cnt);
+      end
+   end
+
+   if (ini_allow_equipped_steal > 0) then begin
+      inven_unwield(target);
+   end
 end
 
 /*
@@ -81,10 +322,32 @@ procedure steal_hook begin
    //debug_log_fmt("HOOK_STEAL  thief: %s, target: %s, item: %s, planting: %d, quantity: %d", obj_name_safe(thief), obj_name_safe(target), obj_name_safe(item), isPlanting, quantity);
 
    variable
-      itemSize := get_proto_data(obj_pid(item), PROTO_IT_SIZE) * quantity,
+      rawSize := get_proto_data(obj_pid(item), PROTO_IT_SIZE),
+      itemSize := rawSize * quantity,
       itemCost := proto_data(obj_pid(item), it_cost) * quantity,
-      stealModifier := 0, targetAgilityMod := 0;
-   
+      stealModifier := 0, targetAgilityMod := 0,
+      isProne := is_target_prone(target),
+      isEquippedWpn := (thief == dude_obj and isPlanting == 0 and target == stashed_target and item != 0 and (item == stashed_rhand or item == stashed_lhand)),
+      isLoadedAmmo := (thief == dude_obj and isPlanting == 0 and target == stashed_target and stashed_mag_cnt > 0 and item != 0 and obj_pid(item) == stashed_mag_pid);
+
+   if (isEquippedWpn and not(isProne)) then begin
+      if (rawSize > ini_equip_max_size_awake) then begin
+         display_msg(steal_msg(MSG_ID_TOO_HEAVY, "You cannot silently pull such a heavy weapon out of an awake fighter's hands."));
+         set_sfall_return(2);
+         set_sfall_return(0);
+         return;
+      end
+      variable
+         reqSkill := ini_equip_min_skill_base + (rawSize * ini_equip_min_skill_per_size),
+         curSkill := has_skill(thief, SKILL_STEAL);
+      if (curSkill < reqSkill) then begin
+         display_msg(string_format(steal_msg(MSG_ID_LOW_SKILL, "Your Steal skill is too low (%d%%, need %d%%) to lift this equipped weapon."), curSkill, reqSkill));
+         set_sfall_return(2);
+         set_sfall_return(0);
+         return;
+      end
+   end
+
    steal_count += 1;
    steal_size += itemSize;
 
@@ -105,7 +368,13 @@ procedure steal_hook begin
       end
    end
 
-   if ((get_object_data(target, OBJ_DATA_DAMAGE_FLAGS) bwand (DAM_KNOCKED_OUT bwor DAM_KNOCKED_DOWN)) != 0) then begin
+   if (isEquippedWpn and not(isProne)) then begin
+      stealModifier += ini_equip_steal_penalty_front if is_in_front(thief, target) else ini_equip_steal_penalty_behind;
+   end else if (isLoadedAmmo and not(isProne)) then begin
+      stealModifier += ini_loaded_ammo_penalty;
+   end
+
+   if (isProne) then begin
       stealModifier += 20;
    end
 
@@ -201,6 +470,9 @@ end*/
 
 procedure gamemodechange_hook begin
    variable prevGameMode := get_sfall_arg_at(1), townRepMod;
+   if (stashed_target != 0 and not(get_game_mode bwand INTFACELOOT)) then begin
+      call restore_stashed_target;
+   end
    if (not(get_game_mode bwand INTFACELOOT) and (prevGameMode bwand INTFACELOOT) and steal_count > 0) then begin
       // Change rep if we successfully stole something
       if (steal_price > 0) then begin
@@ -234,11 +506,20 @@ procedure start begin
    load_num_from_ini(town_rep_caught, 0, -30, 30);
    load_num_from_ini(town_rep_steal_price_mult, 0.0, -10, 10);
    load_num_from_ini(exp_mult, 0, 0, 1000);
+   load_num_from_ini(allow_equipped_steal, 1, 0, 1);
+   load_num_from_ini(allow_loaded_ammo_steal, 1, 0, 1);
+   load_num_from_ini(equip_max_size_awake, 5, 0, 20);
+   load_num_from_ini(equip_min_skill_base, 30, 0, 300);
+   load_num_from_ini(equip_min_skill_per_size, 15, 0, 100);
+   load_num_from_ini(equip_steal_penalty_front, -35, -300, 0);
+   load_num_from_ini(equip_steal_penalty_behind, -15, -300, 0);
+   load_num_from_ini(loaded_ammo_penalty, -10, -300, 0);
 
+   register_hook_proc(HOOK_USESKILLON, useskillon_hook);
    register_hook_proc(HOOK_STEAL, steal_hook);
    //register_hook_proc(HOOK_ROLLCHECK, rollcheck_hook);
    register_hook_proc(HOOK_GAMEMODECHANGE, gamemodechange_hook);
    register_hook_proc(HOOK_STDPROCEDURE, stdprocedure_hook);
 
-   debug_log("Steal tweaks initailized");
+   debug_log("Steal tweaks + guard armed pickpocketing initialized");
 end

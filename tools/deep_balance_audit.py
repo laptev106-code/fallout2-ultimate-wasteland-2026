@@ -283,8 +283,16 @@ def audit_profile_balance(profile_name, profile_path):
                 b_min = float(bt_ini.get("BUY", "MinPriceCoef", fallback="0.0"))
                 if not (s_max < b_min):
                     failures.append(f"Run 3 barter arbitrage guard broken: SELL Max ({s_max}) >= BUY Min ({b_min})")
-            if not lt_ini or lt_ini.get("CRITTER_LOOT", "destroy_weapon_percent", fallback=None) != "30" or lt_ini.get("MONSTER_PARTS", "enable", fallback=None) != "1":
-                failures.append("Run 3 ecco_config/loot.ini invariants failed!")
+                wpn_mult = float(bt_ini.get("PRICE_PER_TYPE", "3", fallback="1.0"))
+                if wpn_mult > 0.50:
+                    failures.append(f"Stage 1 honest-loot weapon resale multiplier too high ({wpn_mult} > 0.50)!")
+                if not bt_ini.get("TOWNDEMAND", "14", fallback=None):
+                    failures.append("Stage 1 barter.ini [TOWNDEMAND] missing San Francisco (town 14)!")
+            ms_ini = load_ini(os.path.join("ecco_config", "misc.ini"))
+            if not ms_ini or ms_ini.get("STEAL", "allow_equipped_steal", fallback=None) != "1" or ms_ini.get("STEAL", "allow_loaded_ammo_steal", fallback=None) != "1":
+                failures.append("Stage 1 ecco_config/misc.ini guard steal flags missing!")
+            if not lt_ini or lt_ini.get("CRITTER_LOOT", "destroy_weapon_percent", fallback=None) != "0" or lt_ini.get("CRITTER_LOOT", "reduce_ammo_to_zero_chance", fallback=None) != "0" or lt_ini.get("MONSTER_PARTS", "enable", fallback=None) != "1":
+                failures.append("Run 3 ecco_config/loot.ini honest loot invariants failed!")
             if not pk_ini or pk_ini.get("PerksTweak", "MasterThiefBonus", fallback=None) != "25" or pk_ini.get("PerksTweak", "NegotiatorBonus", fallback=None) != "15" or pk_ini.get("5", "Level", fallback=None) != "999":
                 failures.append("Run 3 sfall/perks.ini invariants failed!")
             if not dr_ini or dr_ini.get("main", "Count", fallback=None) != "8" or dr_ini.get("main", "JetWithdrawal", fallback=None) != "0":

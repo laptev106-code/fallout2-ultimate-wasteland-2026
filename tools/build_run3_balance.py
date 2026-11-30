@@ -66,28 +66,8 @@ def patch_and_build_dynamic_theft():
 
 
 def build_gl_pbs_steal():
-    orig_ssl = os.path.join(ECCO_SRC_SCRATCH, "gl_pbs_steal.ssl")
-    assert os.path.isfile(orig_ssl), f"Missing source: {orig_ssl}"
-    src = open(orig_ssl, "r", encoding="utf-8").read()
-    eol = "\r\n" if "\r\n" in src else "\n"
-    anchor = f"      quantity := get_sfall_arg;{eol}"
-    assert anchor in src, "gl_pbs_steal.ssl: quantity anchor missing"
-    guard = (
-        anchor
-        + eol
-        + '   if (get_sfall_global_int("DYN_BLK") > 0) then begin'
-        + eol
-        + '      set_sfall_global("DYN_BLK", 0);'
-        + eol
-        + "      return;"
-        + eol
-        + "   end"
-        + eol
-    )
-    patched = src.replace(anchor, guard, 1)
     dst_ssl = os.path.join(PROJ, "tools", "gl_pbs_steal.ssl")
-    with open(dst_ssl, "w", encoding="utf-8") as f:
-        f.write(patched)
+    assert os.path.isfile(dst_ssl), f"Missing authoritative source: {dst_ssl}"
 
     wrk = os.path.join(PROJ, "cache", "steal_build")
     if os.path.exists(wrk):
@@ -96,7 +76,7 @@ def build_gl_pbs_steal():
     shutil.copytree(os.path.join(ECCO_SRC_SCRATCH, "_pbs_headers"), os.path.join(wrk, "_pbs_headers"))
     shutil.copytree(os.path.join(PROJ, "tools", "sfall"), os.path.join(wrk, "sfall"))
     shutil.copytree(os.path.join(PROJ, "tools", "headers"), os.path.join(wrk, "headers"))
-    for extra in ("lib.math.h", "lib.obj.h", "lib.strings.h", "lib.arrays.h", "lib.misc.h", "define_extra.h", "define_lite.h", "command_lite.h", "sfall.h"):
+    for extra in ("lib.math.h", "lib.obj.h", "lib.strings.h", "lib.arrays.h", "lib.misc.h", "lib.inven.h", "define_extra.h", "define_lite.h", "command_lite.h", "sfall.h"):
         p = os.path.join(wrk, "sfall", extra)
         if not os.path.exists(p):
             alt = os.path.join(wrk, "headers", extra)
@@ -180,6 +160,8 @@ def build_ecco_top_compat_run3(steal_int_path):
         "{101}{}{Ваши знания этого навыка уже слишком высоки - книга не даст новой пользы.}\r\n"
         "{102}{}{Выносливость помогла вам устоять на ногах.}\r\n"
         "{103}{}{Книга изучена (прочитано %d из %d по этому навыку).}\r\n"
+        "{104}{}{Вы не можете незаметно выхватить такое тяжелое оружие из рук бодрствующего бойца.}\r\n"
+        "{105}{}{Навык Кражи слишком низок (%d%%, нужно %d%%), чтобы незаметно снять это оружие.}\r\n"
     )
     with open(os.path.join(staging, "text", "russian", "game", "rpg26.msg"), "wb") as f:
         f.write(ru_rpg26.encode("cp1251"))
@@ -190,6 +172,8 @@ def build_ecco_top_compat_run3(steal_int_path):
         "{101}{}{Your knowledge of this skill is already too high to learn anything new from a book.}\r\n"
         "{102}{}{Your endurance kept you on your feet.}\r\n"
         "{103}{}{Book studied (%d of %d read for this skill).}\r\n"
+        "{104}{}{You cannot silently pull such a heavy weapon out of an awake fighter's hands.}\r\n"
+        "{105}{}{Your Steal skill is too low (%d%%, need %d%%) to lift this equipped weapon.}\r\n"
     )
     with open(os.path.join(staging, "text", "english", "game", "rpg26.msg"), "wb") as f:
         f.write(en_rpg26.encode("latin1"))

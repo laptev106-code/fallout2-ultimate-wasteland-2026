@@ -64,8 +64,8 @@
     "size": 3790
   },
   "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/scripts/gl_laststand.int": {
-    "sha256": "89dd037eb65e3716472f9bb808e633091f4c2098855959e6e1d7ea5ea94d1f85",
-    "size": 11418
+    "sha256": "bb5c82d2a2e4770458d734d90c01a7d94b6ecc0f692dcb5c972e40fd848c1fb2",
+    "size": 11622
   },
   "Fallout2_HD/master.dat": {
     "sha256": "0906a1d639fd90e896cc3bb2acf6fbf144df4657cd271df2390fcc45bc8d8b22",
@@ -108,7 +108,7 @@
     "size": 134472
   },
   "Fallout2_Gameplay/mods/ecco_top_compat.dat": {
-    "sha256": "24d91bc018072e81c4771a8c4c8f5758204acf087a54a4e2173138f02591dda2",
-    "size": 165933
+    "sha256": "a250b7803af94217980f11d4076fe6ce0b9d9ff168081d69dd6cbff53cf61c22",
+    "size": 168375
   }
 }
