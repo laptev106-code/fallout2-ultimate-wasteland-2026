@@ -17,6 +17,9 @@
 > 📡 **ПРАВИЛО СИНХРОНИЗАЦИИ:** Перед началом работы каждый агент (Основной чат и Вспомогательный чат) ОБЯЗАН прочитать этот журнал и свериться с [PATCHES_REGISTRY.md](file:///E:/FALLOUT%20Ult%20pjt/PATCHES_REGISTRY.md), чтобы видеть актуальный статус и не дублировать задачи!
 
 ### Журнал обмена статусами (Live Sync Log):
+- **[2026-12-01 03:03] Основной Чат — `FIX-98`: синхронизация механики и описания «Быстрый доступ» (`combat.ini`, `perk.msg` в `ecco_top_compat.dat`)**:
+  - В `ecco_config/combat.ini` (`Fallout2_Gameplay` и пресет `rework_2026`) включено `inventory_cost_per_action=1` (бесплатный вход в инвентарь в бою `0 ОД`, каждое действие с вещами внутри стоит `2 ОД`, с перком «Быстрый доступ» 1 ранга — `1 ОД вместо 2`). `Fallout2_HD` полностью нетронут.
+  - Обновлён `{1149}` в `perk.msg` (RU CP1251 + EN ANSI) внутри `ecco_top_compat.dat` (`build_run3_balance.py`), добавлена проверка `inventory_cost_per_action == "1"` в `deep_balance_audit.py`. Пересчитаны 4 копии `checksums.json`, синхронизирован `AG_MIRROR`.
 - **[2026-12-01 02:50] Основной Чат — Этап 3 (аудит и доработка стоящих модулей `[ТЕСТИРУЕТСЯ]`, `FIX-97`) [ТЕСТИРУЕТСЯ]**:
   - **[ГОТОВО] Аудит всех уже установленных авторских модулей (`gl_wv_core.ssl`, `gl_laststand.ssl`, `gl_qol_interface.ssl`, `gl_rpg26.ssl`, `gl_highlighting.ssl`) по коду и хукам sFall**:
     1. `gl_wv_core.ssl` (`wasteland_voices.dat`): исправлено смещение аргументов `HOOK_COMBATDAMAGE` (`flags` читало `arg3` = урон по атакующему вместо `arg4` = `flags_target`, из-за чего крики напарников при критических ударах `5970..5984` не срабатывали никогда); добавлен фильтр `flags_src bwand DAM_HIT` и проверка `combat_data` против ложных криков на расчётах ИИ (с fallback `main_ctd == 0` для `dustlight.exe`).

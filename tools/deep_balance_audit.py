@@ -268,7 +268,7 @@ def audit_profile_balance(profile_name, profile_path):
             cb_ini = load_ini(os.path.join("ecco_config", "combat.ini"))
             if not cb_ini or cb_ini.get("DAMAGE", "enabled", fallback=None) != "1" or cb_ini.get("DAMAGE", "dt_mode_negative", fallback=None) != "1" or cb_ini.get("DAMAGE", "burst_critical_fraction", fallback=None) != "0.5":
                 failures.append("Run 2 combat.ini [DAMAGE] invariants failed!")
-            if not cb_ini or cb_ini.get("AI", "called_tweaks", fallback=None) != "1" or cb_ini.get("AI", "called_int_req", fallback=None) != "6,4,3" or cb_ini.get("APCOST", "reload_cost", fallback=None) != "3" or cb_ini.get("APCOST", "carry_unspent_ap", fallback=None) != "2":
+            if not cb_ini or cb_ini.get("AI", "called_tweaks", fallback=None) != "1" or cb_ini.get("AI", "called_int_req", fallback=None) != "6,4,3" or cb_ini.get("APCOST", "reload_cost", fallback=None) != "3" or cb_ini.get("APCOST", "carry_unspent_ap", fallback=None) != "2" or cb_ini.get("APCOST", "inventory_cost_per_action", fallback=None) != "1":
                 failures.append("Run 2 combat.ini [AI]/[APCOST] invariants failed!")
 
             # Run 3 assertions

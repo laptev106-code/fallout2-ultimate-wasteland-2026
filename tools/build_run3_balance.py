@@ -59,7 +59,7 @@ def patch_and_build_dynamic_theft():
     assert res.returncode == 0
     built_dat = os.path.join(dt_dir, "dist", "dynamic_theft.dat")
     assert os.path.isfile(built_dat)
-    for prof in (GAMEPLAY, HD):
+    for prof in (GAMEPLAY,):
         if os.path.isdir(prof):
             shutil.copy2(built_dat, os.path.join(prof, "mods", "dynamic_theft.dat"))
             print(f"[+] Deployed dynamic_theft.dat -> {prof}\\mods\\")
@@ -189,7 +189,7 @@ def build_ecco_top_compat_run3(steal_int_path):
         1101: "Наблюдательность дает вам возможность получать подробную информацию о любом существе, на которое вы смотрите. Вы определяете точное количество его ОЗ, информацию об оружии и броне, а с зажатой клавишей Ctrl видите точные пороги защиты (DT/DR) и КБ.",
         1120: "Эта способность очень поможет вам в лечении. Каждый ее уровень добавляет от 6 до 12 дополнительных очков здоровья при исцелении с использованием навыков Доктора или Первой помощи.",
         1134: "Мастер Воровства искусно крадет и взламывает замки. Вы получаете +25 к Краже и Взлому. Отнять у богатых и раздать бедным - то есть вам.",
-        1149: "Вы научились как следует паковать свои вещи. Открытие инвентаря во время боя стоит на 2 ОД меньше (2 ОД вместо 4).",
+        1149: "Вы научились как следует паковать свои вещи. Открытие инвентаря в бою бесплатно, а каждое действие со снаряжением во время боя стоит всего 1 ОД вместо 2.",
         1182: "При чтении вы уделяете большее внимание деталям. Вы получаете на 50% больше очков навыков от книг и можете изучить до 7 книг на каждый навык вместо 5.",
         1200: "Вы очень искусно ведете переговоры. Вам не только в торговле нет равных - вы любого можете уговорить или отговорить от чего угодно. Эта способность дает вам +15% к Бартеру и Красноречию.",
     }
@@ -203,7 +203,7 @@ def build_ecco_top_compat_run3(steal_int_path):
         1101: "With Awareness, you are given detailed information about any critter you examine. You see their exact hit points, weapon and armor info, and holding Ctrl reveals exact DT/DR armor thresholds and AC.",
         1120: "The healing of bodies comes easier to you with this Perk. Each level of this Perk heals 6-12 additional hit points when using the First Aid or Doctor skills.",
         1134: "A Master Thief is proficient at stealing and picking locks. You gain +25 to Stealing and Lockpicking. Steal from the rich, and give to you.",
-        1149: "You have learned to pack your equipment better. Opening your inventory in combat costs 2 AP less (2 AP instead of 4).",
+        1149: "You have learned to pack your equipment better. Opening your inventory in combat is free (0 AP), and every action in your inventory costs only 1 Action Point instead of 2.",
         1182: "You pay much closer attention to the smaller details when reading. You gain 50% more skill points from books and can study up to 7 books per skill instead of 5.",
         1200: "You are a very skilled negotiator. Not only can you barter with the best of them, but you can talk your way into or out of almost anything. With this Perk you gain +15% to both Barter and Speech.",
     }
