@@ -187,11 +187,16 @@ def build_ecco_top_compat_run3(steal_int_path):
     ru_perk_raw = open(ru_perk_path, "rb").read().decode("cp1251")
     ru_perk_updates = {
         1101: "Наблюдательность дает вам возможность получать подробную информацию о любом существе, на которое вы смотрите. Вы определяете точное количество его ОЗ, информацию об оружии и броне, а с зажатой клавишей Ctrl видите точные пороги защиты (DT/DR) и КБ.",
+        1118: "Вы освоили высшее искусство торговли на пустошах. Эта способность дает скидку 25% при покупке товаров в магазине и позволяет продавать свои вещи на 15% выгоднее.",
         1120: "Эта способность очень поможет вам в лечении. Каждый ее уровень добавляет от 6 до 12 дополнительных очков здоровья при исцелении с использованием навыков Доктора или Первой помощи.",
-        1134: "Мастер Воровства искусно крадет и взламывает замки. Вы получаете +25 к Краже и Взлому. Отнять у богатых и раздать бедным - то есть вам.",
+        1134: "Мастер Воровства искусно крадет, взламывает замки и умеет действовать в толпе, не привлекая лишних глаз. Вы получаете +25 к Краже и Взлому. Отнять у богатых и раздать бедным - то есть вам.",
+        1138: "Вы знаете о краже куда больше обычного жулика. При попытке обчистить карманы не мешают ни размер вещи, ни взгляд жертвы - хотя выхватить крупный ствол прямо из рук бодрствующего бойца все равно не выйдет.",
         1149: "Вы научились как следует паковать свои вещи. Открытие инвентаря в бою бесплатно, а каждое действие со снаряжением во время боя стоит всего 1 ОД вместо 2.",
         1182: "При чтении вы уделяете большее внимание деталям. Вы получаете на 50% больше очков навыков от книг и можете изучить до 7 книг на каждый навык вместо 5.",
+        1192: "Ваше невинное поведение облегчает воровство и отводит от вас подозрения случайных прохожих. Вы получаете +30% к навыку Кражи.",
         1200: "Вы очень искусно ведете переговоры. Вам не только в торговле нет равных - вы любого можете уговорить или отговорить от чего угодно. Эта способность дает вам +15% к Бартеру и Красноречию.",
+        1202: "Вы наносите +10 к урону любым огненным и зажигательным оружием, а ваши противники всегда умирают в самой ужасной жгучей агонии.",
+        1206: "В ваших венах течет воровская кровь. Способность дает +10% к Скрытности, Взлому, Краже и Ловушкам, а еще вы реже попадаетесь на глаза свидетелям. Хорошо образованный вор - живой вор.",
     }
     for num, val in ru_perk_updates.items():
         ru_perk_raw = re.sub(rf"\{{{num}\}}\{{[^}}]*\}}\{{[^}}]*\}}", f"{{{num}}}{{}}{{{val}}}", ru_perk_raw)
@@ -201,11 +206,16 @@ def build_ecco_top_compat_run3(steal_int_path):
     en_perk_raw = extract_dat2_file(ecco_files[r"text\english\game\perk.msg"]).decode("latin1")
     en_perk_updates = {
         1101: "With Awareness, you are given detailed information about any critter you examine. You see their exact hit points, weapon and armor info, and holding Ctrl reveals exact DT/DR armor thresholds and AC.",
+        1118: "You have mastered bartering in the wastes. With this Perk, you get a 25% discount when purchasing goods from a trader and sell your own items for 15% more.",
         1120: "The healing of bodies comes easier to you with this Perk. Each level of this Perk heals 6-12 additional hit points when using the First Aid or Doctor skills.",
-        1134: "A Master Thief is proficient at stealing and picking locks. You gain +25 to Stealing and Lockpicking. Steal from the rich, and give to you.",
+        1134: "A Master Thief is proficient at stealing, picking locks, and blending into a crowd without drawing attention. You gain +25 to Stealing and Lockpicking. Steal from the rich, and give to you.",
+        1138: "You are far more adept at pickpocketing than the common crook. Size and facing modifiers are ignored when lifting items from pockets - though snatching a large gun straight out of an alert fighter's hands remains out of reach.",
         1149: "You have learned to pack your equipment better. Opening your inventory in combat is free (0 AP), and every action in your inventory costs only 1 Action Point instead of 2.",
         1182: "You pay much closer attention to the smaller details when reading. You gain 50% more skill points from books and can study up to 7 books per skill instead of 5.",
+        1192: "Your innocent demeanor makes stealing easier and deflects suspicion from casual onlookers. You gain +30% to your Steal skill.",
         1200: "You are a very skilled negotiator. Not only can you barter with the best of them, but you can talk your way into or out of almost anything. With this Perk you gain +15% to both Barter and Speech.",
+        1202: "You inflict +10 extra damage with fire-based and incendiary weapons, and enemies always seem to die in the most painful fiery fashion.",
+        1206: "The blood of a thief runs through your veins. You get a one-time +10% bonus to Sneak, Lockpick, Steal, and Traps, and draw less notice from witnesses. A well rounded thief is a live thief.",
     }
     for num, val in en_perk_updates.items():
         en_perk_raw = re.sub(rf"\{{{num}\}}\{{[^}}]*\}}\{{[^}}]*\}}", f"{{{num}}}{{}}{{{val}}}", en_perk_raw)
