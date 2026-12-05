@@ -44,28 +44,28 @@
     "size": 30062819
   },
   "Fallout2_Gameplay/mods/DB_MapBlurFX.dat": {
-    "sha256": "60f1d607707ba2accb6bc2aa8e9710131c2b1f48969ff0140c8d4a5186558f93",
-    "size": 1345
+    "sha256": "2e963b7365a4a394007bc304205b99e0be23147e2d8ef941e04712c81e1fcbb0",
+    "size": 1260
   },
   "Fallout2_Gameplay/mods/KeysHelp.dat": {
     "sha256": "f31595f025da48621312dca79efad5e219aa3d3ee365deaddc987d4ded915e54",
     "size": 52318
   },
   "Fallout2_Gameplay/mods/wasteland_voices.dat": {
-    "sha256": "b03e31fa506c2653af314356f973a7b2b6a4df8b8b997e8247ee7b9688b20ff5",
-    "size": 134472
+    "sha256": "01eca3cdec7e819143b46a4b6ecf2c19ca6e826cc0a799981b518cb384ebf009",
+    "size": 135161
   },
   "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/scripts/gl_highlighting.int": {
-    "sha256": "d443df61af2337c061821fac5536a477065815d0bf67b632fc5be81ecbd574c6",
-    "size": 8046
+    "sha256": "b522b601595f002faa40aed788d9b86f024c46f40565be9a5e29d8c7223882bc",
+    "size": 8136
   },
   "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/scripts/gl_qol_interface.int": {
-    "sha256": "a1fe64b3dbba83a1e17be1862a0bf60faadea71465f77e5a2259e150e60f8432",
-    "size": 4176
+    "sha256": "41b3aca43ed8eacb063e4544bb26965d5133e1e0404d428e736f63c07f0da81c",
+    "size": 4218
   },
   "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/scripts/gl_laststand.int": {
-    "sha256": "1c19cf9c2d94026dae152f01f38178baa40c426aa01c17368a68dc30410fd858",
-    "size": 11642
+    "sha256": "7cf91ea263575032ef3beb0e684cee1d0ac9efff695f1b169eae81200e366c24",
+    "size": 13602
   },
   "Fallout2_HD/master.dat": {
     "sha256": "0906a1d639fd90e896cc3bb2acf6fbf144df4657cd271df2390fcc45bc8d8b22",
@@ -96,19 +96,39 @@
     "size": 30062819
   },
   "Fallout2_HD/mods/DB_MapBlurFX.dat": {
-    "sha256": "60f1d607707ba2accb6bc2aa8e9710131c2b1f48969ff0140c8d4a5186558f93",
-    "size": 1345
+    "sha256": "2e963b7365a4a394007bc304205b99e0be23147e2d8ef941e04712c81e1fcbb0",
+    "size": 1260
   },
   "Fallout2_HD/mods/KeysHelp.dat": {
     "sha256": "f31595f025da48621312dca79efad5e219aa3d3ee365deaddc987d4ded915e54",
     "size": 52318
   },
-  "Fallout2_HD/mods/wasteland_voices.dat": {
-    "sha256": "b03e31fa506c2653af314356f973a7b2b6a4df8b8b997e8247ee7b9688b20ff5",
-    "size": 134472
-  },
   "Fallout2_Gameplay/mods/ecco_top_compat.dat": {
-    "sha256": "4e5c9fa19b68424493b5739019f81ee46efb72549eba2e3359c089cfaca6850a",
-    "size": 168700
+    "sha256": "1fe05467e3b512c2e4645716708cc0ae8dd9063121b4845971e8e0c8c532c2ca",
+    "size": 235964
+  },
+  "Fallout2_Gameplay/mods/dynamic_theft.dat": {
+    "sha256": "b4e7e42b4cea14f775a669bbea815cba36d23e8a59ee5fcc5f4b7ad4954debe1",
+    "size": 12481
+  },
+  "Fallout2_Gameplay/mods/mods_order.txt": {
+    "sha256": "b9f55945834a853be8896dfc185ce0a1852022182ef63bfbc7464f2783daee3a",
+    "size": 1180
+  },
+  "Fallout2_Gameplay/ecco_config/barter.ini": {
+    "sha256": "61706d69c96840ba086376959d234fc2b43eb4441cdaee9c6b8faccbc249df59",
+    "size": 3139
+  },
+  "Fallout2_Gameplay/ecco_config/combat.ini": {
+    "sha256": "17ccb14089ed1be2d87c36e543bad045fdafda6ad69a179dcf2706ef610e3ebe",
+    "size": 4316
+  },
+  "Fallout2_Gameplay/ecco_config/loot.ini": {
+    "sha256": "f0d0ca3b54e69becc7c0cbe140d8b499ba0cd389f53e1b755a549e4b192b2c1b",
+    "size": 1782
+  },
+  "Fallout2_Gameplay/ecco_config/misc.ini": {
+    "sha256": "f4b4e364ebc472ba544311ee188ddf55cc23b36346156bd579582a6c5c460895",
+    "size": 7426
   }
 }

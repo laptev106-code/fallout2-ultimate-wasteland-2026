@@ -50,8 +50,6 @@ class LauncherBridge:
         self._window = None
         try:
             self.enforce_hardware_thermal_guards(self.gameplay_dir)
-            if os.path.exists(self.hd_dir):
-                self.enforce_hardware_thermal_guards(self.hd_dir)
         except Exception:
             pass
 
@@ -195,6 +193,7 @@ class LauncherBridge:
             has_system = False
             cleaned = []
             changed = False
+            migrated = {"singlecore": "0", "processoridle": "1", "overrideartcachesize": "1"}
 
             for line in lines:
                 raw = line.rstrip("\r\n")
@@ -207,11 +206,14 @@ class LauncherBridge:
                     continue
 
                 if "=" in s and not s.startswith(";"):
-                    k = s.split("=", 1)[0].strip().lower()
+                    k_raw, v_raw = s.split("=", 1)
+                    k = k_raw.strip().lower()
                     if k in dead_keys:
+                        cleaned.append(f"; [migrated] {raw}\n")
                         changed = True
                         continue
                     if k in sys_keys and current_sec != "[system]":
+                        migrated[k] = v_raw.strip()
                         changed = True
                         continue
                 cleaned.append(raw + "\n")
@@ -222,13 +224,17 @@ class LauncherBridge:
                 for ln in cleaned:
                     if not inserted and ln.strip().lower() == "[misc]":
                         final_lines.append("[System]\n")
-                        final_lines.append("SingleCore=0\n")
-                        final_lines.append("ProcessorIdle=1\n")
-                        final_lines.append("OverrideArtCacheSize=1\n\n")
+                        final_lines.append(f"SingleCore={migrated['singlecore']}\n")
+                        final_lines.append(f"ProcessorIdle={migrated['processoridle']}\n")
+                        final_lines.append(f"OverrideArtCacheSize={migrated['overrideartcachesize']}\n\n")
                         inserted = True
                     final_lines.append(ln)
                 if not inserted:
-                    final_lines.append("\n[System]\nSingleCore=0\nProcessorIdle=1\nOverrideArtCacheSize=1\n")
+                    final_lines.append(
+                        f"\n[System]\nSingleCore={migrated['singlecore']}\n"
+                        f"ProcessorIdle={migrated['processoridle']}\n"
+                        f"OverrideArtCacheSize={migrated['overrideartcachesize']}\n"
+                    )
                 cleaned = final_lines
                 changed = True
 
@@ -344,22 +350,33 @@ class LauncherBridge:
         self._validate_and_heal_ini(target_dir)
         self.enforce_canon_isolation(target_dir)
         try:
+            is_canon = self._is_canon_profile_dir(target_dir)
             ddraw_path = os.path.join(target_dir, "ddraw.ini")
             if os.path.exists(ddraw_path):
+                smooth_scroll = True
+                try:
+                    if os.path.exists(self.config_file):
+                        with open(self.config_file, "r", encoding="utf-8") as cf:
+                            smooth_scroll = json.load(cf).get("smoothScroll", True) is not False
+                except Exception:
+                    pass
                 self._normalize_ddraw_sections(ddraw_path)
-                self._safe_write_ini_key(ddraw_path, {
+                ddraw_guards = {
                     "LimitFPS": 0,
                     "SingleCore": 0,
-                    "ProcessorIdle": 1,
+                    "ProcessorIdle": 0 if smooth_scroll else 1,
                     "OverrideArtCacheSize": 1,
                     "AnimationsAtOnceLimit": 120,
                     "TimeLimit": -3,
-                    "AllowUnsafeScripting": 2,
                     "EnableMusicInDialogue": 1,
                     "OverrideMusicDir": 2,
                     "NumSoundBuffers": 32,
-                    "AllowDShowSound": 0
-                }, encoding="cp1251", section_hints={
+                    "AllowDShowSound": 0,
+                    "CritterInvSizeLimitMode": 0
+                }
+                if not is_canon:
+                    ddraw_guards["AllowUnsafeScripting"] = 2
+                self._safe_write_ini_key(ddraw_path, ddraw_guards, encoding="cp1251", section_hints={
                     "LimitFPS": "[Graphics]",
                     "SingleCore": "[System]",
                     "ProcessorIdle": "[System]",
@@ -367,8 +384,16 @@ class LauncherBridge:
                 })
             fallout_cfg_path = os.path.join(target_dir, "fallout2.cfg")
             if os.path.exists(fallout_cfg_path):
+                guard_lang = "russian"
+                try:
+                    if os.path.exists(self.config_file):
+                        with open(self.config_file, "r", encoding="utf-8-sig") as cf:
+                            if str(json.load(cf).get("gameLanguage", "russian")).lower() == "english":
+                                guard_lang = "english"
+                except Exception:
+                    pass
                 self._safe_write_ini_key(fallout_cfg_path, {
-                    "language": "russian",
+                    "language": guard_lang,
                     "music": 1,
                     "sounds": 1,
                     "speech": 1,
@@ -380,7 +405,11 @@ class LauncherBridge:
                 self._safe_write_ini_key(f2_res_path, {
                     "EXTRA_WIN_MSG_CHECKS": 1,
                     "ALT_MOUSE_INPUT": 0,
-                    "CPU_USAGE_FIX": 0
+                    "SCALE_BUTTONS_AND_TEXT_MENU": 1,
+                    "IFACE_BAR_WIDTH": 640,
+                    "IFACE_BAR_SIDE_ART": 6,
+                    # FIX-104: при выключенном ProcessorIdle включаем сон f2_res, иначе ядро грузится на 100 %
+                    "CPU_USAGE_FIX": 1 if smooth_scroll else 0
                 }, encoding="cp1251")
             fps_cap = 60
             if os.path.exists(self.config_file):
@@ -391,7 +420,6 @@ class LauncherBridge:
                 except Exception:
                     pass
             self._ensure_nvidia_drs_profile(fps_cap)
-            is_canon = self._is_canon_profile_dir(target_dir)
             if not is_canon and os.path.isfile(ddraw_path):
                 has_ecco_sfall = os.path.isfile(os.path.join(target_dir, "sfall", "perks.ini"))
                 self._sync_ecco_ddraw_inis(ddraw_path, enable=has_ecco_sfall)
@@ -461,6 +489,52 @@ class LauncherBridge:
         except Exception as e:
             return {"status": "error", "message": f"Критический сбой запуска: {str(e)}"}
 
+    def _read_perf_settings(self) -> dict:
+        """FIX-104: дочитывает скорость/простой из INI для ключей, отсутствующих в launcher_config.json."""
+        res = {}
+        ddraw_path = os.path.join(self.gameplay_dir, "ddraw.ini")
+        if os.path.isfile(ddraw_path):
+            try:
+                with open(ddraw_path, "r", encoding="cp1251", errors="ignore") as f:
+                    for line in f:
+                        s = line.strip()
+                        if s.startswith("SpeedMultiInitial=") or s.startswith("SpeedMultiInitial ="):
+                            v = s.split("=", 1)[1].strip()
+                            if v.isdigit():
+                                res["gameSpeed"] = v
+                        elif s.startswith("ProcessorIdle=") or s.startswith("ProcessorIdle ="):
+                            v = s.split("=", 1)[1].strip()
+                            if v in ("0", "1"):
+                                res["smoothScroll"] = (v == "0")
+            except Exception:
+                pass
+        tweaks = os.path.join(self.gameplay_dir, "mods", "fo2tweaks.ini")
+        if os.path.isfile(tweaks):
+            try:
+                with open(tweaks, "r", encoding="utf-8", errors="ignore") as f:
+                    for line in f:
+                        s = line.strip()
+                        if s.startswith("run_speed=") or s.startswith("run_speed ="):
+                            v = s.split("=", 1)[1].strip()
+                            res["runSpeed"] = (v == "1")
+                            break
+            except Exception:
+                pass
+        fcfg = os.path.join(self.gameplay_dir, "fallout2.cfg")
+        if os.path.isfile(fcfg):
+            try:
+                with open(fcfg, "r", encoding="utf-8", errors="ignore") as f:
+                    for line in f:
+                        s = line.strip()
+                        if s.startswith("language="):
+                            v = s.split("=", 1)[1].strip().lower()
+                            if v in ("russian", "english"):
+                                res["gameLanguage"] = v
+                            break
+            except Exception:
+                pass
+        return res
+
     def read_config(self) -> dict:
         """Считывание сохраненных настроек из launcher_config.json с синхронизацией из INI при первом запуске."""
         # Определение физического разрешения монитора Windows (с учетом DPI scaling)
@@ -484,9 +558,9 @@ class LauncherBridge:
         default_cfg = {
             "resolution": native_res,
             "nativeResolution": native_res,
-            "mode": "fullscreen",
+            "mode": "borderless",
             "scale": "2x",
-            "filtering": "bilinear",
+            "filtering": "point",
             "musicVol": 80,
             "sfxVol": 80,
             "alwaysRun": True,
@@ -494,7 +568,13 @@ class LauncherBridge:
             "templeTutorial": True,
             "autoQuickSave": "0",
             "autoDoors": True,
-            "mapBlurFx": True,
+            "gameLanguage": "russian",
+            "runSpeed": True,
+            "smoothScroll": True,
+            "gameSpeed": "175",
+            # sFall 5.1.5.1 has no set_shader_type(shader, 4) for a background layer
+            # below the UI, so the DX9 blur covers the whole frame (menus included). OFF by default.
+            "mapBlurFx": False,
             "wastelandVoices": True,
             "lastStandSurrender": True,
             "dynamicTheft": True,
@@ -523,6 +603,11 @@ class LauncherBridge:
                     saved = json.load(f)
                     if isinstance(saved, dict):
                         default_cfg.update(saved)
+                        # FIX-104: ключи, добавленные позже, дочитываем из INI, чтобы не затирать фактические 175 % / ProcessorIdle
+                        ini_perf = self._read_perf_settings()
+                        for _k in ("gameSpeed", "runSpeed", "smoothScroll", "gameLanguage"):
+                            if _k not in saved and _k in ini_perf:
+                                default_cfg[_k] = ini_perf[_k]
                         return default_cfg
             except Exception as e:
                 print("Warning loading launcher_config.json:", e)
@@ -537,7 +622,11 @@ class LauncherBridge:
                 with open(fallout_cfg, "r", encoding="utf-8", errors="ignore") as f:
                     for line in f:
                         line_s = line.strip()
-                        if line_s.startswith("music_volume="):
+                        if line_s.startswith("language="):
+                            lv = line_s.split("=", 1)[1].strip().lower()
+                            if lv in ("russian", "english"):
+                                cfg["gameLanguage"] = lv
+                        elif line_s.startswith("music_volume="):
                             val = line_s.split("=")[1].strip()
                             if val.isdigit(): cfg["musicVol"] = min(100, round((int(val) / 32767.0) * 100))
                         elif line_s.startswith("sndfx_volume="):
@@ -574,6 +663,9 @@ class LauncherBridge:
                         elif line_s.startswith("autodoors=") or line_s.startswith("autodoors ="):
                             val = line_s.split("=")[1].strip()
                             cfg["autoDoors"] = (val == "1")
+                        elif line_s.startswith("run_speed=") or line_s.startswith("run_speed ="):
+                            val = line_s.split("=")[1].strip()
+                            cfg["runSpeed"] = (val == "1")
             except Exception:
                 pass
 
@@ -667,6 +759,13 @@ class LauncherBridge:
                             gw = line_s.split("=")[1].strip()
                         elif line_s.startswith("GraphicsHeight="):
                             gh = line_s.split("=")[1].strip()
+                        elif line_s.startswith("SpeedMultiInitial="):
+                            val = line_s.split("=")[1].strip()
+                            if val.isdigit():
+                                cfg["gameSpeed"] = val
+                        elif line_s.startswith("ProcessorIdle="):
+                            val = line_s.split("=")[1].strip()
+                            cfg["smoothScroll"] = (val == "0")
                 if gw and gh and gw.isdigit() and gh.isdigit() and int(gw) > 0 and int(gh) > 0:
                     cfg["resolution"] = f"{gw}x{gh}"
             except Exception:
@@ -711,11 +810,11 @@ class LauncherBridge:
             except Exception:
                 pass
 
-        # dynamic_theft.ini
+        # dynamic_theft.ini (строго CP1251)
         theft_cfg = os.path.join(self.gameplay_dir, "mods", "dynamic_theft.ini")
         if os.path.exists(theft_cfg):
             try:
-                with open(theft_cfg, "r", encoding="utf-8", errors="ignore") as f:
+                with open(theft_cfg, "r", encoding="cp1251", errors="ignore") as f:
                     for line in f:
                         line_s = line.strip()
                         if line_s.startswith("Enabled=") or line_s.startswith("Enabled ="):
@@ -753,12 +852,6 @@ class LauncherBridge:
         """Безопасная запись параметров в INI: обновление существующих ключей или вставка в нужную секцию."""
         if not os.path.exists(file_path):
             return
-
-        bak_path = file_path + ".bak"
-        try:
-            shutil.copy2(file_path, bak_path)
-        except Exception:
-            pass
 
         with open(file_path, "r", encoding=encoding, errors="ignore") as f:
             lines = f.readlines()
@@ -813,6 +906,16 @@ class LauncherBridge:
                 new_lines.append("\n; Added by Fallout 2 Next-Gen Launcher\n")
                 for k in remaining:
                     new_lines.append(f"{k}={key_values[k]}\n")
+
+        orig_norm = [ln.rstrip("\r\n") + "\n" for ln in lines]
+        if new_lines == orig_norm:
+            return
+
+        bak_path = file_path + ".bak"
+        try:
+            shutil.copy2(file_path, bak_path)
+        except Exception:
+            pass
 
         tmp_path = file_path + ".tmp"
         with open(tmp_path, "w", encoding=encoding, errors="ignore", newline="\r\n") as f:
@@ -899,10 +1002,14 @@ class LauncherBridge:
             auto_quicksave_raw = str(cfg.get("autoQuickSave", "0"))
             auto_quicksave_val = int(auto_quicksave_raw) if auto_quicksave_raw in ("0", "7", "8", "9") else 0
             auto_doors_val = 1 if cfg.get("autoDoors", True) else 0
-            map_blur_val = 1 if cfg.get("mapBlurFx", True) else 0
+            map_blur_val = 1 if cfg.get("mapBlurFx", False) else 0
             wasteland_voices_val = 1 if cfg.get("wastelandVoices", True) else 0
             last_stand_surrender_val = 1 if cfg.get("lastStandSurrender", True) else 0
             dynamic_theft_val = 1 if cfg.get("dynamicTheft", True) else 0
+            run_speed_val = 1 if cfg.get("runSpeed", True) else 0
+            proc_idle_val = 0 if cfg.get("smoothScroll", True) else 1
+            raw_gspeed = str(cfg.get("gameSpeed", "145"))
+            game_speed_val = int(raw_gspeed) if raw_gspeed.isdigit() else 145
             target_highlight_val = int(cfg.get("targetHighlight", 2))
             hl_master_val = 1 if cfg.get("hlMaster", True) else 0
             hl_checklos_val = 1 if cfg.get("hlCheckLOS", True) else 0
@@ -916,6 +1023,10 @@ class LauncherBridge:
                 target_dirs.append(self.hd_dir)
 
             for target_dir in target_dirs:
+                is_canon_dir = self._is_canon_profile_dir(target_dir)
+                # FIX-104: Canon / Clean не получает Ultimate-разгон скорости и бега
+                dir_game_speed = 100 if is_canon_dir else game_speed_val
+                dir_run_speed = 0 if is_canon_dir else run_speed_val
                 # 1. f2_res.ini
                 f2_res_path = os.path.join(target_dir, "f2_res.ini")
                 self._safe_write_ini_key(f2_res_path, {
@@ -923,14 +1034,16 @@ class LauncherBridge:
                     "SCR_WIDTH": f2_w,
                     "SCR_HEIGHT": f2_h,
                     "SCALE_2X": f2_scale_2x,
-                    "SCALE_BUTTONS_AND_TEXT_MENU": 0,
+                    "SCALE_BUTTONS_AND_TEXT_MENU": 1,
+                    "IFACE_BAR_WIDTH": 640,
+                    "IFACE_BAR_SIDE_ART": 6,
                     "WINDOWED": f2_windowed,
                     "WINDOWED_FULLSCREEN": f2_borderless,
                     "COLOUR_BITS": 32,
                     "REFRESH_RATE": refresh_rate_val,
                     "EXTRA_WIN_MSG_CHECKS": 1,
                     "ALT_MOUSE_INPUT": 0,
-                    "CPU_USAGE_FIX": 0
+                    "CPU_USAGE_FIX": 1 if proc_idle_val == 0 else 0
                 }, encoding="cp1251")
 
                 # 2. ddraw.ini
@@ -940,11 +1053,12 @@ class LauncherBridge:
                     "Mode": ddraw_mode,
                     "LimitFPS": limit_fps_val,
                     "SingleCore": 0,
-                    "ProcessorIdle": 1,
+                    "ProcessorIdle": proc_idle_val,
+                    "SpeedMultiInitial": dir_game_speed,
                     "OverrideArtCacheSize": 1,
                     "AnimationsAtOnceLimit": 120,
                     "TimeLimit": -3,
-                    "AllowUnsafeScripting": 2,
+                    "AllowUnsafeScripting": 0 if is_canon_dir else 2,
                     "EnableMusicInDialogue": 1,
                     "OverrideMusicDir": 2,
                     "NumSoundBuffers": 32,
@@ -974,20 +1088,23 @@ class LauncherBridge:
                     "BoostScriptDialogLimit": 1,
                     "HiResMode": 1,
                     "TempleTutorial": temple_tut_val,
-                    "AutoQuickSave": auto_quicksave_val
+                    "AutoQuickSave": auto_quicksave_val,
+                    "CritterInvSizeLimitMode": 0
                 }, encoding="cp1251", section_hints={
                     "LimitFPS": "[Graphics]",
                     "SingleCore": "[System]",
                     "ProcessorIdle": "[System]",
+                    "SpeedMultiInitial": "[Speed]",
                     "OverrideArtCacheSize": "[System]",
                     "TempleTutorial": "[Misc]",
                     "AutoQuickSave": "[Misc]"
                 })
 
                 # 3. fallout2.cfg
+                game_lang = "english" if str(cfg.get("gameLanguage", "russian")).lower() == "english" else "russian"
                 fallout_cfg = os.path.join(target_dir, "fallout2.cfg")
                 cfg_updates = {
-                    "language": "russian",
+                    "language": game_lang,
                     "music": 1,
                     "sounds": 1,
                     "speech": 1,
@@ -1023,6 +1140,7 @@ class LauncherBridge:
                     self._safe_write_ini_key(fo2tweaks_path, {
                         "auto_reload": auto_reload_val,
                         "autodoors": auto_doors_val,
+                        "run_speed": dir_run_speed,
                         "highlighting": 0,
                         "check_los": hl_checklos_val,
                         "skip_empty": hl_skipempty_val
@@ -1085,12 +1203,12 @@ class LauncherBridge:
                         "EnableMapEscape": 0 if is_canon else 1
                     }, encoding="utf-8")
 
-                # 4.6. dynamic_theft.ini (только для Ultimate / Expanded)
+                # 4.6. dynamic_theft.ini (только для Ultimate / Expanded, строго CP1251)
                 theft_path = os.path.join(target_dir, "mods", "dynamic_theft.ini")
                 if os.path.exists(theft_path):
                     self._safe_write_ini_key(theft_path, {
                         "Enabled": 0 if is_canon else dynamic_theft_val
-                    }, encoding="utf-8")
+                    }, encoding="cp1251")
 
                 if is_canon:
                     self.enforce_canon_isolation(target_dir)
@@ -1408,7 +1526,7 @@ class LauncherBridge:
             lines = [
                 f"Режим: {mode_label}",
                 f"Профиль: {os.path.basename(target_dir)} ({target_dir})",
-                f"Активные слои VFS ({len(active_mods)} из mods_order.txt):"
+                f"Подключённые моды ({len(active_mods)} из mods_order.txt):"
             ]
             for idx, m in enumerate(active_mods, 1):
                 mark = "OK" if m["exists"] else "MISSING"
@@ -1419,6 +1537,10 @@ class LauncherBridge:
             )
             lines.append(
                 f"Loose-скрипты DATA/scripts: {'чисто (0 шт.)' if not loose_scripts else ', '.join(loose_scripts)}"
+            )
+            lines.append(
+                "Движок: fallout2.exe + sFall 5.1.5.1 (все модули активны); dustlight.exe (CE) не исполняет sFall-скрипты и ddraw.ini"
+                if profile_key == "canon" else "Движок: fallout2.exe + sFall 5.1.5.1"
             )
 
             return {
@@ -1516,7 +1638,7 @@ class LauncherBridge:
             checksums_file = os.path.join(os.path.dirname(__file__), "checksums.json")
 
         if not os.path.exists(checksums_file):
-            return {"status": "error", "message": "Файл манифеста контрольных сумм (checksums.json) не найден."}
+            return {"status": "error", "message": "Файл со списком контрольных сумм (checksums.json) не найден."}
 
         try:
             with open(checksums_file, "r", encoding="utf-8") as f:
@@ -1544,10 +1666,10 @@ class LauncherBridge:
                     actual_digest = sha.hexdigest()
                     if actual_digest.lower() == expected["sha256"].lower():
                         passed += 1
-                        details.append({"file": rel_path, "name": item_name, "status": "ok", "message": "Целостность подтверждена"})
+                        details.append({"file": rel_path, "name": item_name, "status": "ok", "message": "Файл в порядке"})
                     else:
                         failed += 1
-                        details.append({"file": rel_path, "name": item_name, "status": "corrupted", "message": "Контрольная сумма не совпадает"})
+                        details.append({"file": rel_path, "name": item_name, "status": "corrupted", "message": "Файл изменён или повреждён"})
                 except Exception as e:
                     failed += 1
                     details.append({"file": rel_path, "name": item_name, "status": "error", "message": str(e)})
@@ -1563,7 +1685,7 @@ class LauncherBridge:
                 "details": details
             }
         except Exception as e:
-            return {"status": "error", "message": f"Ошибка верификации целостности: {str(e)}"}
+            return {"status": "error", "message": f"Ошибка проверки файлов: {str(e)}"}
 
     def check_smart_health(self) -> dict:
         """
@@ -1660,7 +1782,7 @@ class LauncherBridge:
                 "id": "base_dats",
                 "title": "ОРИГИНАЛЬНЫЕ АРХИВЫ",
                 "status": "ok",
-                "badge": "ВАЛИДНО",
+                "badge": "НА МЕСТЕ",
                 "message": "Базовые архивы master.dat (380+ МБ) и critter.dat (159+ МБ) на месте и не повреждены."
             })
 
@@ -1681,7 +1803,7 @@ class LauncherBridge:
             exe_size = os.path.getsize(exe_path)
             if exe_size == 1189888:
                 exe_status = "ok"
-                exe_msg = "Оригинальный бинарник US 1.02d (1 189 888 байт). 100% совместимость со всеми хуками."
+                exe_msg = "Оригинальный файл игры US 1.02d (1 189 888 байт)."
             elif exe_size in [1185792, 1186304, 1187840]:
                 has_warnings = True
                 exe_status = "warning"
@@ -1704,7 +1826,7 @@ class LauncherBridge:
                     "id": "engine_exe",
                     "title": "ЯДРО ДВИЖКА И SFALL",
                     "status": exe_status,
-                    "badge": "СОВМЕСТИМО" if exe_status == "ok" else "ВНИМАНИЕ",
+                    "badge": "ГОТОВО" if exe_status == "ok" else "ВНИМАНИЕ",
                     "message": f"{exe_msg} sFall (ddraw.dll) активен."
                 })
 
@@ -1762,8 +1884,8 @@ class LauncherBridge:
         overall_status = "critical" if is_blocked else ("warning" if has_warnings else "ok")
         status_text = (
             "СИСТЕМА ГОТОВА К ЗАПУСКУ" if overall_status == "ok" else
-            "СБОРКА РАБОТАЕТ (ЕСТЬ РЕКОМЕНДАЦИИ)" if overall_status == "warning" else
-            "ОБНАРУЖЕНЫ КРИТИЧЕСКИЕ БЛОКИРОВКИ"
+            "СБОРКА РАБОТАЕТ (ЕСТЬ ЗАМЕЧАНИЯ)" if overall_status == "warning" else
+            "ЕСТЬ КРИТИЧЕСКИЕ ОШИБКИ"
         )
 
         return {

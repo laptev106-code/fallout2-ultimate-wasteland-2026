@@ -1,6 +1,6 @@
 # Благодарности и авторы (Credits)
 
-Сборка **Fallout 2: Ultimate Wasteland Edition (2026 Director's Cut v1.0)** объединяет и адаптирует многолетний труд авторов оригинальной игры и моддинг-сообщества.
+Сборка **Fallout 2: Ultimate Wasteland Edition (2026)** объединяет и адаптирует многолетний труд авторов оригинальной игры и моддинг-сообщества.
 
 ## Оригинальная игра (1998)
 - **Black Isle Studios / Interplay Entertainment** — Tim Cain, Leonard Boyarsky, Chris Avellone и вся команда разработчиков классического Fallout 2.

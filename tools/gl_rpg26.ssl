@@ -131,13 +131,15 @@ procedure tohit_handler begin
       delta := -(3 - ch) * cfg_ch_low_penalty;
    end
 
-   if (delta != 0 and raw_chance > 0) then begin
-      variable min_cap := 5 if (raw_chance + delta) >= 5 else math_min(hit_chance, 5);
+   if (delta != 0 and hit_chance > 0) then begin
+      variable base_chance := hit_chance if (hit_chance < 95 and raw_chance != hit_chance) else raw_chance;
+      variable updated_raw := base_chance + delta;
+      variable min_cap := 5 if updated_raw >= 5 else math_min(hit_chance, 5);
       if (min_cap < 0) then min_cap := 0;
-      new_hit := math_clamp(raw_chance + delta, min_cap, 95);
+      new_hit := math_clamp(updated_raw, min_cap, 95);
       set_sfall_return(new_hit);
       set_sfall_arg(0, new_hit);
-      set_sfall_arg(7, raw_chance + delta);
+      set_sfall_arg(7, updated_raw);
    end
 end
 

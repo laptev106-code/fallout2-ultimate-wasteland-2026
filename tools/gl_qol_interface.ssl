@@ -68,6 +68,9 @@ end
 procedure start begin
    if game_loaded then begin
       if (sfall_ver_major < 4) then return;
+      loot_had_items_mouse := 0;
+      loot_had_items_key := 0;
+      cfg_loaded := 0;
       call load_config;
       register_hook_proc(HOOK_MOUSECLICK, mouseclick_handler);
       register_hook_proc(HOOK_KEYPRESS, keypress_handler);

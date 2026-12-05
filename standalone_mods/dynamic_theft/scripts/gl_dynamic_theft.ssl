@@ -1,6 +1,6 @@
 /*
    =============================================================================
-   [�����������] DYNAMIC THEFT & WITNESS SYSTEM // sFall 4.5.1 Global Engine Script
+   [�����������] DYNAMIC THEFT & WITNESS SYSTEM // sFall 4.5.1 Global Engine Script
    Standalone Module for Fallout 2 (Ultimate Wasteland Edition 2026)
    Lead Systems & Tactical CRPG Designer (Fail-Forward Architecture)
    =============================================================================
@@ -108,6 +108,7 @@ end
 procedure map_enter_p_proc begin
    if (witness_map != 0) then begin
       free_array(witness_map);
+      witness_map := 0;
    end
    witness_map := create_array_map;
    fix_array(witness_map);
@@ -123,6 +124,17 @@ end
 
 procedure start begin
    if game_loaded then begin
+      // Force-reset all map/array handles on Load Game or New Game so stale pointers never survive same-map reloads
+      theft_msg_id := -1;
+      last_luck_save_time := 0;
+      // FIX-104: освобождаем runtime-карту свидетелей перед сбросом хэндлов (persistent-карты восстановит load_array)
+      if (witness_map != 0) then begin
+         free_array(witness_map);
+      end
+      theft_phase_map := 0;
+      theft_time_map := 0;
+      theft_tile_map := 0;
+      witness_map := 0;
       variable ini_path := INI_PRIMARY;
       variable val;
 
@@ -214,6 +226,9 @@ end
 procedure get_track_key(variable obj) begin
    if (obj == 0) then return 0;
    if (obj_type(obj) == OBJ_TYPE_CRITTER) then begin
+      variable cid := get_object_data(obj, OBJ_DATA_ID);
+      if (cid > 0) then
+         return (900000000 + (cur_map_index * 100000) + (cid bwand 0xFFFF));
       return (900000000 + (cur_map_index * 100000) + obj_pid(obj));
    end
    return ((cur_map_index * 10000000) + (elevation(obj) * 1000000) + tile_num(obj));
@@ -290,7 +305,7 @@ procedure get_armor_stealth_mod begin
 end
 
 procedure has_active_stealth_boy begin
-   if (obj_is_carrying_obj_pid(dude_obj, 210) > 0) then return 1;
+   if ((get_flags(dude_obj) bwand FLAG_TRANSGLASS) != 0) then return 1;
    return 0;
 end
 
@@ -420,7 +435,11 @@ procedure check_witnesses(variable targ, variable action_type, variable allow_lu
       end
 
       cur_dist := tile_distance_objs(cr, dude_obj);
-      if (cur_dist > cfg_scan_radius) then continue;
+      if (action_type == SKILL_STEAL) then begin
+         if (cur_dist > cfg_scan_radius or cur_dist > 6) then continue;
+      end else begin
+         if (cur_dist > cfg_scan_radius) then continue;
+      end
 
       saw_potential_witness := 1;
 
@@ -438,6 +457,7 @@ procedure check_witnesses(variable targ, variable action_type, variable allow_lu
          sector_mod := 0;
       end else begin
          sector_mod := -50;
+         if (action_type == SKILL_STEAL and (armor_noise == 0)) then continue;
          if (dude_is_sneaking and (armor_noise == 0)) then continue;
       end
 
@@ -661,6 +681,7 @@ procedure steal_proc_handler begin
    variable last_time := 0;
    variable elapsed_seconds;
 
+   set_sfall_global("DYN_BLK", 0);
    if (combat_is_initialized) then return;
    if (thief != dude_obj) then return;
    if (target == 0) then return;
@@ -682,21 +703,20 @@ procedure steal_proc_handler begin
       elapsed_seconds := (game_time - last_time) / 10;
       if (elapsed_seconds > (cfg_memory_min * 60)) then begin
          phase := 0;
-      end else begin
-         if (phase == 1) then begin
-            phase := 2;
-         end else if (phase == 2) then begin
-            phase := 3;
-         end
       end
    end
 
-   if ((phase == 0) or (witness == 0) or is_critter_dead(witness) or is_critter_prone(witness)) then begin
-      witness := check_witnesses(target, SKILL_STEAL, (phase == 0));
-      if (witness == 0) then begin
-         return;
-      end
-      if (phase == 0) then phase := 1;
+   // Re-evaluate live witnesses even after Phase 1 so sneaking/Stealth Boy/behind witness works cleanly
+   witness := check_witnesses(target, SKILL_STEAL, (phase == 0));
+   if (witness == 0) then begin
+      return;
+   end
+   if (phase == 0) then begin
+      phase := 1;
+   end else if (phase == 1) then begin
+      phase := 2;
+   end else if (phase == 2) then begin
+      phase := 3;
    end
 
    call save_track_entry(track_key, phase, witness);

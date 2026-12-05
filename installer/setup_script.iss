@@ -4,7 +4,7 @@
 ; ==============================================================================
 
 #define MyAppName "Fallout 2: Ultimate Wasteland Edition"
-#define MyAppVersion "2026 Director's Cut v1.0 (sFall 5.1.5.1 / RPU v28)"
+#define MyAppVersion "2026 (Beta 1.0 - sFall 5.1.5.1 / RPU v28)"
 #define MyAppPublisher "Wasteland 2026 Community (genix106)"
 #define MyAppExeName "Fallout2_NextGen_Launcher.exe"
 
@@ -34,6 +34,7 @@ ArchitecturesInstallIn64BitMode=x64
 
 [Languages]
 Name: "russian"; MessagesFile: "compiler:Languages\Russian.isl"
+Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Types]
 Name: "full"; Description: "Полная установка (Рекомендуется: оба профиля Gameplay + HD)"
@@ -60,20 +61,20 @@ Source: "E:\Fallout2_Ultimate\FALLOUT_LORE_CANON.md"; DestDir: "{app}"; Flags: i
 Source: "E:\Fallout2_Ultimate\PROJECT_MAP.md"; DestDir: "{app}"; Flags: ignoreversion; Components: launcher
 Source: "E:\Fallout2_Ultimate\checksums.json"; DestDir: "{app}"; Flags: ignoreversion; Components: launcher
 Source: "E:\FALLOUT Ult pjt\CHANGELOG_2026.txt"; DestDir: "{app}"; Flags: ignoreversion; Components: launcher
-Source: "E:\Fallout2_Ultimate\Docs\*"; DestDir: "{app}\Docs"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "__pycache__\*,*.log,*.tmp,*.bak"; Components: launcher
+Source: "E:\Fallout2_Ultimate\Docs\*"; DestDir: "{app}\Docs"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "__pycache__\*,*.log,*.tmp,*.bak,AUDIT_*,INDEPENDENT_AUDIT_*,BALANCE_AUDIT_*,GRAPHICS_ENGINE_AUDIT_*,FALLOUT_AUDIT_*,PROMPT_*,preflight_*,RELEASE_PUBLICATION_KIT.md,PROMO_AND_POSTS_PACK.md,CANDIDATE_MODS_REGISTER.md,FOXX_PORTING_AND_EXPANSION_MATRIX.md,TALKING_HEAD_PIPELINE.md"; Components: launcher
 
 ; Пресеты баланса EcCo / Rework 2026
 Source: "E:\Fallout2_Ultimate\balance_presets\*"; DestDir: "{app}\balance_presets"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "*.bak,*.tmp,*.log"; Components: gameplay
 
 ; 1. Главный Next-Gen Лаунчер, ReShade-пресеты и интерфейс
 Source: "E:\Fallout2_Ultimate\Fallout2_NextGen_Launcher.exe"; DestDir: "{app}"; Flags: ignoreversion; Components: launcher
-Source: "E:\Fallout2_Ultimate\launcher_nextgen\*"; DestDir: "{app}\launcher_nextgen"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "__pycache__\*,*.log,*.tmp,*.bak,generate_posters.py,generate_new_posters.py,update_mods_db.py"; Components: launcher
+Source: "E:\Fallout2_Ultimate\launcher_nextgen\*"; DestDir: "{app}\launcher_nextgen"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "__pycache__\*,*.log,*.tmp,*.bak,*.pyc,launcher_config.json,build\*,dist\*,*.spec,main.py,generate_posters.py,generate_new_posters.py,update_mods_db.py"; Components: launcher
 
 ; 2. Профиль Ultimate / Expanded (sFall 5.1.5.1 + RPU v28 + EcCo + авторские модули)
-Source: "E:\Fallout2_Ultimate\Fallout2_Gameplay\*"; DestDir: "{app}\Fallout2_Gameplay"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "*.log,*.tmp,*.bak,*.bak448,crash.dmp,sfall-log.txt,debug.log,f2_res.log,ReShade.log,DATA\SAVEGAME\SLOT*,DATA\SAVEGAME\slotdat.ini,_old_files\*,bugs_inbox\*,tools\bug_reporter_bot\config.json,__pycache__\*"; Components: gameplay
+Source: "E:\Fallout2_Ultimate\Fallout2_Gameplay\*"; DestDir: "{app}\Fallout2_Gameplay"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "*.log,*.tmp,*.bak,*.bak448,*.dmp,sfall-log.txt,debug.log,f2_res.log,ReShade.log,DATA\SAVEGAME\SLOT*,DATA\SAVEGAME\slotdat.ini,save_backups\*,Backups\*,_old_files\*,bugs_inbox\*,rpu-install.*,tools\bug_reporter_bot\config.json,__pycache__\*"; Components: gameplay
 
-; 3. Профиль Canon / Clean (RPU v28 без EcCo + R&D dustlight.exe)
-Source: "E:\Fallout2_Ultimate\Fallout2_HD\*"; DestDir: "{app}\Fallout2_HD"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "*.log,*.tmp,*.bak,*.bak448,crash.dmp,sfall-log.txt,debug.log,f2_res.log,ReShade.log,DATA\SAVEGAME\SLOT*,DATA\SAVEGAME\slotdat.ini,_old_files\*,bugs_inbox\*,tools\bug_reporter_bot\config.json,__pycache__\*"; Components: hd
+; 3. Профиль Canon / Clean (RPU v28 без EcCo + опция dustlight.exe)
+Source: "E:\Fallout2_Ultimate\Fallout2_HD\*"; DestDir: "{app}\Fallout2_HD"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "*.log,*.tmp,*.bak,*.bak448,*.dmp,sfall-log.txt,debug.log,f2_res.log,ReShade.log,DATA\SAVEGAME\SLOT*,DATA\SAVEGAME\slotdat.ini,save_backups\*,Backups\*,_old_files\*,bugs_inbox\*,rpu-install.*,tools\bug_reporter_bot\config.json,__pycache__\*"; Components: hd
 
 [Icons]
 ; Ярлык на Рабочем столе для запуска главного лаунчера

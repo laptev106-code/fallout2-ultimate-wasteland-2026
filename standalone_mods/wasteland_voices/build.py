@@ -23,7 +23,6 @@ CONFIG_INI = os.path.join(MOD_DIR, "wasteland_voices.ini")
 
 GAME_PROFILES = [
     r"E:\Fallout2_Ultimate\Fallout2_Gameplay",
-    r"E:\Fallout2_Ultimate\Fallout2_HD"
 ]
 
 def get_short_path(path):

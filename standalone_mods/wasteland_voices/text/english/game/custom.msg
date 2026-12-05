@@ -53,7 +53,7 @@
 {5012}{}{Heard scratching under town? Rats down there are fat as brahmin. Mean as hell, too.}
 {5013}{}{Trap rusted shut. Needs fat, but all the fat went into Bob's still.}
 {5014}{}{Whiskey Bob makes stout rotgut. Three mugs in, you understand what brahmin are mooing about.}
-{5015}{}{Somebody got their ribs cracked at Golden Gecko yesterday. Drunk trappers brawling over beaver tail.}
+{5015}{}{Somebody got their ribs cracked at Golden Gecko yesterday. Drunk trappers brawling over a golden gecko pelt.}
 {5016}{}{Drinking Smiley's gut-wash? Don't strike a match near your mouth or you'll torch the street.}
 {5017}{}{Torr's crying about bug-men in the pastures again. Poor boy's mind is completely gone.}
 {5018}{}{Dunton brothers sniffing around the herds. Never roll dice with them -- their bones are loaded.}
@@ -277,7 +277,7 @@
 {5272}{}{Heavy turbines hum deep in Hubologist bays. Cult's rigging something nasty with that space shuttle.}
 {5273}{}{Bay fog rolls in thick as curdled milk. Can't spot your rifle barrel ten paces ahead.}
 {5274}{}{Emperor logic banks cannot be breached. Slicers poking around receive lead through the forehead.}
-{5275}{}{Need fusion batteries? Hoard bullion. Shi merchants laugh at faded paper script.}
+{5275}{}{Need fusion batteries? Hoard bullion. Shi merchants laugh at faded paper scrip.}
 {5280}{}{Halt! Where is your uniform, trooper?! Sergeant Dornan will skin your rear raw for regulation breach!}
 {5281}{}{Vertibird four needs turbine overhaul. Birds drink aviation spirit like water.}
 {5282}{}{South tree-line covered by interlocking dual-plasma turrets. Any trespasser vaporizes on contact.}
@@ -404,7 +404,7 @@
 {5415}{}{Nobody weeps for street drifters. Hauled us out here to burn out our hearts for fresh product.}
 {5420}{}{Step lively, cargo! Stray half an inch out of formation, take buckshot through your ribs!}
 {5421}{}{Sun's scorching today. Iron shackles chafed the skin on my shins clean down to raw marrow.}
-{5422}{}{Metzger doles a hundred caps for prime tribal stock. Lucrative racket, if you don't mind dust.}
+{5422}{}{Metzger doles a hundred bucks for prime tribal stock. Lucrative racket, if you don't mind dust.}
 {5423}{}{Fast buck tried scrambling over the razor wire at dusk. Attack hounds tore him to strips.}
 {5424}{}{Keep safety off, guard. These tribals rush the stockade together, nobody walks away.}
 {5425}{}{Single tin cup of tepid water at noon. Tongue swollen so fat I can't form syllables.}

@@ -1,12 +1,13 @@
-# 🗺️ КАРТА ПРОЕКТА // MASTER PROJECT MAP & PHILOSOPHY
-# FALLOUT 2: ULTIMATE WASTELAND EDITION (2026)
+# 🗺️ КАРТА ПРОЕКТА // MASTER PROJECT MAP
+# FALLOUT 2: АВТОРСКАЯ СБОРКА (2026)
 
-> **Статус:** Генеральный документ архитектуры и философии проекта  
-> **Версия:** Director's Cut 2026 (Ядро: RPU v2.4.34 / sfall v4.4.8 DX9 / SDL2 CE Dustlight v0.9.4-beta)  
+> **Статус:** Техническая карта модулей и слоёв VFS (актуально для `FIX-94`, `46/46 GREEN`)  
+> **Единое видение продукта и план срезов:** [PRODUCT.md](file:///E:/FALLOUT%20Ult%20pjt/PRODUCT.md)  
+> **Версия движка:** RPU v2.4.34 (v28.0) / sFall `v5.1.5.1` DX9 / SDL2 CE Dustlight v0.9.4-beta  
 > **Генеральный кодекс лора и канона 2241 года:** [FALLOUT_LORE_CANON.md](file:///E:/FALLOUT%20Ult%20pjt/FALLOUT_LORE_CANON.md)  
 > ⚡ **Архитектурный стандарт и дизайн-кодекс лаунчера:** [LAUNCHER_ARCHITECTURE_MAP.md](file:///E:/FALLOUT%20Ult%20pjt/LAUNCHER_ARCHITECTURE_MAP.md)  
 > **Полный подробный реестр изменений (Changelog):** [MASTER_CHANGELOG.md](file:///E:/FALLOUT%20Ult%20pjt/MASTER_CHANGELOG.md)  
-> **Реестр ручных правок и мод-фиксов (FIX-01..FIX-49):** [PATCHES_REGISTRY.md](file:///E:/FALLOUT%20Ult%20pjt/PATCHES_REGISTRY.md)  
+> **Реестр ручных правок и мод-фиксов:** [PATCHES_REGISTRY.md](file:///E:/FALLOUT%20Ult%20pjt/PATCHES_REGISTRY.md)  
 > **Архитектурный аудит и дерево скиллов:** [AUDIT_FALLOUT_MODDING_ARCHITECTURE.md](file:///E:/FALLOUT%20Ult%20pjt/Docs/AUDIT_FALLOUT_MODDING_ARCHITECTURE.md)  
 > 🔬 **Матрица заимствования и расширения контента Фокса:** [FOXX_PORTING_AND_EXPANSION_MATRIX.md](file:///E:/FALLOUT%20Ult%20pjt/Docs/FOXX_PORTING_AND_EXPANSION_MATRIX.md)  
 > **Главный разработчик (Lead/CTO):** Antigravity  
@@ -36,9 +37,9 @@
    * Установка в 1 клик через единый инсталлятор `Setup.exe`.
    * Нативная поддержка мониторов 1080p, 2K и 4K, субпиксельная мышь, честная герцовка 144–240 Гц без статтеров и зависаний на Windows 10/11 и видеокартах RTX / Radeon.
 5. **Двухконтурная архитектура движков (Dual-Engine):**
-   * Игроку дается два независимых профиля:
-     - **Gameplay Ultimate** — максимальный контент на оригинальном расширенном движке sfall v4.4.8.
-     - **Rework HD** — аутентичный канон на открытом C++ движке SDL2 с динамическим лучевым светом Dustlight.
+   * Игроку даётся два независимых профиля:
+     - **Ultimate / Expanded (`Fallout2_Gameplay`)** — максимальный контент, баланс EcCo и авторские модули на расширенном движке sFall `v5.1.5.1` (DX9).
+     - **Canon / Clean (`Fallout2_HD`)** — чистый RPU v28 на движке sFall `v5.1.5.1` (без EcCo и авторских балансных надстроек) с опциональным открытым движком SDL2 `dustlight.exe` (CE).
 
 ---
 
@@ -129,10 +130,10 @@
   Прямая линия видимости при подсветке предметов и контейнеров — устранение читерского «рентгеновского зрения» сквозь капитальные стены бункеров.
 
 ### Слой 5: Системный фундамент и движки
-* **sfall v4.4.8 Engine + LAA 4GB:**  
-  Аппаратный рендерер Direct3D 9, расширение памяти до 4 ГБ, снятие лимита 30 кадров/с, Raw Input мыши, фикс `CheckLOS=0` против микрофризов.
-* **Rework HD Community Edition (SDL2 + Dustlight):**  
-  Второй независимый движок на чистом C++ с динамическим лучевым освещением от факелов/костров, субпиксельной плавностью камеры и нативным разрешением 2K/4K.
+* **sFall `v5.1.5.1` Engine + LAA 4GB:**
+  Аппаратный рендерер Direct3D 9 (`Mode=6` borderless, `TextureFilter=0`), расширение памяти до 4 ГБ, снятие лимита 30 кадров/с, Raw Input мыши, плавный скролл без фризов (`ProcessorIdle=0` + `CPU_USAGE_FIX=1`).
+* **Community Edition (`dustlight.exe` v0.9.4-beta, опция в `Fallout2_HD`):**
+  Дополнительный открытый движок SDL2 с динамическим лучевым освещением и туманом войны (без поддержки скриптов sFall `.int` и `ddraw.ini`).
 
 
 ### Слой 6: Модули расширения и трибьют-паки (Ultimate Extensions & Tribute Packs)

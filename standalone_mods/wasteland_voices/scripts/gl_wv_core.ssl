@@ -26,8 +26,8 @@ variable cfg_loaded;
 variable cfg_enabled;
 variable cfg_core_rpu;
 variable cfg_extended;
-variable cfg_cooldown;
-variable cfg_rng_chance;
+variable cfg_combat_cd;
+variable cfg_crit_chance;
 variable cfg_show_init;
 variable cfg_react_pa;
 variable cfg_react_hw;
@@ -35,12 +35,14 @@ variable cfg_react_comp;
 variable cfg_react_iq;
 
 variable last_shout_time;
+variable wv_saw_dialog := 0;
 
 procedure is_heavy_wpn_pid(variable pid);
 procedure dude_has_heavy_weapon;
 procedure start;
 procedure load_config;
 procedure stdprocedure_handler;
+procedure gamemodechange_handler;
 procedure combatdamage_handler;
 procedure is_generic_citizen(variable cr);
 procedure get_freak_companion;
@@ -82,11 +84,11 @@ procedure load_config begin
    val := get_ini_setting(INI_FILE + "|Modules|EnableExtendedMods");
    if (val >= 0) then cfg_extended := val; else cfg_extended := 1;
 
-   val := get_ini_setting(INI_FILE + "|General|MinCooldownSeconds");
-   if (val > 0) then cfg_cooldown := val; else cfg_cooldown := 90;
+   val := get_ini_setting(INI_FILE + "|Combat|CombatCooldownSeconds");
+   if (val > 0) then cfg_combat_cd := val; else cfg_combat_cd := 4;
 
-   val := get_ini_setting(INI_FILE + "|General|RNGChance");
-   if (val > 0) then cfg_rng_chance := val; else cfg_rng_chance := 20;
+   val := get_ini_setting(INI_FILE + "|Combat|CritShoutChance");
+   if (val >= 0 and val <= 100) then cfg_crit_chance := val; else cfg_crit_chance := 45;
 
    val := get_ini_setting(INI_FILE + "|General|ShowInitMessage");
    if (val >= 0) then cfg_show_init := val; else cfg_show_init := 1;
@@ -146,18 +148,20 @@ procedure get_freak_companion begin
 end
 
 procedure get_player_react_line begin
-   variable roll, comp;
-   roll := random(1, 100);
+   variable comp;
 
    if (cfg_react_iq and dude_is_stupid) then begin
-      if (roll <= 40) then return random(5880, 5886);
-   end else if (cfg_react_pa and dude_wearing_power_armor) then begin
-      if (roll <= 35) then return random(5800, 5809);
-   end else if (cfg_react_hw and dude_has_heavy_weapon) then begin
-      if (roll <= 35) then return random(5830, 5835);
-   end else if (cfg_react_comp) then begin
+      if (random(1, 100) <= 40) then return random(5880, 5886);
+   end
+   if (cfg_react_pa and dude_wearing_power_armor) then begin
+      if (random(1, 100) <= 35) then return random(5800, 5809);
+   end
+   if (cfg_react_hw and dude_has_heavy_weapon) then begin
+      if (random(1, 100) <= 35) then return random(5830, 5835);
+   end
+   if (cfg_react_comp) then begin
       comp := get_freak_companion;
-      if (comp > 0 and roll <= 35) then begin
+      if (comp > 0 and random(1, 100) <= 35) then begin
          if (comp == 1) then return random(5850, 5852);
          else if (comp == 2) then return random(5853, 5854);
          else if (comp == 3) then return random(5855, 5856);
@@ -174,62 +178,99 @@ procedure get_quest_line begin
    line := 0;
 
    if (t == AREA_ARROYO) then begin
-      if (global_var(GVAR_FALLOUT_2) == 8) then return random(5500, 5502);
-      if (global_var(GVAR_ARROYO_DOG) == 1) then return random(5503, 5505);
-      if (global_var(GVAR_ARROYO_DOG) == 2) then return random(5506, 5508);
-      if (global_var(GVAR_KILL_EVIL_PLANTS) == 2) then return random(5509, 5511);
+      if (global_var(GVAR_START_ARROYO_TRIAL) == 0) then return random(5640, 5641);
+      if (global_var(GVAR_FALLOUT_2) >= 4 and global_var(GVAR_FALLOUT_2) <= 7) then return random(5648, 5649);
+      if (global_var(GVAR_KILL_EVIL_PLANTS) >= 6) then return random(5646, 5647);
+      if (global_var(GVAR_FALLOUT_2) == 1) then return random(5642, 5645);
+      if (global_var(GVAR_FALLOUT_2) >= 1) then return random(5643, 5645);
    end else if (t == AREA_KLAMATH) then begin
-      if (global_var(GVAR_STILL_STATUS) == 1) then return random(5512, 5514);
-      if (global_var(GVAR_TORR_GUARD_STATUS) == 1) then return random(5515, 5517);
-      if (global_var(GVAR_SMILEY_STATUS) == 1) then return random(5518, 5521);
+      if (global_var(GVAR_QUEST_RAT_GOD) == 2) then return random(5504, 5507);
+      if (global_var(GVAR_SMILEY_STATUS) == 2 or global_var(GVAR_SMILEY_STATUS) == 3) then return random(5512, 5515);
+      if (global_var(GVAR_TORR_GUARD_STATUS) == 2 or global_var(GVAR_RUSTLE_SUCCESS) == 1) then return random(5518, 5519);
+      if (global_var(GVAR_TORR_GUARD_STATUS) == 3 or global_var(GVAR_RUSTLE_FAIL) == 1) then return random(5520, 5521);
+      if (global_var(GVAR_QUEST_RAT_GOD) == 1) then return random(5500, 5503);
+      if (global_var(GVAR_SMILEY_STATUS) == 1) then return random(5508, 5511);
+      if (global_var(GVAR_TORR_GUARD_STATUS) == 1) then return random(5516, 5517);
    end else if (t == AREA_DEN) then begin
-      if (global_var(GVAR_DEN_VIC_STATUS) == 1) then return random(5530, 5532);
-      if (global_var(GVAR_DEN_GANGWAR) == 1) then return random(5533, 5535);
-      if (global_var(GVAR_DEN_MAGGIE_STILL) == 1) then return random(5536, 5538);
-      if (global_var(GVAR_DEN_FRED_STATUS) == 1) then return random(5539, 5542);
-      if (global_var(GVAR_DEN_FLAG_1) == 1) then return random(5543, 5545);
+      if ((global_var(GVAR_DEN_FLAG_1) bwand bit_1) != 0) then return random(5534, 5535);
+      if ((global_var(GVAR_DEN_FLAG_1) bwand bit_28) != 0) then return random(5532, 5533);
+      if (global_var(GVAR_DEN_GANGWAR) == 11) then return random(5538, 5539);
+      if (global_var(GVAR_DEN_GANGWAR) == 10) then return random(5540, 5541);
+      if (global_var(GVAR_DEN_ANNA_LOCKET_PIP) == 2) then return random(5544, 5545);
+      if (global_var(GVAR_DEN_GANGWAR) >= 1 and global_var(GVAR_DEN_GANGWAR) <= 9) then return random(5536, 5537);
+      if (global_var(GVAR_DEN_ANNA_LOCKET_PIP) == 1) then return random(5542, 5543);
+      if (global_var(GVAR_DEN_VIC_KNOWN) >= 1) then return random(5530, 5531);
    end else if (t == AREA_MODOC) then begin
-      if (global_var(GVAR_MODOC_GHOST_FARM_SEED) == 1) then return random(5550, 5552);
-      if (global_var(GVAR_MODOC_KARL_SEED) == 1) then return random(5553, 5555);
-      if (global_var(GVAR_MODOC_FAMILY_FEUD_SEED_ONE) == 1) then return random(5556, 5558);
-      if (global_var(GVAR_MODOC_JONNY_HOME) == 1) then return random(5559, 5561);
+      if (global_var(GVAR_MODOC_ENDINGS) == 4) then return random(5552, 5553);
+      if (global_var(GVAR_MODOC_ENDINGS) == 2 or global_var(GVAR_MODOC_ENDINGS) == 3) then return random(5554, 5555);
+      if (global_var(GVAR_JONNY_STATE) == -1) then return random(5560, 5561);
+      if (global_var(GVAR_MODOC_JONNY_HOME) == 2) then return random(5558, 5559);
+      if (global_var(GVAR_MODOC_GHOST_FARM_SEED) >= 1 and global_var(GVAR_MODOC_ENDINGS) == 0) then return random(5550, 5551);
+      if (global_var(GVAR_MODOC_JONNY_PIP) >= 1) then return random(5556, 5557);
    end else if (t == AREA_VAULT_CITY) then begin
-      if (global_var(GVAR_VAULT_CITIZEN) == 1) then return random(5570, 5572);
-      if (global_var(GVAR_VAULT_CITY_VENT) == 1) then return random(5573, 5575);
-      if (global_var(GVAR_VAULT_GECKO_PLANT) == 1) then return random(5576, 5578);
-      if (global_var(GVAR_VAULT_RAIDERS) == 1) then return random(5579, 5581);
+      if (global_var(GVAR_VAULT_GECKO_PLANT) >= 15) then return random(5579, 5581);
+      if (global_var(GVAR_VAULT_GECKO_PLANT) == 9) then return 5578;
    end else if (t == AREA_GECKO) then begin
-      if (global_var(GVAR_GECKO_ECON_DISK) == 1) then return random(5600, 5602);
-      if (global_var(GVAR_GECKO_REQ_FORM) == 1) then return random(5603, 5605);
-      if (global_var(GVAR_GECKO_SKEETER_PART) == 1) then return random(5606, 5608);
-      if (global_var(GVAR_GECKO_BRAIN_FRIEND) == 1) then return random(5609, 5611);
+      if (global_var(GVAR_VAULT_GECKO_PLANT) == 8 or global_var(GVAR_GECKO_MELTDOWN) > 0) then return random(5576, 5577);
+      if (global_var(GVAR_QUEST_OPTIMIZE_POWER_PLANT) == 2 or global_var(GVAR_VAULT_GECKO_PLANT) >= 15) then return random(5574, 5575);
+      if (global_var(GVAR_VAULT_GECKO_PLANT) == 9 or global_var(GVAR_QUEST_REPAIR_POWER_PLANT) == 2) then return random(5572, 5573);
+      if (global_var(GVAR_VAULT_GECKO_PLANT) >= 1 and global_var(GVAR_VAULT_GECKO_PLANT) < 8) then return random(5570, 5571);
    end else if (t == AREA_BROKEN_HILLS) then begin
-      if (global_var(GVAR_BH_MINE) == 1) then return random(5620, 5622);
-      if (global_var(GVAR_BH_CONSPIRACY) == 1) then return random(5623, 5625);
-      if (global_var(GVAR_BH_JAIL) == 1) then return random(5626, 5628);
-      if (global_var(GVAR_BH_POWER) == 1) then return random(5629, 5631);
+      if (global_var(GVAR_MARCUS_DEAD) != 0) then return random(5610, 5611);
+      if (global_var(GVAR_BH_CONSPIRACY) == 5) then return 5609;
+      if (global_var(GVAR_BH_CONSPIRACY) == 7 or global_var(GVAR_BH_CONSPIRACY) == 8) then return random(5604, 5605);
+      if (global_var(GVAR_BH_MINE) >= 7) then return random(5602, 5603);
+      if (global_var(GVAR_BH_CHAD) == 7 or global_var(GVAR_BH_CHAD) == 8) then return 5607;
+      if (global_var(GVAR_BH_CHAD) == 9) then return 5608;
+      if (global_var(GVAR_BH_MISSING) >= 2 and global_var(GVAR_BH_MISSING) < 9) then return 5606;
+      if (global_var(GVAR_BH_MINE) >= 1 and global_var(GVAR_BH_MINE) < 7) then return random(5600, 5601);
    end else if (t == AREA_NEW_RENO) then begin
-      if (global_var(GVAR_NEW_RENO_FLAG_1) == 1) then return random(5640, 5642);
-      if (global_var(GVAR_NEW_RENO_FLAG_2) == 1) then return random(5643, 5645);
-      if (global_var(GVAR_NEW_RENO_FLAG_3) == 1) then return random(5646, 5648);
-      if (global_var(GVAR_NEW_RENO_FLAG_4) == 1) then return random(5649, 5651);
-      if (global_var(GVAR_MADE_MAN_SALVATORE) == 1) then return random(5652, 5654);
-      if (global_var(GVAR_MADE_MAN_BISHOP) == 1) then return random(5655, 5657);
-      if (global_var(GVAR_MADE_MAN_MORDINO) == 1) then return random(5658, 5661);
-      if (global_var(GVAR_MADE_MAN_WRIGHT) == 1) then return random(5662, 5665);
+      if (global_var(GVAR_NEW_RENO_WRIGHT_MYSTERY) == 3) then return 5653;
+      if (global_var(GVAR_NEW_RENO_WRIGHT_MYSTERY) == 1) then return random(5650, 5652);
+      if ((global_var(GVAR_NEW_RENO_SALVATORE) bwand bit_10) != 0) then return 5655;
+      if ((global_var(GVAR_NEW_RENO_BISHOP) bwand bit_10) != 0) then return 5657;
+      if ((global_var(GVAR_NEW_RENO_FLAG_2) bwand bit_26) != 0) then return 5659;
+      if (global_var(GVAR_NEW_RENO_STOLEN_CAR) >= 2) then return 5661;
+      if (global_var(GVAR_NEW_RENO_STOLEN_CAR) == 1) then return 5660;
+      if (global_var(GVAR_NEW_RENO_HAS_REP_PRIZEFIGHTER) > 0) then return 5663;
+      line := random(1, 5);
+      if (line == 1) then return 5654;
+      if (line == 2) then return 5656;
+      if (line == 3) then return 5658;
+      if (line == 4) then return 5662;
+      return random(5664, 5665);
    end else if (t == AREA_REDDING) then begin
-      if (global_var(GVAR_REDDING_EXCAVATOR_CHIP) == 1) then return random(5670, 5672);
-      if (global_var(GVAR_REDDING_JOHNSON_STATUS) == 1) then return random(5673, 5675);
-      if (global_var(GVAR_REDDING_SHERIFF) == 1) then return random(5676, 5678);
-      if (global_var(GVAR_WANAMINGO_OCCUPADO) == 1) then return random(5679, 5682);
+      if (global_var(GVAR_REDDING_JET_LEVEL) == 4) then return random(5624, 5625);
+      if (global_var(GVAR_WANAMINGO_OCCUPADO) == 2) then return random(5622, 5623);
+      if (global_var(GVAR_REDDING_WHORE_CUT) == 3) then return 5627;
+      if (global_var(GVAR_REDDING_WHORE_CUT) == 1) then return 5626;
+      if (global_var(GVAR_REDDING_EXCAVATOR_CHIP) == 3) then return 5630;
+      if (global_var(GVAR_REDDING_EXCAVATOR_CHIP) == 2) then return 5631;
+      if (global_var(GVAR_REDDING_JET_LEVEL) >= 1 and global_var(GVAR_REDDING_JET_LEVEL) < 4) then return 5621;
+      if (global_var(GVAR_WANAMINGO_OCCUPADO) <= 1) then return 5620;
    end else if (t == AREA_NCR) then begin
-      if (global_var(GVAR_NCR_TANDI_WORK) == 1) then return random(5690, 5692);
-      if (global_var(GVAR_NCR_V15_DARION_DEAD) == 1) then return random(5693, 5695);
-      if (global_var(GVAR_NCR_SPY_KNOWN) == 1) then return random(5696, 5698);
-      if (global_var(GVAR_NCR_WESTIN_SEED) == 1) then return random(5699, 5701);
+      if (global_var(GVAR_NCR_V15_DARION_DEAD) != 0) then return random(5672, 5673);
+      if (global_var(GVAR_NCR_SPY_KNOWN) >= 1) then return 5675;
+      if (global_var(GVAR_WIPED_OUT_SLAVER_CAMP) == 1) then return 5679;
+      if (global_var(GVAR_NCR_WESTIN_SEED) >= 2) then return 5677;
+      if (global_var(GVAR_NCR_TANDI_JOB_ACCEPT) == 1) then return random(5670, 5671);
+      if (global_var(GVAR_NCR_WESTIN_SEED) == 1) then return 5676;
+      if (global_var(GVAR_NCR_RANGERS_KNOWN) >= 1) then return 5678;
+   end else if (t == AREA_SAN_FRANCISCO) then begin
+      if ((global_var(GVAR_SAN_FRAN_TANKER) bwand bit_4) != 0 and (global_var(GVAR_SAN_FRAN_TANKER) bwand bit_3) != 0) then return 5693;
+      if ((global_var(GVAR_SAN_FRAN_TANKER) bwand bit_4) != 0) then return 5692;
+      if ((global_var(GVAR_SAN_FRAN_FLAGS) bwand bit_4) != 0) then return 5695;
+      if ((global_var(GVAR_SAN_FRAN_FLAGS) bwand bit_5) != 0) then return 5696;
+      if ((global_var(GVAR_SAN_FRAN_FLAGS) bwand bit_3) != 0 or global_var(GVAR_SAN_FRAN_KILL_OZ9_QST) == 2) then return 5698;
+      if ((global_var(GVAR_SAN_FRAN_BADGER) bwand bit_6) != 0) then return 5700;
+      if (global_var(GVAR_SAN_FRAN_TANKER) != 0) then return random(5690, 5691);
    end else if (t == AREA_VAULT_15) then begin
-      if (global_var(GVAR_V15_SEED_STATUS) == 1) then return random(5710, 5712);
-      if (global_var(GVAR_NCR_V15_DARION_DEAD) == 1) then return random(5713, 5716);
+      if (global_var(GVAR_NCR_V15_DARION_DEAD) != 0) then return 5712;
+      return random(5710, 5711);
+   end else if (t == AREA_VAULT_13) then begin
+      if (global_var(GVAR_V13_COMP_QST) >= 2) then return 5715;
+      if ((global_var(GVAR_V13_STATUS_FLAGS) bwand bit_2) != 0) then return 5716;
+      return random(5713, 5714);
    end
 
    return line;
@@ -240,18 +281,18 @@ procedure get_small_talk_line begin
    t := cur_town;
    line := 0;
 
-   if (t == AREA_ARROYO) then line := random(5010, 5025);
+   if (t == AREA_KLAMATH) then line := random(5010, 5025);
    else if (t == AREA_DEN) then line := random(5030, 5045);
-   else if (t == AREA_KLAMATH) then line := random(5050, 5065);
-   else if (t == AREA_MODOC) then line := random(5070, 5085);
-   else if (t == AREA_VAULT_CITY) then line := random(5090, 5105);
-   else if (t == AREA_GECKO) then line := random(5130, 5145);
-   else if (t == AREA_BROKEN_HILLS) then line := random(5150, 5169);
-   else if (t == AREA_NEW_RENO) then line := random(5170, 5185);
-   else if (t == AREA_VAULT_15) then line := random(5210, 5225);
-   else if (t == AREA_NCR) then line := random(5190, 5209);
-   else if (t == AREA_VAULT_13) then line := random(5230, 5245);
+   else if (t == AREA_MODOC) then line := random(5050, 5065);
+   else if (t == AREA_VAULT_CITY) then line := random(5070, 5085);
+   else if (t == AREA_GECKO) then line := random(5090, 5105);
    else if (t == AREA_REDDING) then line := random(5110, 5125);
+   else if (t == AREA_NEW_RENO) then line := random(5130, 5145);
+   else if (t == AREA_ARROYO) then line := random(5150, 5169);
+   else if (t == AREA_BROKEN_HILLS) then line := random(5170, 5185);
+   else if (t == AREA_NCR) then line := random(5190, 5209);
+   else if (t == AREA_VAULT_15) then line := random(5210, 5225);
+   else if (t == AREA_VAULT_13) then line := random(5230, 5245);
    else if (t == AREA_SAN_FRANCISCO) then line := random(5250, 5275);
    else if (t == AREA_NAVARRO) then line := random(5280, 5299);
    else if (t == AREA_THE_ENCLAVE) then line := random(5300, 5315);
@@ -272,6 +313,10 @@ procedure get_town_line_id begin
    return get_small_talk_line;
 end
 
+procedure gamemodechange_handler begin
+   if ((get_game_mode bwand DIALOG) != 0) then wv_saw_dialog := 1;
+end
+
 procedure stdprocedure_handler begin
    variable proc_id, self, source, is_end, line_id;
    proc_id := get_sfall_arg;
@@ -279,7 +324,12 @@ procedure stdprocedure_handler begin
    source  := get_sfall_arg;
    is_end  := get_sfall_arg;
 
-   if (proc_id != 11 or is_end != 0) then return;
+   if (proc_id != 11) then return;
+   if (is_end == 0) then begin
+      wv_saw_dialog := 0;
+      return;
+   end
+   if (wv_saw_dialog) then return;
    if (source != dude_obj) then return;
    if (combat_is_initialized) then return;
 
@@ -291,8 +341,6 @@ procedure stdprocedure_handler begin
       line_id := get_town_line_id;
       if (line_id > 0) then begin
          float_msg(self, mstr_custom(line_id), FLOAT_MSG_NORMAL);
-         set_sfall_return(-1);
-         return;
       end
    end
 end
@@ -356,7 +404,7 @@ procedure combatdamage_handler begin
    if (main_ctd != 0 and ctd != main_ctd) then return;
 
    // «ащита от спама: не чаще 1 выкрика за 40 тиков (4 секунды)
-   if (game_time - last_shout_time < 40) then return;
+   if (game_time - last_shout_time < (cfg_combat_cd * 10)) then return;
 
    // 1. »збранный т€жело ранен (здоровье упало ниже 25%)
    if (target == dude_obj and damage >= 12) then begin
@@ -376,7 +424,7 @@ procedure combatdamage_handler begin
    // 2. —путник совершил сокрушительный критический удар
    if (attacker != 0) then begin
    if (party_member_obj(obj_pid(attacker)) != 0 and damage >= 25 and (flags bwand DAM_CRITICAL)) then begin
-      if (random(1, 100) <= 45) then begin
+      if (random(1, 100) <= cfg_crit_chance) then begin
          shout_id := get_companion_shout_crit(attacker);
          if (shout_id > 0) then begin
             float_msg(attacker, mstr_custom(shout_id), FLOAT_MSG_NORMAL);
@@ -390,9 +438,12 @@ end
 
 procedure start begin
    if game_loaded then begin
+      wv_saw_dialog := 0;
       call load_config;
       if (cfg_enabled and cfg_core_rpu) then begin
          register_hook_proc(HOOK_STDPROCEDURE, stdprocedure_handler);
+         register_hook_proc(HOOK_STDPROCEDURE_END, stdprocedure_handler);
+         register_hook_proc(HOOK_GAMEMODECHANGE, gamemodechange_handler);
          register_hook_proc(HOOK_COMBATDAMAGE, combatdamage_handler);
          if (cfg_show_init) then begin
             display_msg(mstr_custom(5000));

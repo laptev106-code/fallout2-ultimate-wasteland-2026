@@ -59,7 +59,7 @@ def patch_and_build_dynamic_theft():
     assert res.returncode == 0
     built_dat = os.path.join(dt_dir, "dist", "dynamic_theft.dat")
     assert os.path.isfile(built_dat)
-    for prof in (GAMEPLAY,):
+    for prof in (GAMEPLAY, PROJ):
         if os.path.isdir(prof):
             shutil.copy2(built_dat, os.path.join(prof, "mods", "dynamic_theft.dat"))
             print(f"[+] Deployed dynamic_theft.dat -> {prof}\\mods\\")
@@ -160,8 +160,8 @@ def build_ecco_top_compat_run3(steal_int_path):
         "{101}{}{Ваши знания этого навыка уже слишком высоки - книга не даст новой пользы.}\r\n"
         "{102}{}{Выносливость помогла вам устоять на ногах.}\r\n"
         "{103}{}{Книга изучена (прочитано %d из %d по этому навыку).}\r\n"
-        "{104}{}{Вы не можете незаметно выхватить такое тяжелое оружие из рук бодрствующего бойца.}\r\n"
-        "{105}{}{Навык Кражи слишком низок (%d%%, нужно %d%%), чтобы незаметно снять это оружие.}\r\n"
+        "{104}{}{Вы не можете незаметно вытащить столь громоздкий предмет у бодрствующего человека.}\r\n"
+        "{105}{}{Навык Кражи слишком низок (%d%%, нужно %d%%), чтобы незаметно украсть такой крупный предмет.}\r\n"
     )
     with open(os.path.join(staging, "text", "russian", "game", "rpg26.msg"), "wb") as f:
         f.write(ru_rpg26.encode("cp1251"))
@@ -172,8 +172,8 @@ def build_ecco_top_compat_run3(steal_int_path):
         "{101}{}{Your knowledge of this skill is already too high to learn anything new from a book.}\r\n"
         "{102}{}{Your endurance kept you on your feet.}\r\n"
         "{103}{}{Book studied (%d of %d read for this skill).}\r\n"
-        "{104}{}{You cannot silently pull such a heavy weapon out of an awake fighter's hands.}\r\n"
-        "{105}{}{Your Steal skill is too low (%d%%, need %d%%) to lift this equipped weapon.}\r\n"
+        "{104}{}{You cannot silently lift such a bulky item from an awake person.}\r\n"
+        "{105}{}{Your Steal skill is too low (%d%%, need %d%%) to steal such a large item.}\r\n"
     )
     with open(os.path.join(staging, "text", "english", "game", "rpg26.msg"), "wb") as f:
         f.write(en_rpg26.encode("latin1"))
@@ -190,7 +190,7 @@ def build_ecco_top_compat_run3(steal_int_path):
         1118: "Вы освоили высшее искусство торговли на пустошах. Эта способность дает скидку 25% при покупке товаров в магазине и позволяет продавать свои вещи на 15% выгоднее.",
         1120: "Эта способность очень поможет вам в лечении. Каждый ее уровень добавляет от 6 до 12 дополнительных очков здоровья при исцелении с использованием навыков Доктора или Первой помощи.",
         1134: "Мастер Воровства искусно крадет, взламывает замки и умеет действовать в толпе, не привлекая лишних глаз. Вы получаете +25 к Краже и Взлому. Отнять у богатых и раздать бедным - то есть вам.",
-        1138: "Вы знаете о краже куда больше обычного жулика. При попытке обчистить карманы не мешают ни размер вещи, ни взгляд жертвы - хотя выхватить крупный ствол прямо из рук бодрствующего бойца все равно не выйдет.",
+        1138: "Вы знаете о краже куда больше обычного жулика. Штрафы за размер вещи и положение жертвы при обыске карманов не мешают, требования к навыку для крупных предметов снижены на 25%, а у лежащего без сознания бойца можно забрать даже оружие из рук.",
         1149: "Вы научились как следует паковать свои вещи. Открытие инвентаря в бою бесплатно, а каждое действие со снаряжением во время боя стоит всего 1 ОД вместо 2.",
         1182: "При чтении вы уделяете большее внимание деталям. Вы получаете на 50% больше очков навыков от книг и можете изучить до 7 книг на каждый навык вместо 5.",
         1192: "Ваше невинное поведение облегчает воровство и отводит от вас подозрения случайных прохожих. Вы получаете +30% к навыку Кражи.",
@@ -209,7 +209,7 @@ def build_ecco_top_compat_run3(steal_int_path):
         1118: "You have mastered bartering in the wastes. With this Perk, you get a 25% discount when purchasing goods from a trader and sell your own items for 15% more.",
         1120: "The healing of bodies comes easier to you with this Perk. Each level of this Perk heals 6-12 additional hit points when using the First Aid or Doctor skills.",
         1134: "A Master Thief is proficient at stealing, picking locks, and blending into a crowd without drawing attention. You gain +25 to Stealing and Lockpicking. Steal from the rich, and give to you.",
-        1138: "You are far more adept at pickpocketing than the common crook. Size and facing modifiers are ignored when lifting items from pockets - though snatching a large gun straight out of an alert fighter's hands remains out of reach.",
+        1138: "You are far more adept at pickpocketing than the common crook. Size and facing penalties in pockets are ignored, skill requirements for bulky items drop by 25%, and an unconscious fighter can even be disarmed straight from their hands.",
         1149: "You have learned to pack your equipment better. Opening your inventory in combat is free (0 AP), and every action in your inventory costs only 1 Action Point instead of 2.",
         1182: "You pay much closer attention to the smaller details when reading. You gain 50% more skill points from books and can study up to 7 books per skill instead of 5.",
         1192: "Your innocent demeanor makes stealing easier and deflects suspicion from casual onlookers. You gain +30% to your Steal skill.",
@@ -222,14 +222,49 @@ def build_ecco_top_compat_run3(steal_int_path):
     with open(os.path.join(staging, "text", "english", "game", "perk.msg"), "wb") as f:
         f.write(en_perk_raw.encode("latin1"))
 
+    # Canon Bozar naming (FIX-103): restore "Бозар" / "Bozar" in pro_item.msg {35000}
+    ru_pro_path = os.path.join(GAMEPLAY, "mods", "rpu_russian_uncensored.dat", "text", "russian", "game", "pro_item.msg")
+    ru_pro_raw = open(ru_pro_path, "rb").read().decode("cp1251")
+    ru_pro_raw = re.sub(r"\{35000\}\{[^}]*\}\{[^}]*\}", "{35000}{}{Бозар}", ru_pro_raw)
+    with open(os.path.join(staging, "text", "russian", "game", "pro_item.msg"), "wb") as f:
+        f.write(ru_pro_raw.encode("cp1251"))
+
+    en_pro_raw = extract_dat2_file(ecco_files[r"text\english\game\pro_item.msg"]).decode("latin1")
+    en_pro_raw = re.sub(r"\{35000\}\{[^}]*\}\{[^}]*\}", "{35000}{}{Bozar}", en_pro_raw)
+    with open(os.path.join(staging, "text", "english", "game", "pro_item.msg"), "wb") as f:
+        f.write(en_pro_raw.encode("latin1"))
+
     shutil.copy2(steal_int_path, os.path.join(staging, "scripts", "gl_pbs_steal.int"))
+
+    # L-1: remove redundant data/quests.txt identical to rpu_y_ecco.dat
+    dup_quests = os.path.join(staging, "data", "quests.txt")
+    if os.path.isfile(dup_quests):
+        os.remove(dup_quests)
+
+    # C-1: preserve 100% EcCo data/ai.txt while restoring Enhanced Miria (103..107) AI packets
+    ecco_ai_raw = extract_dat2_file(ecco_files[r"data\ai.txt"]).decode("cp1251")
+    miria_dat = os.path.join(GAMEPLAY, "mods", "DB_Enchanced_Miria.dat")
+    miria_files = read_dat2_directory(miria_dat)
+    miria_ai_raw = extract_dat2_file(miria_files[r"data\ai.txt"]).decode("cp1251")
+
+    start_tag = "[PARTY MARIA AGGRESSIVE]"
+    end_tag = "[PARTY MYRON AGGRESSIVE]"
+    assert start_tag in ecco_ai_raw and end_tag in ecco_ai_raw, "EcCo ai.txt Maria tags missing"
+    assert start_tag in miria_ai_raw and end_tag in miria_ai_raw, "Miria ai.txt Maria tags missing"
+    e_s, e_e = ecco_ai_raw.index(start_tag), ecco_ai_raw.index(end_tag)
+    m_s, m_e = miria_ai_raw.index(start_tag), miria_ai_raw.index(end_tag)
+    merged_ai = ecco_ai_raw[:e_s] + miria_ai_raw[m_s:m_e] + ecco_ai_raw[e_e:]
+    os.makedirs(os.path.join(staging, "data"), exist_ok=True)
+    with open(os.path.join(staging, "data", "ai.txt"), "wb") as f:
+        f.write(merged_ai.encode("cp1251"))
 
     rework_dat = os.path.join(REWORK_PRESET, "mods", "ecco_top_compat.dat")
     os.makedirs(os.path.dirname(rework_dat), exist_ok=True)
     pack_to_dat2(staging, rework_dat)
     shutil.copy2(rework_dat, os.path.join(GAMEPLAY, "mods", "ecco_top_compat.dat"))
+    shutil.copy2(rework_dat, os.path.join(PROJ, "mods", "ecco_top_compat.dat"))
     shutil.rmtree(staging)
-    print(f"[+] Rebuilt rework_2026 ecco_top_compat.dat ({os.path.getsize(rework_dat)} bytes) -> Gameplay")
+    print(f"[+] Rebuilt rework_2026 ecco_top_compat.dat ({os.path.getsize(rework_dat)} bytes) -> Gameplay & PROJ/mods")
 
 
 def sync_inis_and_mirror():
@@ -249,6 +284,12 @@ def sync_inis_and_mirror():
             os.makedirs(os.path.join(REWORK_PRESET, "ecco_config"), exist_ok=True)
             shutil.copy2(src, os.path.join(REWORK_PRESET, "ecco_config", fn))
 
+    rpg_src = os.path.join(PROJ, "mods", "rpg_balance_2026.ini")
+    if os.path.isfile(rpg_src):
+        shutil.copy2(rpg_src, os.path.join(GAMEPLAY, "mods", "rpg_balance_2026.ini"))
+        os.makedirs(os.path.join(REWORK_PRESET, "mods"), exist_ok=True)
+        shutil.copy2(rpg_src, os.path.join(REWORK_PRESET, "mods", "rpg_balance_2026.ini"))
+
     # Also ensure standalone dynamic_theft files match in AG_MIRROR if it exists
     if os.path.isdir(AG_MIRROR):
         for rel in [
@@ -258,6 +299,14 @@ def sync_inis_and_mirror():
             os.path.join("ecco_config", "loot.ini"),
             os.path.join("ecco_config", "combat.ini"),
             os.path.join("ecco_config", "misc.ini"),
+            os.path.join("mods", "rpg_balance_2026.ini"),
+            os.path.join("mods", "ecco_top_compat.dat"),
+            os.path.join("balance_presets", "rework_2026", "mods", "ecco_top_compat.dat"),
+            os.path.join("balance_presets", "rework_2026", "mods", "rpg_balance_2026.ini"),
+            os.path.join("balance_presets", "rework_2026", "ecco_config", "barter.ini"),
+            os.path.join("balance_presets", "rework_2026", "ecco_config", "combat.ini"),
+            os.path.join("balance_presets", "rework_2026", "ecco_config", "loot.ini"),
+            os.path.join("balance_presets", "rework_2026", "ecco_config", "misc.ini"),
             os.path.join("tools", "gl_pbs_steal.ssl"),
             os.path.join("tools", "gl_pbs_steal.int"),
             os.path.join("tools", "build_run3_balance.py"),

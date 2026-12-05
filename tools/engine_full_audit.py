@@ -221,12 +221,18 @@ class EngineAuditor:
                 else:
                     self.log_warn('L0_LIMIT_FPS', f'ddraw.ini LimitFPS={lfps} (sFall 5.1.5.1 renders 2560x1440 before 8ms skip, heating GPU; set 0).')
 
-            # Check [System] ProcessorIdle in sFall 5.1.5.1
+            # Check [System] ProcessorIdle in sFall 5.1.5.1 (0=smooth camera/city with NVIDIA FRL, >=1=idle sleep)
+            proc_idle_val = None
             sys_sec_m = re.search(r'\[System\](.*?)(?:\n\[|\Z)', content, re.DOTALL | re.IGNORECASE)
-            if sys_sec_m and re.search(r'^\s*ProcessorIdle\s*=\s*[1-9]\d*', sys_sec_m.group(1), re.MULTILINE | re.IGNORECASE):
-                self.log_pass('L0_SYS_IDLE', 'ddraw.ini [System] ProcessorIdle>=1 (Main loop idle active).')
+            if sys_sec_m:
+                pm = re.search(r'^\s*ProcessorIdle\s*=\s*(\d+)', sys_sec_m.group(1), re.MULTILINE | re.IGNORECASE)
+                if pm:
+                    proc_idle_val = int(pm.group(1))
+                    self.log_pass('L0_SYS_IDLE', f'ddraw.ini [System] ProcessorIdle={proc_idle_val} present (Smooth scroll / FRL compatible).')
+                else:
+                    self.log_warn('L0_SYS_IDLE', 'ddraw.ini missing [System] ProcessorIdle (sFall 5.1.5.1 ignores ProcessorIdle in [Misc]).')
             else:
-                self.log_warn('L0_SYS_IDLE', 'ddraw.ini missing [System] ProcessorIdle>=1 (sFall 5.1.5.1 ignores ProcessorIdle in [Misc]).')
+                self.log_warn('L0_SYS_IDLE', 'ddraw.ini missing [System] ProcessorIdle (sFall 5.1.5.1 ignores ProcessorIdle in [Misc]).')
 
             # Check TimeLimit
             m = re.search(r'^\s*TimeLimit\s*=\s*(-?\d+)', content, re.MULTILINE | re.IGNORECASE)
@@ -243,6 +249,8 @@ class EngineAuditor:
                 aus = int(m.group(1))
                 if aus == 2:
                     self.log_pass('L0_SCRIPT_PERM', 'ddraw.ini AllowUnsafeScripting=2 (Enabled for InventoryFilter).')
+                elif aus == 0 and self.name.upper().endswith('_HD'):
+                    self.log_pass('L0_SCRIPT_PERM', 'ddraw.ini AllowUnsafeScripting=0 (Canon profile: InventoryFilter not loaded, unsafe calls stay disabled).')
                 else:
                     self.log_fail('L0_SCRIPT_PERM', f'ddraw.ini AllowUnsafeScripting={aus} (InventoryFilter will fail without 2)!')
 
@@ -286,10 +294,14 @@ class EngineAuditor:
 
             # CPU_USAGE_FIX (must stay 0 when [System] ProcessorIdle=1 is active to avoid double idle slowdowns in run/scroll loops)
             m_cpu = re.search(r'^\s*CPU_USAGE_FIX\s*=\s*(\d+)', res_content, re.MULTILINE | re.IGNORECASE)
-            if m_cpu and int(m_cpu.group(1)) == 0:
-                self.log_pass('L0_CPU_IDLE_FIX', 'f2_res.ini CPU_USAGE_FIX=0 (No double slowdown conflict with [System] ProcessorIdle=1).')
+            if m_cpu:
+                cpu_val = int(m_cpu.group(1))
+                if (cpu_val == 0) or (cpu_val == 1 and proc_idle_val == 0):
+                    self.log_pass('L0_CPU_IDLE_FIX', f'f2_res.ini CPU_USAGE_FIX={cpu_val} + ProcessorIdle={proc_idle_val} (Valid non-conflicting idle pair).')
+                else:
+                    self.log_warn('L0_CPU_IDLE_FIX', f'f2_res.ini CPU_USAGE_FIX={cpu_val} alongside ProcessorIdle={proc_idle_val} causes double slowdown.')
             else:
-                self.log_warn('L0_CPU_IDLE_FIX', 'f2_res.ini CPU_USAGE_FIX is non-zero (causes slow run/scroll alongside ProcessorIdle).')
+                self.log_warn('L0_CPU_IDLE_FIX', 'f2_res.ini missing CPU_USAGE_FIX.')
 
     def check_level1_vfs_order(self, vfs, collisions, order):
         """Check VFS loading order rules and banned watchdog scripts."""
@@ -774,10 +786,11 @@ class EngineAuditor:
         cfg_path = os.path.join(self.profile, 'fallout2.cfg')
         if os.path.isfile(cfg_path):
             cfg_txt = open(cfg_path, encoding='cp1251', errors='ignore').read()
-            if re.search(r'^\s*language\s*=\s*russian\b', cfg_txt, re.M) and re.search(r'^\s*player_speedup\s*=\s*1\b', cfg_txt, re.M) and re.search(r'^\s*cycle_speed_factor\s*=\s*1\.55', cfg_txt, re.M):
-                self.log_pass('L8_CFG_SPEED_LANG', 'fallout2.cfg verified (language=russian, player_speedup=1, cycle_speed_factor=1.550000).')
+            lang_m = re.search(r'^\s*language\s*=\s*(russian|english)\b', cfg_txt, re.M)
+            if lang_m and re.search(r'^\s*player_speedup\s*=\s*1\b', cfg_txt, re.M) and re.search(r'^\s*cycle_speed_factor\s*=\s*1\.55', cfg_txt, re.M):
+                self.log_pass('L8_CFG_SPEED_LANG', f'fallout2.cfg verified (language={lang_m.group(1)}, player_speedup=1, cycle_speed_factor=1.550000).')
             else:
-                self.log_fail('L8_CFG_SPEED_LANG', 'fallout2.cfg regression (expected language=russian, player_speedup=1, cycle_speed_factor=1.55).')
+                self.log_fail('L8_CFG_SPEED_LANG', 'fallout2.cfg regression (expected language=russian|english, player_speedup=1, cycle_speed_factor=1.55).')
 
             music_dir = os.path.join(self.profile, 'data', 'sound', 'music')
             has_acm = os.path.isdir(music_dir) and any(fn.lower().endswith('.acm') for fn in os.listdir(music_dir))

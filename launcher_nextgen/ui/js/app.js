@@ -13,9 +13,10 @@ class LauncherApp {
       resolution: '2560x1440',
       mode: 'borderless',
       scale: '2x',
-      filtering: 'bilinear',
+      filtering: 'point',
       musicVol: 80,
-      sfxVol: 80
+      sfxVol: 80,
+      gameLanguage: 'russian'
     };
     
     this.initElements();
@@ -51,29 +52,31 @@ class LauncherApp {
     this.crtToggleBtn = document.getElementById('btn-toggle-crt');
     this.audioToggleBtn = document.getElementById('btn-toggle-sound');
     this.humToggleBtn = document.getElementById('btn-toggle-hum');
+    this.langToggleBtn = document.getElementById('btn-toggle-lang');
     this.modalOverlay = document.getElementById('modal-overlay');
 
-    // Dynamic catalog counter and badges
-    const count = (typeof MODS_DATABASE !== 'undefined' && Array.isArray(MODS_DATABASE)) ? MODS_DATABASE.length : 28;
-    const navCatalog = document.getElementById('nav-catalog-label');
-    if (navCatalog) {
-      navCatalog.textContent = `КАТАЛОГ МОДОВ (${count})`;
-    }
+    this.applyLanguageUI();
+  }
 
-    const badgeOverlay = document.getElementById('badge-gameplay-mods');
-    if (badgeOverlay) {
-      badgeOverlay.textContent = `ECCO + АВТОРСКИЕ МОДЫ (${count} МОДУЛЕЙ)`;
-    }
+  getActiveModsCount() {
+    const db = (typeof MODS_DATABASE !== 'undefined' && Array.isArray(MODS_DATABASE)) ? MODS_DATABASE : [];
+    return db.filter(m => m.statusType !== 'planned' && m.statusType !== 'experiment').length;
+  }
 
-    const storyDesc = document.getElementById('gameplay-story-desc');
-    if (storyDesc) {
-      storyDesc.textContent = storyDesc.textContent.replace(/\b\d+\s*модул/g, `${count} модулей`);
-    }
+  isEnglishUI() {
+    return String(this.config.gameLanguage || 'russian').toLowerCase() === 'english';
+  }
 
-    const filterAll = document.querySelector('.filter-pill[data-filter="ALL"]');
-    if (filterAll) {
-      filterAll.textContent = `ВСЕ (${count} МОДОВ)`;
+  applyLanguageUI() {
+    const db = (typeof MODS_DATABASE !== 'undefined' && Array.isArray(MODS_DATABASE)) ? MODS_DATABASE : [];
+    const total = db.length || 41;
+    const active = this.getActiveModsCount() || 36;
+    const lang = this.isEnglishUI() ? 'english' : 'russian';
+    if (typeof window.applyLauncherLanguage === 'function') {
+      window.applyLauncherLanguage(lang, total, active);
     }
+    const selLang = document.getElementById('select-game-language');
+    if (selLang) selLang.value = lang;
   }
 
   bindEvents() {
@@ -145,6 +148,26 @@ class LauncherApp {
         }
       });
     }
+
+    // Language Toggle (Header Button & Settings Select)
+    const setLangAndSave = (nextLang) => {
+      this.config.gameLanguage = (String(nextLang).toLowerCase() === 'english') ? 'english' : 'russian';
+      this.applyLanguageUI();
+      this.renderCatalog();
+      if (window.pipAudio) window.pipAudio.playSwitchSnap();
+      this.saveCurrentSettings(true);
+    };
+
+    if (this.langToggleBtn) {
+      this.langToggleBtn.addEventListener('click', () => {
+        const next = this.isEnglishUI() ? 'russian' : 'english';
+        setLangAndSave(next);
+      });
+    }
+
+    document.getElementById('select-game-language')?.addEventListener('change', (e) => {
+      setLangAndSave(e.target.value);
+    });
 
     // Launch buttons
     document.getElementById('btn-launch-gameplay')?.addEventListener('click', () => {
@@ -249,7 +272,9 @@ class LauncherApp {
       { id: 'toggle-mapblur', key: 'mapBlurFx' },
       { id: 'toggle-wasteland-voices', key: 'wastelandVoices' },
       { id: 'toggle-laststand-surrender', key: 'lastStandSurrender' },
-      { id: 'toggle-dynamic-theft', key: 'dynamicTheft' }
+      { id: 'toggle-dynamic-theft', key: 'dynamicTheft' },
+      { id: 'toggle-run-speed', key: 'runSpeed' },
+      { id: 'toggle-smooth-scroll', key: 'smoothScroll' }
     ].forEach(({ id, key }) => {
       const el = document.getElementById(id);
       el?.addEventListener('change', (e) => {
@@ -292,6 +317,12 @@ class LauncherApp {
         this.config.hlEmptyContainers = false;
         this.config.hlEmptyCorpses = false;
       }
+    });
+
+    document.getElementById('select-game-speed')?.addEventListener('change', (e) => {
+      this.config.gameSpeed = e.target.value;
+      if (window.pipAudio) window.pipAudio.playClick();
+      this.saveCurrentSettings(true);
     });
 
     // Sliders: update label on input, persist to INI on change (avoids 30x/sec disk writes)
@@ -549,32 +580,54 @@ class LauncherApp {
 
     container.innerHTML = '';
     const database = (typeof MODS_DATABASE !== 'undefined') ? MODS_DATABASE : [];
+    const isEn = this.isEnglishUI();
+    const allPill = document.querySelector('.filter-pill[data-filter="ALL"]');
+    if (allPill) {
+      allPill.textContent = isEn ? `ALL (${database.length})` : `ВСЕ (${database.length} МОДОВ)`;
+    }
     const filtered = database.filter(m => {
       if (this.currentFilter === 'ALL') return true;
       return m.category.includes(this.currentFilter);
     });
 
     filtered.forEach(mod => {
+      const mTitle = (isEn && mod.title_en) ? mod.title_en : mod.title;
+      const mCat = (isEn && mod.category_en) ? mod.category_en : mod.category;
+      const mVer = (isEn && mod.version_en) ? mod.version_en : mod.version;
+      const mBadge = (isEn && mod.badge_en) ? mod.badge_en : mod.badge;
+      const mDesc = (isEn && mod.desc_en) ? mod.desc_en : mod.desc;
+      const mCancels = (isEn && mod.cancels_en) ? mod.cancels_en : mod.cancels;
+
+      let statusBadgeHtml = '';
+      if (mod.statusType === 'testing') {
+        statusBadgeHtml = `<span style="display:inline-block; margin-bottom:6px; padding:2px 7px; font-size:10px; font-weight:700; color:#00ff66; border:1px solid rgba(0,255,102,0.5); background:rgba(0,255,102,0.08); border-radius:3px;">${mBadge}</span>`;
+      } else if (mod.statusType === 'planned') {
+        statusBadgeHtml = `<span style="display:inline-block; margin-bottom:6px; padding:2px 7px; font-size:10px; font-weight:700; color:#ffb000; border:1px solid rgba(255,176,0,0.5); background:rgba(255,176,0,0.08); border-radius:3px;">${mBadge}</span>`;
+      } else if (mod.statusType === 'experiment') {
+        statusBadgeHtml = `<span style="display:inline-block; margin-bottom:6px; padding:2px 7px; font-size:10px; font-weight:700; color:#00e5ff; border:1px solid rgba(0,229,255,0.45); background:rgba(0,229,255,0.08); border-radius:3px;">${mBadge}</span>`;
+      }
+
       const card = document.createElement('div');
       card.className = 'mod-card';
       card.innerHTML = `
         <div class="mod-thumb-container">
-          <img class="mod-thumb-img" src="assets/posters/${mod.id}.png" alt="${mod.title}" loading="lazy" decoding="async" onerror="this.src='assets/new_reno_hero.png'">
+          <img class="mod-thumb-img" src="assets/posters/${mod.id}.png" alt="${mTitle}" loading="lazy" decoding="async" onerror="this.src='assets/new_reno_hero.png'">
         </div>
         <div class="mod-info">
           <div class="mod-header-row">
-            <span class="mod-cat-badge">${mod.category}</span>
-            <span style="font-size: 10px; color: var(--phosphor-dim);">${mod.version}</span>
+            <span class="mod-cat-badge">${mCat}</span>
+            <span style="font-size: 10px; color: var(--phosphor-dim);">${mVer}</span>
           </div>
-          <div class="mod-card-title">${mod.title}</div>
-          <div class="mod-card-desc">${mod.desc}</div>
-          ${mod.cancels ? `
+          ${statusBadgeHtml}
+          <div class="mod-card-title">${mTitle}</div>
+          <div class="mod-card-desc">${mDesc}</div>
+          ${mCancels ? `
           <div class="mod-cancels-box">
-            <span class="cancels-highlight">Отменяет:</span> ${mod.cancels}
+            <span class="cancels-highlight">${isEn ? 'Fixes:' : 'Отменяет:'}</span> ${mCancels}
           </div>` : ''}
           <div class="mod-card-footer">
-            <span>Автор: ${mod.author.split(',')[0]}</span>
-            <span style="color: var(--phosphor-primary);">Инфо ▹</span>
+            <span>${isEn ? 'Author:' : 'Автор:'} ${mod.author.split(',')[0]}</span>
+            <span style="color: var(--phosphor-primary);">${isEn ? 'Info ▹' : 'Инфо ▹'}</span>
           </div>
         </div>
       `;
@@ -591,16 +644,22 @@ class LauncherApp {
     const modal = document.getElementById('modal-overlay');
     if (!modal) return;
 
-    document.getElementById('modal-title-text').textContent = mod.title;
+    const isEn = this.isEnglishUI();
+    const mTitle = (isEn && mod.title_en) ? mod.title_en : mod.title;
+    const mDesc = (isEn && mod.desc_en) ? mod.desc_en : mod.desc;
+    const mCancels = (isEn && mod.cancels_en) ? mod.cancels_en : mod.cancels;
+    const mSpecs = (isEn && Array.isArray(mod.specs_en)) ? mod.specs_en : mod.specs;
+
+    document.getElementById('modal-title-text').textContent = mTitle;
     const poster = document.getElementById('modal-poster-view');
     if (poster) {
       poster.src = `assets/posters/${mod.id}.png`;
       poster.onerror = () => { poster.src = 'assets/new_reno_hero.png'; };
     }
-    document.getElementById('modal-desc-view').textContent = mod.desc;
+    document.getElementById('modal-desc-view').textContent = mDesc;
     const authorEl = document.getElementById('modal-author-view');
     if (authorEl) {
-      authorEl.innerHTML = `<span style="color: var(--phosphor-dim);">Оригинальные авторы:</span> <strong style="color: var(--phosphor-primary);">${mod.author}</strong>`;
+      authorEl.innerHTML = `<span style="color: var(--phosphor-dim);">${isEn ? 'Original authors:' : 'Оригинальные авторы:'}</span> <strong style="color: var(--phosphor-primary);">${mod.author}</strong>`;
     }
 
     let cancelsEl = document.getElementById('modal-cancels-view');
@@ -614,9 +673,9 @@ class LauncherApp {
       }
     }
     if (cancelsEl) {
-      if (mod.cancels) {
+      if (mCancels) {
         cancelsEl.style.display = 'block';
-        cancelsEl.innerHTML = `<span class="cancels-highlight">ЧТО ОТМЕНЯЕТ И ИСПРАВЛЯЕТ:</span><br>${mod.cancels}`;
+        cancelsEl.innerHTML = `<span class="cancels-highlight">${isEn ? 'WHAT IT FIXES OR REPLACES:' : 'ЧТО ОТМЕНЯЕТ И ИСПРАВЛЯЕТ:'}</span><br>${mCancels}`;
       } else {
         cancelsEl.style.display = 'none';
       }
@@ -624,7 +683,7 @@ class LauncherApp {
 
     const specsList = document.getElementById('modal-specs-list');
     specsList.innerHTML = '';
-    mod.specs.forEach(s => {
+    mSpecs.forEach(s => {
       const li = document.createElement('li');
       li.textContent = s;
       specsList.appendChild(li);
@@ -726,14 +785,14 @@ class LauncherApp {
         for (let opt of selRes.options) {
           if (opt.value === nat) {
             exists = true;
-            opt.textContent = `${nat} (Нативное разрешение вашего монитора — Рекомендуется)`;
+            opt.textContent = `${nat} (Родное разрешение вашего монитора — Рекомендуется)`;
             break;
           }
         }
         if (!exists) {
           const opt = document.createElement('option');
           opt.value = nat;
-          opt.textContent = `${nat} (Нативное разрешение вашего монитора — Рекомендуется)`;
+          opt.textContent = `${nat} (Родное разрешение вашего монитора — Рекомендуется)`;
           selRes.insertBefore(opt, selRes.firstChild);
         }
       }
@@ -748,11 +807,11 @@ class LauncherApp {
 
     const headerRes = document.getElementById('header-res-pill');
     if (headerRes && this.config.resolution) {
-      headerRes.textContent = `ЭКРАН: ${this.config.resolution}`;
+      headerRes.textContent = `${this.isEnglishUI() ? 'DISPLAY:' : 'ЭКРАН:'} ${this.config.resolution}`;
     }
 
     const selFilter = document.getElementById('select-filter');
-    if (selFilter) selFilter.value = this.config.filtering || 'bilinear';
+    if (selFilter) selFilter.value = this.config.filtering || 'point';
 
     const selReShade = document.getElementById('select-reshade');
     if (selReShade) selReShade.value = this.config.reshade || 'off';
@@ -848,6 +907,20 @@ class LauncherApp {
     const chkTheft = document.getElementById('toggle-dynamic-theft');
     if (chkTheft) chkTheft.checked = this.config.dynamicTheft !== false;
 
+    const chkRunSpeed = document.getElementById('toggle-run-speed');
+    if (chkRunSpeed) chkRunSpeed.checked = this.config.runSpeed !== false;
+
+    const chkSmooth = document.getElementById('toggle-smooth-scroll');
+    if (chkSmooth) chkSmooth.checked = this.config.smoothScroll !== false;
+
+    const selGameSpeed = document.getElementById('select-game-speed');
+    if (selGameSpeed) selGameSpeed.value = String(this.config.gameSpeed || '145');
+
+    const selLang = document.getElementById('select-game-language');
+    if (selLang) selLang.value = String(this.config.gameLanguage || 'russian');
+    this.applyLanguageUI();
+    this.renderCatalog();
+
     // Highlighting category toggles
     const hlKeys = [
       { id: 'toggle-hl-items', key: 'hlItems' },
@@ -902,6 +975,10 @@ class LauncherApp {
     const chkVoices = document.getElementById('toggle-wasteland-voices');
     const chkSurrender = document.getElementById('toggle-laststand-surrender');
     const chkTheft = document.getElementById('toggle-dynamic-theft');
+    const chkRunSpeed = document.getElementById('toggle-run-speed');
+    const chkSmooth = document.getElementById('toggle-smooth-scroll');
+    const selGameSpeed = document.getElementById('select-game-speed');
+    const selLang = document.getElementById('select-game-language');
 
     if (chkReload) this.config.autoReload = chkReload.checked;
     if (chkRun) this.config.alwaysRun = chkRun.checked;
@@ -917,6 +994,10 @@ class LauncherApp {
     if (chkVoices) this.config.wastelandVoices = chkVoices.checked;
     if (chkSurrender) this.config.lastStandSurrender = chkSurrender.checked;
     if (chkTheft) this.config.dynamicTheft = chkTheft.checked;
+    if (chkRunSpeed) this.config.runSpeed = chkRunSpeed.checked;
+    if (chkSmooth) this.config.smoothScroll = chkSmooth.checked;
+    if (selGameSpeed) this.config.gameSpeed = selGameSpeed.value;
+    if (selLang) this.config.gameLanguage = selLang.value;
 
     const hlKeysSave = [
       { id: 'toggle-hl-items', key: 'hlItems' },
@@ -934,7 +1015,7 @@ class LauncherApp {
 
     const headerRes = document.getElementById('header-res-pill');
     if (headerRes && this.config.resolution) {
-      headerRes.textContent = `ЭКРАН: ${this.config.resolution}`;
+      headerRes.textContent = `${this.isEnglishUI() ? 'DISPLAY:' : 'ЭКРАН:'} ${this.config.resolution}`;
     }
 
     const btn = document.getElementById('btn-save-settings');
@@ -1107,15 +1188,15 @@ class LauncherApp {
             badge.classList.toggle('canon', res.profileKey === 'canon');
           }
           if (countEl) {
-            countEl.textContent = `${res.activeCount} СЛОЁВ VFS`;
+            countEl.textContent = `${res.activeCount} МОДОВ (.DAT)`;
           }
           preview.textContent = res.passportText || '';
           return;
         }
       }
       if (badge) badge.textContent = profile.toLowerCase().includes('canon') ? 'CANON / CLEAN' : 'ULTIMATE / EXPANDED';
-      if (countEl) countEl.textContent = 'PREVIEW';
-      preview.textContent = 'Паспорт активных .dat формируется автоматически при запуске десктопного лаунчера.';
+      if (countEl) countEl.textContent = 'СПИСОК';
+      preview.textContent = 'Список активных модов (.dat) собирается автоматически при запуске лаунчера.';
     } catch (e) {
       preview.textContent = `Не удалось прочитать mods_order.txt: ${e.message || e}`;
     }
@@ -1148,10 +1229,10 @@ class LauncherApp {
     text += `Профиль: ${profile}\n`;
     text += `Сообщение: ${msg || 'Без пояснений'}\n`;
     if (passportPreview) {
-      text += `\n--- ПАСПОРТ ПРОХОЖДЕНИЯ ---\n${passportPreview}\n`;
+      text += `\n--- СПИСОК ПОДКЛЮЧЁННЫХ МОДОВ ---\n${passportPreview}\n`;
     }
     if (attachDiag) {
-      text += `\n--- ДИАГНОСТИКА СИСТЕМЫ ---\n`;
+      text += `\n--- НАСТРОЙКИ И СИСТЕМА ---\n`;
       text += `Экран: ${window.screen.width}x${window.screen.height} (DPI ${window.devicePixelRatio})\n`;
       text += `Конфиг: ${this.config.resolution} (${this.config.mode}, ${this.config.scale}, ${this.config.filtering})\n`;
     }
@@ -1170,11 +1251,11 @@ class LauncherApp {
     const diag = await this.getDiagnosticReportContent();
     navigator.clipboard.writeText(diag.text);
     
-    let alertMsg = "Диагностический отчет успешно сформирован и скопирован в буфер обмена!";
+    let alertMsg = "Отчёт об ошибке сформирован и скопирован в буфер обмена!";
     if (diag.path) {
-      alertMsg += `\nФайл отчета сохранен на диск: ${diag.path}`;
+      alertMsg += `\nФайл отчёта сохранён на диск: ${diag.path}`;
     }
-    alertMsg += "\nСейчас откроется Telegram-бот поддержки для отправки отчета.";
+    alertMsg += "\nСейчас откроется Telegram-бот поддержки для отправки отчёта.";
     alert(alertMsg);
     this.openExternal("https://t.me/fallout2_ult_support_bot");
   }
@@ -1182,7 +1263,7 @@ class LauncherApp {
   async copyReportToClipboard() {
     const diag = await this.getDiagnosticReportContent();
     navigator.clipboard.writeText(diag.text);
-    let alertMsg = "Диагностический отчет скопирован в буфер обмена!\nВы можете вставить его в Telegram, Discord или комментарии Boosty.";
+    let alertMsg = "Отчёт об ошибке скопирован в буфер обмена!\nВы можете вставить его в Telegram, Discord или комментарии Boosty.";
     if (diag.path) {
       alertMsg += `\n\nТакже отчет сохранен в файл: ${diag.path}`;
     }
@@ -1220,13 +1301,13 @@ class LauncherApp {
         }
         if (quickDesc) {
           if (res.overall === 'ok') {
-            quickDesc.textContent = 'Полный доступ UAC, оригинальные архивы DAT2 и чистые скрипты.';
+            quickDesc.textContent = 'Права на запись есть, основные архивы игры на месте, лишних скриптов нет.';
           } else if (res.overall === 'warning') {
             quickDesc.textContent = res.has_foreign_mods 
-              ? 'Обнаружены посторонние скрипты (' + res.foreign_count + ' шт.) от старых модов.' 
-              : 'Обнаружены некритичные предупреждения окружения.';
+              ? 'Найдены лишние скрипты (' + res.foreign_count + ' шт.) от старых модов.' 
+              : 'Есть мелкие замечания по папке игры.';
           } else {
-            quickDesc.textContent = 'Критические блокировки! Проверьте папку игры через диагностику.';
+            quickDesc.textContent = 'Есть серьёзные ошибки! Проверьте папку игры.';
           }
         }
         if (quickIsolateBtn) {
@@ -1274,16 +1355,16 @@ class LauncherApp {
     if (window.pipAudio) window.pipAudio.playSwitchSnap();
 
     btn.disabled = true;
-    btn.textContent = '⏳ ВЫЧИСЛЕНИЕ ХЕШЕЙ SHA-256...';
+    btn.textContent = '⏳ ПРОВЕРКА ФАЙЛОВ...';
     results.style.display = 'block';
-    results.innerHTML = '<div style="color: var(--pip-green);">Чтение архивов и сверка контрольных сумм SHA-256...</div>';
+    results.innerHTML = '<div style="color: var(--pip-green);">Проверяем архивы и файлы игры...</div>';
 
     try {
       if (window.pywebview && window.pywebview.api && window.pywebview.api.verify_integrity) {
         const res = await window.pywebview.api.verify_integrity();
         if (res.status === 'success') {
           let html = `<div style="margin-bottom: 6px; font-weight: bold; color: ${res.overall === 'ok' ? '#00ff66' : '#ffb000'};">`;
-          html += `ИТОГ: ${res.passed} из ${res.total} файлов валидны (Ошибок: ${res.failed}, Отсутствует: ${res.missing})</div>`;
+          html += `ИТОГ: ${res.passed} из ${res.total} файлов в порядке (Ошибок: ${res.failed}, Не найдено: ${res.missing})</div>`;
           res.details.forEach(item => {
             const color = item.status === 'ok' ? '#00ff66' : item.status === 'missing' ? '#ffb000' : '#ff3333';
             const icon = item.status === 'ok' ? '✓' : item.status === 'missing' ? '?' : '✗';
@@ -1292,20 +1373,20 @@ class LauncherApp {
           results.innerHTML = html;
           if (badge) {
             badge.style.display = 'inline-block';
-            badge.textContent = res.overall === 'ok' ? '100% ВАЛИДЕН' : 'ЕСТЬ ПРЕДУПРЕЖДЕНИЯ';
+            badge.textContent = res.overall === 'ok' ? 'ВСЁ В ПОРЯДКЕ' : 'ЕСТЬ ОШИБКИ';
             badge.className = res.overall === 'ok' ? 'badge badge-canon' : 'badge badge-warning';
           }
         } else {
           results.innerHTML = `<div style="color: #ff3333;">Ошибка: ${res.message}</div>`;
         }
       } else {
-        results.innerHTML = '<div style="color: #00ff66;">✓ [ИНТЕГРАЦИЯ]: Запустите десктопный лаунчер для полного дискового аудита SHA-256.</div>';
+        results.innerHTML = '<div style="color: #00ff66;">✓ Запустите приложение лаунчера (EXE), чтобы проверить файлы на диске.</div>';
       }
     } catch (e) {
-      results.innerHTML = `<div style="color: #ff3333;">Исключение при проверке: ${e.message}</div>`;
+      results.innerHTML = `<div style="color: #ff3333;">Ошибка при проверке: ${e.message}</div>`;
     } finally {
       btn.disabled = false;
-      btn.textContent = '🔍 ПЕРЕПРОВЕРИТЬ ЦЕЛОСТНОСТЬ ФАЙЛОВ';
+      btn.textContent = '🔍 ПРОВЕРИТЬ ФАЙЛЫ ЕЩЁ РАЗ';
       if (window.pipAudio) window.pipAudio.playRelayClick();
     }
   }

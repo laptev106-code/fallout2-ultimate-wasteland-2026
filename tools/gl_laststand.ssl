@@ -15,6 +15,7 @@
 #include "headers/aipacket.h"
 
 #define INI_FILE "mods\\gl_laststand.ini"
+#define SAVED_ESCAPED_LIST "ls_esc"
 
 variable enraged_list;
 variable surrendered_list;
@@ -36,6 +37,8 @@ variable cfg_edge_dist;
 variable is_english;
 
 procedure start;
+procedure map_enter_p_proc;
+procedure map_exit_p_proc;
 procedure load_config;
 procedure combatturn_handler;
 procedure trigger_last_stand(variable cr);
@@ -90,6 +93,30 @@ procedure load_config begin
    cfg_loaded := 1;
 end
 
+procedure map_enter_p_proc begin
+   variable who;
+   if (escaped_list != 0 and not combat_is_initialized) then begin
+      foreach (who in escaped_list) begin
+         if (who != 0 and obj_type(who) == OBJ_TYPE_CRITTER) then set_obj_visibility(who, 0);
+      end
+      unsave_array(escaped_list);
+      free_array(escaped_list);
+      escaped_list := 0;
+   end
+end
+
+procedure map_exit_p_proc begin
+   variable who;
+   if (escaped_list != 0) then begin
+      foreach (who in escaped_list) begin
+         if (who != 0 and obj_type(who) == OBJ_TYPE_CRITTER) then set_obj_visibility(who, 0);
+      end
+      unsave_array(escaped_list);
+      free_array(escaped_list);
+      escaped_list := 0;
+   end
+end
+
 procedure start begin
    if game_loaded then begin
       if (sfall_ver_major < 4) then return;
@@ -97,7 +124,7 @@ procedure start begin
       surrendered_list := 0;
       surrender_rolled_list := 0;
       laststand_rolled_list := 0;
-      escaped_list := 0;
+      escaped_list := load_array(SAVED_ESCAPED_LIST);
       cfg_loaded := 0;
       call load_config;
       if (cfg_enabled == 0) then return;
@@ -122,18 +149,18 @@ procedure get_last_stand_phrase begin
       if (r == 11) then return "Not one step back!";
       return "Go ahead and shoot! I'll still reach your throat!";
    end
-   if (r == 1) then return "Живым не сдамся! Я заберу тебя с собой!";
-   if (r == 2) then return "К черту все! Сдохнем вместе!";
-   if (r == 3) then return "Мне уже нечего терять! На куски разорву!";
-   if (r == 4) then return "Думаешь, я побегу?! Умри, тварь!";
-   if (r == 5) then return "Ты ляжешь в эту землю раньше меня!";
-   if (r == 6) then return "Всех не перебьешь! Получай, ублюдок!";
-   if (r == 7) then return "За Пустошь! Сдохни!";
-   if (r == 8) then return "Я вырву твое сердце перед смертью!";
-   if (r == 9) then return "Это мой последний бой, но ты пойдешь со мной!";
-   if (r == 10) then return "А-а-а-а! Сдохни-и-и!";
-   if (r == 11) then return "Ни шагу назад! Убью!";
-   return "Давай, стреляй! Я все равно доберусь до твоей глотки!";
+   if (r == 1) then return "пїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ! пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅ!";
+   if (r == 2) then return "пїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ! пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ!";
+   if (r == 3) then return "пїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ! пїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ!";
+   if (r == 4) then return "пїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ?! пїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅ!";
+   if (r == 5) then return "пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ!";
+   if (r == 6) then return "пїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ! пїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅ!";
+   if (r == 7) then return "пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ! пїЅпїЅпїЅпїЅпїЅпїЅ!";
+   if (r == 8) then return "пїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ!";
+   if (r == 9) then return "пїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ, пїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅ!";
+   if (r == 10) then return "пїЅ-пїЅ-пїЅ-пїЅ! пїЅпїЅпїЅпїЅпїЅпїЅ-пїЅ-пїЅ!";
+   if (r == 11) then return "пїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ! пїЅпїЅпїЅпїЅ!";
+   return "пїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅ! пїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ!";
 end
 
 procedure get_surrender_phrase begin
@@ -145,10 +172,10 @@ procedure get_surrender_phrase begin
       if (r == 3) then return "Enough! I'm done fighting!";
       return "Mercy! My gun's on the ground!";
    end
-   if (r == 1) then return "Не стреляй! Я бросаю оружие!";
-   if (r == 2) then return "Я сдаюсь! Забирай ствол и отпусти!";
-   if (r == 3) then return "Хватит! Я больше не воюю!";
-   return "Пощади! Оружие на земле!";
+   if (r == 1) then return "пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ! пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ!";
+   if (r == 2) then return "пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ! пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ!";
+   if (r == 3) then return "пїЅпїЅпїЅпїЅпїЅпїЅ! пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅ!";
+   return "пїЅпїЅпїЅпїЅпїЅпїЅ! пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅ!";
 end
 
 procedure get_closest_player_target(variable cr) begin
@@ -203,9 +230,11 @@ procedure is_civilian_or_coward(variable cr) begin
 end
 
 procedure is_fanatic_or_boss(variable cr) begin
-   variable ai;
+   variable ai, pid;
    ai := has_trait(TRAIT_OBJECT, cr, OBJECT_AI_PACKET);
-   if (ai == AI_ENCLAVE_PATROL or ai == AI_END_BOSS or ai == AI_NAV_GUARD) then return true;
+   pid := obj_pid(cr);
+   if (ai == AI_ENCLAVE_PATROL or ai == AI_END_BOSS or ai == AI_NAV_GUARD or ai == AI_KAGA) then return true;
+   if (pid >= 489 and pid <= 493) then return true;
    return false;
 end
 
@@ -214,15 +243,6 @@ procedure is_random_encounter_map begin
    area := cur_town;
    if ((area >= AREA_RND_DESERT and area <= AREA_RND_COAST) or area == AREA_CARAVAN_ENCOUNTER) then return true;
    return false;
-end
-
-procedure drop_held_weapon(variable cr, variable slot) begin
-   variable item;
-   item := critter_inven_obj(cr, slot);
-   if (item != 0 and obj_item_subtype(item) == item_type_weapon) then begin
-      rm_obj_from_inven(cr, item);
-      move_to(item, tile_num(cr), elevation(cr));
-   end
 end
 
 procedure trigger_last_stand(variable cr) begin
@@ -267,22 +287,29 @@ procedure trigger_map_escape(variable cr) begin
          if (is_english) then
             display_msg("An enemy fled into the wastes (+" + xp + " XP).");
          else
-            display_msg("Противник скрылся в Пустоши (+" + xp + " ОО).");
+            display_msg("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ (+" + xp + " пїЅпїЅ).");
       end
    end
+   critter_add_trait(cr, TRAIT_OBJECT, OBJECT_AI_PACKET, AI_COWARD);
+   critter_set_flee_state(cr, 1);
    set_obj_visibility(cr, 1);
 end
 
 procedure combatturn_handler begin
    variable event_type, cr, ktype, cur_hp, max_hp, hp_percent, dist, roll, chance, target, c_state, cr_tile, tx, ty, who;
+   variable is_load;
    event_type := get_sfall_arg;
    cr := get_sfall_arg;
+   is_load := get_sfall_arg;
 
-   // Combat ends (-1 or -2): clean up arrays and safely remove escaped random-encounter critters
+   // Combat ends (-1, -2, or COMBAT_END_DUE_TO_LOAD): release arrays cleanly without destroy_object (prevents Load Game crashes)
    if (event_type < 0) then begin
       if (escaped_list != 0) then begin
-         foreach (who in escaped_list) begin
-            if (who != 0) then destroy_object(who);
+         if (is_load == 0 and (get_game_mode bwand LOADGAME) == 0) then begin
+            foreach (who in escaped_list) begin
+               if (who != 0 and obj_type(who) == OBJ_TYPE_CRITTER) then set_obj_visibility(who, 0);
+            end
+            unsave_array(escaped_list);
          end
          free_array(escaped_list);
          escaped_list := 0;
@@ -312,7 +339,7 @@ procedure combatturn_handler begin
    // Skip turn cleanly for enemies that already escaped off the map edge
    if (escaped_list != 0) then begin
       if (scan_array(escaped_list, cr) != -1) then begin
-         set_sfall_return(-1);
+         set_sfall_return(1);
          return;
       end
    end
@@ -357,10 +384,10 @@ procedure combatturn_handler begin
             tx := cr_tile % 200;
             ty := cr_tile / 200;
             if (tx <= cfg_edge_dist or tx >= (199 - cfg_edge_dist) or ty <= cfg_edge_dist or ty >= (199 - cfg_edge_dist)) then begin
-               if (escaped_list == 0) then begin escaped_list := create_array(0, 0); fix_array(escaped_list); end
+               if (escaped_list == 0) then begin escaped_list := create_array(0, 0); save_array(SAVED_ESCAPED_LIST, escaped_list); end
                call array_push(escaped_list, cr);
                call trigger_map_escape(cr);
-               set_sfall_return(-1);
+               set_sfall_return(1);
                return;
             end
          end
@@ -384,7 +411,7 @@ procedure combatturn_handler begin
 
       if (hp_percent <= 22 or cur_hp <= 15) then begin
          // SURRENDER: wounded fleeing non-fanatics with intact legs can drop weapon & flee
-         if (cfg_enable_surrender and critter_is_fleeing(cr) and critter_is_armed(cr) and (not is_fanatic_or_boss(cr))) then begin
+         if (cfg_enable_surrender and is_random_encounter_map and critter_is_fleeing(cr) and critter_is_armed(cr) and (not is_fanatic_or_boss(cr))) then begin
             if ((c_state bwand (DAM_CRIP_LEG_LEFT bwor DAM_CRIP_LEG_RIGHT)) == 0) then begin
                if (enraged_list == 0 or scan_array(enraged_list, cr) == -1) then begin
                   if (surrender_rolled_list == 0) then begin surrender_rolled_list := create_array(0, 0); fix_array(surrender_rolled_list); end

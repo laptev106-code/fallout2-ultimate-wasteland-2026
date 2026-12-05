@@ -70,9 +70,12 @@ variable
    stashed_loose_before := 0;
 
 procedure is_in_front(variable thief, variable target) begin
-   variable diff = get_cur_rot(thief) - get_cur_rot(target);
-   if (diff < 0) then diff = -diff;
-   return diff != 0 and diff != 1 and diff != 5;
+   variable dir_to_thief, diff;
+   dir_to_thief := rotation_to_tile(tile_num(target), tile_num(thief));
+   diff := dir_to_thief - get_cur_rot(target);
+   if (diff < 0) then diff := -diff;
+   if (diff > 3) then diff := 6 - diff;
+   return (diff <= 1);
 end
 
 procedure is_target_prone(variable target) begin
@@ -113,6 +116,7 @@ procedure count_ammo_rounds(variable cr, variable ammo_pid) begin
          qty := obj_is_carrying_obj(cr, it);
          last_cnt := get_weapon_ammo_count(it);
          if (last_cnt < 0) then last_cnt := 0;
+         if (last_cnt > pack_sz) then last_cnt := pack_sz;
          if (qty > 0) then
             total += (qty - 1) * pack_sz + last_cnt;
       end
@@ -132,21 +136,51 @@ procedure add_ammo_rounds(variable cr, variable ammo_pid, variable rounds) begin
       if (obj) then begin
          set_weapon_ammo_count(obj, chunk);
          add_obj_to_inven(cr, obj);
-      end
-      rounds -= chunk;
+         rounds -= chunk;
+      end else
+         break;
    end
 end
 
 procedure remove_ammo_rounds(variable cr, variable ammo_pid, variable rounds) begin
-   variable total, remain;
+   variable i, it, qty, pack_sz, last_cnt, stack_rounds, remain_stack;
    if (cr == 0 or ammo_pid <= 0 or rounds <= 0) then return;
-   total := count_ammo_rounds(cr, ammo_pid);
-   if (total <= 0) then return;
-   remain := total - rounds;
-   if (remain < 0) then remain := 0;
-   call remove_all_items_pid(cr, ammo_pid);
-   if (remain > 0) then begin
-      call add_ammo_rounds(cr, ammo_pid, remain);
+   pack_sz := get_proto_data(ammo_pid, PROTO_AM_PACK_SIZE);
+   if (pack_sz <= 0) then pack_sz := 1;
+   i := 0;
+   while (rounds > 0) do begin
+      it := inven_ptr(cr, i);
+      if (not it) then break;
+      if (obj_pid(it) == ammo_pid) then begin
+         qty := obj_is_carrying_obj(cr, it);
+         last_cnt := get_weapon_ammo_count(it);
+         if (last_cnt < 0) then last_cnt := 0;
+         if (last_cnt > pack_sz) then last_cnt := pack_sz;
+         stack_rounds := ((qty - 1) * pack_sz + last_cnt) if (qty > 0) else 0;
+         if (stack_rounds <= 0) then begin
+            rm_obj_from_inven(cr, it);
+            destroy_object(it);
+            continue;
+         end
+         if (rounds >= stack_rounds) then begin
+            rounds -= stack_rounds;
+            rm_obj_from_inven(cr, it);
+            destroy_object(it);
+            continue;
+         end else begin
+            remain_stack := stack_rounds - rounds;
+            rounds := 0;
+            if (remain_stack <= pack_sz and qty == 1) then begin
+               set_weapon_ammo_count(it, remain_stack);
+            end else begin
+               rm_obj_from_inven(cr, it);
+               destroy_object(it);
+               call add_ammo_rounds(cr, ammo_pid, remain_stack);
+            end
+            break;
+         end
+      end
+      i++;
    end
 end
 
@@ -164,6 +198,19 @@ end
 procedure restore_stashed_target begin
    variable target, r_obj, l_obj, mag_wpn, loose_now, put_back;
    if (stashed_target == 0) then return;
+
+   if ((get_game_mode bwand LOADGAME) != 0) then begin
+      stashed_target := 0;
+      stashed_rhand := 0;
+      stashed_lhand := 0;
+      stashed_r_pid := 0;
+      stashed_l_pid := 0;
+      stashed_mag_slot := 0;
+      stashed_mag_pid := 0;
+      stashed_mag_cnt := 0;
+      stashed_loose_before := 0;
+      return;
+   end
 
    target := stashed_target;
    r_obj := stashed_rhand;
@@ -187,9 +234,8 @@ procedure restore_stashed_target begin
       // Restore remaining extracted magazine rounds into its weapon (whether stayed on guard or stolen by player)
       if (stashed_mag_cnt > 0 and stashed_mag_pid > 0) then begin
          loose_now := count_ammo_rounds(target, stashed_mag_pid);
-         put_back := loose_now - stashed_loose_before;
+         put_back := loose_now if (loose_now < stashed_mag_cnt) else stashed_mag_cnt;
          if (put_back < 0) then put_back := 0;
-         if (put_back > stashed_mag_cnt) then put_back := stashed_mag_cnt;
 
          if (put_back > 0) then begin
             mag_wpn := r_obj if (stashed_mag_slot == 1) else l_obj;
@@ -240,6 +286,7 @@ procedure useskillon_hook begin
    if (combat_is_initialized) then return;
    if (target == 0 or is_critter_dead(target)) then return;
    if (not is_humanoid_target(target)) then return;
+   if (not is_target_prone(target)) then return;
    if (party_member_obj(obj_pid(target))) then return;
    if (ini_allow_equipped_steal <= 0 and ini_allow_loaded_ammo_steal <= 0) then return;
 
@@ -328,11 +375,12 @@ procedure steal_hook begin
       stealModifier := 0, targetAgilityMod := 0,
       isProne := is_target_prone(target),
       isEquippedWpn := (thief == dude_obj and isPlanting == 0 and target == stashed_target and item != 0 and (item == stashed_rhand or item == stashed_lhand)),
-      isLoadedAmmo := (thief == dude_obj and isPlanting == 0 and target == stashed_target and stashed_mag_cnt > 0 and item != 0 and obj_pid(item) == stashed_mag_pid);
+      isLoadedAmmo := (thief == dude_obj and isPlanting == 0 and target == stashed_target and stashed_mag_cnt > 0 and item != 0 and obj_pid(item) == stashed_mag_pid),
+      isStandingLarge := (thief == dude_obj and isPlanting == 0 and obj_type(target) == OBJ_TYPE_CRITTER and item != 0 and rawSize >= 2 and not(isProne) and not(party_member_obj(obj_pid(target))));
 
-   if (isEquippedWpn and not(isProne)) then begin
+   if (isStandingLarge) then begin
       if (rawSize > ini_equip_max_size_awake) then begin
-         display_msg(steal_msg(MSG_ID_TOO_HEAVY, "You cannot silently pull such a heavy weapon out of an awake fighter's hands."));
+         display_msg(steal_msg(MSG_ID_TOO_HEAVY, "Too bulky to secretly steal from an awake person."));
          set_sfall_return(2);
          set_sfall_return(0);
          return;
@@ -340,8 +388,10 @@ procedure steal_hook begin
       variable
          reqSkill := ini_equip_min_skill_base + (rawSize * ini_equip_min_skill_per_size),
          curSkill := has_skill(thief, SKILL_STEAL);
+      if (get_perk(thief, PERK_pickpocket) > 0) then reqSkill -= 25;
+      if (reqSkill < 35) then reqSkill := 35;
       if (curSkill < reqSkill) then begin
-         display_msg(string_format(steal_msg(MSG_ID_LOW_SKILL, "Your Steal skill is too low (%d%%, need %d%%) to lift this equipped weapon."), curSkill, reqSkill));
+         display_msg(string_format(steal_msg(MSG_ID_LOW_SKILL, "Your Steal skill is too low (%d%%, need %d%%) to lift such a large item."), curSkill, reqSkill));
          set_sfall_return(2);
          set_sfall_return(0);
          return;
@@ -361,8 +411,8 @@ procedure steal_hook begin
          stealModifier += floor(itemCost * ini_sizeless_chance_cost_mod_mult);
 
       if (obj_type(target) == OBJ_TYPE_CRITTER) then begin
-         // check facing: lower chance if face to face
-         if (is_in_front(thief, target)) then begin
+         // check facing: lower chance if face to face (skip if equipped weapon applies its own front/behind penalty)
+         if (not(isEquippedWpn and not(isProne)) and is_in_front(thief, target)) then begin
             stealModifier += ini_chance_facing_mod;
          end
       end
@@ -430,7 +480,8 @@ procedure steal_hook begin
       steal_success_count += 1;
       steal_price += -itemCost if isPlanting else itemCost;
    end else if (result == 0) then begin
-      // Caught stealing or planting
+      // Caught stealing or planting: immediately restore & clear stashed gear before combat starts
+      call restore_stashed_target;
       if (ini_town_rep_caught != 0) then begin
          call inc_town_rep(ini_town_rep_caught);
       end
@@ -469,11 +520,27 @@ end
 end*/
 
 procedure gamemodechange_hook begin
-   variable prevGameMode := get_sfall_arg_at(1), townRepMod;
-   if (stashed_target != 0 and not(get_game_mode bwand INTFACELOOT)) then begin
+   variable curGameMode := get_game_mode, prevGameMode := get_sfall_arg_at(1), townRepMod;
+   if (curGameMode bwand LOADGAME) then begin
+      stashed_target := 0;
+      stashed_rhand := 0;
+      stashed_lhand := 0;
+      stashed_r_pid := 0;
+      stashed_l_pid := 0;
+      stashed_mag_slot := 0;
+      stashed_mag_pid := 0;
+      stashed_mag_cnt := 0;
+      stashed_loose_before := 0;
+      steal_count := 0;
+      steal_success_count := 0;
+      steal_size := 0;
+      steal_price := 0;
+      return;
+   end
+   if (stashed_target != 0 and not(curGameMode bwand (INTFACELOOT bwor COUNTERWIN))) then begin
       call restore_stashed_target;
    end
-   if (not(get_game_mode bwand INTFACELOOT) and (prevGameMode bwand INTFACELOOT) and steal_count > 0) then begin
+   if (not(curGameMode bwand INTFACELOOT) and (prevGameMode bwand INTFACELOOT) and steal_count > 0) then begin
       // Change rep if we successfully stole something
       if (steal_price > 0) then begin
          townRepMod := math_round_chance(steal_price * ini_town_rep_steal_price_mult);
@@ -493,6 +560,22 @@ end
 
 procedure start begin
    if (not game_loaded) then return;
+
+   steal_count := 0;
+   steal_size := 0;
+   steal_success_count := 0;
+   steal_price := 0;
+   pickup_proc_skip_target := 0;
+   rpg_msg_id := -1;
+   stashed_target := 0;
+   stashed_rhand := 0;
+   stashed_lhand := 0;
+   stashed_r_pid := 0;
+   stashed_l_pid := 0;
+   stashed_mag_slot := 0;
+   stashed_mag_pid := 0;
+   stashed_mag_cnt := 0;
+   stashed_loose_before := 0;
 
    if (get_int_from_ini(INI_FILE, INI_SECTION, "enable_tweaks") <= 0) then return;
 
@@ -516,7 +599,7 @@ procedure start begin
    load_num_from_ini(loaded_ammo_penalty, -10, -300, 0);
 
    register_hook_proc(HOOK_USESKILLON, useskillon_hook);
-   register_hook_proc(HOOK_STEAL, steal_hook);
+   register_hook_proc_spec(HOOK_STEAL, steal_hook);
    //register_hook_proc(HOOK_ROLLCHECK, rollcheck_hook);
    register_hook_proc(HOOK_GAMEMODECHANGE, gamemodechange_hook);
    register_hook_proc(HOOK_STDPROCEDURE, stdprocedure_hook);

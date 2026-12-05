@@ -335,11 +335,16 @@ end
 procedure GameModeChangeHandler begin
    variable gmode;
    gmode := get_game_mode;
+   if ((gmode bwand (WORLDMAP bwor DIALOG bwor ESCMENU bwor SAVEGAME bwor LOADGAME bwor OPTIONS bwor HELP bwor CHARSCREEN bwor PIPBOY bwor AUTOMAP bwor BARTER)) != 0) then begin
+      if (shift_hold_active) then begin
+         shift_hold_active := 0;
+         if (not persistent_active) then call ClearAllOutlines;
+      end
+      return;
+   end
    // When returning from menus/inventory/combat back to the game map
    if (persistent_active or shift_hold_active) then begin
-      if ((gmode bwand (WORLDMAP bwor DIALOG bwor ESCMENU bwor SAVEGAME bwor LOADGAME bwor OPTIONS bwor HELP bwor CHARSCREEN bwor PIPBOY bwor AUTOMAP bwor BARTER)) == 0) then begin
-         call ApplyOutlines;
-      end
+      call ApplyOutlines;
    end
 end
 
