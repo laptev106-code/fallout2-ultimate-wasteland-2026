@@ -69,8 +69,8 @@ class LauncherApp {
 
   applyLanguageUI() {
     const db = (typeof MODS_DATABASE !== 'undefined' && Array.isArray(MODS_DATABASE)) ? MODS_DATABASE : [];
-    const total = db.length || 41;
-    const active = this.getActiveModsCount() || 36;
+    const total = db.length || 49;
+    const active = this.getActiveModsCount() || 37;
     const lang = this.isEnglishUI() ? 'english' : 'russian';
     if (typeof window.applyLauncherLanguage === 'function') {
       window.applyLauncherLanguage(lang, total, active);
@@ -800,7 +800,7 @@ class LauncherApp {
     }
 
     const selMode = document.getElementById('select-mode');
-    if (selMode) selMode.value = this.config.mode || 'borderless';
+    if (selMode) selMode.value = this.config.mode || 'fullscreen';
 
     const selScale = document.getElementById('select-scale');
     if (selScale) selScale.value = this.config.scale || '2x';

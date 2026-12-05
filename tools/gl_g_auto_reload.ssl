@@ -81,6 +81,7 @@ end
 
 procedure auto_reload begin
    variable i, weapon, ammopid, ammo, magsize, cur_ammo, avail;
+   variable reloaded := 0;
    variable old_mode := get_sfall_arg_at(1);
 
    if (combat_is_initialized) then return;
@@ -93,7 +94,10 @@ procedure auto_reload begin
 
       if (obj_pid(weapon) == PID_SOLAR_SCORCHER and get_light_level == 65536) then begin
          magsize := get_proto_data(obj_pid(weapon), PROTO_WP_MAG_SIZE);
-         if (magsize > 0) then set_weapon_ammo_count(weapon, magsize);
+         if (magsize > 0 and get_weapon_ammo_count(weapon) < magsize) then begin
+            set_weapon_ammo_count(weapon, magsize);
+            reloaded := 1;
+         end
          continue;
       end
 
@@ -117,12 +121,13 @@ procedure auto_reload begin
                if (magsize > 0) then begin
                   set_weapon_ammo_count(weapon, magsize);
                   call inc_ammo_count(dude_obj, ammopid, -magsize);
+                  reloaded := 1;
                end
             end
          end
       end
    end
-   intface_redraw;
+   if (reloaded) then intface_redraw;
 end
 
 procedure start begin

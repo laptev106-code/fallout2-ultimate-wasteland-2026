@@ -408,8 +408,9 @@ class LauncherBridge:
                     "SCALE_BUTTONS_AND_TEXT_MENU": 1,
                     "IFACE_BAR_WIDTH": 640,
                     "IFACE_BAR_SIDE_ART": 6,
-                    # FIX-104: при выключенном ProcessorIdle включаем сон f2_res, иначе ядро грузится на 100 %
-                    "CPU_USAGE_FIX": 1 if smooth_scroll else 0
+                    # FIX-118: CPU_USAGE_FIX=1 в f2_res вызывает лаги скролла, бега и курсора (MsgWait в цикле ввода)
+                    "CPU_USAGE_FIX": 0,
+                    "FOG_OF_WAR": 0
                 }, encoding="cp1251")
             fps_cap = 60
             if os.path.exists(self.config_file):
@@ -558,7 +559,7 @@ class LauncherBridge:
         default_cfg = {
             "resolution": native_res,
             "nativeResolution": native_res,
-            "mode": "borderless",
+            "mode": "fullscreen",
             "scale": "2x",
             "filtering": "point",
             "musicVol": 80,
@@ -1043,7 +1044,8 @@ class LauncherBridge:
                     "REFRESH_RATE": refresh_rate_val,
                     "EXTRA_WIN_MSG_CHECKS": 1,
                     "ALT_MOUSE_INPUT": 0,
-                    "CPU_USAGE_FIX": 1 if proc_idle_val == 0 else 0
+                    "CPU_USAGE_FIX": 0,
+                    "FOG_OF_WAR": 0
                 }, encoding="cp1251")
 
                 # 2. ddraw.ini
@@ -2015,9 +2017,9 @@ def main():
     possible_roots = [
         exe_dir,
         os.path.abspath(os.path.join(exe_dir, "..")),
+        os.path.abspath(os.path.join(exe_dir, "..", "Fallout2_Ultimate")),
+        os.path.abspath(os.path.join(exe_dir, "..", "..", "Fallout2_Ultimate")),
     ]
-    if not getattr(sys, 'frozen', False):
-        possible_roots.append(os.path.abspath(os.path.join(exe_dir, "..", "..", "Fallout2_Ultimate")))
     root_dir = exe_dir
     for r in possible_roots:
         if os.path.exists(os.path.join(r, "Fallout2_Gameplay")) or os.path.exists(os.path.join(r, "master.dat")):

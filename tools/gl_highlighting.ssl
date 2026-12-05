@@ -43,6 +43,7 @@ procedure LoadHighlightConfig;
 procedure IsInLOS(variable obj);
 procedure IsDecorativeShelf(variable item_pid);
 procedure IsTransitionScenery(variable obj);
+procedure SetObjOutline(variable obj, variable color);
 procedure ClearAllOutlines;
 procedure ApplyOutlines;
 procedure ShowStatusMsg(variable is_on);
@@ -53,6 +54,8 @@ procedure InventoryMoveHandler;
 variable persistent_active := 0;
 variable shift_hold_active := 0;
 variable last_dude_tile    := -1;
+variable sc_trans_cache    := 0;
+variable dirty_outlines    := 0;
 
 variable cfg_items         := 1;
 variable cfg_containers    := 1;
@@ -71,6 +74,9 @@ procedure start begin
       if (sfall_ver_major < 4) then return;
       call LoadHighlightConfig;
       persistent_active := get_sfall_global_int(SFALL_GLOBAL_VAR);
+      if (sc_trans_cache != 0) then free_array(sc_trans_cache);
+      sc_trans_cache := create_array(0, 0);
+      fix_array(sc_trans_cache);
 
       register_hook_proc(HOOK_KEYPRESS, KeyPressHandler);
       register_hook_proc(HOOK_GAMEMODECHANGE, GameModeChangeHandler);
@@ -149,71 +155,90 @@ procedure IsDecorativeShelf(variable item_pid) begin
    return 0;
 end
 
+procedure SetObjOutline(variable obj, variable color) begin
+   if (get_outline(obj) != color) then begin
+      set_outline(obj, color);
+      dirty_outlines := 1;
+   end
+end
+
 procedure IsTransitionScenery(variable obj) begin
-   variable sc_pid_val, stype_val;
+   variable sc_pid_val, cached, stype_val, res;
    sc_pid_val := obj_pid(obj);
-   // Sewer manhole / special transition PID (0x020000C5)
    if (sc_pid_val == 33554629) then return 1;
-   // Scenery proto type at offset 32: 1=Stairs, 2=Elevator, 3=LadderBottom, 4=LadderTop
+   if (sc_trans_cache != 0) then begin
+      cached := get_array(sc_trans_cache, sc_pid_val);
+      if (cached > 0) then return (cached - 1);
+   end
    stype_val := get_proto_data(sc_pid_val, 32);
-   if (stype_val >= 1 and stype_val <= 4) then return 1;
-   return 0;
+   res := (stype_val >= 1 and stype_val <= 4);
+   if (sc_trans_cache != 0) then set_array(sc_trans_cache, sc_pid_val, res + 1);
+   return res;
 end
 
 procedure ClearAllOutlines begin
    variable obj, in_cbt;
+   dirty_outlines := 0;
    in_cbt := (get_game_mode bwand (COMBAT bwor PCOMBAT));
 
    foreach obj in list_as_array(LIST_GROUNDITEMS) begin
-      if obj then set_outline(obj, 0);
+      if obj then call SetObjOutline(obj, 0);
    end
    foreach obj in list_as_array(LIST_CRITTERS) begin
       if (obj and obj != dude_obj) then begin
          if (is_critter_dead(obj)) then begin
-            set_outline(obj, 0);
+            call SetObjOutline(obj, 0);
          end else if (not in_cbt) then begin
-            set_outline(obj, 0);
+            call SetObjOutline(obj, 0);
          end
       end
    end
    foreach obj in list_as_array(LIST_SCENERY) begin
-      if obj then set_outline(obj, 0);
+      if obj then call SetObjOutline(obj, 0);
    end
-   tile_refresh_display;
+   if (dirty_outlines) then tile_refresh_display;
 end
 
 procedure ApplyOutlines begin
-   variable obj, itm_pid, sid, dude_elev, in_cbt, p_list, is_party, is_trans;
+   variable obj, itm_pid, sid, dude_elev, in_cbt, p_list, is_party, is_trans, out_obj;
 
+   dirty_outlines := 0;
    dude_elev := elevation(dude_obj);
    in_cbt := (get_game_mode bwand (COMBAT bwor PCOMBAT));
-   p_list := party_member_list_critters;
+   out_obj := outlined_object;
+   p_list := 0;
+   if (cfg_critters and not in_cbt) then p_list := party_member_list_critters;
 
    // 1. Ground Items & Containers
-   foreach obj in list_as_array(LIST_GROUNDITEMS) begin
-      if (obj and obj != outlined_object) then begin
-         if (elevation(obj) == dude_elev and not IS_HIDDEN(obj)) then begin
+   if (cfg_items or cfg_containers) then begin
+      foreach obj in list_as_array(LIST_GROUNDITEMS) begin
+         if (obj and obj != out_obj) then begin
+            if (elevation(obj) != dude_elev or IS_HIDDEN(obj)) then continue;
+            if (tile_distance_objs(dude_obj, obj) > 45) then begin
+               call SetObjOutline(obj, 0);
+               continue;
+            end
             if (obj_item_subtype(obj) == item_type_container) then begin
                if (cfg_containers) then begin
                   itm_pid := obj_pid(obj);
                   if (IS_EMPTY(obj) and IsDecorativeShelf(itm_pid)) then begin
-                     set_outline(obj, 0);
+                     call SetObjOutline(obj, 0);
                   end else if (not IsInLOS(obj)) then begin
-                     set_outline(obj, 0);
+                     call SetObjOutline(obj, 0);
                   end else if (obj_is_locked(obj)) then begin
-                     if (cfg_doors) then set_outline(obj, COLOR_LOCKED);
-                     else set_outline(obj, 0);
+                     if (cfg_doors) then call SetObjOutline(obj, COLOR_LOCKED);
+                     else call SetObjOutline(obj, 0);
                   end else if (IS_EMPTY(obj)) then begin
-                     if (cfg_empty_cont and not cfg_skip_empty) then set_outline(obj, COLOR_CONTAINER_EMPTY);
-                     else set_outline(obj, 0);
+                     if (cfg_empty_cont and not cfg_skip_empty) then call SetObjOutline(obj, COLOR_CONTAINER_EMPTY);
+                     else call SetObjOutline(obj, 0);
                   end else begin
-                     set_outline(obj, COLOR_CONTAINERS);
+                     call SetObjOutline(obj, COLOR_CONTAINERS);
                   end
                end
             end else if (not NO_HIGHLIGHT(obj)) then begin
                if (cfg_items) then begin
-                  if (IsInLOS(obj)) then set_outline(obj, COLOR_ITEMS);
-                  else set_outline(obj, 0);
+                  if (IsInLOS(obj)) then call SetObjOutline(obj, COLOR_ITEMS);
+                  else call SetObjOutline(obj, 0);
                end
             end
          end
@@ -221,19 +246,24 @@ procedure ApplyOutlines begin
    end
 
    // 2. Dead Bodies & Pre-Combat Living Critters
-   foreach obj in list_as_array(LIST_CRITTERS) begin
-      if (obj and obj != dude_obj and obj != outlined_object) then begin
-         if (elevation(obj) == dude_elev and not IS_HIDDEN(obj)) then begin
+   if (cfg_corpses or (cfg_critters and not in_cbt)) then begin
+      foreach obj in list_as_array(LIST_CRITTERS) begin
+         if (obj and obj != dude_obj and obj != out_obj) then begin
+            if (elevation(obj) != dude_elev or IS_HIDDEN(obj)) then continue;
+            if (tile_distance_objs(dude_obj, obj) > 45) then begin
+               if (is_critter_dead(obj) or not in_cbt) then call SetObjOutline(obj, 0);
+               continue;
+            end
             if (is_critter_dead(obj)) then begin
                if (cfg_corpses and not NO_STEAL(obj)) then begin
                   if (not IsInLOS(obj)) then begin
-                     set_outline(obj, 0);
+                     call SetObjOutline(obj, 0);
                   end else if (not IS_EMPTY(obj)) then begin
-                     set_outline(obj, COLOR_CORPSES);
+                     call SetObjOutline(obj, COLOR_CORPSES);
                   end else if (cfg_empty_corp and not cfg_skip_empty) then begin
-                     set_outline(obj, COLOR_CORPSE_EMPTY);
+                     call SetObjOutline(obj, COLOR_CORPSE_EMPTY);
                   end else begin
-                     set_outline(obj, 0);
+                     call SetObjOutline(obj, 0);
                   end
                end
             end else if (cfg_critters and not in_cbt) then begin
@@ -242,8 +272,8 @@ procedure ApplyOutlines begin
                   if (is_in_array(obj, p_list)) then is_party := 1;
                end
                if (not is_party) then begin
-                  if (IsInLOS(obj)) then set_outline(obj, COLOR_CRITTERS);
-                  else set_outline(obj, 0);
+                  if (IsInLOS(obj)) then call SetObjOutline(obj, COLOR_CRITTERS);
+                  else call SetObjOutline(obj, 0);
                end
             end
          end
@@ -251,25 +281,39 @@ procedure ApplyOutlines begin
    end
 
    // 3. Interactive Props, Ladders, Stairs, Manholes & Locked Doors
-   foreach obj in list_as_array(LIST_SCENERY) begin
-      if (obj and obj != outlined_object) then begin
-         if (elevation(obj) == dude_elev and not IS_HIDDEN(obj)) then begin
+   if (cfg_scenery or cfg_doors) then begin
+      foreach obj in list_as_array(LIST_SCENERY) begin
+         if (obj and obj != out_obj) then begin
+            if (elevation(obj) != dude_elev or IS_HIDDEN(obj)) then continue;
+            if (tile_distance_objs(dude_obj, obj) > 45) then begin
+               call SetObjOutline(obj, 0);
+               continue;
+            end
+            // Fast path when only locked doors are highlighted: skip 99.9% of walls/props in O(1)
+            if (not cfg_scenery) then begin
+               if (not obj_is_locked(obj) or obj_is_open(obj)) then begin
+                  call SetObjOutline(obj, 0);
+                  continue;
+               end
+            end
             is_trans := IsTransitionScenery(obj);
             sid := get_object_data(obj, OBJ_DATA_SID);
             if (is_trans or (sid != -1 and not NO_HIGHLIGHT(obj))) then begin
                if (not IsInLOS(obj)) then begin
-                  set_outline(obj, 0);
+                  call SetObjOutline(obj, 0);
                end else if ((not is_trans) and obj_is_locked(obj) and not obj_is_open(obj)) then begin
-                  if (cfg_doors) then set_outline(obj, COLOR_LOCKED);
-                  else set_outline(obj, 0);
+                  if (cfg_doors) then call SetObjOutline(obj, COLOR_LOCKED);
+                  else call SetObjOutline(obj, 0);
                end else if (cfg_scenery) then begin
-                  set_outline(obj, COLOR_INTERACTIVE_SCENERY);
+                  call SetObjOutline(obj, COLOR_INTERACTIVE_SCENERY);
+               end else begin
+                  call SetObjOutline(obj, 0);
                end
             end
          end
       end
    end
-   tile_refresh_display;
+   if (dirty_outlines) then tile_refresh_display;
 end
 
 procedure ShowStatusMsg(variable is_on) begin

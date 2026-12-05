@@ -887,3 +887,14 @@ oxx_rebuild_tribute.dat расширен до 757 файлов (2,601,648 бай
   - убраны `reg_anim_clear(dude_obj)` и `animate_stand_obj(dude_obj)` из обработчика `HOOK_GAMEMODECHANGE` на выходе из боя. Перекомпилировано через `compile.exe` (`exit 0`) и обновлено в `fo2tweaks.dat` обоих профилей.
 - **Напарники (`mods/ecco_top_compat.dat` -> `data\ai.txt`)**: восстановлены `54` строки `hurt_too_much=` для `PARTY *` (`BERSERK` -> пусто, `AGGRESSIVE`/`AGRESSIVE`/`CUSTOM` -> `blind`), затёртые при переносе файла в `FIX-102`; синхронизированы `Fallout2_Gameplay`, `REPO`, `balance_presets/rework_2026`, `AG_MIRROR` и 4 `checksums.json`.
 - **Проверки**: `engine_full_audit.py` **46/46 GREEN** (оба профиля), `deep_balance_audit.py` **PASS**, `verify_engine_launch.py` OK (`PID: 21588`, 0 crashes).
+
+### [FIX-118] Устранение лага при выходе из боя, плавность бега/скролла камеры и оптимизация `gl_highlighting.ssl`
+- **Туман войны и ввод (`f2_res.ini`, `ddraw.ini`, `launcher_nextgen/`)**:
+  - Выключен `FOG_OF_WAR=0` (убран пересчёт видимости гексов при завершении боя и беге по карте).
+  - Выключен `CPU_USAGE_FIX=0` в `f2_res.ini`, `enforce_hardware_thermal_guards()` и `save_config()` в `launcher_nextgen/main.py` (ранее включённый в `FIX-104` `MsgWaitForMultipleObjectsEx` тормозил скролл и бег).
+  - Возвращён аппаратный полноэкранный режим `Mode=4` (`WINDOWED=0`, `WINDOWED_FULLSCREEN=0`) как режим по умолчанию в `main.py`, `index.html`, `app.js` и живом `launcher_config.json` (без буферизации DWM при сохранённом лимите `NVIDIA DRS FRL=120`); `Borderless` сохранён опцией в списке лаунчера.
+  - Пересобран `Fallout2_NextGen_Launcher.exe` (`18 910 563` Б) и синхронизирован во все 3 корня и `golden_configs`.
+- **Оптимизация глобальных скриптов**:
+  - `tools/gl_highlighting.ssl`: раннее отсечение по дистанции `<= 45` до чтения прототипов/рейкастов, O(1)-пропуск обычных объектов `LIST_SCENERY` при `Scenery=0`, кэширование `IsTransitionScenery` в `fix_array` (`sc_trans_cache`), вызов `tile_refresh_display` только при фактическом изменении контура (`dirty_outlines` + `get_outline`).
+  - `tools/gl_g_auto_reload.ssl`: вызов `intface_redraw` только если оружие реально перезарядилось (`if (reloaded)`).
+- **Проверки**: `compile.exe` exit 0, `verify_integrity` **33/33**, `engine_full_audit.py` **46/46 GREEN** (`Gameplay` и `HD`), `deep_balance_audit.py` **PASS**, `verify_engine_launch.py` OK (`PID: 26796`, `26232`).
