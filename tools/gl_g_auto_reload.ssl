@@ -1,7 +1,9 @@
 /*
-   FO2tweaks gl_g_auto_reload (NULL-safe fixed build for Ultimate Wasteland Edition 2026)
-   Fixes: Script Error: scripts\gl_g_auto_reload.int: op_obj_pid: obj is NULL
-   Guards `weapon == 0` BEFORE calling obj_pid(weapon) for Solar Scorcher & ammo checks.
+   FO2tweaks gl_g_auto_reload (NULL-safe & multi-stack safe build for Ultimate Wasteland Edition 2026)
+   Fixes:
+   - Script Error: op_obj_pid: obj is NULL (guards weapon == 0 and ammopid <= 0)
+   - Multi-stack inventory removal loop in set_item_count (prevents dangling stack/corrupt inven)
+   - Removes reg_anim_clear/animate_stand_obj inside HOOK_GAMEMODECHANGE combat-exit transition
 */
 
 #define SCRIPT_REALNAME "gl_g_auto_reload"
@@ -31,13 +33,20 @@ end
 procedure set_item_count(variable target, variable item, variable newCount) begin
    variable pid := obj_pid(item);
    variable count := obj_is_carrying_obj_pid(target, pid);
-   variable newitem, ignored;
+   variable newitem, rem_qty, removed, obj;
    if (newCount > count) then begin
       newitem := create_object_sid(pid, 0, 0, -1);
       add_mult_objs_to_inven(target, newitem, newCount - count);
    end else if (newCount < count) then begin
-      ignored := rm_mult_objs_from_inven(target, item, count - newCount);
-      destroy_object(item);
+      rem_qty := count - newCount;
+      while (rem_qty > 0) do begin
+         obj := obj_carrying_pid_obj(target, pid);
+         if (obj == 0) then break;
+         removed := rm_mult_objs_from_inven(target, obj, rem_qty);
+         destroy_object(obj);
+         if (removed <= 0) then break;
+         rem_qty -= removed;
+      end
    end
 end
 
@@ -63,6 +72,7 @@ end
 procedure inc_ammo_count(variable target, variable ammoPid, variable inc) begin
    variable item := obj_carrying_pid_obj(target, ammoPid);
    if (item == 0) then begin
+      if (inc <= 0) then return;
       item := create_object_sid(ammoPid, 0, 0, -1);
       add_obj_to_inven(target, item);
    end
@@ -83,14 +93,16 @@ procedure auto_reload begin
 
       if (obj_pid(weapon) == PID_SOLAR_SCORCHER and get_light_level == 65536) then begin
          magsize := get_proto_data(obj_pid(weapon), PROTO_WP_MAG_SIZE);
-         set_weapon_ammo_count(weapon, magsize);
+         if (magsize > 0) then set_weapon_ammo_count(weapon, magsize);
          continue;
       end
 
       ammopid := get_weapon_ammo_pid(weapon);
-      if (ammopid == -1) then continue;
+      if (ammopid <= 0) then continue;
 
       magsize := get_proto_data(obj_pid(weapon), PROTO_WP_MAG_SIZE);
+      if (magsize <= 0) then continue;
+
       cur_ammo := get_weapon_ammo_count(weapon);
 
       if (magsize > cur_ammo) then begin
@@ -102,10 +114,10 @@ procedure auto_reload begin
                set_weapon_ammo_pid(weapon, ammopid);
                avail := actual_ammo_count(dude_obj, ammo);
                if (avail < magsize) then magsize := avail;
-               set_weapon_ammo_count(weapon, magsize);
-               call inc_ammo_count(dude_obj, ammopid, -magsize);
-               reg_anim_clear(dude_obj);
-               animate_stand_obj(dude_obj);
+               if (magsize > 0) then begin
+                  set_weapon_ammo_count(weapon, magsize);
+                  call inc_ammo_count(dude_obj, ammopid, -magsize);
+               end
             end
          end
       end
