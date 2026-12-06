@@ -27,7 +27,8 @@ settings = {
     "BackgroundMouse": 1,
     "SpeedInventoryPCRotation": 600,
     "CombatPanelAnimDelay": 90,
-    "WorldMapEncounterRate": 14,
+    "WorldMapEncounterFix": 1,
+    "WorldMapEncounterRate": 28,
     "SkipCompatModeCheck": 1
 }
 

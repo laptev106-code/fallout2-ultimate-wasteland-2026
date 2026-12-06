@@ -108,6 +108,88 @@ def build_gl_pbs_steal():
     return dst_int
 
 
+def rebalance_worldmap_txt(raw_text):
+    """FIX-127: Rebalance [Data] encounter frequency tiers & [Encounter Table ...] skirmish/quest weights."""
+    data_overrides = {
+        "Frequent": "8%",
+        "Common": "5%",
+        "Uncommon": "3%",
+        "Rare": "2%",
+    }
+    in_data = False
+    in_enc_table = False
+    out_lines = []
+    changed_data = 0
+    changed_rows = 0
+
+    for line in raw_text.splitlines(keepends=True):
+        stripped = line.split(";")[0].strip()
+        if stripped.startswith("[") and stripped.endswith("]"):
+            sec = stripped[1:-1]
+            in_data = (sec == "Data")
+            in_enc_table = sec.startswith("Encounter Table")
+            out_lines.append(line)
+            continue
+
+        if in_data and "=" in stripped:
+            k, v = stripped.split("=", 1)
+            k_clean = k.strip()
+            if k_clean in data_overrides:
+                new_line = re.sub(
+                    rf"^(\s*{re.escape(k_clean)}\s*=\s*)\S+",
+                    rf"\g<1>{data_overrides[k_clean]}",
+                    line,
+                    count=1,
+                )
+                if new_line != line:
+                    changed_data += 1
+                out_lines.append(new_line)
+                continue
+
+        if in_enc_table and re.match(r"^enc_\d+\s*=", stripped, re.I):
+            m = re.search(r"Chance:(\d+)%", line, re.I)
+            if m:
+                ch = int(m.group(1))
+                low = stripped.lower()
+                new_ch = ch
+                if "special" in low and "kaga" not in low:
+                    if ch <= 1:
+                        new_ch = 3
+                    elif ch == 2:
+                        new_ch = 5
+                    elif ch == 3:
+                        new_ch = 7
+                    else:
+                        new_ch = min(20, ch * 2)
+                elif "kaga" in low:
+                    new_ch = 100
+                elif "morton_brother" in low:
+                    new_ch = 25
+                elif "nav_enclave_patrol" in low and ch < 50:
+                    new_ch = 6
+                elif ("vpat_patrol" in low or "ncr_rangers" in low or "brok_unity_patrol" in low) and "fighting" not in low:
+                    new_ch = max(ch, int(round(ch * 1.5)))
+                elif "fighting" in low:
+                    if any(x in low for x in [
+                        "caravan", "slaver", "robber", "highway", "raider",
+                        "trapper", "farmer", "homeless", "bootlegger", "homesteader",
+                        "mobster", "yakuza", "gang", "patrol", "rangers",
+                        "slave_run", "mercenar", "press_gang", "elronologist",
+                        "moonshiner", "marauder",
+                    ]):
+                        new_ch = max(1, round(ch / 3.0))
+                    else:
+                        new_ch = max(1, round(ch / 2.0))
+
+                if new_ch != ch:
+                    line = re.sub(r"Chance:\d+%", f"Chance:{new_ch}%", line, count=1, flags=re.I)
+                    changed_rows += 1
+
+        out_lines.append(line)
+
+    return "".join(out_lines), changed_data, changed_rows
+
+
 def build_ecco_top_compat_run3(steal_int_path):
     staging = os.path.join(PROJ, "cache", "staging_ecco_top_run3")
     if os.path.exists(staging):
@@ -257,6 +339,24 @@ def build_ecco_top_compat_run3(steal_int_path):
     os.makedirs(os.path.join(staging, "data"), exist_ok=True)
     with open(os.path.join(staging, "data", "ai.txt"), "wb") as f:
         f.write(merged_ai.encode("cp1251"))
+
+    # FIX-127: Rebalanced data/worldmap.txt (EcCo base -> ecco_top_compat.dat; RPU base -> HD)
+    ecco_wm_raw = extract_dat2_file(ecco_files[r"data\worldmap.txt"]).decode("latin1")
+    ecco_wm_bal, d_cnt, r_cnt = rebalance_worldmap_txt(ecco_wm_raw)
+    with open(os.path.join(staging, "data", "worldmap.txt"), "wb") as f:
+        f.write(ecco_wm_bal.encode("latin1"))
+    print(f"[+] Rebalanced EcCo data/worldmap.txt (data_tiers={d_cnt}, enc_rows={r_cnt}) -> ecco_top_compat.dat")
+
+    rpu_dat = os.path.join(HD, "mods", "rpu.dat")
+    if os.path.isfile(rpu_dat):
+        rpu_files = read_dat2_directory(rpu_dat)
+        rpu_wm_raw = extract_dat2_file(rpu_files[r"data\worldmap.txt"]).decode("latin1")
+        rpu_wm_bal, hd_d, hd_r = rebalance_worldmap_txt(rpu_wm_raw)
+        hd_wm_out = os.path.join(HD, "mods", "rpu_russian_uncensored.dat", "data", "worldmap.txt")
+        os.makedirs(os.path.dirname(hd_wm_out), exist_ok=True)
+        with open(hd_wm_out, "wb") as f:
+            f.write(rpu_wm_bal.encode("latin1"))
+        print(f"[+] Rebalanced HD data/worldmap.txt (data_tiers={hd_d}, enc_rows={hd_r}) -> {hd_wm_out}")
 
     rework_dat = os.path.join(REWORK_PRESET, "mods", "ecco_top_compat.dat")
     os.makedirs(os.path.dirname(rework_dat), exist_ok=True)
