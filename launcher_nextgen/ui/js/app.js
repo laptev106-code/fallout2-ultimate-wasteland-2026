@@ -816,7 +816,7 @@ class LauncherApp {
     const selReShade = document.getElementById('select-reshade');
     if (selReShade) selReShade.value = this.config.reshade || 'off';
     const selFps = document.getElementById('select-fps');
-    if (selFps) selFps.value = this.config.fpsLock || '60';
+    if (selFps) selFps.value = this.config.fpsLock ?? '0';
 
     const selQuickSave = document.getElementById('select-quicksave');
     if (selQuickSave) selQuickSave.value = String(this.config.autoQuickSave ?? '0');

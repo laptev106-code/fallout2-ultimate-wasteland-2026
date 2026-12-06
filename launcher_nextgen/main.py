@@ -179,6 +179,52 @@ class LauncherBridge:
             if os.path.isfile(ini_p):
                 self._safe_write_ini_key(ini_p, kv, encoding="utf-8")
 
+    def _sync_language_voice_mods(self, target_dir: str, game_lang: str):
+        """Переключает архивы озвучки и видеороликов (RU / EN) в mods_order.txt."""
+        mods_dir = os.path.join(target_dir, "mods")
+        order_path = os.path.join(mods_dir, "mods_order.txt")
+        if not os.path.isfile(order_path):
+            return
+
+        is_en = (str(game_lang).lower() == "english")
+        en_mods = {"en_voice.dat", "en_cassidy_voice.dat"}
+        ru_mods = {"upu_russian_sound.dat", "cassidy_voice_joey_bracken_hq.dat"}
+
+        try:
+            with open(order_path, "r", encoding="utf-8-sig", errors="ignore") as f:
+                lines = f.readlines()
+
+            new_lines = []
+            changed = False
+            for line in lines:
+                raw = line.rstrip("\r\n")
+                stripped = raw.strip()
+                uncommented = stripped.lstrip(";").strip()
+                key = uncommented.lower()
+
+                if key in en_mods:
+                    should_enable = is_en and os.path.isfile(os.path.join(mods_dir, uncommented))
+                    target_line = uncommented if should_enable else f"; {uncommented}"
+                    if raw != target_line:
+                        changed = True
+                    new_lines.append(target_line + "\n")
+                elif key in ru_mods:
+                    should_enable = (not is_en) and os.path.isfile(os.path.join(mods_dir, uncommented))
+                    target_line = uncommented if should_enable else f"; {uncommented}"
+                    if raw != target_line:
+                        changed = True
+                    new_lines.append(target_line + "\n")
+                else:
+                    new_lines.append(line)
+
+            if changed:
+                tmp_p = order_path + ".tmp"
+                with open(tmp_p, "w", encoding="utf-8") as f:
+                    f.writelines(new_lines)
+                os.replace(tmp_p, order_path)
+        except Exception as e:
+            print(f"Language voice sync warning: {e}")
+
     def _normalize_ddraw_sections(self, ddraw_path: str):
         """Приводит ddraw.ini к схеме sFall 5.1.5.1: переносит [System]-ключи и убирает устаревшие."""
         if not os.path.exists(ddraw_path):
@@ -318,14 +364,17 @@ class LauncherBridge:
                     if create_app(h, prof, ctypes.byref(ab_new)) == 0:
                         dirty = True
 
-            target_frl = max(120, int(fps_cap)) if fps_cap and int(fps_cap) > 0 else 0
-            # Vertical Sync оставляем 0x60925292 (App Controlled): Force On (0x47814940) в синхронном 2D DX9 цикле Fallout 2
-            # тормозит бег, скролл и курсор до 20-30 FPS, тогда как FRL 120 FPS (8.3 мс) убирает разгон GPU без лагов.
+            target_frl = int(fps_cap) if fps_cap and int(fps_cap) > 0 else 0
+            # FIX-119 (sfall-FAQ): внешний драйверный FRL и буфер >1 кадра в DX9 тормозят курсор при прицеливании
+            # (тройной буфер + ожидание 8.3мс внутри Present() в combat_input). Держим FRL=0 (по умолчанию),
+            # MaxPreRenderedFrames=1 и ThreadedOptimization=Off, а простой ввода гасит [System] ProcessorIdle=1.
             target_vsync = 0x60925292
             desired = [
-                (0x10835002, target_frl),      # Frame Rate Limiter
+                (0x10835002, target_frl),      # Frame Rate Limiter (0 = OFF per sFall FAQ)
                 (0x00A879CF, target_vsync),    # Vertical Sync (App Controlled)
                 (0x1057EB71, 5),               # Power management mode = Normal
+                (0x007BA09E, 1),               # Maximum pre-rendered frames = 1 (no 3-frame cursor queue)
+                (0x20C1221E, 2),               # Threaded optimization = Off (single-thread DX9 stability)
             ]
             for sid, val in desired:
                 rb = (ctypes.c_ubyte * SET_SZ)()
@@ -364,7 +413,8 @@ class LauncherBridge:
                 ddraw_guards = {
                     "LimitFPS": 0,
                     "SingleCore": 0,
-                    "ProcessorIdle": 0 if smooth_scroll else 1,
+                    # FIX-119: в sFall 5.1.5.1 ProcessorIdle=0 вызывает Sleep(0) спин-флуд в combat_input; 1 гасит флуд без f2_res CPU_USAGE_FIX
+                    "ProcessorIdle": 1,
                     "OverrideArtCacheSize": 1,
                     "AnimationsAtOnceLimit": 120,
                     "TimeLimit": -3,
@@ -412,12 +462,12 @@ class LauncherBridge:
                     "CPU_USAGE_FIX": 0,
                     "FOG_OF_WAR": 0
                 }, encoding="cp1251")
-            fps_cap = 60
+            fps_cap = 0
             if os.path.exists(self.config_file):
                 try:
                     with open(self.config_file, "r", encoding="utf-8") as cf:
-                        raw_lock = str(json.load(cf).get("fpsLock", "60"))
-                        fps_cap = int(raw_lock) if raw_lock.isdigit() else 60
+                        raw_lock = str(json.load(cf).get("fpsLock", "0"))
+                        fps_cap = int(raw_lock) if raw_lock.isdigit() else 0
                 except Exception:
                     pass
             self._ensure_nvidia_drs_profile(fps_cap)
@@ -506,7 +556,7 @@ class LauncherBridge:
                         elif s.startswith("ProcessorIdle=") or s.startswith("ProcessorIdle ="):
                             v = s.split("=", 1)[1].strip()
                             if v in ("0", "1"):
-                                res["smoothScroll"] = (v == "0")
+                                res["smoothScroll"] = (v == "1")
             except Exception:
                 pass
         tweaks = os.path.join(self.gameplay_dir, "mods", "fo2tweaks.ini")
@@ -580,7 +630,7 @@ class LauncherBridge:
             "lastStandSurrender": True,
             "dynamicTheft": True,
             "reshade": "off",
-            "fpsLock": "60",
+            "fpsLock": "0",
             "targetHighlight": 2,
             "hlMaster": True,
             "hlCheckLOS": True,
@@ -941,9 +991,9 @@ class LauncherBridge:
 
             scale_choice = cfg.get("scale", "2x")
             mode = cfg.get("mode", "fullscreen")
-            fps_choice = str(cfg.get("fpsLock", "60"))
+            fps_choice = str(cfg.get("fpsLock", "0"))
             # sFall 5.1.5.1 LimitFPS=1 держит 8мс (125 FPS) пост-фактум и рендерит DX9 на каждом GetDeviceState();
-            # держим LimitFPS=0 в ddraw.ini, а реальное ограничение задаём через REFRESH_RATE и драйвер NVIDIA DRS.
+            # держим LimitFPS=0 и [System] ProcessorIdle=1 (при CPU_USAGE_FIX=0), а драйверный FRL по умолчанию 0 (sFall FAQ).
             limit_fps_val = 0
             if fps_choice == "0":
                 refresh_rate_val = 0
@@ -1008,7 +1058,7 @@ class LauncherBridge:
             last_stand_surrender_val = 1 if cfg.get("lastStandSurrender", True) else 0
             dynamic_theft_val = 1 if cfg.get("dynamicTheft", True) else 0
             run_speed_val = 1 if cfg.get("runSpeed", True) else 0
-            proc_idle_val = 0 if cfg.get("smoothScroll", True) else 1
+            proc_idle_val = 1
             raw_gspeed = str(cfg.get("gameSpeed", "145"))
             game_speed_val = int(raw_gspeed) if raw_gspeed.isdigit() else 145
             target_highlight_val = int(cfg.get("targetHighlight", 2))
@@ -1083,7 +1133,8 @@ class LauncherBridge:
                     "Repair": 484,
                     "SpeedInventoryPCRotation": 300,
                     "CombatPanelAnimDelay": 90,
-                    "WorldMapEncounterRate": 14,
+                    "WorldMapEncounterFix": 1,
+                    "WorldMapEncounterRate": 28,
                     "WorldMapSlots": 21,
                     "SkipCompatModeCheck": 1,
                     "ExtraCRC": "0xffd65e6d,0xe1680293,0xf18aa577",
@@ -1135,6 +1186,7 @@ class LauncherBridge:
                     except Exception:
                         pass
                 self._safe_write_ini_key(fallout_cfg, cfg_updates, encoding="utf-8")
+                self._sync_language_voice_mods(target_dir, game_lang)
 
                 # 4. fo2tweaks.ini
                 fo2tweaks_path = os.path.join(target_dir, "mods", "fo2tweaks.ini")

@@ -320,13 +320,13 @@
                 <div class="form-group">
                   <div class="form-label-block">
                     <span class="form-label">6. ОГРАНИЧЕНИЕ КАДРОВ (FPS LOCK):</span>
-                    <span class="form-hint">Не даёт игре выдавать тысячи лишних кадров в секунду, чтобы видеокарта не грелась и не шумела.</span>
+                    <span class="form-hint">По рекомендации sFall держите «Без ограничений» для плавного курсора в прицеливании; лимит кадров включайте только при нагреве GPU.</span>
                   </div>
                   <select id="select-fps" class="form-select">
-                    <option value="60" selected>60 FPS (Тихая и холодная видеокарта — Рекомендуется)</option>
-                    <option value="120">120 FPS (Плавная картинка для экранов 120 Гц)</option>
+                    <option value="0" selected>Без ограничений — макс. плавность курсора (Рекомендуется)</option>
+                    <option value="60">60 FPS (Ограничитель драйвера)</option>
+                    <option value="120">120 FPS (Для экранов 120 Гц)</option>
                     <option value="144">144 FPS (Для мониторов 144 Гц)</option>
-                    <option value="0">Без ограничений (Видеокарта работает на полную)</option>
                   </select>
                 </div>
               </div>
@@ -442,7 +442,7 @@
                 <div class="form-group">
                   <label class="diag-checkbox-label" style="margin-top: 8px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
                     <input id="toggle-smooth-scroll" type="checkbox" checked style="width: 18px; height: 18px; accent-color: var(--green-primary);">
-                    <span style="font-size: 13px; color: var(--text-main);">Плавная камера и город без микрофризов (убирает 15-мс паузы ProcessorIdle)</span>
+                    <span style="font-size: 13px; color: var(--text-main);">Плавный ввод и прицеливание без флуда Present (ProcessorIdle=1, CPU_USAGE_FIX=0)</span>
                   </label>
                 </div>
 
@@ -627,6 +627,14 @@
                   <div class="channel-info">
                     <h4>⭐ BOOSTY АВТОРА</h4>
                     <p>Новости разработки, заметки по обновлениям и поддержка проекта</p>
+                  </div>
+                  <span style="font-size: 18px;">↗</span>
+                </a>
+
+                <a id="card-threads" class="channel-card" data-url="https://www.threads.net/@genix106">
+                  <div class="channel-info">
+                    <h4>🧵 THREADS (@genix106)</h4>
+                    <p>Дневник разработки, скриншоты, опросы и обратная связь</p>
                   </div>
                   <span style="font-size: 18px;">↗</span>
                 </a>
