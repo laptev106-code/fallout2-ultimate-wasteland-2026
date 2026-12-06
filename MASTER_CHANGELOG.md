@@ -939,3 +939,11 @@ oxx_rebuild_tribute.dat расширен до 757 файлов (2,601,648 бай
   - В `NVIDIA DRS` (`Fallout 2 Ultimate Wasteland`), `main.py`, `index.html`, `app.js` и `launcher_config.json` дефолт `fpsLock` переведён на `"0"` (`Frame Rate Limiter=0` по рекомендации `sfall-FAQ.txt`), добавлены `MaxPreRenderedFrames=1` (`0x007BA09E`) и `ThreadedOptimization=Off` (`0x20C1221E`).
   - Пересобран `Fallout2_NextGen_Launcher.exe` (`18 910 058` Б) в 3 корня.
 - **Проверки**: `verify_integrity` **33/33**, NVAPI DRS (`FRL=0`, `MaxPreRendered=1`, `ThreadedOpt=2`), `engine_full_audit.py` **46/46 GREEN** (оба профиля), `deep_balance_audit.py` **PASS**.
+
+### [FIX-129] Разбор вылета `0x100b257f` (`crash_12062026_040041.dmp`) и восстановление `CP1251` в `aibkdor.ssl` / `gl_laststand.ssl`
+- **Первопричина вылета (`crash_12062026_040041.dmp`, `ddraw.dll` sFall 5.1.5.1 + `fallout2.exe`)**:
+  - Запущенная с `03:49:31` `fallout2.exe` (`PID 11688`) кешировала в RAM смещения файлов из `mods\ecco_top_compat.dat`. После перезаписи `ecco_top_compat.dat` на диске в `03:59:32` (`FIX-127`) при загрузке `SLOT40` (`04:00:41`, `InitGlobalScripts` -> `LoadScript` `0x100b2330`) чтение `scripts\gl_molotov.int` по старому смещению сорвало декомпрессию `zlib` (`dfileReadCompressed` -> `0`). Так как `LoadScript` не проверяет результат `db_fread`, парсер по адресу `0x100b257f` начал читать мусор из переиспользованного блока кучи (остатки строковой таблицы `gl_laststand.int` с байтами `\xef\xbf\xbd`) и упал на чтении `0x0950b3f6`.
+  - Проверены все `.int` в VFS (`2125` в `Gameplay`, `1886` в `HD`): 0 структурных ошибок, оба архива исправны; тестовый старт `verify_engine_launch.py` прошёл без вылетов.
+- **Восстановление кодировки (`tools/aibkdor.ssl`, `tools/gl_laststand.ssl`)**:
+  - Из коммитов `1f88213` (`aibkdor.ssl`, `9` строк) и `033375c` (`gl_laststand.ssl`, `17` строк) восстановлены русские строки в `CP1251`, повреждённые в `d8098b6` до `U+FFFD` (`\xef\xbf\xbd`), с сохранением всех фиксов кода. Перекомпилированы `AIBKDOR.INT` (`2982` Б) и `gl_laststand.int` (`12756` Б), разложены в `REPO`, `Fallout2_Gameplay`, `Fallout2_HD` и `AG_MIRROR`, обновлены 4 копии `checksums.json`.
+- **Проверки**: `compile.exe` exit `0`, `verify_integrity` **33/33**, `engine_full_audit.py` **46/46 GREEN** (оба профиля), `deep_balance_audit.py` **PASS**, `verify_engine_launch.py` OK (`PID 3012`).
