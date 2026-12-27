@@ -113,3 +113,32 @@
 - лестница навыков Ремонт/Наука для `Lootable Armor`;
 - открытие рецептов крафта через NPC-учителей (`Mr. Fixit`);
 - компактные RPG-сценки под навыки.
+
+---
+
+## 8. ХЭНДОФФ ДЛЯ ДОМАШНЕГО ЧАТА (Antigravity / GPT-Dots) — статус на 2026-12-27 вечер
+
+### Что уже СДЕЛАНО с рабочего ПК
+1. **Опубликован ручной хотфикс-патч (GitHub Pre-release, НЕ `latest`, автообновление не сломано):**
+   - Релиз: https://github.com/laptev106-code/fallout2-ultimate-wasteland-2026/releases/tag/v1.1.2-manual-hotfix-2026-12-27
+   - Прямая ссылка (`HTTP 200`): https://github.com/laptev106-code/fallout2-ultimate-wasteland-2026/releases/download/v1.1.2-manual-hotfix-2026-12-27/Patch_UWE_1_1_2_Manual_Hotfix.zip
+   - Размер: `381 778` B · SHA-256: `47089ac16327d74fa5cdaa8e8108aac91102fe6ca2ecbb05d0cd494be3237ac5`
+   - Внутри (`payload/` + `Apply_Patch.bat` + `apply_patch.ps1`):
+     - `combat_ballistics.dat`: `62d321bac98f` (`FIX-195 B4` `a712e20f00ed` + `FIX-196` `cb2e57227369`);
+     - `combat_ballistics.ini`: с секцией `[ProneEyes]` (`8e6bf2678471`, CRLF);
+     - `ecco_top_compat.dat`: `2f0440523b2e` (совпадает с `artifact_map.json`);
+     - `party_equip.dat`: `96b5fb5f991f` (совпадает с `artifact_map.json`);
+     - перенос 31 `.wav` (`998.7 МБ`) из корня `Fallout2_Gameplay\` в `data\sound\music\` + `AllowDShowSound=1` в `ddraw.ini`;
+     - карантин `mods\qa_dyn_blk.dat` в `Backups\`.
+   - `Fallout2_NextGen_Launcher.exe` и `version.json` **специально оставлены `1.1.1`**, чтобы официальный релиз `v1.1.2` прилетел сверху через автообновление.
+2. **Этот же патч УЖЕ установлен локально на рабочем ПК** (`C:\AI\Fallout2_Ultimate`, бэкап: `Backups\pre_hotfix_195_196_20261227_201357`).
+3. **Готова обложка для Boosty** (в стиле Fallout 2, Убежище 13, `PATCH 1.1.2 / HOTFIX` на ЭЛТ-мониторе) — сохранена на рабочем ПК в `C:\AI\boosty_patch_1_1_2.jpg`.
+
+### Что НУЖНО СДЕЛАТЬ ДОМА (Antigravity / GPT-Dots)
+1. Смержить **PR #1** (идеи на `v1.2` из Megamod, в `v1.1.2` НЕ включать!) и **PR #2** (этот план).
+2. Закрыть 3 решения из §5 (`EyeMinClose=5` vs `3`, оставить ли `B4` в финале `v1.1.2`, `Doors=1/Scenery=1` в `gl_highlighting.ini`).
+3. Обновить тексты и цифры в `launcher_nextgen/ui/js/mods_data.js` и `index.html` (см. §4), встроить одноразовую миграцию в `Fallout2_NextGen_Launcher.exe` (перенос 31 `.wav` → `data\sound\music\`, `AllowDShowSound=1`, `[ProneEyes]`, чистка `qa_dyn_blk.dat`, кодировка комментов в `tactical_encounters.ini`/`smooth_arrow.ini`).
+4. Пересобрать `Fallout2_NextGen_Launcher.exe` + `checksums.json` + `.dat` (с учётом решения по `B4`/`EyeMinClose`), поправить путь WAV в `installer/setup_script.iss`.
+5. Прогнать `tools/release_staging.py`, `engine_full_audit.py` (`44/44`), `deep_balance_audit.py` + **живой бой**.
+6. Подписать `manifest.json` (`game_version: "1.1.2"`) через **`tools/sign_update_manifest.py`** офлайн приватным ключом Ed25519 (пара к `aa048e5c...`).
+7. Выложить **обычный релиз `v1.1.2`** (НЕ `Pre-release`!) через **`tools/publish_update.py`** — тогда у всех игроков с `v1.1.1` **сразу заработает автообновление в лаунчере**. При желании прикрепить и ручной `Patch_UWE_1_1_2.exe`.
