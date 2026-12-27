@@ -5,7 +5,7 @@ with open(r"D:\AG games mods\fallout2-ultimate-wasteland-2026\launcher_nextgen\u
 
 targets = [
     r"D:\AG games mods\fallout2-ultimate-wasteland-2026\launcher_nextgen\ui\js\app.js",
-    r"E:\Fallout2_Ultimate\launcher_nextgen\ui\js\app.js"
+    r"E:\Games\Fallout2_Ultimate\launcher_nextgen\ui\js\app.js"
 ]
 
 for p in targets:

@@ -65,7 +65,8 @@ procedure combatturn_handler begin
    if (not is_tutorial_enabled) then return;
 
    if (cur_map_index == MAP_ARROYO_TEMPLE) then begin
-      turn_critter := get_sfall_arg;
+        if (get_sfall_arg_at(0) != 1) then return;
+        turn_critter := get_sfall_arg_at(1);
       if (turn_critter == dude_obj) then begin
          flags := get_sfall_global_int(SGVAR_TEMPLE_TUT_FLAGS);
          if ((flags bwand FLAG_COMBAT_SEEN) == 0) then begin

@@ -111,7 +111,7 @@ def fix_epai37():
 
     # 2. Extract official English epai37.msg from rpu.dat
     from tools.engine_full_audit import read_dat2_directory, extract_dat2_file
-    rpu_path = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu.dat"
+    rpu_path = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu.dat"
     rpu_dat = read_dat2_directory(rpu_path)
     en_base = extract_dat2_file(rpu_dat["text\\english\\dialog\\epai37.msg"]).decode("latin-1")
 

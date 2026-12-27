@@ -18,6 +18,7 @@ cassidy_head.dat
 cassidy_voice_joey_bracken_hq.dat
 talking_heads.dat
 armored_talking_heads_speech.dat
+; en_Cassidy_Voice.dat
 npc_armor.dat
 DB_Enchanced_Miria.dat
 ; Tactical & Quality of Life
@@ -29,6 +30,7 @@ rpu_y_ecco.dat
 ; Translations (Base Russian Text)
 rpu_russian.dat
 upu_russian_sound.dat
+; en_Voice.dat
 ; Talking Heads Compatibility & Russian Lip-Sync (Top Priority)
 talking_heads_that_rpu_map_update_patch.dat
 ; Authentic Uncensored Translation & Dialogue Rework (Final Override)
@@ -39,3 +41,38 @@ ecco_top_compat.dat
 KeysHelp.dat
 wasteland_voices.dat
 dynamic_theft.dat
+npc_variety.dat
+smooth_arrow.dat
+tactical_encounters.dat
+english_female_dialog_fix.dat
+english_intro_captions_fix.dat
+
+; Isolated QA only: one corrected EcCo script
+qa_ecCo_apcost_fix.dat
+
+; [TEST] Isolated QA only: confirmed balance script fixes
+qa_balance_phase3.dat
+
+; [TEST] QA runtime technical recheck
+tray_head_fix.dat
+
+; [TEST] phase4 input contract
+qa_phase4_input.dat
+
+; [TEST] phase4 fidgets
+qa_phase4_fidgets.dat
+
+; [ТЕСТИРУЕТСЯ] Medicine, Rest, Food, Nagor/Smoke & Companion Revive
+qa_medicine_nagor_revive.dat
+
+; turn07: source-audited corrected resources
+turn07_gameplay_fixes.dat
+
+
+
+; [ТЕСТИРУЕТСЯ] Party Manual Equipment & Weapon Lock
+
+party_equip.dat
+
+; [ТЕСТИРУЕТСЯ] Shotgun Distance Falloff & Round-1 Initiative
+combat_ballistics.dat

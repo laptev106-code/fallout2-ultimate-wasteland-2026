@@ -16,7 +16,7 @@ def list_dat2(dat_path):
         return files
 
 for dat_name in ["sfall.dat", "rpu.dat", "f2_res.dat"]:
-    p = os.path.join("E:/Fallout2_Ultimate/Fallout2_Gameplay/mods", dat_name)
+    p = os.path.join("E:/Games/Fallout2_Ultimate/Fallout2_Gameplay/mods", dat_name)
     if os.path.exists(p):
         try:
             files = list_dat2(p)

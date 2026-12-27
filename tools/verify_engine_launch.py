@@ -1,46 +1,66 @@
+"""Validate fresh startup evidence, ignoring old dumps and log data."""
 import argparse
-import os
+from pathlib import Path
+import re
 import subprocess
-import sys
 import time
 
-parser = argparse.ArgumentParser(description="Smoke-test Fallout 2 engine executable startup.")
-parser.add_argument("--profile", default=r"E:\Fallout2_Ultimate\Fallout2_Gameplay", help="Profile directory path")
-parser.add_argument("--exe", default="fallout2.exe", help="Executable filename inside profile directory")
-args = parser.parse_args()
+BAD = re.compile(rb"Creating D3D9 Device.*?Failed!|Script Error|OPCODE ERROR|Couldn't open", re.I)
 
-cwd = os.path.abspath(args.profile)
-exe_path = os.path.join(cwd, args.exe)
+def snapshot(root):
+    paths = [root/'sfall-log.txt', root/'debug.log', *root.glob('crash*.dmp')]
+    return {f: (f.stat().st_mtime_ns, f.read_bytes() if f.suffix.lower() != '.dmp' else f.stat().st_size)
+            for f in paths if f.is_file()}
 
-if not os.path.isfile(exe_path):
-    print(f"ERROR: Executable not found: {exe_path}")
-    sys.exit(1)
+def evidence(before, after, ce):
+    ready = False
+    for f, (stamp, data) in after.items():
+        old_stamp, old = before.get(f, (None, b''))
+        if (stamp, data) == (old_stamp, old):
+            continue
+        if isinstance(data, int):
+            raise RuntimeError('Fresh dump: '+f.name)
+        if data.startswith(old) and len(data)>len(old):
+            data = data[len(old):]
+        for line in data.splitlines():
+            if BAD.search(line):
+                raise RuntimeError(f'{f.name}: {line[:220]!r}')
+        if ce and f.name == 'debug.log':
+            ready |= b'Playing movie:' in data or b'endgameDeathEndingInit' in data
+        elif not ce and f.name == 'sfall-log.txt':
+            ready |= b'Creating D3D9 Device... Done' in data and b'Init Done.' in data
+    return ready
 
-print(f"Launching {exe_path}...")
-proc = subprocess.Popen([exe_path], cwd=cwd)
-print(f"Process started with PID: {proc.pid}")
-
-time.sleep(3)
-
-# Check if process is still running
-poll = proc.poll()
-if poll is None:
-    print(f"PID {proc.pid} is running smoothly!")
-    proc.terminate()
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--profile', type=Path, default=Path(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay"))
+    parser.add_argument('--exe', default='fallout2.exe')
+    parser.add_argument('--seconds', type=float, default=15)
+    args = parser.parse_args()
+    root = args.profile.resolve()
+    before = snapshot(root)
+    ce = args.exe.lower() in ('dustlight.exe','fallout2-ce.exe')
+    proc = subprocess.Popen([str(root/args.exe)], cwd=root)
     try:
-        proc.wait(timeout=3)
-        print("Process terminated gracefully.")
-    except Exception:
-        proc.kill()
-        print("Process killed.")
-else:
-    print(f"Process exited early with return code: {poll}")
-    sys.exit(1)
+        until = time.monotonic()+args.seconds
+        while True:
+            ready = evidence(before, snapshot(root), ce)
+            if proc.poll() is not None:
+                raise RuntimeError(f'Early exit {proc.returncode}')
+            if time.monotonic() >= until:
+                break
+            time.sleep(.25)
+        if not ready:
+            raise RuntimeError('No fresh engine initialization marker')
+    finally:
+        if proc.poll() is None:
+            proc.terminate()
+            proc.wait(timeout=5)
+    evidence(before, snapshot(root), ce)
+    print('[PASS] Startup only', root.name, args.exe)
 
-# Check for crash dumps
-crash_dump = os.path.join(cwd, "crash.dmp")
-if os.path.exists(crash_dump):
-    print("CRASH DETECTED! crash.dmp found!")
-    sys.exit(1)
-else:
-    print("Zero crashes detected. Engine launch verified successfully.")
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError, RuntimeError, subprocess.SubprocessError) as err:
+        raise SystemExit('[FAIL] '+str(err))

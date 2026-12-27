@@ -43,8 +43,8 @@ def update_sfall_mods(ini_path):
     print("Updated:", ini_path)
 
 for p in [
-    r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\sfall-mods.ini",
-    r"E:\Fallout2_Ultimate\Fallout2_HD\mods\sfall-mods.ini",
+    r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\sfall-mods.ini",
+    r"E:\Games\Fallout2_Ultimate\Fallout2_HD\mods\sfall-mods.ini",
     r"D:\AG games mods\fallout2-ultimate-wasteland-2026\mods\sfall-mods.ini"
 ]:
     update_sfall_mods(p)

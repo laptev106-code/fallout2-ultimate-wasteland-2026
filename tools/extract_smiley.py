@@ -28,8 +28,8 @@ def extract_from_dat(dat_path, target_names, out_dir):
                 print(f"Extracted: {fname} -> {out_path} ({len(data)} bytes)")
                 f.seek(cur)
 
-th_patch = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\talking_heads_that_rpu_map_update_patch.dat"
+th_patch = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\talking_heads_that_rpu_map_update_patch.dat"
 extract_from_dat(th_patch, ["kcsmiley.int", "kcsmiley.msg"], "tools/extracted_smiley_patch")
 
-rpu = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu.dat"
+rpu = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu.dat"
 extract_from_dat(rpu, ["kcsmiley.int", "kcsmiley.msg"], "tools/extracted_smiley_rpu")

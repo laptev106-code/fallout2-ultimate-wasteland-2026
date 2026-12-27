@@ -28,8 +28,8 @@ FOXX_DAT = r"E:\Games\Fallout 2 (Expansion Version)\master.dat"
 
 PROFILES = [
     r"E:\FALLOUT Ult pjt",
-    r"E:\Fallout2_Ultimate\Fallout2_Gameplay",
-    r"E:\Fallout2_Ultimate\Fallout2_HD"
+    r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay",
+    r"E:\Games\Fallout2_Ultimate\Fallout2_HD"
 ]
 
 def get_short_path(long_path):
@@ -63,8 +63,8 @@ def update_obj_dude():
     base_en = os.path.join(TOOLS_DIR, "obj_dude_en.msg")
 
     # Fetch from rpu_russian.dat and rpu.dat if not present
-    rpu_dat = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu.dat"
-    rpu_ru_dat = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian.dat"
+    rpu_dat = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu.dat"
+    rpu_ru_dat = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian.dat"
 
     files_ru = read_dat2_directory(rpu_ru_dat)
     ru_raw = extract_dat2_file(files_ru["text\\russian\\dialog\\obj_dude.msg"]).decode("cp1251", errors="replace")
@@ -214,8 +214,8 @@ end
         f.write(martin_code)
 
     # 3. Update MSGs
-    rpu_dat = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu.dat"
-    rpu_ru_dat = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian.dat"
+    rpu_dat = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu.dat"
+    rpu_ru_dat = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian.dat"
     files_ru = read_dat2_directory(rpu_ru_dat)
     files_en = read_dat2_directory(rpu_dat)
 
@@ -390,7 +390,7 @@ def modernize_keyshelp():
 
     # In gl_keyshelp.int, replace archaic strings with our 2026 controls
     # We match fixed size or patch string table
-    sample_int = os.path.join(r"E:\Fallout2_Ultimate\Fallout2_Gameplay", "mods", "KeysHelp.dat", "scripts", "gl_keyshelp.int")
+    sample_int = os.path.join(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay", "mods", "KeysHelp.dat", "scripts", "gl_keyshelp.int")
     if not os.path.exists(sample_int):
         print("  [WARN] KeysHelp not found")
         return

@@ -18,8 +18,8 @@ SPEECH_DAT_PATH = r"E:\FALLOUT Ult pjt\mods\armored_talking_heads_speech.dat"
 
 PROFILES = [
     r"E:\FALLOUT Ult pjt",
-    r"E:\Fallout2_Ultimate\Fallout2_Gameplay",
-    r"E:\Fallout2_Ultimate\Fallout2_HD"
+    r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay",
+    r"E:\Games\Fallout2_Ultimate\Fallout2_HD"
 ]
 
 def step4_deploy_speech():

@@ -4,7 +4,7 @@ import re
 sys.path.insert(0, os.path.abspath("."))
 import tools.engine_full_audit as efa
 
-gp = r"E:\Fallout2_Ultimate\Fallout2_Gameplay"
+gp = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay"
 vfs_gp, col_gp, order_gp, stats_gp = efa.build_profile_vfs(gp)
 
 game_msgs = [k for k in vfs_gp if k.startswith("text\\russian\\game\\") and k.endswith(".msg")]

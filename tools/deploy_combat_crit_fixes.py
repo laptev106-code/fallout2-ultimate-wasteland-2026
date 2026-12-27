@@ -16,11 +16,11 @@ import tools.engine_full_audit as efa
 
 WORKSPACE_UNCENS = r"mods\rpu_russian_uncensored.dat"
 PROFILES = [
-    r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat",
-    r"E:\Fallout2_Ultimate\Fallout2_HD\mods\rpu_russian_uncensored.dat"
+    r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat",
+    r"E:\Games\Fallout2_Ultimate\Fallout2_HD\mods\rpu_russian_uncensored.dat"
 ]
 
-GP_MODS = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods"
+GP_MODS = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods"
 
 def main():
     print("[*] Starting FIX-46 Deployment...")

@@ -1,11 +1,11 @@
 import os
 import shutil
 
-gameplay_uncensored = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat"
-hd_uncensored = r"E:\Fallout2_Ultimate\Fallout2_HD\mods\rpu_russian_uncensored.dat"
+gameplay_uncensored = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat"
+hd_uncensored = r"E:\Games\Fallout2_Ultimate\Fallout2_HD\mods\rpu_russian_uncensored.dat"
 
-gameplay_data = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\DATA"
-hd_data = r"E:\Fallout2_Ultimate\Fallout2_HD\DATA"
+gameplay_data = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\DATA"
+hd_data = r"E:\Games\Fallout2_Ultimate\Fallout2_HD\DATA"
 
 print("=== Comparing Gameplay vs HD uncensored files ===")
 for root, dirs, files in os.walk(gameplay_uncensored):

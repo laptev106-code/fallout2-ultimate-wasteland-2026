@@ -1,0 +1,10 @@
+{
+  "scripts\\gl_g_grenades_anywhere.int": "ebfb2b778989ee2f501517101cc2268a111e6d4fa542dd39bb8338dc42c2dbd1",
+  "scripts\\gl_invenfilter.int": "946f4a180f2b418d509e3b286c5c8814e1cd29312d5d5bb8d99cd0c9c127d707",
+  "scripts\\gl_keyshelp.int": "7469f1b82bee43dd4eb1bbb46d2f29666da453d29615aed950fc0d2807f1e37f",
+  "scripts\\gl_npc_variety.int": "a46aed200b376f4e846c18205713021c41f79afc359d8d83186b70c277243c06",
+  "scripts\\gl_npcarmor.int": "4e6fa4e147fd59cec3d7cdf1ad9df17efce79bf59ef5a974ed818de00a3b9a3f",
+  "scripts\\gl_weapon_sfx_variation.int": "82620e637cc77651b1f86eaf68b1e76f79c26e9d6ff4d4714ca51f6ff6e9fad0",
+  "text\\english\\game\\ukeys.msg": "eb56713c25483527471dd21e631746778d2e3e58e674554df8f8edb7f3759a9e",
+  "text\\russian\\game\\ukeys.msg": "7b5e7542a946af40641c3b4b2c24c4f7aa4a024f8ed951d4c2df6dd72cc698cc"
+}

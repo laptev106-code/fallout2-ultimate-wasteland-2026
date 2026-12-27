@@ -1,0 +1,338 @@
+/*
+   [TESTING] Companion Downed & Post-Combat Revive
+   Script: gl_companion_revive.ssl
+   - Non-fatal lethal hits (excluding plasma/fire/explosions/heavy overkill) leave companions knocked out at 1 HP
+   - AI avoids targeting downed companions while standing targets remain (HOOK_FINDTARGET)
+   - Limited combat turns before bleedout (2 + EN/2 on HOOK_COMBATTURN)
+   - Revive ONLY after combat via First Aid / Doctor / Stimpak (Repair for robots)
+*/
+
+#pragma sce
+#define SCRIPT_REALNAME "gl_companion_revive"
+
+#include "define.h"
+#include "sfall.h"
+#include "define_extra.h"
+
+#define STIM_REGULAR (40)
+#define STIM_SUPER   (144)
+
+variable cfg_enabled := 1;
+variable cfg_base_turns := 2;
+variable cfg_en_divisor := 2;
+variable cfg_overkill_cap := 25;
+variable cfg_base_heal_pct := 15;
+variable rev_msg_id := -1;
+variable downed_turns;
+
+
+procedure start;
+procedure map_enter_p_proc;
+procedure combatdamage_hook;
+procedure findtarget_hook;
+procedure combatturn_hook;
+procedure useskill_hook;
+procedure useobjon_hook;
+
+procedure get_msg(variable num) begin
+   if (rev_msg_id >= 0) then
+      return message_str_game(rev_msg_id, num);
+   return "";
+end
+
+// A pending hit exists only between actual attack begin/end (sFall 5.1.5.1 hook 55).
+// Saved states: positive = remaining full turns, -1 = postcombat. Never save pointers.
+variable pending, eligible, real_attack := 0;
+#define key_of(x) get_object_data(x, OBJ_DATA_ID)
+procedure is_party_companion(variable crit) begin
+   variable idx;
+   if (not crit or crit == dude_obj) then return 0;
+   if (obj_type(crit) != OBJ_TYPE_CRITTER) then return 0;
+   idx := get_object_data(crit, OBJ_DATA_SCRIPT_INDEX) + 1;
+   if (idx == SCRIPT_ACNAGOR or idx == SCRIPT_ACDOG) then return 0;
+   if (not sfall_func1("is_party_member", crit)) then return 0;
+   return is_in_array(crit, party_member_list(false));
+end
+
+procedure is_critter_downed(variable crit) begin
+   if (not crit or not downed_turns) then return 0;
+   return downed_turns[key_of(crit)] != 0;
+end
+
+procedure is_fatal_weapon_or_overkill(variable target, variable dmg, variable weapon, variable atk_type) begin
+   variable cur_hp := get_critter_stat(target, STAT_current_hp);
+   variable dmg_type;
+   if ((dmg - cur_hp) >= cfg_overkill_cap) then return 1;
+   if (weapon != 0) then begin
+      dmg_type := get_proto_data(obj_pid(weapon), PROTO_WP_DMG_TYPE);
+      if (dmg_type == DMG_plasma or dmg_type == DMG_explosion or dmg_type == DMG_fire) then
+         return 1;
+   end
+   return 0;
+end
+
+procedure revive_companion(variable target, variable user, variable sk, variable super_dose) begin
+   variable max_hp, cur_hp, pct, goal, flags, pose;
+   if (not target or not user) then return;
+   flags := get_object_data(target, OBJ_DATA_DAMAGE_FLAGS);
+   if (flags bwand DAM_DEAD) then return;
+   downed_turns[key_of(target)] := 0;
+   eligible[key_of(target)] := 0;
+   max_hp := get_critter_stat(target, STAT_max_hp);
+   cur_hp := get_critter_stat(target, STAT_current_hp);
+   pct := cfg_base_heal_pct - 5 + has_skill(user, sk) / 20;
+   if (has_trait(TRAIT_PERK,user,PERK_medic)) then pct += 2;
+   if (has_trait(TRAIT_PERK,user,PERK_living_anatomy_perk)) then pct += 2;
+   if (pct < 10) then pct := 10;
+   if (super_dose or pct > 20) then pct := 20;
+   goal := (max_hp * pct) / 100;
+   if (goal < 1) then goal := 1;
+   if (goal > cur_hp) then critter_heal(target, goal - cur_hp);
+   pose := (obj_art_fid(target) / 65536) bwand 255;
+   set_object_data(target, OBJ_DATA_DAMAGE_FLAGS, flags bwand bwnot(DAM_KNOCKED_OUT bwor DAM_KNOCKED_DOWN));
+   if (pose == ANIM_fall_front_sf or pose == ANIM_fall_front) then
+      anim(target, ANIM_prone_to_standing, 0);
+   else if (pose == ANIM_fall_back_sf or pose == ANIM_fall_back) then
+      anim(target, ANIM_back_to_standing, 0);
+   display_msg(string_format(get_msg(123), obj_name(target)));
+end
+
+procedure attack_phase begin
+   variable event := get_sfall_arg;
+   variable c, id;
+   if (event == 0) then begin
+      real_attack := 1;
+      clear_array(pending);
+      return;
+   end
+   real_attack := 0;
+   foreach (c in party_member_list(false)) begin
+      if (not is_party_companion(c)) then continue;
+      id := key_of(c);
+      if (pending[id] and not downed_turns[id] and get_critter_stat(c, STAT_current_hp) == 1 and
+         (get_object_data(c, OBJ_DATA_DAMAGE_FLAGS) bwand DAM_KNOCKED_OUT) and not (critter_state(c) bwand CRITTER_IS_DEAD)) then begin
+         downed_turns[id] := cfg_base_turns + get_critter_stat(c, STAT_en) / cfg_en_divisor;
+         float_msg(c, get_msg(120), FLOAT_MSG_RED);
+      end
+   end
+   clear_array(pending);
+end
+
+procedure combatdamage_hook begin
+   variable target := get_sfall_arg;
+   variable attacker := get_sfall_arg;
+   variable dmg := get_sfall_arg;
+   variable dmg_atk := get_sfall_arg;
+   variable flags_tgt := get_sfall_arg;
+   variable flags_atk := get_sfall_arg;
+   variable weapon := get_sfall_arg;
+   variable bodypart := get_sfall_arg;
+   variable mult := get_sfall_arg;
+   variable rounds := get_sfall_arg;
+   variable knockback := get_sfall_arg;
+   variable atk_type := get_sfall_arg;
+   variable cur_hp;
+
+   if (not real_attack or not is_party_companion(target)) then return;
+   if (is_critter_downed(target)) then return; // no repeated conversion of fatal damage
+   if ((critter_state(target) bwand CRITTER_IS_DEAD) != 0) then return;
+
+   cur_hp := get_critter_stat(target, STAT_current_hp);
+   if (cur_hp < 1 or (dmg < cur_hp and not (flags_tgt bwand DAM_DEAD))) then return;
+   if (is_fatal_weapon_or_overkill(target, dmg, weapon, atk_type)) then return;
+
+   pending[key_of(target)] := 1;
+   set_sfall_return(cur_hp - 1 if cur_hp > 1 else 0);
+   set_sfall_return(dmg_atk);
+   set_sfall_return((flags_tgt bwand bwnot(DAM_DEAD)) bwor DAM_KNOCKED_OUT);
+   set_sfall_return(flags_atk);
+   set_sfall_return(0);
+end
+
+procedure findtarget_hook begin
+   variable attacker := get_sfall_arg;
+   variable t1 := get_sfall_arg;
+   variable t2 := get_sfall_arg;
+   variable t3 := get_sfall_arg;
+   variable t4 := get_sfall_arg;
+   variable list, t, out, i, changed := 0;
+
+   if (attacker == 0) then return;
+   if (has_trait(TRAIT_OBJECT, attacker, OBJECT_TEAM_NUM) == TEAM_PLAYER) then return;
+
+   list := [t1, t2, t3, t4];
+   out := temp_array_list(0);
+   foreach (t in list) begin
+      if (not t) then continue;
+      if (is_critter_downed(t)) then begin
+         changed := 1;
+         continue;
+      end
+      resize_array(out,len_array(out)+1);
+      out[len_array(out)-1] := t;
+   end
+   if (not changed or not len_array(out)) then return; // preserve default AI if no alternative
+   for (i := 0; i < 4; i++) set_sfall_return(out[i] if i < len_array(out) else 0);
+end
+
+procedure expire_down(variable c) begin
+   variable id := key_of(c);
+   downed_turns[id] := 0;
+   eligible[id] := 0;
+   if (not (critter_state(c) bwand CRITTER_IS_DEAD)) then begin
+      display_msg(string_format(get_msg(124),obj_name(c)));
+      kill_critter(c,ANIM_fall_back_sf);
+   end
+end
+
+procedure close_window begin
+   variable c;
+   if (not downed_turns or not get_sfall_global_int("M4_AFTER")) then return;
+   set_sfall_global("M4_AFTER",0);
+   foreach (c in party_member_list(false)) begin
+      if (c and downed_turns[key_of(c)] == -1) then call expire_down(c);
+   end
+end
+
+procedure before_wait begin
+   call close_window;
+end
+procedure before_rest begin
+   variable tick := get_sfall_arg;
+   variable event := get_sfall_arg;
+   if (event == 0 and tick > game_time) then call close_window;
+end
+
+procedure combatturn_hook begin
+   variable event := get_sfall_arg;
+   variable actor := get_sfall_arg;
+   variable reload := get_sfall_arg;
+   variable c, id, notify := 0;
+   if (event != -2 and actor != dude_obj) then return;
+   foreach (c in party_member_list(false)) begin
+      if (not is_critter_downed(c)) then continue;
+      id := key_of(c);
+      if (critter_state(c) bwand CRITTER_IS_DEAD) then begin
+         downed_turns[id] := 0;
+         eligible[id] := 0;
+         continue;
+      end
+      if (event == -2) then begin
+         if (downed_turns[id] > 0) then notify := 1;
+         downed_turns[id] := -1;
+         eligible[id] := 0;
+         set_sfall_global("M4_AFTER",1);
+         set_sfall_global("M4_MAPID",cur_map_index);
+         set_sfall_global("M4_TIMES",game_time);
+      end else if (event == 1 and not reload) then begin
+         if (downed_turns[id] == -1) then call expire_down(c);
+         else eligible[id] := 1;
+      end else if (event == 0 and eligible[id] and downed_turns[id] > 0) then begin
+         eligible[id] := 0;
+         downed_turns[id] := downed_turns[id] - 1;
+         if (not downed_turns[id]) then call expire_down(c);
+         else display_msg(string_format(get_msg(125),obj_name(c),downed_turns[id]));
+      end
+   end
+   if (notify) then display_msg(get_msg(122));
+end
+
+procedure useskill_hook begin
+   variable user := get_sfall_arg;
+   variable target := get_sfall_arg;
+   variable skill := get_sfall_arg;
+   variable is_robot;
+
+   if (not is_party_companion(target) or not is_critter_downed(target)) then return;
+   is_robot := ((critter_kill_type(target) == KILL_TYPE_robot_kills or get_proto_data(obj_pid(target),PROTO_CR_BODY_TYPE) == CR_BODY_ROBOTIC));
+
+   if (skill != SKILL_FIRST_AID and skill != SKILL_DOCTOR and skill != SKILL_REPAIR) then return;
+   if ((is_robot and skill != SKILL_REPAIR) or (not is_robot and skill == SKILL_REPAIR)) then begin
+      set_sfall_return(1);
+      return;
+   end
+
+   if (combat_is_initialized) then begin
+      if (user == dude_obj) then display_msg(get_msg(121));
+      set_sfall_return(1);
+      return;
+   end
+
+   if (downed_turns[key_of(target)] == -1) then call revive_companion(target,user,skill,0);
+   set_sfall_return(1);
+end
+
+procedure useobjon_hook begin
+   variable target := get_sfall_arg;
+   variable user := get_sfall_arg;
+   variable item := get_sfall_arg;
+   variable pid;
+
+   if (item == 0 or not is_party_companion(target) or not is_critter_downed(target)) then return;
+   pid := obj_pid(item);
+   // One owner for all attempted item use on the casualty. No default kit/drug handler.
+   if (combat_is_initialized or downed_turns[key_of(target)] != -1) then begin
+      if (user == dude_obj) then display_msg(get_msg(121));
+      set_sfall_return(0);
+      return;
+   end
+   if ((pid != STIM_REGULAR and pid != STIM_SUPER) or (critter_kill_type(target) == KILL_TYPE_robot_kills or get_proto_data(obj_pid(target),PROTO_CR_BODY_TYPE) == CR_BODY_ROBOTIC)) then begin
+      set_sfall_return(0);
+      return;
+   end
+   call revive_companion(target,user,SKILL_FIRST_AID,pid == STIM_SUPER);
+   set_sfall_return(1);
+end
+
+procedure start begin
+   variable ini := "mods\\companion_revive.ini", val;
+   if (game_loaded) then begin
+      val := get_ini_setting(ini + "|General|Enabled");
+      if (val == 0) then begin
+         cfg_enabled := 0;
+         return;
+      end
+      val := get_ini_setting(ini + "|Bleedout|BaseTurns");
+      if (val > 0) then cfg_base_turns := val;
+      val := get_ini_setting(ini + "|Bleedout|EnDivisor");
+      if (val > 0) then cfg_en_divisor := val;
+      val := get_ini_setting(ini + "|Bleedout|OverkillCap");
+      if (val > 0) then cfg_overkill_cap := val;
+      val := get_ini_setting(ini + "|Revive|BaseHealPct");
+      if (val > 0) then cfg_base_heal_pct := val;
+
+      rev_msg_id := add_extra_msg_file("survival_rest.msg");
+      downed_turns := load_array("med4.down.v1");
+      if (not downed_turns) then begin
+         downed_turns := create_array_map;
+         save_array("med4.down.v1",downed_turns);
+      end
+      eligible := load_array("med4.turn.v1");
+      if (not eligible) then begin
+         eligible := create_array_map;
+         save_array("med4.turn.v1",eligible);
+      end
+      pending := create_array_map;
+      set_global_script_repeat(10);
+      register_hook_proc(55,attack_phase);
+      register_hook_proc(HOOK_RESTTIMER,before_rest);
+      register_hook_proc(57,before_wait);
+
+      register_hook_proc(HOOK_COMBATDAMAGE, combatdamage_hook);
+      register_hook_proc(HOOK_FINDTARGET, findtarget_hook);
+      register_hook_proc(HOOK_COMBATTURN, combatturn_hook);
+      register_hook_proc(HOOK_USESKILL, useskill_hook);
+      register_hook_proc(HOOK_USEOBJON, useobjon_hook);
+   end
+   if (cfg_enabled and get_sfall_global_int("M4_AFTER") and game_time - get_sfall_global_int("M4_TIMES") >= 6 * ONE_GAME_HOUR) then call close_window;
+end
+
+procedure map_enter_p_proc begin
+   if (downed_turns and get_sfall_global_int("M4_MAPID") != cur_map_index) then call close_window;
+end
+procedure map_exit_p_proc begin
+   call close_window;
+end
+procedure map_update_p_proc begin
+   if (downed_turns and game_time - get_sfall_global_int("M4_TIMES") >= 6 * ONE_GAME_HOUR) then call close_window;
+end

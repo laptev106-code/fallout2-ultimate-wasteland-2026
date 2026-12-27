@@ -31,10 +31,10 @@ if res.returncode == 0 and os.path.exists(compiled_int):
     
     # Target destinations
     targets = [
-        r"E:\Fallout2_Ultimate\Fallout2_Gameplay\DATA\scripts\gl_highlighting.int",
-        r"E:\Fallout2_Ultimate\Fallout2_HD\DATA\scripts\gl_highlighting.int",
-        r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat\scripts\gl_highlighting.int",
-        r"E:\Fallout2_Ultimate\Fallout2_HD\mods\rpu_russian_uncensored.dat\scripts\gl_highlighting.int"
+        r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\DATA\scripts\gl_highlighting.int",
+        r"E:\Games\Fallout2_Ultimate\Fallout2_HD\DATA\scripts\gl_highlighting.int",
+        r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat\scripts\gl_highlighting.int",
+        r"E:\Games\Fallout2_Ultimate\Fallout2_HD\mods\rpu_russian_uncensored.dat\scripts\gl_highlighting.int"
     ]
     for t in targets:
         os.makedirs(os.path.dirname(t), exist_ok=True)

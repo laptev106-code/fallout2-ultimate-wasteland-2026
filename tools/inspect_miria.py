@@ -9,5 +9,5 @@ def check_file(path):
         for l in lines[-10:]:
             print("  ", l.strip())
 
-check_file(r"E:\Fallout2_Ultimate\Fallout2_Gameplay\DATA\text\russian\dialog\mcmiria.msg")
-check_file(r"E:\Fallout2_Ultimate\Fallout2_Gameplay\DATA\text\english\dialog\mcmiria.msg")
+check_file(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\DATA\text\russian\dialog\mcmiria.msg")
+check_file(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\DATA\text\english\dialog\mcmiria.msg")

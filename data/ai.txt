@@ -5922,7 +5922,7 @@ secondary_freq=5
 
 [PARTY SULIK AGGRESSIVE]
 aggression=45
-area_attack_mode=sometimes
+area_attack_mode=be_careful
 attack_end=40159
 attack_start=40140
 attack_who=closest
@@ -6174,7 +6174,7 @@ chem_primary_desire=81
 chem_use=stims_when_hurt_lots
 color=58
 disposition=aggressive
-distance=on_your_own
+distance=snipe
 font=101
 general_type=Tough Person
 hit_eyes_end=1289

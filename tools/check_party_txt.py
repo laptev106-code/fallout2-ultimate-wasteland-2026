@@ -20,7 +20,7 @@ def extract_file(dat_path, inner_name):
                 return zlib.decompress(data) if is_compressed else data
     return None
 
-base = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods"
+base = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods"
 p_miria = extract_file(os.path.join(base, "DB_Enchanced_Miria.dat"), "data/party.txt").decode('ascii', errors='ignore')
 print("Miria party.txt entries:")
 for l in p_miria.splitlines():

@@ -9,6 +9,10 @@ Run 3 Balance Builder (FIX-88 [ТЕСТИРУЕТСЯ]):
 4. Syncs sfall/*.ini and ecco_config/*.ini into Fallout2_Gameplay & AG mirror (HD untouched).
 """
 
+# LEGACY: former deployment wrote directly into both profiles. No CLI deployment.
+if __name__ == "__main__":
+    raise SystemExit("Disabled legacy deployment. Use a staged, profile-specific build; live profiles were not modified.")
+
 import os
 import re
 import sys
@@ -16,17 +20,20 @@ import shutil
 import subprocess
 
 PROJ = r"E:\FALLOUT Ult pjt"
-GAMEPLAY = r"E:\Fallout2_Ultimate\Fallout2_Gameplay"
-HD = r"E:\Fallout2_Ultimate\Fallout2_HD"
+GAMEPLAY = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay"
+HD = r"E:\Games\Fallout2_Ultimate\Fallout2_HD"
 AG_MIRROR = r"D:\AG games mods\fallout2-ultimate-wasteland-2026"
 
 BASE_PRESET = os.path.join(PROJ, "balance_presets", "baseline_verified")
 REWORK_PRESET = os.path.join(PROJ, "balance_presets", "rework_2026")
 ECCO_SRC_SCRATCH = r"C:\Users\Геннадий\.gemini\antigravity\brain\538d3bd0-f7e4-4e37-839e-057e3a9e010e\scratch\ecco_src"
 
-sys.path.insert(0, PROJ)
-from tools.engine_full_audit import read_dat2_directory, extract_dat2_file
-from tools.pack_dat import pack_to_dat2
+if __package__:
+    from .engine_full_audit import read_dat2_directory, extract_dat2_file
+    from .pack_dat import pack_to_dat2
+else:
+    from engine_full_audit import read_dat2_directory, extract_dat2_file
+    from pack_dat import pack_to_dat2
 
 
 def patch_and_build_dynamic_theft():
@@ -433,13 +440,10 @@ def sync_inis_and_mirror():
             )
 
 
-def main():
+def _legacy_build_disabled():
     patch_and_build_dynamic_theft()
     steal_int = build_gl_pbs_steal()
     build_ecco_top_compat_run3(steal_int)
     sync_inis_and_mirror()
     print("[SUCCESS] Run 3 artifacts built & synced!")
 
-
-if __name__ == "__main__":
-    main()

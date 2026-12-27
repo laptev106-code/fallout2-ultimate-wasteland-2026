@@ -1,0 +1,478 @@
+{
+  "all_branches_cfg": {
+    "candidate": {
+      "procedures": 15,
+      "unique_reachable_instructions": 3035,
+      "decoded": 3080,
+      "calls": 55,
+      "return_paths": 33,
+      "branch_points": 206,
+      "max_per_frame_depth": 26,
+      "compiler_unused_epilogue_ops": 45
+    },
+    "qol": {
+      "procedures": 6,
+      "unique_reachable_instructions": 1066,
+      "decoded": 1084,
+      "calls": 7,
+      "return_paths": 27,
+      "branch_points": 70,
+      "max_per_frame_depth": 21,
+      "compiler_unused_epilogue_ops": 18
+    },
+    "original": {
+      "procedures": 15,
+      "unique_reachable_instructions": 3000,
+      "decoded": 3045,
+      "calls": 56,
+      "return_paths": 33,
+      "branch_points": 204,
+      "max_per_frame_depth": 26,
+      "compiler_unused_epilogue_ops": 45
+    }
+  },
+  "candidate": {
+    "rows": [
+      [
+        0,
+        0,
+        0,
+        8,
+        0,
+        8,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        8,
+        0,
+        8,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        8,
+        4,
+        8,
+        4
+      ],
+      [
+        0,
+        1,
+        1,
+        8,
+        0,
+        8,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        2,
+        2,
+        8,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        2,
+        2,
+        8,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        2,
+        2,
+        8,
+        4
+      ],
+      [
+        1,
+        1,
+        1,
+        2,
+        2,
+        8,
+        0
+      ]
+    ],
+    "failures": [],
+    "modal_leaks": [],
+    "other_shift": 8,
+    "caps_off_during_shift": 8
+  },
+  "original": {
+    "rows": [
+      [
+        0,
+        0,
+        0,
+        8,
+        0,
+        8,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        8,
+        0,
+        8,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        8,
+        4,
+        8,
+        4
+      ],
+      [
+        0,
+        1,
+        1,
+        8,
+        0,
+        8,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        2,
+        2,
+        8,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        2,
+        2,
+        8,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        2,
+        2,
+        8,
+        4
+      ],
+      [
+        1,
+        1,
+        1,
+        2,
+        2,
+        8,
+        0
+      ]
+    ],
+    "failures": [],
+    "modal_leaks": [
+      "0x2",
+      "0x4000",
+      "0x40000",
+      "0x80000",
+      "0x200000",
+      "0x80000000"
+    ],
+    "other_shift": 0,
+    "caps_off_during_shift": 0
+  },
+  "prior": {
+    "rows": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        8,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        8,
+        4
+      ],
+      [
+        0,
+        1,
+        1,
+        0,
+        0,
+        8,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        2,
+        2,
+        8,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        2,
+        2,
+        8,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        2,
+        2,
+        8,
+        4
+      ],
+      [
+        1,
+        1,
+        1,
+        2,
+        2,
+        8,
+        0
+      ]
+    ],
+    "failures": [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        8,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0,
+        8,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        8,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        1,
+        4,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        0,
+        8,
+        0
+      ]
+    ],
+    "modal_leaks": [],
+    "other_shift": 8,
+    "caps_off_during_shift": 8
+  },
+  "hd": {
+    "rows": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        8,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        8,
+        4
+      ],
+      [
+        0,
+        1,
+        1,
+        0,
+        0,
+        8,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        2,
+        2,
+        8,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        2,
+        2,
+        8,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        2,
+        2,
+        8,
+        4
+      ],
+      [
+        1,
+        1,
+        1,
+        2,
+        2,
+        8,
+        0
+      ]
+    ],
+    "failures": [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        8,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0,
+        8,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        8,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        1,
+        4,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        0,
+        8,
+        0
+      ]
+    ],
+    "modal_leaks": [
+      "0x2",
+      "0x4000",
+      "0x40000",
+      "0x80000",
+      "0x200000",
+      "0x80000000"
+    ],
+    "other_shift": 0,
+    "caps_off_during_shift": 0
+  },
+  "stack_metrics": {
+    "op": 502203,
+    "returns": 5083,
+    "call": 4274,
+    "loop": 4775
+  },
+  "unique_real_instr": {
+    "candidate": 1413,
+    "qol": 912
+  },
+  "note": "Offline INT interpreter with fixture engine calls; no game run. Rows: Doors EmptyContainers SkipEmpty lockedFull lockedEmpty unlockedFull unlockedEmpty. 0 none, 2 red, 4 grey, 8 green.",
+  "digests": {
+    "original": "c36b3ade76362b2b8edb5677edf73bbe7ec044346d6fc712dfacfdf8f7b38e74",
+    "candidate": "7ffdd9d14b84d15438044da11e29785e235f848f3ac39b76fee17cbcc1b8ce9a",
+    "qol": "382e4cff9c73b13adc0dd53a1ef0a59e315b4400579ff503fe1c9116e6537399",
+    "hdref": "986a988269ab6f3a163c1dc695fe0578c93dcf3d4ccbb4f3f0d751e77a3038d6",
+    "prior": "7c956734c9029a370a14c3426bcce9730cb246fed059241427b5bbfe3cc59721"
+  }
+}

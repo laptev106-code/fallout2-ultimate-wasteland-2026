@@ -1,0 +1,446 @@
+#include "../../../tools/sfall/sfall.h"
+#include "../../../tools/sfall/define_lite.h"
+#include "../../../tools/sfall/define_extra.h"
+
+#include "../../../tools/sfall/lib.arrays.h"
+#include "../../../tools/sfall/lib.obj.h"
+
+#include "../../../tools/_pbs_headers/ecco_ini.h"
+#include "../../../tools/_pbs_headers/ecco_log.h"
+
+
+
+#define SCRIPT_REALNAME    "pbs_critical_table"
+
+variable begin
+end
+
+procedure set_stat_fail_effect(variable killType, variable bodyPart, variable level, variable effect, variable stat, variable statMod) begin
+   set_critical_table(killType, bodyPart, level, CRITICAL_VALUE_FAIL_EFFECT, effect);
+   set_critical_table(killType, bodyPart, level, CRITICAL_VALUE_STAT_CHECK, stat);
+   set_critical_table(killType, bodyPart, level, CRITICAL_VALUE_STAT_MOD, statMod);
+end
+
+procedure set_arms_dmg_mult(variable killType, variable level, variable mult) begin
+   set_critical_table(killType, BODY_HIT_LEFT_ARM, level, CRITICAL_VALUE_MULT, mult);
+   set_critical_table(killType, BODY_HIT_RIGHT_ARM, level, CRITICAL_VALUE_MULT, mult);
+end
+
+procedure set_legs_dmg_mult(variable killType, variable level, variable mult) begin
+   set_critical_table(killType, BODY_HIT_LEFT_LEG, level, CRITICAL_VALUE_MULT, mult);
+   set_critical_table(killType, BODY_HIT_RIGHT_LEG, level, CRITICAL_VALUE_MULT, mult);
+end
+
+procedure add_stat_effect(variable killType, variable bodyPart, variable level, variable effect) begin
+   variable flags := get_critical_table(killType, bodyPart, level, CRITICAL_VALUE_EFFECTS);
+   set_critical_table(killType, bodyPart, level, CRITICAL_VALUE_EFFECTS, flags bwor effect);
+end
+
+procedure set_arms_stat_fail_effect(variable killType, variable level, variable effect, variable stat, variable statMod) begin
+   call set_stat_fail_effect(killType, BODY_HIT_LEFT_ARM, level, effect, stat, statMod);
+   call set_stat_fail_effect(killType, BODY_HIT_RIGHT_ARM, level, effect, stat, statMod);
+end
+
+procedure add_arms_effect(variable killType, variable level, variable effect) begin
+   call add_stat_effect(killType, BODY_HIT_LEFT_ARM, level, effect);
+   call add_stat_effect(killType, BODY_HIT_RIGHT_ARM, level, effect);
+end
+
+#define KILL_TYPE_player         (38) // from sfall
+
+procedure apply_critical_table_tweaks begin
+   variable humanoidNPCs := [KILL_TYPE_men_kills, KILL_TYPE_women_kills, KILL_TYPE_children_kills, KILL_TYPE_super_mutant_kills, KILL_TYPE_ghoul_kills];
+   variable killType, lvl;
+   foreach (killType in humanoidNPCs) begin
+      call set_arms_dmg_mult(killType, 1, 3); // from 3/4
+      call set_arms_dmg_mult(killType, 2, 3); // from 4
+
+      call set_legs_dmg_mult(killType, 1, 3); // from 3/4
+      call set_legs_dmg_mult(killType, 2, 3); // from 4
+
+      call set_arms_stat_fail_effect(killType, 0, DAM_DROP, STAT_ag, 0);
+      call set_arms_stat_fail_effect(killType, 1, DAM_DROP bwor DAM_LOSE_TURN, STAT_ag, 0);
+      for (lvl := 2; lvl <= 5; lvl++) begin
+         call add_arms_effect(killType, lvl, DAM_DROP);
+      end
+   end
+   
+   call set_legs_dmg_mult(KILL_TYPE_player, 3, 3); // from 4
+   //call set_arms_dmg_mult(KILL_TYPE_player, 2, 2); // from 3
+   call set_arms_stat_fail_effect(KILL_TYPE_player, 1, DAM_DROP, STAT_ag, 2);
+   call set_arms_stat_fail_effect(KILL_TYPE_player, 3, DAM_DROP, STAT_ag, 0);
+   for (lvl := 4; lvl <= 5; lvl++) begin
+      call add_arms_effect(KILL_TYPE_player, lvl, DAM_DROP);
+   end
+   debug_log("Critical table tweaks applied.");
+
+   //call dump_critical_tables;
+end
+
+
+// FIX-186 [TEST] - Scoped Model A for TeamX 5.1.5.1 + active EcCo.
+// Retain the original EcCo global profile, including #38. K0/K1 also contain
+// insects/props (C506/C549), so never install altered global K0/K1 rows.
+// For a real hero -> ordinary human critical only, the post-perk roll hook
+// delegates the one severity draw to this owner. #5 supplies the selected
+// row BEFORE EcCo computes damage. No swap/restore of shared tables, no
+// unguarded post-DT damage scaling, no second critical check, no turn state.
+#define FIX186_ATTACK (55)
+#define FIX186_FINALROLL (56)
+#define FIX186_INI "mods\\combat_ballistics.ini"
+#define FIX186_FALLBACK "combat_ballistics.ini"
+
+variable f186_enabled := 0;
+variable f186_drop_enabled := 0;
+variable f186_ready := 0;
+variable f186_msg := -1;
+variable f186_src, f186_dst, f186_item, f186_mode, f186_part;
+variable f186_armed, f186_m, f186_effect;
+variable f186_drop, f186_drop_pid, f186_drop_id, f186_target_id;
+
+procedure combatdamage_handler;
+
+procedure f186_clear begin
+   f186_src := 0;
+   f186_dst := 0;
+   f186_item := 0;
+   f186_armed := 0;
+   f186_drop := 0;
+   f186_m := 0;
+   f186_effect := 0;
+end
+
+procedure f186_alive(variable who) begin
+   if (not who) then return 0;
+   if (obj_type(who) != OBJ_TYPE_CRITTER) then return 0;
+   if (get_object_data(who, OBJ_DATA_DAMAGE_FLAGS) bwand DAM_DEAD) then return 0;
+   if (critter_state(who) bwand CRITTER_IS_DEAD) then return 0;
+   return (get_critter_stat(who, STAT_current_hp) > 0);
+end
+
+procedure f186_is_target(variable who) begin
+   variable actor_pid, cid, kind, art;
+   if (not f186_alive(who)) then return 0;
+   if (who == dude_obj) then return 0;
+   if (sfall_func1("is_party_member", who)) then return 0;
+   kind := critter_kill_type(who);
+   if (kind != KILL_TYPE_men_kills and kind != KILL_TYPE_women_kills) then return 0;
+   actor_pid := obj_pid(who);
+   if (get_proto_data(actor_pid, PROTO_CR_BODY_TYPE) != 0) then return 0;
+   if (get_proto_data(actor_pid, PROTO_CR_FLAGS) bwand (CFLG_NOLIMBS bwor CFLG_INVULN)) then return 0;
+   if (get_flags(who) bwand FLAG_MULTIHEX) then return 0;
+   cid := actor_pid bwand 0xFFFFFF;
+   if (cid < 3 or cid > 553) then return 0;
+   if (cid == 29 or cid == 115 or (cid >= 122 and cid <= 133) or cid == 177
+      or cid == 288 or cid == 470 or (cid >= 480 and cid <= 484)
+      or (cid >= 494 and cid <= 498) or cid == 506 or cid == 507
+      or (cid >= 523 and cid <= 541) or cid == 549) then return 0;
+   // Positive list of human FIDs: also guards changed appearances and future mods.
+   art := obj_art_fid(who) bwand 0xFFF;
+   return ((art >= 1 and art <= 14) or art == 26 or art == 30 or art == 31
+      or (art >= 33 and art <= 45) or art == 48 or art == 56 or art == 57
+      or (art >= 61 and art <= 64) or art == 69 or (art >= 71 and art <= 74)
+      or art == 77 or art == 78 or (art >= 82 and art <= 84)
+      or (art >= 87 and art <= 89) or (art >= 91 and art <= 96)
+      or art == 98 or art == 130 or art == 131 or art == 139 or art == 145);
+end
+
+procedure f186_direct(variable w, variable mode) begin
+   variable pid, attackKind, dt;
+   if (mode < 0 or mode > ATKTYPE_PIERCINGKICK or mode == ATKTYPE_LWEP_RELOAD or mode == ATKTYPE_RWEP_RELOAD) then return 0;
+   if (not w) then return (mode >= ATKTYPE_PUNCH);
+   if (obj_type(w) != OBJ_TYPE_ITEM) then return 0;
+   if (obj_item_subtype(w) != item_type_weapon) then return 0;
+   pid := obj_pid(w);
+   if (get_proto_data(pid, PROTO_FLAG_EXT) bwand HIDDEN_ITEM) then return 0;
+   // Future Enhanced Knockout weapons must keep their native critical handling.
+   if (get_proto_data(pid, PROTO_WP_PERK) == 117) then return 0;
+   if (pid == 13 or pid == 79 or pid == 159 or pid == 205 or pid == 365
+         or pid == 390 or pid == 421 or pid == 583
+         or pid == 613 or pid == 630 or pid == 634 or pid == 646) then return 0;
+   dt := get_proto_data(pid, PROTO_WP_DMG_TYPE);
+   if (dt == DMG_explosion) then return 0;
+   if (mode >= ATKTYPE_PUNCH) then return 0;
+   attackKind := weapon_attack_mode(pid, mode);
+   if (attackKind == ATTACK_MODE_THROW) then return (dt == DMG_normal_dam);
+   return (attackKind >= ATTACK_MODE_PUNCH and attackKind <= ATTACK_MODE_THRUST) or (attackKind == ATTACK_MODE_SINGLE);
+end
+
+// Positive list: no boxing/quest/service weapons, built-ins, test or future PIDs.
+procedure f186_plain_weapon(variable pid) begin
+   return ((pid >= 4 and pid <= 13) or pid == 15 or pid == 16 or (pid >= 18 and pid <= 28)
+      or pid == 45 or pid == 94 or pid == 115 or pid == 116 or pid == 118 or pid == 122
+      or pid == 143 or pid == 159 or pid == 160 or pid == 161 or pid == 233
+      or (pid >= 234 and pid <= 236) or pid == 241 or pid == 242 or pid == 268
+      or pid == 280 or pid == 283 or pid == 287 or pid == 296 or pid == 299 or pid == 300
+      or pid == 313 or pid == 319 or pid == 320 or pid == 332 or (pid >= 350 and pid <= 355)
+      or pid == 383 or pid == 385 or (pid >= 387 and pid <= 389) or pid == 391 or pid == 392
+      or (pid >= 394 and pid <= 407) or pid == 500 or pid == 522 or pid == 611
+      or pid == 613 or pid == 617 or pid == 629 or pid == 630 or pid == 634
+      or (pid >= 637 and pid <= 640) or pid == 643 or pid == 644 or (pid >= 646 and pid <= 648));
+end
+
+procedure f186_hand(variable victim) begin
+   variable held, pid;
+   if (not f186_drop_enabled) then return 0;
+   if (get_proto_data(obj_pid(victim), PROTO_CR_FLAGS) bwand (CFLG_NODROP bwor CFLG_NOSTEAL)) then return 0;
+   if (get_object_data(victim, OBJ_DATA_DAMAGE_FLAGS) bwand (DAM_KNOCKED_OUT bwor DAM_DEAD)) then return 0;
+   held := get_active_weapon(victim);
+   if (not held) then return 0;
+   if (obj_type(held) != OBJ_TYPE_ITEM) then return 0;
+   if (obj_item_subtype(held) != item_type_weapon) then return 0;
+   pid := obj_pid(held);
+   if (not f186_plain_weapon(pid)) then return 0;
+   if (get_proto_data(pid, PROTO_IT_FLAGS) bwand HIDDEN_ITEM) then return 0;
+   if (get_proto_data(pid, PROTO_IT_SCRIPTID) != -1) then return 0;
+   if (get_object_data(held, OBJ_DATA_SID) != -1) then return 0;
+   if (get_flags(held) bwand FLAG_NOREMOVE) then return 0;
+   if (not (get_flags(held) bwand FLAG_RIGHT_HAND)) then return 0;
+   return held;
+end
+
+// Shared EcCo physical operation. The native target animation uses the
+// attacker's weapon pointer; Model A therefore keeps its DROP as a private
+// request, never a second DAM_DROP in CTD or a second inventory operation.
+procedure f186_ecco_drop(variable victim, variable held, variable nativeDrop) begin
+   rm_obj_from_inven(victim, held);
+   if (not nativeDrop) then begin
+      if (get_active_weapon(victim) == held) then return 0;
+   end
+   move_to(held, tile_num(victim), elevation(victim));
+   if (nativeDrop) then return 1;
+   return (tile_num(held) == tile_num(victim) and elevation(held) == elevation(victim));
+end
+
+procedure f186_commit_drop(variable victim) begin
+   variable held;
+   if (not f186_drop or f186_armed) then return;
+   if (not f186_is_target(victim)) then return;
+   if (get_object_data(victim, OBJ_DATA_ID) != f186_target_id) then return;
+   if (tile_num(victim) < 0 or tile_num(victim) >= 40000) then return;
+   held := f186_hand(victim);
+   if (not held or held != f186_drop) then return;
+   if (obj_pid(held) != f186_drop_pid or get_object_data(held, OBJ_DATA_ID) != f186_drop_id) then return;
+   f186_drop := 0;
+   if (f186_ecco_drop(victim, held, 0)) then begin
+      if (f186_msg >= 0) then display_msg(sprintf(message_str_game(f186_msg, 110), obj_name(victim)));
+   end
+end
+
+// The severity and optional save replace native rolls; no independent chance
+// on a normal hit. Row m is in native half-units. Leave native message ID
+// at -1: the engine takes the actual final flags path, not a stale table line.
+procedure f186_save_failed(variable victim, variable stat, variable modif) begin
+   return random(1, 10) > (get_critter_stat(victim, stat) + modif);
+end
+
+procedure f186_choose(variable victim, variable part, variable severity) begin
+   variable cripple;
+   f186_drop := 0;
+   f186_effect := 0;
+   if (part == BODY_HIT_EYES) then begin
+      f186_m := 4 if severity < 3 else 5;
+      if (severity >= 4) then f186_effect := DAM_BLIND;
+      else if (severity >= 2) then begin
+         if (f186_save_failed(victim, STAT_lu, 0)) then f186_effect := DAM_BLIND;
+      end
+      return;
+   end
+   if (part == BODY_HIT_HEAD) then begin
+      f186_m := 3 + severity / 2;
+      // UWE 1.1.2 [CANDIDATE B4]: DAM_BYPASS on Head severity 4-5 only (dude_obj-only via f186_final).
+      // Keep FIX-192 KO timing, multipliers, eyes, normal hits, and non-player tables unchanged.
+      if (severity >= 4) then f186_effect := DAM_KNOCKED_DOWN bwor DAM_KNOCKED_OUT bwor DAM_BYPASS;
+      else if (severity == 3) then begin
+         f186_effect := DAM_KNOCKED_DOWN;
+         if (f186_save_failed(victim, STAT_en, -1)) then f186_effect := DAM_KNOCKED_DOWN bwor DAM_KNOCKED_OUT;
+      end else if (severity == 2) then begin
+         f186_effect := DAM_KNOCKED_DOWN;
+         if (f186_save_failed(victim, STAT_en, 0)) then f186_effect := DAM_KNOCKED_DOWN bwor DAM_LOSE_TURN;
+      end else if (severity == 1) then begin
+         if (f186_save_failed(victim, STAT_en, 0)) then f186_effect := DAM_LOSE_TURN;
+      end
+      return;
+   end
+   // Hands, legs and groin: 3/3/3/4/4/5 half-units.
+   f186_m := 3;
+   if (severity >= 3) then f186_m := 4;
+   if (severity == 5) then f186_m := 5;
+   if (part == BODY_HIT_GROIN) then begin
+      if (severity >= 4) then begin
+         f186_effect := DAM_KNOCKED_DOWN;
+         if (severity == 5) then begin
+            if (f186_save_failed(victim, STAT_en, 0)) then f186_effect := DAM_KNOCKED_DOWN bwor DAM_KNOCKED_OUT;
+         end
+      end else if (severity >= 1) then begin
+         if (f186_save_failed(victim, STAT_en, 1)) then f186_effect := DAM_KNOCKED_DOWN;
+      end
+      return;
+   end
+   if (part == BODY_HIT_LEFT_ARM or part == BODY_HIT_RIGHT_ARM) then begin
+      cripple := DAM_CRIP_ARM_LEFT if part == BODY_HIT_LEFT_ARM else DAM_CRIP_ARM_RIGHT;
+      if (severity >= 3) then f186_effect := cripple;
+      else if (severity == 2) then begin
+         if (f186_save_failed(victim, STAT_ag, 0)) then f186_effect := cripple;
+      end else if (severity == 1) then begin
+         if (f186_save_failed(victim, STAT_ag, 0)) then begin
+            f186_drop := f186_hand(victim);
+            if (f186_drop) then begin
+               f186_drop_pid := obj_pid(f186_drop);
+               f186_drop_id := get_object_data(f186_drop, OBJ_DATA_ID);
+               f186_target_id := get_object_data(victim, OBJ_DATA_ID);
+            end else if (not get_active_weapon(victim)) then begin
+               // Unarmed target: one AG save gives a fracture instead of DROP.
+               // Leave ineligible scripted/equipped weapons alone at severity 1.
+               f186_effect := cripple;
+            end
+         end
+      end
+      return;
+   end
+   // #4 = right leg, #5 = left leg.
+   cripple := DAM_CRIP_LEG_LEFT if part == BODY_HIT_LEFT_LEG else DAM_CRIP_LEG_RIGHT;
+   if (severity >= 4) then f186_effect := cripple;
+   else if (severity >= 1) then begin
+      if (f186_save_failed(victim, STAT_en, 0)) then begin
+         f186_effect := cripple if severity == 3 else DAM_KNOCKED_DOWN;
+      end
+   end
+end
+
+procedure f186_level(variable score) begin
+   if (score <= 20) then return 0;
+   if (score <= 45) then return 1;
+   if (score <= 70) then return 2;
+   if (score <= 90) then return 3;
+   if (score <= 100) then return 4;
+   return 5;
+end
+
+procedure f186_attack begin
+   variable phase := get_sfall_arg_at(0), source := get_sfall_arg_at(1), victim := get_sfall_arg_at(2);
+   if (phase == 0) then begin
+      call f186_clear;
+      // Register ONCE here, not in start. #55 is a different hook vector,
+      // after all startup registrations. The last ordinary #5 runs first,
+      // before gl_pbs_damage_mod. Re-registering an existing proc would not
+      // move its slot. Legacy profile uses the original registration below.
+      if (not f186_ready) then begin
+         register_hook_proc(HOOK_COMBATDAMAGE, combatdamage_handler);
+         f186_ready := 1;
+      end
+      if (source != dude_obj or not source or not victim) then return;
+      if (get_game_mode bwand (WORLDMAP bwor SAVEGAME bwor LOADGAME)) then return;
+      f186_src := source;
+      f186_dst := victim;
+      f186_item := get_sfall_arg_at(3);
+      f186_mode := get_sfall_arg_at(5);
+      return;
+   end
+   if (phase == 1 and f186_src and source == f186_src and victim == f186_dst) then begin
+      if (not (get_game_mode bwand (WORLDMAP bwor SAVEGAME bwor LOADGAME))) then call f186_commit_drop(victim);
+   end
+   call f186_clear;
+end
+
+// #56 is after Sniper/Slayer, the ammo check and EcCo AFTERHITROLL.
+// It is not TOHIT. Native 0/1/2, torso, excluded actors and attacks pass
+// without writing a result or consuming a random number.
+procedure f186_final begin
+   variable source, victim, item, part, mode, score;
+   if (not f186_ready or not f186_src or not f186_enabled) then return;
+   if (get_sfall_arg_at(3) != ROLL_CRITICAL_SUCCESS) then return;
+   source := get_sfall_arg_at(0);
+   victim := get_sfall_arg_at(1);
+   item := get_sfall_arg_at(2);
+   mode := get_sfall_arg_at(5);
+   part := get_sfall_arg_at(6);
+   if (source != f186_src or source != dude_obj or victim != f186_dst or item != f186_item or mode != f186_mode) then return;
+   if (part < BODY_HIT_HEAD or part == BODY_HIT_TORSO or part > BODY_HIT_GROIN) then return;
+   if (not f186_is_target(victim)) then return;
+   if (not f186_direct(item, mode)) then return;
+   if (sfall_func0("get_sfall_return") > 0) then return;
+   score := random(1, 100) + get_critter_stat(source, STAT_better_crit);
+   call f186_choose(victim, part, f186_level(score));
+   f186_part := part;
+   f186_armed := 1;
+   // Same hit path, one table draw only: skipped native severity is replaced
+   // by the row above. DAM_CRITICAL is restored for EcCo and the engine in #5.
+   set_sfall_return(ROLL_SUCCESS);
+end
+
+procedure combatdamage_handler begin
+   variable target := get_sfall_arg_at(0), attacker := get_sfall_arg_at(1),
+      targetFlags := get_sfall_arg_at(4), attackerFlags := get_sfall_arg_at(5),
+      targetWeapon, ctd, attackMult, amount, ownAmount, earlier;
+   if (f186_armed) then begin
+      // Consume once and only on the primary CTD of this very attack.
+      if (target != f186_dst or attacker != f186_src or get_sfall_arg_at(6) != f186_item
+         or get_sfall_arg_at(7) != f186_part or get_sfall_arg_at(11) != f186_mode) then return;
+      ctd := get_sfall_arg_at(12);
+      if (not ctd) then return;
+      if (get_object_data(ctd, C_ATTACK_TARGET) != target or get_object_data(ctd, C_ATTACK_MAIN_TARGET) != target
+         or get_object_data(ctd, C_ATTACK_SOURCE) != attacker or get_object_data(ctd, C_ATTACK_BODY_PART) != f186_part) then return;
+      f186_armed := 0;
+      amount := get_sfall_arg_at(2);
+      ownAmount := get_sfall_arg_at(3);
+      earlier := sfall_func0("get_sfall_return");
+      if (earlier > 0) then amount := sfall_func1("get_sfall_return", 0);
+      if (earlier > 1) then ownAmount := sfall_func1("get_sfall_return", 1);
+      if (earlier > 2) then targetFlags := sfall_func1("get_sfall_return", 2);
+      if (earlier > 3) then attackerFlags := sfall_func1("get_sfall_return", 3);
+      if (not (attackerFlags bwand DAM_HIT)) then begin
+         call f186_clear;
+         return;
+      end
+      // The success branch still passes 4 instead of 2 for Silent Death.
+      attackMult := (get_sfall_arg_at(8) * f186_m) / 2;
+      targetFlags := targetFlags bwor f186_effect;
+      attackerFlags := attackerFlags bwor DAM_CRITICAL;
+      // CTD is not a game object: no set_object_data writes. Message -1
+      // selects native text from the final damage flags, even on a critical.
+      set_sfall_arg(4, targetFlags);
+      set_sfall_arg(5, attackerFlags);
+      set_sfall_arg(8, attackMult);
+      set_sfall_return(amount);
+      set_sfall_return(ownAmount);
+      set_sfall_return(targetFlags);
+      set_sfall_return(attackerFlags);
+      return;
+   end
+   // EcCo native branch unchanged for non-participants, including player #38.
+   if (f186_drop_enabled and target and attacker and (attackerFlags bwand DAM_HIT) and (targetFlags bwand DAM_DROP)) then begin
+      targetWeapon := get_active_weapon(target);
+      if (targetWeapon) then begin
+         call f186_ecco_drop(target, targetWeapon, 1);
+         debug_msg("pbs_critical_table: DAM_DROP fix: " + obj_name(target) + " drops " + obj_name(targetWeapon));
+      end
+   end
+end
+
+#define INI_FILE     INI_COMBAT
+#define INI_SECTION  "CRITICALS"
+
+procedure start begin
+   variable cfg, oldTweaks;
+   if not game_loaded then return;
+   call f186_clear;
+   f186_ready := 0;
+   f186_enabled := 0;
+   oldTweaks := get_ini_value_def(INI_FILE, INI_SECTION, "enable_tweaks", 0);
+   if (oldTweaks) then call apply_critical_table_tweaks;
+   f186_drop_enabled := get_ini_value_def(INI_FILE, INI_SECTION, "drop_flag_fix", 0);
+   cfg := get_ini_value_def(FIX186_INI, "AimedShots", "AimedLimbCritTableEnabled", -1);
+   if (cfg == -1) then cfg := get_ini_value_def(FIX186_FALLBACK, "AimedShots", "AimedLimbCritTableEnabled", 0);
+   if (cfg == 1 and oldTweaks and get_ini_value_def(INI_FILE, "DAMAGE", "enabled", 0) == 1
+      and get_ini_value_def(INI_SFALL, "Misc", "DamageFormula", -1) == 0
+      and get_ini_value_def(INI_SFALL, "Misc", "OverrideCriticalTable", -1) == 2) then begin
+      f186_enabled := 1;
+      f186_msg := add_extra_msg_file("combat_ballistics.msg");
+      register_hook_proc(FIX186_ATTACK, f186_attack);
+      register_hook_proc(FIX186_FINALROLL, f186_final);
+   end else if (f186_drop_enabled) then begin
+      register_hook_proc(HOOK_COMBATDAMAGE, combatdamage_handler);
+   end
+end
+

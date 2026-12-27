@@ -282,12 +282,12 @@ class PipBoyAudioEngine {
     osc.stop(t + 0.05);
   }
 
-  toggleSound() {
+  toggleSound(feedback = true) {
     this.enabled = !this.enabled;
     localStorage.setItem('nextgen_sound_enabled', String(this.enabled));
     if (this.enabled) {
       if (this.humEnabled) this.startCrtHum();
-      this.playSwitchSnap();
+      if (feedback) this.playSwitchSnap();
     } else {
       this.stopCrtHum();
     }

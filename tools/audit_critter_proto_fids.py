@@ -2,7 +2,7 @@ import sys, os, struct
 sys.path.insert(0, '.')
 import tools.engine_full_audit as efa
 
-vfs, collisions, order, stats = efa.build_profile_vfs(r'E:\Fallout2_Ultimate\Fallout2_Gameplay')
+vfs, collisions, order, stats = efa.build_profile_vfs(r'E:\Games\Fallout2_Ultimate\Fallout2_Gameplay')
 critters_info = vfs.get('art\\critters\\critters.lst')
 txt, _ = efa.read_vfs_text(critters_info)
 critter_lst_lines = [l.strip() for l in txt.splitlines() if l.strip() and not l.strip().startswith(';')]

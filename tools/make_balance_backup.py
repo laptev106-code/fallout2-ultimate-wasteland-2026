@@ -8,15 +8,15 @@ timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
 zip_path = os.path.join(backup_dir, f"balance_backup_full_verified_{timestamp}.zip")
 
 # We want to back up:
-# 1. E:\Fallout2_Ultimate\Fallout2_Gameplay: ddraw.ini, f2_res.ini, sfall/, ecco_config/, mods/*.ini, mods_order.txt, data/proto, data/scripts
-# 2. E:\Fallout2_Ultimate\Fallout2_HD: ddraw.ini, f2_res.ini, sfall/, mods/*.ini, mods_order.txt
+# 1. E:\Games\Fallout2_Ultimate\Fallout2_Gameplay: ddraw.ini, f2_res.ini, sfall/, ecco_config/, mods/*.ini, mods_order.txt, data/proto, data/scripts
+# 2. E:\Games\Fallout2_Ultimate\Fallout2_HD: ddraw.ini, f2_res.ini, sfall/, mods/*.ini, mods_order.txt
 # 3. E:\FALLOUT Ult pjt: ddraw.ini, f2_res.ini, sfall/, ecco_config/, mods/*.ini
 
 archived_files = []
 
 with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
     # 1. Live Gameplay
-    live_gp = r"E:\Fallout2_Ultimate\Fallout2_Gameplay"
+    live_gp = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay"
     if os.path.exists(live_gp):
         for root, dirs, files in os.walk(live_gp):
             rel = os.path.relpath(root, live_gp)
@@ -32,7 +32,7 @@ with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
                     archived_files.append(arcname)
 
     # 2. Live HD
-    live_hd = r"E:\Fallout2_Ultimate\Fallout2_HD"
+    live_hd = r"E:\Games\Fallout2_Ultimate\Fallout2_HD"
     if os.path.exists(live_hd):
         for root, dirs, files in os.walk(live_hd):
             rel = os.path.relpath(root, live_hd)

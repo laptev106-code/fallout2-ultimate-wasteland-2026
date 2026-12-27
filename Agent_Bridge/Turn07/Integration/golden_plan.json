@@ -1,0 +1,11 @@
+{
+  "entries": [
+    {
+      "root": "project",
+      "path": "templates/golden_configs/ddraw.ini",
+      "source": "Integration/golden_ddraw.ini",
+      "source_sha256": "305db0aa479966ecbdea86ac9f03ebb88f73e8d2cf8a6659f7282ff0c95fb519",
+      "target_sha256": "3e0767762531537bfd9ffa33272c653a8668d0679c445e3d933d8206a1f85f22"
+    }
+  ]
+}

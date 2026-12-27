@@ -1,0 +1,186 @@
+﻿pid,name,class,static_objects_7_maps,map_script_or_container,recipe_keys,worldmap_wielded_refs
+4,Knife,accessible_player,92,"denbus1/12477,denbus1/dcanan.int,denbus1/dccustmr.int,denbus1/dcg2grd.int,denbus1/dcgamble.int,denbus1/dcthug.int,kladwtwn/188,kladwtwn/kcbob.int,kladwtwn/kcggcust.int,kladwtwn/kcitizen.int,kladwtwn/kcjenny.int,kladwtwn/kcsally.int,kladwtwn/kctorr.int,newr1/ncbarten.int,newr1/ncbigjes.int,newr1/nccaspat.int,newr1/ncdrgdlr.int,newr1/ncmormen.int,newr1/ncperson.int,newr1/ncpimp.int,newr1/ncprosti.int,newr1/ncsheb.int,newr1/nibigjlk.int,newr1/nidcegrl.int,newr1/niprstlk.int,sfchina/157,sfchina/179,sfchina/246,vctyctyd/vcamanda.int,vctyctyd/vcandy.int,vctyctyd/vcbarpat.int,vctyctyd/vccrtout.int,vctyctyd/vced.int,vctyctyd/vcfsmith.int,vctyctyd/vcharry.int,vctyctyd/vcmsmith.int,vctyctyd/viharbox.int",,14
+5,Club,accessible_player,8,"denbus1/dccustmr.int,denbus1/dcrebdor.int,denbus1/dctubby.int,kladwtwn/158,kladwtwn/70,navarro/oiftlkr.int,newr1/niprstlk.int,sfchina/60",,2
+6,Sledgehammer,accessible_player,5,"denbus1/dcg2grd.int,kladwtwn/14088,kladwtwn/kcsulik.int,navarro/157,newr1/12879",,4
+7,Spear,accessible_player,5,"denbus1/dcg2grd.int,denbus1/dcthug.int,kladwtwn/hcsulvan.int,kladwtwn/kcggcust.int,kladwtwn/kcitizen.int",recipe spear,10
+8,10mm Pistol,accessible_player,17,"denbus1/dccustmr.int,denbus1/dcg2grd.int,denbus1/dcgamble.int,denbus1/dcjoey.int,denbus1/dclara.int,denbus1/dcrebgrd.int,denbus1/dcsmitty.int,denbus1/dcstory1.int,denbus1/dcthug.int,newr1/ncdrgdlr.int,newr1/ncpimp.int,newr1/nimor1lk.int,vctyctyd/viharbox.int",,9
+9,10mm SMG,accessible_player,31,"navarro/134,newr1/ncbarten.int,newr1/ncdrgdlr.int,newr1/ncliljes.int,newr1/ncmormen.int,newr1/ncpimp.int,vctyctyd/vcharry.int,vctyctyd/viharbox.int",,14
+10,Hunting Rifle,accessible_player,1,vctyctyd/viharbox.int,,11
+11,Flamer,accessible_player,0,,,4
+12,Minigun,accessible_player,0,,,3
+13,Rocket Launcher,accessible_player,0,,,3
+15,Plasma Rifle,accessible_player,14,"navarro/134,navarro/ccdrgrd.int,navarro/ccdrill.int,navarro/ccggbak.int,navarro/ccgguard.int,navarro/ccgrdpa.int",,3
+16,Laser Pistol,accessible_player,15,"navarro/157,navarro/ccacon.int,navarro/ccatech.int,navarro/cccomp1.int,navarro/cccomp2.int,navarro/ccdrgrd.int,navarro/ccqmstr.int,navarro/ccquincy.int,navarro/ccraul.int,navarro/cctech1.int,navarro/cctech2.int",,3
+18,Desert Eagle .44,accessible_player,9,"navarro/ccacon.int,navarro/cccook.int,navarro/cckevin.int,navarro/ccquincy.int,navarro/ciqunwch.int,newr1/nc3monte.int,newr1/ncrico.int,vctyctyd/vccrtgrd.int",,6
+19,Rock,accessible_player,32,"denbus1/dcaddict.int,kladwtwn/kchild.int,kladwtwn/kctorr.int,vctyctyd/vccurtis.int",,0
+20,Crowbar,accessible_player,7,"denbus1/60,kladwtwn/kcitizen.int,navarro/131,navarro/157,newr1/10675,sfchina/157",,1
+21,Brass Knuckles,accessible_player,0,,,2
+22,14mm Pistol,accessible_player,2,"denbus1/fcdjosh.int,sfchina/fcfmatt.int",,4
+23,Assault Rifle,accessible_player,0,,,11
+24,Plasma Pistol,accessible_player,2,"navarro/134,navarro/ccmandr.int",,2
+25,Grenade (Frag),accessible_player,9,"kladwtwn/kchild.int,navarro/oilocker.int,newr1/nibigjlk.int,vctyctyd/viharbox.int",,3
+26,Grenade (Plasma),accessible_player,18,"encfite/qcepsqad.int,navarro/131,navarro/134",,1
+27,Grenade (Pulse),accessible_player,2,navarro/134,,0
+28,Gatling Laser,accessible_player,1,encfite/qcepsqad.int,,2
+45,Throwing Knife,accessible_player,11,"kladwtwn/62,newr1/ncliljes.int,sfchina/245,sfchina/60",recipe throwing_knife,0
+79,Flare,accessible_player,6,"denbus1/60,kladwtwn/62",,0
+94,Shotgun,accessible_player,4,"denbus1/dcrebdor.int,newr1/nclloyd.int,newr1/nimor2lk.int,vctyctyd/viharbox.int",,10
+115,Super Sledge,accessible_player,1,navarro/157,,1
+116,Ripper,accessible_player,0,,,3
+118,Laser Rifle,accessible_player,4,"navarro/ccgrdca.int,navarro/ccmedgrd.int",,4
+120,Alien Blaster,npc_only_or_natural,0,,,0
+122,9mm Mauser,accessible_player,0,,,3
+143,Sniper Rifle,accessible_player,0,,,3
+159,Molotov Cocktail,accessible_player,5,"kladwtwn/65,kladwtwn/kcaldo.int,kladwtwn/kchild.int,newr1/44",recipe molotov_cocktail,2
+160,Cattle Prod,accessible_player,3,"kladwtwn/kcbgirl.int,newr1/ncprosti.int",,2
+161,Red Ryder BB Gun,accessible_player,0,,,0
+162,Red Ryder LE BB Gun,special_or_unique,0,,,0
+205,Flare,accessible_player,0,,,0
+233,Turbo Plasma Rifle,accessible_player,1,encfite/qcepsqad.int,,0
+234,Spiked Knuckles,accessible_player,6,"newr1/nccasbou.int,newr1/ncprosti.int,newr1/niprstlk.int",,3
+235,Power Fist,accessible_player,0,,,6
+236,Combat Knife,accessible_player,6,"denbus1/dcrebecc.int,kladwtwn/kcbhcust.int,kladwtwn/kcggcust.int,kladwtwn/kcitizen.int,newr1/ncprosti.int,vctyctyd/vccrtgrd.int",,13
+241,.223 Pistol,accessible_player,0,,,0
+242,Combat Shotgun,accessible_player,6,"denbus1/135,navarro/134,newr1/ncbigjes.int,vctyctyd/vccrtgrd.int",,15
+261,Jonny's BB Gun,accessible_player,0,,,0
+268,H&K CAWS,accessible_player,0,,,4
+270,Robo Rocket Launcher,accessible_player,0,,,0
+280,Sharpened Spear,accessible_player,0,,recipe sharp_spear,13
+283,Tommy Gun,accessible_player,2,newr1/nccasbou.int,,3
+287,Scoped Hunting Rifle,accessible_player,0,,,2
+290,Robo Melee Weapon 1,accessible_player,0,,,0
+291,Robo Melee Weapon 2,accessible_player,0,,,0
+292,Boxing Gloves,accessible_player,0,,,0
+293,Plated Boxing Gloves,accessible_player,0,,,0
+296,H&K P90c,accessible_player,0,,,2
+299,Pipe Rifle,accessible_player,3,"kladwtwn/64,kladwtwn/hcsulvan.int,kladwtwn/kcsajag.int",,1
+300,Zip Gun,accessible_player,0,,recipe zip_gun,2
+313,.44 Magnum Revolver,accessible_player,2,"newr1/ncdrgdlr.int,newr1/nibigjlk.int",,4
+319,Switchblade,accessible_player,16,"newr1/ncdrgdlr.int,newr1/ncjules.int,newr1/ncmormen.int,newr1/ncpimp.int,newr1/ncprosti.int",,1
+320,Sharpened Pole,accessible_player,3,"newr1/nimor1lk.int,newr1/niprstlk.int",,0
+332,"M3A1 ""Grease Gun"" SMG",accessible_player,0,,,11
+350,Bozar,accessible_player,0,,,0
+351,FN FAL,accessible_player,10,"navarro/ccgrdca.int,navarro/oilocker.int,sfchina/fclogrd.int,sfchina/fcshigrd.int",,1
+352,H&K G11,accessible_player,9,"sfchina/fclogrd.int,sfchina/fcshigrd.int",,3
+353,XL70E3,accessible_player,0,,,0
+354,Pancor Jackhammer,accessible_player,3,"sfchina/fclogrd.int,sfchina/fcshigrd.int",,0
+355,Light Support Weapon,accessible_player,0,,,5
+365,Plant Spike,npc_only_or_natural,0,,,0
+371,Claw,npc_only_or_natural,0,,,2
+372,Claw,npc_only_or_natural,1,navarro/ccxarn.int,,1
+383,Shiv,accessible_player,4,newr1/ncprosti.int,,0
+384,Wrench,accessible_player,3,"navarro/157,navarro/158,navarro/ccquincy.int",,0
+385,Sawed-Off Shotgun,accessible_player,1,vctyctyd/vccasidy.int,,2
+386,Louisville Slugger,accessible_player,0,,,0
+387,M60,accessible_player,0,,,0
+388,Needler Pistol,accessible_player,0,,,3
+389,Avenger Minigun,accessible_player,0,,,3
+390,Solar Scorcher,special_or_unique,0,,,0
+391,H&K G11E,accessible_player,8,"navarro/ccgrdca.int,sfchina/fclogrd.int,sfchina/fcshigrd.int",,0
+392,M72 Gauss Rifle,accessible_player,0,,,1
+393,Phazer,accessible_player,0,,,0
+394,PPK12 Gauss Pistol,accessible_player,1,encfite/qcepsqad.int,,1
+395,Vindicator Minigun,accessible_player,0,,,0
+396,YK32 Pulse Pistol,accessible_player,0,,,0
+397,YK42B Pulse Rifle,accessible_player,1,encfite/qcgranit.int,,0
+398,.44 Magnum (Speed Load),accessible_player,0,,,0
+399,Super Cattle Prod,accessible_player,0,,,0
+400,Improved Flamer,accessible_player,0,,recipe improved_flamethrower,0
+401,Laser Rifle (Ext. Cap.),accessible_player,0,,,0
+402,Magneto-Laser Pistol,accessible_player,0,,,0
+403,FN FAL (Night Sight),accessible_player,0,,,0
+404,Desert Eagle (Exp. Mag.),accessible_player,0,,,0
+405,Assault Rifle (Exp. Mag.),accessible_player,0,,,0
+406,Plasma Pistol (Ext. Cap.),accessible_player,0,,,0
+407,Mega Power Fist,accessible_player,0,,,0
+421,Holy Hand Grenade,special_or_unique,0,,,0
+423,Gold Nugget,accessible_player,0,,,0
+426,Uranium Ore,accessible_player,0,,,0
+427,Flame Breath,accessible_player,0,,,3
+486,Refined Uranium Ore,accessible_player,0,,,0
+489,Special Boxer Weapon,npc_only_or_natural,0,,,0
+496,Boxing Gloves,accessible_player,0,,,0
+497,Plated Boxing Gloves,accessible_player,0,,,0
+498,Dual Plasma Cannon,accessible_player,10,navarro/ccturret.int,,0
+500,FN FAL HPFA,accessible_player,0,,,0
+517,"""Little Jesus""",accessible_player,1,newr1/ncliljes.int,,0
+518,Dual Minigun,accessible_player,0,,,0
+520,Heavy Dual Minigun,accessible_player,7,encfite/qcturret.int,,0
+522,Wakizashi Blade,accessible_player,0,,,1
+530,End Boss Knife,accessible_player,1,encfite/qcfrank.int,,0
+531,End Boss Plasma Gun,accessible_player,1,encfite/qcfrank.int,,0
+574,Lightsaber,accessible_player,0,,,0
+575,Blaster,accessible_player,0,,,0
+576,Lightsaber,accessible_player,0,,,0
+583,Plant Spike,npc_only_or_natural,0,,,0
+611,Hatchet,accessible_player,0,,,1
+613,Home-made grenade,accessible_player,0,,recipe grenades,1
+617,Taser,accessible_player,0,,,3
+629,9mm SMG,accessible_player,0,,,7
+630,Grenade Launcher,accessible_player,0,,,8
+634,MGL,accessible_player,0,,,5
+637,Boomerang,accessible_player,0,,recipe boomerang,2
+638,Spiked Sledge,accessible_player,0,,,4
+639,Piston Spear,accessible_player,0,,,6
+640,Deathclaw Gauntlet,npc_only_or_natural,0,,recipe deathclaw_gauntlet,0
+643,Cowboy Repeater,accessible_player,0,,,4
+644,14mm SMG,accessible_player,0,,,2
+646,Incinerator,accessible_player,0,,,7
+647,Makeshift Laser Pistol,accessible_player,0,,recipe laser_pistol_lt,4
+648,Plasma Lance,accessible_player,0,,,1
+14,Explosive Rocket,ammo,0,,,0
+29,10mm JHP,ammo,15,"denbus1/dcg2grd.int,denbus1/dcsmitty.int,kladwtwn/64,kladwtwn/hcsulvan.int,kladwtwn/kcsajag.int,newr1/ncbarten.int,newr1/ncmormen.int,newr1/nimor1lk.int,vctyctyd/vcharry.int,vctyctyd/viharbox.int",,0
+30,10mm AP,ammo,23,"denbus1/dclara.int,denbus1/dcrebgrd.int,navarro/134,newr1/ncdrgdlr.int,newr1/ncliljes.int,newr1/ncmormen.int,newr1/ncpimp.int,newr1/nimor3lk.int,vctyctyd/viharbox.int",,0
+31,.44 Magnum JHP,ammo,8,"navarro/ciqunwch.int,newr1/nc3monte.int,newr1/ncdrgdlr.int,newr1/ncrico.int,vctyctyd/vccrtgrd.int",,0
+32,Flamethrower Fuel,ammo,0,,,0
+33,14mm AP,ammo,4,"denbus1/135,denbus1/fcdjosh.int,sfchina/fcfmatt.int",,0
+34,.223 FMJ,ammo,4,"navarro/oilocker.int,vctyctyd/viharbox.int",,0
+35,5mm JHP,ammo,2,navarro/oilocker.int,,0
+36,5mm AP,ammo,2,navarro/oilocker.int,,0
+37,Rocket AP,ammo,0,,,0
+38,Small Energy Cell,ammo,14,"navarro/134,navarro/157",,0
+39,Micro Fusion Cell,ammo,16,"encfite/qcepsqad.int,navarro/130,navarro/134,navarro/157,navarro/ccgguard.int,navarro/oilocker.int,vctyctyd/viharbox.int",,0
+95,12 ga. Buckshot,ammo,23,"denbus1/135,denbus1/dcrebdor.int,navarro/134,newr1/ncbigjes.int,newr1/nimor2lk.int,sfchina/fclogrd.int,sfchina/fcshigrd.int,vctyctyd/vccasidy.int,vctyctyd/vccrtgrd.int,vctyctyd/vicswch1.int,vctyctyd/viharbox.int",,0
+111,.44 Magnum FMJ,ammo,0,,,0
+121,9mm ball,ammo,0,,,0
+163,BB's,ammo,0,,,0
+274,Robo Rocket Ammo,ammo,0,,,0
+357,.45 Caliber,ammo,12,"newr1/nccasbou.int,newr1/nibigjlk.int",,0
+358,2mm EC,ammo,0,,,0
+359,4.7mm Caseless,ammo,8,"sfchina/fclogrd.int,sfchina/fcshigrd.int",,0
+360,9mm AP,ammo,0,,,0
+361,HN Needler Cartridge,ammo,0,,,0
+362,HN AP Needler Cartridge,ammo,0,,,0
+363,7.62mm FMJ,ammo,10,"navarro/ccgrdca.int,sfchina/fclogrd.int,sfchina/fcshigrd.int",,0
+382,Flamethrower Fuel MKII,ammo,0,,recipe flamethrower_fuel_mk2,0
+610,.50 BMG,ammo,0,,recipe 50_bmg,0
+614,12 ga. Slugs,ammo,0,,recipe shotgun_slugs,0
+615,.223 AP,ammo,0,,recipe 223_ap,0
+631,40mm HE Grenades,ammo,0,,recipe 40mm_he,0
+632,40mm IC Grenades,ammo,0,,recipe 40mm_ic,0
+633,14mm JHP,ammo,0,,recipe 14mm_jhp,0
+641,12 ga. Dragon Breath,ammo,0,,recipe dragon_breath,0
+642,7.62mm AP,ammo,0,,recipe 762_ap,0
+1,Leather Armor,armor,3,"vctyctyd/vccasidy.int,vctyctyd/viharbox.int",recipe leather_armor,0
+2,Metal Armor,armor,2,vctyctyd/viharbox.int,recipe metal_armor,0
+3,Power Armor,armor,0,,,0
+17,Combat Armor,armor,1,navarro/ciqunwch.int,,0
+74,Leather Jacket,armor,14,"kladwtwn/kcsulik.int,navarro/132,newr1/nccasbou.int,newr1/ncmormen.int,newr1/nimor2lk.int,sfchina/60,vctyctyd/viharbox.int",recipe leather_jacket,0
+113,Robes,armor,0,,,0
+232,Hardened Power Armor,armor,0,,,0
+239,Brotherhood Armor,armor,1,denbus1/135,,0
+240,Tesla Armor,armor,0,,,0
+265,Combat Leather Jacket,armor,2,"newr1/ncbigjes.int,newr1/ncliljes.int",,0
+348,Advanced Power Armor,armor,1,navarro/134,,0
+349,Adv. Power Armor MKII,armor,0,,,0
+379,Leather Armor Mark II,armor,1,vctyctyd/viharbox.int,recipe leather_armor_mk_ii,0
+380,Metal Armor Mark II,armor,0,,recipe metal_armor_mk2,0
+381,Combat Armor Mark II,armor,0,,,0
+524,Bridgekeeper's Robes,armor,0,,,0
+554,Environmental Armor,armor,0,,,0
+588,K-9 Kevlar,armor,0,,,0
+590,Mutant Armor,armor,0,,,0
+593,Nothing out of the ordinary,armor,0,,,0
+594,Nothing out of the ordinary,armor,0,,,0
+595,Nothing out of the ordinary,armor,0,,,0
+652,Fire Gecko Armor,armor,0,,recipe fire_gecko_armor,0

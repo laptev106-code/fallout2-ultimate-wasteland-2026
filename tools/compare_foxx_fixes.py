@@ -7,7 +7,7 @@ sys.path.insert(0, r"E:\FALLOUT Ult pjt")
 from tools.engine_full_audit import read_dat2_directory, extract_dat2_file, build_profile_vfs
 
 foxx_dat = read_dat2_directory(r"E:\Games\Fallout 2 (Expansion Version)\master.dat")
-vfs, _, _, _ = build_profile_vfs(r"E:\Fallout2_Ultimate\Fallout2_Gameplay")
+vfs, _, _, _ = build_profile_vfs(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay")
 
 diff_targets = [
     'scripts\\gcskeetr.int',

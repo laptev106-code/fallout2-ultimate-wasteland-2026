@@ -1,0 +1,18 @@
+# AGENTS.md — Multi-Agent Sync Protocol (ChatGPT / Codex / Dots)
+
+> **Single Source of Truth:** All project rules, LLB design laws, sFall 5.1.5.1 invariants, encoding rules (`CP1251` / `Latin-1`), and dual-profile isolation (`Gameplay` vs `HD`) live in [`GEMINI.md`](GEMINI.md). Read it before modifying any game/launcher/installer file. Do not duplicate rules here.
+
+## Mandatory Cross-Agent Sync Rule (`Antigravity` <-> `ChatGPT / Dots`)
+
+The Product Owner works in parallel across **Antigravity** and **ChatGPT / Codex / Dots**. To prevent drift, duplicate work, or overwritten files:
+
+### 1. Before Starting Any Task
+1. Read [`Fallout.md`](Fallout.md) **Section 0 (`Live Sync Log`, lines 1–65 only — never bulk-read the whole file)**.
+2. Grep [`PATCHES_REGISTRY.md`](PATCHES_REGISTRY.md) for relevant `FIX-XX` IDs (never read in full).
+3. Check `git status` and timestamps of target files before editing.
+
+### 2. After Finishing Any Meaningful Change, Fix, Build, or Packaging Step
+1. **Prepend one concise dated entry** at the top of `Fallout.md` **Section 0 (`### Журнал обмена статусами (Live Sync Log):`)**:
+   `- **YYYY-MM-DD · [GPT-Dots | Antigravity] · <FIX-XX / Task> · [СТАТУС]** — <what changed, exact paths/artifacts, verified vs unverified in runtime, next step>.`
+2. If you implemented a real game fix or mod change, also append it atomically to `PATCHES_REGISTRY.md` (`FIX-XX`) and `MASTER_CHANGELOG.md`.
+3. Never leave a build, packaging candidate, or cross-chat decision unlogged in `Fallout.md` §0.

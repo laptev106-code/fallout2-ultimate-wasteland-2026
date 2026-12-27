@@ -65,8 +65,8 @@ def extract_expanded_foxx_fixes():
         for prof in [
             r"E:\FALLOUT Ult pjt\scripts\vcconnar.int",
             r"E:\FALLOUT Ult pjt\mods\rpu_russian_uncensored.dat\scripts\vcconnar.int",
-            r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat\scripts\vcconnar.int",
-            r"E:\Fallout2_Ultimate\Fallout2_HD\mods\rpu_russian_uncensored.dat\scripts\vcconnar.int"
+            r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat\scripts\vcconnar.int",
+            r"E:\Games\Fallout2_Ultimate\Fallout2_HD\mods\rpu_russian_uncensored.dat\scripts\vcconnar.int"
         ]:
             if os.path.exists(os.path.dirname(prof)):
                 with open(prof, "wb") as f:

@@ -1,0 +1,38 @@
+{
+  "Fallout2_Gameplay": {
+    "armor_rows": 345,
+    "unique_gaps": 25,
+    "tested_pairs": 2592
+  },
+  "Fallout2_HD": {
+    "armor_rows": 345,
+    "unique_gaps": 25,
+    "tested_pairs": 2592
+  },
+  "npc": {
+    "map_fixtures": 24,
+    "pool_fixtures": 420,
+    "retains_NV5": true
+  },
+  "filter": {
+    "press_release_fixtures": 12,
+    "source": "hash-locked INT script only"
+  },
+  "keyshelp": {
+    "ids": "100..111",
+    "external_strings": 12,
+    "encodings": [
+      "cp1251",
+      "latin1"
+    ]
+  },
+  "grenades": {
+    "cases": 12,
+    "source_recompiled_baseline_sha256": "680ec654a7570c33277d9ce7134d00fba44a6c32f867b5a5b78c4611510135e0"
+  },
+  "sound": {
+    "hook": 60,
+    "single_changed_byte": "0xe2d",
+    "dll_sha256": "6961040d672712f0df07ac52ae74f1bdea00c6e1eca952c8031a480e01f0bc22"
+  }
+}

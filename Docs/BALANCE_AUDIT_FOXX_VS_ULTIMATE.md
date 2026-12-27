@@ -3,7 +3,7 @@
 
 > **Статус документа:** Официальный системный отчет главного геймдизайнера RPG  
 > **Сборка-донор:** `E:\Games\Fallout 2 (Expansion Version)` (ReBuild by Foxx v19.03.26 / sFall 5.1.5.1)  
-> **Целевая сборка:** `E:\Fallout2_Ultimate\` (Ultimate Wasteland Edition 2026 / EcCo Overhaul / sFall 5.1.5.1)  
+> **Целевая сборка:** `E:\Games\Fallout2_Ultimate\` (Ultimate Wasteland Edition 2026 / EcCo Overhaul / sFall 5.1.5.1)  
 > **Дисциплина:** Системный геймдизайн, тактическая баллистика, экономический баланс, ролевая прогрессия SPECIAL  
 
 ---

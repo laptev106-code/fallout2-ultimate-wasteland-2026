@@ -67,5 +67,5 @@ def check_item_art(pname, pdir):
     if missing_inven:
         print('  Sample inven:', missing_inven[:5])
 
-check_item_art('Gameplay', r'E:\Fallout2_Ultimate\Fallout2_Gameplay')
-check_item_art('HD', r'E:\Fallout2_Ultimate\Fallout2_HD')
+check_item_art('Gameplay', r'E:\Games\Fallout2_Ultimate\Fallout2_Gameplay')
+check_item_art('HD', r'E:\Games\Fallout2_Ultimate\Fallout2_HD')

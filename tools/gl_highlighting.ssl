@@ -45,6 +45,8 @@ procedure IsDecorativeShelf(variable item_pid);
 procedure IsTransitionScenery(variable obj);
 procedure SetObjOutline(variable obj, variable color);
 procedure ClearAllOutlines;
+procedure ClearCombatLofOutlines;
+procedure ApplyCombatLofOutlines;
 procedure ApplyOutlines;
 procedure ShowStatusMsg(variable is_on);
 procedure KeyPressHandler;
@@ -54,8 +56,13 @@ procedure InventoryMoveHandler;
 variable persistent_active := 0;
 variable shift_hold_active := 0;
 variable last_dude_tile    := -1;
+variable prev_tick_tile    := -1;
+variable pending_refresh   := 0;
 variable sc_trans_cache    := 0;
 variable dirty_outlines    := 0;
+variable last_cbt_tile     := -1;
+variable last_cbt_hand     := -1;
+variable last_cbt_cursor   := -1;
 
 variable cfg_items         := 1;
 variable cfg_containers    := 1;
@@ -67,18 +74,25 @@ variable cfg_doors         := 1;
 variable cfg_check_los     := 1;
 variable cfg_critters      := 1;
 variable cfg_skip_empty    := 0;
+variable cfg_combat_lof    := 1;
+
+procedure RefreshAfterTurn begin
+    if (get_sfall_arg_at(0) == 0 and get_sfall_arg_at(1) != dude_obj) then last_cbt_tile := -1;
+end
 
 procedure start begin
-   variable gmode;
+   variable gmode, cur_tile;
    if game_loaded then begin
       if (sfall_ver_major < 4) then return;
+      shift_hold_active := 0; // 1=left, 2=right, 3=both. Never carry a held key across loads.
       call LoadHighlightConfig;
       persistent_active := get_sfall_global_int(SFALL_GLOBAL_VAR);
       if (sc_trans_cache != 0) then free_array(sc_trans_cache);
-      sc_trans_cache := create_array(0, 0);
+      sc_trans_cache := create_array(-1, 0);
       fix_array(sc_trans_cache);
 
       register_hook_proc(HOOK_KEYPRESS, KeyPressHandler);
+        register_hook_proc(HOOK_COMBATTURN, RefreshAfterTurn);
       register_hook_proc(HOOK_GAMEMODECHANGE, GameModeChangeHandler);
       register_hook_proc(HOOK_INVENTORYMOVE, InventoryMoveHandler);
 
@@ -88,12 +102,35 @@ procedure start begin
 
       if persistent_active then call ApplyOutlines;
    end else begin
+      gmode := get_game_mode;
+      if ((gmode bwand (COMBAT bwor PCOMBAT)) == gmode) then begin
+         if (cfg_combat_lof and ((gmode bwand (COMBAT bwor PCOMBAT)) != 0)) then begin
+            cur_tile := tile_num(dude_obj);
+            if (cur_tile != last_cbt_tile or active_hand != last_cbt_hand or get_cursor_mode != last_cbt_cursor) then begin
+               last_cbt_tile := cur_tile;
+               last_cbt_hand := active_hand;
+               last_cbt_cursor := get_cursor_mode;
+               call ApplyCombatLofOutlines;
+            end
+         end
+      end
       // Repeat tick: update ONLY if player moved to a new tile
       if (persistent_active or shift_hold_active) then begin
          gmode := get_game_mode;
-         if ((gmode bwand (WORLDMAP bwor DIALOG bwor ESCMENU bwor SAVEGAME bwor LOADGAME bwor OPTIONS bwor HELP bwor CHARSCREEN bwor PIPBOY bwor AUTOMAP bwor BARTER)) == 0) then begin
-            if (tile_num(dude_obj) != last_dude_tile) then begin
-               last_dude_tile := tile_num(dude_obj);
+         if ((gmode bwand (COMBAT bwor PCOMBAT)) == gmode) then begin
+            cur_tile := tile_num(dude_obj);
+            if (cur_tile != prev_tick_tile) then begin
+               prev_tick_tile := cur_tile;
+               if (last_dude_tile < 0 or tile_distance(cur_tile, last_dude_tile) >= 2) then begin
+                  last_dude_tile := cur_tile;
+                  pending_refresh := 0;
+                  call ApplyOutlines;
+               end else begin
+                  pending_refresh := 1;
+               end
+            end else if (pending_refresh) then begin
+               last_dude_tile := cur_tile;
+               pending_refresh := 0;
                call ApplyOutlines;
             end
          end
@@ -123,6 +160,8 @@ procedure LoadHighlightConfig begin
    if (val >= 0) then cfg_critters := val;
    val := get_ini_setting(INI_FILE + "|Highlighting|SkipEmpty");
    if (val >= 0) then cfg_skip_empty := val;
+   val := get_ini_setting(INI_FILE + "|Highlighting|CombatLofHighlight");
+   if (val >= 0) then cfg_combat_lof := val;
 end
 
 procedure IsInLOS(variable obj) begin
@@ -181,20 +220,84 @@ procedure ClearAllOutlines begin
    dirty_outlines := 0;
    in_cbt := (get_game_mode bwand (COMBAT bwor PCOMBAT));
 
-   foreach obj in list_as_array(LIST_GROUNDITEMS) begin
-      if obj then call SetObjOutline(obj, 0);
+   if (cfg_items or cfg_containers) then begin
+      foreach obj in list_as_array(LIST_GROUNDITEMS) begin
+         if obj then call SetObjOutline(obj, 0);
+      end
    end
-   foreach obj in list_as_array(LIST_CRITTERS) begin
-      if (obj and obj != dude_obj) then begin
-         if (is_critter_dead(obj)) then begin
-            call SetObjOutline(obj, 0);
-         end else if (not in_cbt) then begin
-            call SetObjOutline(obj, 0);
+   if (cfg_corpses or (cfg_critters and not in_cbt)) then begin
+      foreach obj in list_as_array(LIST_CRITTERS) begin
+         if (obj and obj != dude_obj) then begin
+            if (is_critter_dead(obj)) then begin
+               call SetObjOutline(obj, 0);
+            end else if (not in_cbt) then begin
+               call SetObjOutline(obj, 0);
+            end
          end
       end
    end
-   foreach obj in list_as_array(LIST_SCENERY) begin
-      if obj then call SetObjOutline(obj, 0);
+   if (cfg_scenery or cfg_doors) then begin
+      foreach obj in list_as_array(LIST_SCENERY) begin
+         if obj then call SetObjOutline(obj, 0);
+      end
+   end
+   if (dirty_outlines) then tile_refresh_display;
+end
+
+procedure ClearCombatLofOutlines begin
+   variable obj, dude_elev;
+   dirty_outlines := 0;
+   dude_elev := elevation(dude_obj);
+   foreach obj in list_as_array(LIST_CRITTERS) begin
+      if (obj and obj != dude_obj) then begin
+         if (elevation(obj) == dude_elev and not is_critter_dead(obj)) then begin
+            if (get_outline(obj) == OUTLINE_RED_GLOW) then call SetObjOutline(obj, 0);
+         end
+      end
+   end
+   if (dirty_outlines) then tile_refresh_display;
+end
+
+procedure ApplyCombatLofOutlines begin
+   variable obj, dude_elev, slot, wpn, wp_pid, r1, r2, max_rng, p_list, is_party, cstate, is_hostile;
+   if (not cfg_combat_lof) then return;
+   if ((get_game_mode bwand (COMBAT bwor PCOMBAT)) == 0) then return;
+   if (get_cursor_mode == CURSOR_TARGETING) then return;
+
+   dirty_outlines := 0;
+   dude_elev := elevation(dude_obj);
+   slot := INVEN_TYPE_RIGHT_HAND;
+   if (active_hand == 0) then slot := INVEN_TYPE_LEFT_HAND;
+   wpn := critter_inven_obj(dude_obj, slot);
+   max_rng := 1;
+   if (wpn != 0) then begin
+      if (obj_item_subtype(wpn) == item_type_weapon) then begin
+         wp_pid := obj_pid(wpn);
+         r1 := get_proto_data(wp_pid, PROTO_WP_RANGE_1);
+         r2 := get_proto_data(wp_pid, PROTO_WP_RANGE_2);
+         if (r1 > max_rng) then max_rng := r1;
+         if (r2 > max_rng) then max_rng := r2;
+      end
+   end
+
+   p_list := party_member_list_critters;
+   foreach obj in list_as_array(LIST_CRITTERS) begin
+      if (obj and obj != dude_obj and obj != outlined_object) then begin
+         if (elevation(obj) != dude_elev or IS_HIDDEN(obj) or is_critter_dead(obj)) then continue;
+         is_party := (has_trait(TRAIT_OBJECT, obj, OBJECT_TEAM_NUM) == TEAM_PLAYER);
+         if (not is_party and p_list != 0) then begin
+            if (is_in_array(obj, p_list)) then is_party := 1;
+         end
+         if (is_party) then continue;
+
+         cstate := get_object_data(obj, OBJ_DATA_COMBAT_STATE);
+         is_hostile := ((cstate bwand 1) != 0 or get_object_data(obj, OBJ_DATA_WHO_HIT_ME) != 0);
+         if (is_hostile and tile_distance_objs(dude_obj, obj) <= max_rng and obj_blocking_line(dude_obj, tile_num(obj), BLOCKING_TYPE_SHOOT) == obj) then begin
+            call SetObjOutline(obj, OUTLINE_RED_GLOW);
+         end else if (get_outline(obj) == OUTLINE_RED_GLOW) then begin
+            call SetObjOutline(obj, 0);
+         end
+      end
    end
    if (dirty_outlines) then tile_refresh_display;
 end
@@ -227,6 +330,8 @@ procedure ApplyOutlines begin
                      call SetObjOutline(obj, 0);
                   end else if (obj_is_locked(obj)) then begin
                      if (cfg_doors) then call SetObjOutline(obj, COLOR_LOCKED);
+                     else if (not IS_EMPTY(obj)) then call SetObjOutline(obj, COLOR_CONTAINERS);
+                     else if (cfg_empty_cont and not cfg_skip_empty) then call SetObjOutline(obj, COLOR_CONTAINER_EMPTY);
                      else call SetObjOutline(obj, 0);
                   end else if (IS_EMPTY(obj)) then begin
                      if (cfg_empty_cont and not cfg_skip_empty) then call SetObjOutline(obj, COLOR_CONTAINER_EMPTY);
@@ -340,15 +445,16 @@ procedure KeyPressHandler begin
    // Always clear temporary Shift hold on key release, even if a modal menu opened mid-hold
    if ((scanCode == 42 or scanCode == 54) and not pressed) then begin
       if (shift_hold_active) then begin
-         shift_hold_active := 0;
-         if (not persistent_active) then call ClearAllOutlines;
+         if (scanCode == 42) then shift_hold_active := shift_hold_active bwand 2;
+         else shift_hold_active := shift_hold_active bwand 1;
+         if (not persistent_active and not shift_hold_active) then call ClearAllOutlines;
       end
       return;
    end
 
    // Block keypress during modal blocking screens
    gmode := get_game_mode;
-   if (gmode bwand (WORLDMAP bwor DIALOG bwor ESCMENU bwor SAVEGAME bwor LOADGAME bwor OPTIONS bwor HELP bwor CHARSCREEN bwor PIPBOY bwor AUTOMAP bwor BARTER)) then return;
+   if (not ((gmode bwand (COMBAT bwor PCOMBAT)) == gmode)) then return;
 
    // Caps Lock (key 58) -> Persistent Toggle
    if (scanCode == 58 and pressed) then begin
@@ -358,7 +464,7 @@ procedure KeyPressHandler begin
          call ApplyOutlines;
          call ShowStatusMsg(1);
       end else begin
-         call ClearAllOutlines;
+         if (not shift_hold_active) then call ClearAllOutlines;
          call ShowStatusMsg(0);
       end
       return;
@@ -366,28 +472,37 @@ procedure KeyPressHandler begin
 
    // Left Shift (42) or Right Shift (54) -> Temporary Hold
    if (scanCode == 42 or scanCode == 54) then begin
-      if (pressed and not shift_hold_active) then begin
-         shift_hold_active := 1;
-         call ApplyOutlines;
-      end else if (not pressed and shift_hold_active) then begin
-         shift_hold_active := 0;
-         if (not persistent_active) then call ClearAllOutlines;
+      if (pressed) then begin
+         if (not shift_hold_active and not persistent_active) then call ApplyOutlines;
+         if (scanCode == 42) then shift_hold_active := shift_hold_active bwor 1;
+         else shift_hold_active := shift_hold_active bwor 2;
       end
    end
 end
 
 procedure GameModeChangeHandler begin
-   variable gmode;
+   variable gmode, prev_mode;
    gmode := get_game_mode;
-   if ((gmode bwand (WORLDMAP bwor DIALOG bwor ESCMENU bwor SAVEGAME bwor LOADGAME bwor OPTIONS bwor HELP bwor CHARSCREEN bwor PIPBOY bwor AUTOMAP bwor BARTER)) != 0) then begin
+   if (not ((gmode bwand (COMBAT bwor PCOMBAT)) == gmode)) then begin
       if (shift_hold_active) then begin
          shift_hold_active := 0;
          if (not persistent_active) then call ClearAllOutlines;
       end
       return;
    end
-   // When returning from menus/inventory/combat back to the game map
-   if (persistent_active or shift_hold_active) then begin
+   // When returning from menus/inventory/loot/dialog/worldmap back to the game map
+   prev_mode := get_sfall_arg_at(1);
+   if ((prev_mode bwand (COMBAT bwor PCOMBAT)) != 0 and (gmode bwand (COMBAT bwor PCOMBAT)) == 0) then begin
+      last_cbt_tile := -1;
+      call ClearCombatLofOutlines;
+   end
+   if (cfg_combat_lof and (gmode bwand (COMBAT bwor PCOMBAT)) != 0) then begin
+      last_cbt_tile := tile_num(dude_obj);
+      last_cbt_hand := active_hand;
+      last_cbt_cursor := get_cursor_mode;
+      call ApplyCombatLofOutlines;
+   end
+   if ((persistent_active or shift_hold_active) and ((prev_mode bwand (WORLDMAP bwor DIALOG bwor ESCMENU bwor LOADGAME bwor CHARSCREEN bwor PIPBOY bwor AUTOMAP bwor BARTER bwor INVENTORY bwor INTFACELOOT)) != 0)) then begin
       call ApplyOutlines;
    end
 end

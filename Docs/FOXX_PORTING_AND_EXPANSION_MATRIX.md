@@ -4,7 +4,7 @@
 
 > **Статус документа:** Официальный реестр классификации, литературной переработки и расширения контента  
 > **Сборка-донор:** `E:\Games\Fallout 2 (Expansion Version)` (ReBuild by Foxx v19.03.26)  
-> **Целевая сборка:** `E:\Fallout2_Ultimate\` (профили `Fallout2_Gameplay` и `Fallout2_HD`)  
+> **Целевая сборка:** `E:\Games\Fallout2_Ultimate\` (профили `Fallout2_Gameplay` и `Fallout2_HD`)  
 > **Мастер-репозиторий:** `E:\FALLOUT Ult pjt\`  
 > **Связанные документы:**  
 > - [PROJECT_MAP.md](file:///E:/FALLOUT%20Ult%20pjt/PROJECT_MAP.md) — Генеральная архитектурная карта  

@@ -32,10 +32,10 @@ def read_dat(dat_path):
         return files
 
 dats = [
-    r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu.dat",
-    r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian.dat",
-    r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat",
-    r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\resurrection_interface.dat"
+    r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu.dat",
+    r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian.dat",
+    r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat",
+    r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\resurrection_interface.dat"
 ]
 
 for p in dats:

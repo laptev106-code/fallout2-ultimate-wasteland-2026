@@ -2,7 +2,7 @@
 
 > **Роль:** Principal Systems Designer + Lead QA (Лор 1998 Black Isle · Логика мира · Баланс / недушный реализм).
 > **Дата:** 2026-12-02. **Проход:** второй (баланс/экономика/боевая математика/геймплейная логика). Технические дефекты первого прохода (`C-1…C-2`, `M-1…M-7`, `L-1…L-8` в `Docs/INDEPENDENT_AUDIT_DEEPSEEK.md`) здесь **не дублируются**.
-> **Боевой профиль:** `E:\Fallout2_Ultimate\Fallout2_Gameplay` (пресет `rework_2026`). **`Fallout2_HD` не трогался.**
+> **Боевой профиль:** `E:\Games\Fallout2_Ultimate\Fallout2_Gameplay` (пресет `rework_2026`). **`Fallout2_HD` не трогался.**
 > **Режим:** строго read-only. Ни один файл игры, конфиг, скрипт или профиль не изменён. Создан только этот отчёт.
 > **Метод:** все цифры сняты с активной VFS профиля (`master.dat` + `rpu.dat` + `rpu_y_ecco.dat` + `ecco_top_compat.dat`) штатным ридером `tools/engine_full_audit.py`, имена предметов — из `text/*/game/pro_item.msg` (msgid = `proto[0x00] × 100`), формулы торговли/урона — из исходников самого EcCo (`gl_pbs_barter.ssl`, `gl_pbs_damage_mod.ssl`, `_pbs_headers/damage_mod.h`, репозиторий `phobos2077/fo2_ecco`), который и исполняется в профиле (`scripts\gl_pbs_barter.int`, `gl_pbs_damage_mod`-хук включён через `ecco_config/combat.ini [DAMAGE] enabled=1` + `ddraw.ini:781 DamageFormula=0`).
 

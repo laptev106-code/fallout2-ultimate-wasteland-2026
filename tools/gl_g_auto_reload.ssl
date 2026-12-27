@@ -64,8 +64,8 @@ procedure set_actual_ammo_count(variable target, variable item, variable newCoun
    item := obj_carrying_pid_obj(target, pid);
    if (item != 0) then begin
       rem := newCount % packsize;
-      if (rem > 0) then
-         set_weapon_ammo_count(item, rem);
+        if (rem == 0) then rem := packsize;
+        set_weapon_ammo_count(item, rem);
    end
 end
 

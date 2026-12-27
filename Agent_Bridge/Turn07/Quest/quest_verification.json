@@ -1,0 +1,388 @@
+{
+  "inputs": 101,
+  "profile": "Fallout2_Gameplay",
+  "installed_verified": false,
+  "native": {
+    "f7quest_probe": "0ac6fec8c4e3b550cbe4ff21f801bf58b70fd85a9d97cc84e5a51b991fe96944",
+    "animfrvr": "7dc19c02402743315bdfeeb032d644f4abc4da75774b7628b32af0615ca2aa79"
+  },
+  "Algernon_delta": [
+    "0xb36",
+    "0xb3b",
+    "0xb3c",
+    "0xb3d",
+    "0x1da0",
+    "0x1da5",
+    "0x1dc0",
+    "0x1dc1"
+  ],
+  "Jotisz_delta": [
+    "0x16d2",
+    "0x16d3"
+  ],
+  "Nibasdor_delta": [
+    "0x1eeb",
+    "0x1ef3",
+    "0x1efd",
+    "0x1f03"
+  ],
+  "EPA": {
+    "offset": 303908,
+    "old": 158,
+    "new": 170,
+    "preserved_elevator": 28,
+    "destination_elevation": 1,
+    "destination_tile": 30062
+  },
+  "heads": {
+    "25": "gruth,1,1,0",
+    "132": "sullj,3,3,0",
+    "133": "sulla,3,3,0",
+    "134": "sulma,3,3,0",
+    "135": "sulca,3,3,0",
+    "136": "sulro,3,3,0",
+    "137": "sulpa,3,3,0",
+    "138": "sulap,2,2,0",
+    "144": "casap,2,2,2",
+    "148": "myrap,2,2,2",
+    "199": "badge,2,2,2"
+  },
+  "fidgets_checked": 60,
+  "tags": {
+    "acklint": 4,
+    "fcronmey": 17,
+    "hcjacob": 50,
+    "hcsteve": 33,
+    "mcmiria": 39,
+    "ncftully": 76,
+    "nckitty": 23,
+    "ncliljes": 48,
+    "ncmason": 54,
+    "ncrenesc": 104,
+    "ncsalvat": 35,
+    "ncstulit": 42,
+    "scwestin": 22,
+    "vcbarkus": 50,
+    "vcdrtroy": 72,
+    "vcgreg": 28,
+    "vcstark": 5,
+    "vcwalace": 68
+  },
+  "removed_813_bytes": 41,
+  "removed_literal_braces": {
+    "dcvic": [
+      2405,
+      5100,
+      5101,
+      5102,
+      5103,
+      5104,
+      5105,
+      5106,
+      5107,
+      5108,
+      5109,
+      5110,
+      5111,
+      5112,
+      5113,
+      5116,
+      5117,
+      5120,
+      5121,
+      5122,
+      5130,
+      6000,
+      6001,
+      6002,
+      6003,
+      51001,
+      51041
+    ],
+    "ncalgern": [
+      500
+    ],
+    "hczaius": [
+      1130
+    ],
+    "ncwritee": [
+      390,
+      391,
+      392,
+      393,
+      394,
+      395,
+      396,
+      397,
+      398,
+      399
+    ],
+    "rcascgrd": [
+      133
+    ],
+    "vcrandal": [
+      111
+    ]
+  },
+  "dialog": {
+    "vcdrtroy": {
+      "ids_en_m_f_ru_m_f": [
+        325,
+        325,
+        332,
+        332
+      ],
+      "nonempty_tags": [
+        78,
+        78,
+        78,
+        78
+      ],
+      "RU_gender_aliases": [
+        10139,
+        10283,
+        10304,
+        10311,
+        10316,
+        10369,
+        10373
+      ]
+    },
+    "vcconnar": {
+      "ids_en_m_f_ru_m_f": [
+        146,
+        146,
+        146,
+        146
+      ],
+      "nonempty_tags": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "RU_gender_aliases": []
+    },
+    "scwestin": {
+      "ids_en_m_f_ru_m_f": [
+        78,
+        78,
+        78,
+        78
+      ],
+      "nonempty_tags": [
+        23,
+        23,
+        23,
+        23
+      ],
+      "RU_gender_aliases": []
+    }
+  },
+  "candidate": {
+    "name": "turn07_quests.dat",
+    "size": 217753,
+    "sha256": "e57e4557cd68fb10ab4942fe51130b58541e1b13d896579a3e26e076ce9069b5",
+    "count": 33
+  },
+  "files": {
+    "art\\heads\\heads.lst": {
+      "donor": "qa_phase4_fidgets.dat",
+      "before": "a6fd287ef85e6182673ad78000ac544ac59750ad89f685a76f7cd7cb98449206",
+      "size": 3392,
+      "sha256": "09913a48a8d722294f1c04c80e8b3457745e545c63c380661435cd3209bef283"
+    },
+    "maps\\epasl.map": {
+      "donor": "rpu.dat",
+      "before": "c73778ca2704f1b1747375dd25cbf042534fe51356733138cb8986cbe0d4abbc",
+      "size": 347656,
+      "sha256": "fa5a05f1676de7a2727a97fabdbcc9560ab0803c05157f2c6e04c0ef89c35a8d"
+    },
+    "scripts\\animfrvr.int": {
+      "donor": "rpu.dat",
+      "before": "7e8b7e0ddca94af502b22ee3e1fe639ce357bfa5d9aacfc61b46e5b44505ea7e",
+      "size": 726,
+      "sha256": "7dc19c02402743315bdfeeb032d644f4abc4da75774b7628b32af0615ca2aa79"
+    },
+    "scripts\\eastereg.int": {
+      "donor": "rpu.dat",
+      "before": "164e32e0426837cd120af856c402d741532ea1d609f6e46925458f41a2839bfa",
+      "size": 13972,
+      "sha256": "dfddb0a424a06b9b07254046c3496f0d6b04262276bf6c9f0be5a1a65bf34d1f"
+    },
+    "scripts\\ncalgern.int": {
+      "donor": "rpu_y_ecco.dat",
+      "before": "abed8cd863720d43d647d3d20ed84c9d2fe42d377de0f59bad61e56e670da913",
+      "size": 10052,
+      "sha256": "039079f5cc1be1ddf3438c73c95ed2856ac421d4aef7d778722af2cc2ca38a7c"
+    },
+    "scripts\\nibasdor.int": {
+      "donor": "ecco_top_compat.dat",
+      "before": "ce83a2da729c933183368f4159f94b1bcf80691e6ef45e87a7738677c2743953",
+      "size": 13400,
+      "sha256": "c2f5580097aa01b92f9cecb934e5a0bdc25d1aa1eb4876e5311c33a4f2e30b2c"
+    },
+    "scripts\\scripts.lst": {
+      "donor": "rpu.dat",
+      "before": "49cc9c1e23301a88d4cd4f545e8b4cd66c91fb7932866f49069cd18440b6c67b",
+      "size": 125175,
+      "sha256": "effa52906fe723a98ef192712426b75977e87360f41e970a5b563ce111b67aa5"
+    },
+    "text\\english\\dialog\\acklint.msg": {
+      "donor": "rpu.dat",
+      "before": "b13cc31b32281a39e336926782379fb833ce98334498fb4b164c643e37a3d66c",
+      "size": 1544,
+      "sha256": "b09fdc3f1734e5a0ae7cee79a110a4cdb8de273e5d4314c01093826415e63ee3"
+    },
+    "text\\english\\dialog\\fcronmey.msg": {
+      "donor": "rpu.dat",
+      "before": "d4581f9e18716217e570a11c821f0f213a1e53143b4b46353a4ee9e729e14b32",
+      "size": 6137,
+      "sha256": "4bcc364e40dbf2918136c31f4549b5449e7fce708c94b6102f7123c4041e11ce"
+    },
+    "text\\english\\dialog\\hcjacob.msg": {
+      "donor": "rpu.dat",
+      "before": "9a9ea1396d9589f9c9443d3618c15226f4112230f2efaf8f9a37fa683e6e0b60",
+      "size": 9012,
+      "sha256": "d7a632db0221cf2f281f97f788e9410e5c7d6fe6b4ccdd1e0815f36c1987b7cb"
+    },
+    "text\\english\\dialog\\hcsteve.msg": {
+      "donor": "rpu.dat",
+      "before": "0d8f1157bdfe83eba387ad17ee13dadd1382a368e633c209a0beabce4389957f",
+      "size": 7164,
+      "sha256": "b5626d7953774e24c2ec5315284de118f616cd64cb27f7ecd85b0e1f4a40787d"
+    },
+    "text\\english\\dialog\\mcmiria.msg": {
+      "donor": "rpu_russian_uncensored.dat",
+      "before": "741d6624f308fa813963db78c4d40b73293f8b614dcd96ae090cf9233a6c1a45",
+      "size": 8049,
+      "sha256": "fb16e5942b231bead25c0f843fa91b566224d4150575a0371e2ca7e983be4f30"
+    },
+    "text\\english\\dialog\\ncftully.msg": {
+      "donor": "rpu.dat",
+      "before": "c07e800c73c8c85f0839732fccdabfe2a90f9d41ff8a35eac84e77a4549cdb9c",
+      "size": 32069,
+      "sha256": "625c2ade8528664a857ac37e01818d929bb84376bac6a34728e4796fcebfe8d1"
+    },
+    "text\\english\\dialog\\nckitty.msg": {
+      "donor": "rpu.dat",
+      "before": "01e41967e3b4c583c3d0b4f460251309b28a80e36412266795f9eaf00ebf1b60",
+      "size": 16556,
+      "sha256": "9af0f866bf922fff26e6e987d58b55bb377cf5db392110c3725ca8d4bd3908cb"
+    },
+    "text\\english\\dialog\\ncliljes.msg": {
+      "donor": "rpu.dat",
+      "before": "f7d838335b3d32ab27aea693959ce2c10d0908cecfcb3cc16a6025d7abc8b390",
+      "size": 25521,
+      "sha256": "5e2a1ad4906aff2c17b1fdffd76580cfb2496969143daa993155eee367ac936c"
+    },
+    "text\\english\\dialog\\ncmason.msg": {
+      "donor": "rpu.dat",
+      "before": "cef9a816c2f01ffce82f301e64f183a1b82a126433ec5c4058294ec0c02be85d",
+      "size": 18838,
+      "sha256": "bd5fa9a22cc8e2b80e2a04a0af41b70ca483cbd9da8d799e6ba97ebb902e2330"
+    },
+    "text\\english\\dialog\\ncrenesc.msg": {
+      "donor": "rpu.dat",
+      "before": "0c6c316fa69eb2945fce0472a4f9fad50c1d3f9f5765cea1a4510e96108f576a",
+      "size": 39404,
+      "sha256": "c9c28d2031761dc06a6a4c35e864e7b4e92b51d5d47c234c8901190d8845ce2b"
+    },
+    "text\\english\\dialog\\ncsalvat.msg": {
+      "donor": "rpu.dat",
+      "before": "93912da23ab87c11f578818693b158f537551a366d5568fcfc5bf4ebac79a3be",
+      "size": 13277,
+      "sha256": "49bae00ff8de05678f352385edb3461e9e4f3889796cbbc2c7832ffcfe679eb9"
+    },
+    "text\\english\\dialog\\ncstulit.msg": {
+      "donor": "rpu.dat",
+      "before": "efae18722e582d8cc6176eb511199fdc5fabf45a42d4dd2f9c43e2a5aa9ca1d0",
+      "size": 15706,
+      "sha256": "e5e69fc2f617a945892a374964ce021ec702b4fa3742bcc09ac58d5d7faf0f2a"
+    },
+    "text\\english\\dialog\\scwestin.msg": {
+      "donor": "rpu.dat",
+      "before": "4840dd5520607eb73d9443f9f9463e3065be0a0a66f3f4f35901d56f14efabb2",
+      "size": 5802,
+      "sha256": "569a4fece56806d92b3f2e9e099e64bb44da1ac560171e3b651e6644f6a27dee"
+    },
+    "text\\english\\dialog\\vcbarkus.msg": {
+      "donor": "rpu.dat",
+      "before": "c1688e044bd7f713292566aaf2685b2e530069ef7e117641b467491cf4598d53",
+      "size": 13271,
+      "sha256": "ee0486bfc3c3e20bce63893eac08c19ca8472e5070e4c132b53bbdcb59298152"
+    },
+    "text\\english\\dialog\\vcconnar.msg": {
+      "donor": "rpu_y_ecco.dat",
+      "before": "4b30905a0045990462b7a3ea2cd370f4dcadd747691aed971788453d9cf9ee43",
+      "size": 14324,
+      "sha256": "c396146b1bb170909a88925b3fdaad6cbea4ce192507af6596f5f56b288b7dd0"
+    },
+    "text\\english\\dialog\\vcdrtroy.msg": {
+      "donor": "ecco_top_compat.dat",
+      "before": "466d9efe6d3ba9f5225fd7fd5b0fb68d12676a1b924cc053e824f641e0fc7aa3",
+      "size": 26761,
+      "sha256": "fdaf273ce5a978a6fe0e5e320754195adcd3241096bfff41eb02ba4ce77afb52"
+    },
+    "text\\english\\dialog\\vcgreg.msg": {
+      "donor": "rpu.dat",
+      "before": "a6956e1ebc79cf4ddb2b3a1211dcec5b5b57e47df9c9fc62ca08381fb49b17f2",
+      "size": 9405,
+      "sha256": "85ea39db70ea853fb19cbf1a61177626dc44aa895b11aff6bf9a34fa89094bc4"
+    },
+    "text\\english\\dialog\\vcstark.msg": {
+      "donor": "rpu_y_ecco.dat",
+      "before": "8460426db747b3a8231a267984ebc70ed0a58c3de58dee84e8939021ded49935",
+      "size": 27611,
+      "sha256": "110516a3dc96fae0b4366183fdb83ba911767d151edc682405968c0e82cb6fc2"
+    },
+    "text\\english\\dialog\\vcwalace.msg": {
+      "donor": "rpu.dat",
+      "before": "6f3d00f7b3cfb197bcc0c5d29fcdb0ddb5119675fe39652ebfe72413103fa996",
+      "size": 19633,
+      "sha256": "e9a6bc3e6162dfc597667c47788f043b7d3384b7fe0982e0c87427dde4448954"
+    },
+    "text\\english\\dialog_female\\scwestin.msg": {
+      "donor": "english_female_dialog_fix.dat",
+      "before": "311c9b443c31a77f38bebdc8532b17030343f203d77c2627d0ef1b9008476842",
+      "size": 5910,
+      "sha256": "01b95d459559e590d786c17662ce0352106a959d5f74da39bfbb624aba96fcb0"
+    },
+    "text\\russian\\dialog_female\\dcvic.msg": {
+      "donor": "rpu_russian_uncensored.dat",
+      "before": "85dfa6a2bdefe7666dc08ff455a7c65a883b663d9d891a235424f40b785c0778",
+      "size": 17943,
+      "sha256": "31f7dcd1f212bfe88ffd01a73575e66519ae1934d22a95c68b02193970cdcaa7"
+    },
+    "text\\russian\\dialog_female\\hczaius.msg": {
+      "donor": "rpu_russian_uncensored.dat",
+      "before": "20e4a107a02176731ecaaaf7281d60c1d31264606a1323e1dfcf536d56ecdbca",
+      "size": 8977,
+      "sha256": "3b0a98ef5877aecc8b8c74ce576245d73b8101eb5e6c3c3243fb648653a62150"
+    },
+    "text\\russian\\dialog_female\\ncalgern.msg": {
+      "donor": "rpu_russian_uncensored.dat",
+      "before": "f6c6892c2af60f4051ca8458782be7c6863d69391e6d986e32faed73ccc72869",
+      "size": 3365,
+      "sha256": "da962e8388bc57cdcd1390a2ca06459e31dea9e36c09b0f70c02281b988ea9db"
+    },
+    "text\\russian\\dialog_female\\ncwritee.msg": {
+      "donor": "rpu_russian_uncensored.dat",
+      "before": "127a0b579642c98217b2de9abda7b014177a857fefaa4439aab3ce57482e0797",
+      "size": 12193,
+      "sha256": "25ea38c00e42be459c474bb664d799663067a57566369d97beb71a632fe4897a"
+    },
+    "text\\russian\\dialog_female\\rcascgrd.msg": {
+      "donor": "rpu_russian_uncensored.dat",
+      "before": "a1db70f48c288884c619c344c0bb7ac3acaebff1455f684bcbf6b5402d8734f1",
+      "size": 4248,
+      "sha256": "9d7926a279d3794b0a9405d9ff8fb96c99fea699fd8f884c655a6d82c8a2b796"
+    },
+    "text\\russian\\dialog_female\\vcrandal.msg": {
+      "donor": "rpu_russian_uncensored.dat",
+      "before": "87f7685c85a076d6f4a6c3b84a5b56c3d26e3f76c7b130aa22052bc5462ba3f8",
+      "size": 8717,
+      "sha256": "d23d8ce6cbff001d7b7ee723f9a8d7d0fcc2e3ac1c0f80a7e5be2f9eb488378e"
+    }
+  }
+}

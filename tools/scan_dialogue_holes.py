@@ -12,7 +12,7 @@ import zlib
 import re
 from collections import defaultdict
 
-GAME_DIR = r"E:\Fallout2_Ultimate\Fallout2_Gameplay"
+GAME_DIR = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay"
 RU_DAT = os.path.join(GAME_DIR, "mods", "rpu_russian.dat")
 RPU_DAT = os.path.join(GAME_DIR, "mods", "rpu.dat")
 MASTER_DAT = os.path.join(GAME_DIR, "master.dat")

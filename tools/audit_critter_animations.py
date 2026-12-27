@@ -44,5 +44,5 @@ def check_critter_art(pname, pdir):
     if missing_models:
         print('  Invalid critters:', missing_models[:10])
 
-check_critter_art('Gameplay', r'E:\Fallout2_Ultimate\Fallout2_Gameplay')
-check_critter_art('HD', r'E:\Fallout2_Ultimate\Fallout2_HD')
+check_critter_art('Gameplay', r'E:\Games\Fallout2_Ultimate\Fallout2_Gameplay')
+check_critter_art('HD', r'E:\Games\Fallout2_Ultimate\Fallout2_HD')

@@ -17,8 +17,8 @@ def get_msg_from_dat(dat_path, target_rel):
                 return zlib.decompress(raw) if packed else raw
     return None
 
-rpu_rus_dat = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian.dat"
-loose_base = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\DATA\text\russian\dialog"
+rpu_rus_dat = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian.dat"
+loose_base = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\DATA\text\russian\dialog"
 
 for fname in ["mccornel.msg", "mcmiria.msg", "vccasidy.msg", "vcdrtroy.msg", "kcdunton.msg", "kctorr.msg"]:
     loose_path = os.path.join(loose_base, fname)

@@ -1,0 +1,104 @@
+{
+  "timestamp_utc": "2026-12-17T06:33:38.721958+00:00",
+  "scope": "Turn 07 • UI • launch/config backend + GUI only",
+  "files": [
+    {
+      "path": "launcher_nextgen/main.py",
+      "before_sha256": "47d7f444f0115b9c6b05d1ec2660f0cc55b6615f1e0286468b839d0603266d45",
+      "sha256": "1f498cedf8c4ff9f360db655687354b2442920068c5d9bdfac4cefeaea37d448",
+      "bytes": 141359,
+      "master_at_receipt": "47d7f444f0115b9c6b05d1ec2660f0cc55b6615f1e0286468b839d0603266d45",
+      "safe_base": true
+    },
+    {
+      "path": "launcher_nextgen/ui/js/app.js",
+      "before_sha256": "c0653cf0b0debba6891670c052a6aab41857c1c3b64c25bdce6c10b08a234d4f",
+      "sha256": "4713098be8c03f9854aaeb3ed637225b68fa9ac3349168040eb51cd6e7d0244e",
+      "bytes": 91002,
+      "master_at_receipt": "c0653cf0b0debba6891670c052a6aab41857c1c3b64c25bdce6c10b08a234d4f",
+      "safe_base": true
+    },
+    {
+      "path": "launcher_nextgen/ui/index.html",
+      "before_sha256": "2e0bc39354158f643eab2bb0a950d42c77051a4c203b4f14dca68950a5309df1",
+      "sha256": "e985df3386ad9d707d1dc1b472b7e9cbb35a4a20ade1b59cefe4765090519ca7",
+      "bytes": 68019,
+      "master_at_receipt": "2e0bc39354158f643eab2bb0a950d42c77051a4c203b4f14dca68950a5309df1",
+      "safe_base": true
+    },
+    {
+      "path": "launcher_nextgen/ui/js/i18n.js",
+      "before_sha256": "b82280e0ad737e84459df593592fe41b515258c3fc909e1f1caf5fcd21e35a34",
+      "sha256": "6ecdf3decde8057cc921d9c353091de685bab7a57b19b15f9fc4f207bc4c21ee",
+      "bytes": 30436,
+      "master_at_receipt": "b82280e0ad737e84459df593592fe41b515258c3fc909e1f1caf5fcd21e35a34",
+      "safe_base": true
+    }
+  ],
+  "unchanged": {
+    "launcher_nextgen/ui/js/mods_data.js": {
+      "sha256": "f7d2bec09d5a5cb62cfc2a5abbab11c216b929c74fe43976c68a2238a2f9a211",
+      "reason": "Concurrent FIX-178 already applied: v1.1.0, no FIX-151, KO 3+EN/2. Keep as is."
+    }
+  },
+  "release_dependencies": {
+    "launcher_nextgen/updater.py": "f3cb7e9db2b43ab61cd8426ac9467e3d815d2b584cf53546bcef8c940795d7f9",
+    "launcher_nextgen/update_scope.py": "904481a58fdf541daddf2238b6027ef251aa6dda2ca0cc7e4b21c642da8843b7"
+  },
+  "tests": {
+    "files_sha256": {
+      "tests/test_turn07_launcher.py": "e092632a2f293780383550c042170807720ac40d8c662411353d5f90cac85c41",
+      "tests/test_turn07_ui.js": "7f5c36768e6e49d887d9a16429563c07dbab302afeabbe7ed66cfbc44c0c0cc8"
+    },
+    "offline_python_passed": [
+      "test_legacy_golden_never_arms_unsafe_rotation",
+      "test_quick_presets",
+      "test_custom_quick_per_profile",
+      "test_rejection_before_write",
+      "test_windowed_round_trip",
+      "test_fps_apply_play_mocked",
+      "test_surrender_fields_and_skip_empty",
+      "test_readonly_medicine",
+      "test_game_running",
+      "test_component_filters",
+      "test_recovery_paths_use_global_ctypes",
+      "test_update_guard",
+      "test_driver_model"
+    ],
+    "offline_js": "PASS: mock DOM, scale ×8, EN/RU H5, F5 custom+mixed+single+off, FPS, SkipEmpty one-write, FIFO.",
+    "ty": "PASS: main + tests (release dependencies on path)",
+    "ruff": "PASS E9,F821,F823 for main; PASS full rules tests. Full main lint NOT clean; see IDs.",
+    "ruff_full_main": {
+      "I001": 4,
+      "F401": 3,
+      "S110": 30,
+      "BLE001": 52,
+      "TRY203": 7,
+      "F841": 4,
+      "RUF010": 7,
+      "PIE810": 17,
+      "TRY004": 1,
+      "FURB167": 2,
+      "FURB122": 1,
+      "C408": 3,
+      "RUF059": 1,
+      "UP024": 1
+    },
+    "cleanup": true,
+    "real_manifest_before_deploy": {
+      "checksums_sha256": "a13caf848ec523c8e216ba40f252411f233cd0285d5a5bb325eee5b3eedd51b0",
+      "total_ok": 127,
+      "gameplay_only_ok": 71,
+      "hd_only_ok": 56,
+      "failed": 0,
+      "missing": 0,
+      "method": "Read-only installed manifest and SHA; single-component selections modelled. No writes. SMART component checks OK. No claim for rebuilt executable or post-deploy files."
+    }
+  },
+  "limits": [
+    "H5 read-only indicator by installed layers, INI and mods_order; no unsafe shared OFF. No live KO recovery proof.",
+    "NVAPI verified with simulated functions only; no real profile writes or FPS measurement.",
+    "No game/GUI/updates launched. UI via Node DOM mocks, Python via isolated fixtures; no save directory touched.",
+    "EXE rebuild/bundle verification and live integration are separate parent work."
+  ]
+}

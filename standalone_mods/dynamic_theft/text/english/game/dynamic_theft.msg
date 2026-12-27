@@ -24,6 +24,7 @@
 {7032}{}{[Camouflage]: Active Stealth Boy fields cloak your movements from watchful eyes.}
 {7033}{}{[Camouflage]: The clank of heavy armor gives away your position!}
 {7034}{}{[Warning]: The witness has memorized your face. Stay away from this container.}
+{7035}{}{[Noise]: Acting openly without stealth draws immediate attention!}
 
 # --- [KLAMATH & THE DEN // TRAPPERS, DRIFTERS & MERCENARIES: 7100-7199] ---
 {7100}{}{Get your filthy claws off that, scum, before I cave your skull in with a crowbar!}
@@ -119,3 +120,48 @@
 {7040}{}{ [Ownership: Private property. Status: Secure]}
 {7041}{}{ [WARNING: Object under suspicion! Phase 1. Owner is watching you]}
 {7042}{}{ [DANGER: High alert! Phase 2. Witnesses have weapons drawn]}
+{7043}{}{ [Ownership: Private property (watched)]}
+{7044}{}{ [Unclaimed: Free to take]}
+{7045}{}{ [Your item]}
+
+# --- [ARREST DIALOGUE / JAIL / ALLEY BEATING: 7600-7625] ---
+{7600}{}{Hold it right there! Keep your hands where I can see them, thief! What do you think you're doing?}
+{7601}{}{[Speech] Easy now, I just mixed up the crates. Leaving right away, didn't take anything.}
+{7602}{}{How much to make us both forget this little misunderstanding? (%d caps)}
+{7603}{}{Alright, lower your gun. I surrender... no shooting.}
+{7604}{}{Come and take it! [Combat]}
+{7605}{}{Fine, get out of here before I change my mind. Touch anything again and I'll shoot.}
+{7606}{}{Save your excuses! Pay up or face the consequences!}
+{7607}{}{Consider yourself lucky this time. Now get out of my sight.}
+{7608}{}{[You spent several hours in a holding cell. The guards confiscated %d caps as a fine and let you out.]}
+{7609}{}{[Vault City Security deported you outside the gates to the Courtyard.]}
+{7610}{}{[You were roughed up in an alley, relieved of %d caps, and dumped on the ground.]}
+{7611}{}{[Leave]}
+{7612}{}{[Empathy: Speech check %d%%]}
+{7613}{}{[Intimidate] Get out of my sight before I break your neck.}
+{7614}{}{Alright, alright, just don't hurt me! I didn't see anything!}
+{7615}{}{[You intimidated the witness. Word of your stunt spread quickly.]}
+{7616}{}{This is restricted property, coins won't buy you out!}
+{7617}{}{[Stolen goods have been confiscated.]}
+{7618}{}{[Your fellow tribesmen shamed you for stealing. Your standing in the tribe has fallen.]}
+{7619}{}{[NCR police held you in a holding cell, fined you %d caps, and kicked you out.]}
+{7620}{}{[You were escorted out of NCR Council back to Downtown.]}
+{7621}{}{Guards! Over here, there's a thief!}
+{7622}{}{[The witness called the nearest guard!]}
+{7623}{}{[No guards were nearby -- the witness fled in panic!]}
+{7624}{}{[You pulled your hand back, leaving the items in the container.]}
+
+{7630}{}{What are you doing, tribesman? Tribal law shames thieves before everyone. Put that back!}
+{7631}{}{Hold it right there, rat! Hands where I can see them! What are you snooping for?}
+{7632}{}{Cease immediately, Outsider! You are violating Vault City statutes!}
+{7633}{}{Hey, smoothskin, what are you reaching for? Every bolt here counts!}
+{7634}{}{Freeze! In our town, thieves answer in full. Hands up!}
+{7635}{}{Stay right there, thief! In Broken Hills we deal with your kind fast.}
+{7636}{}{By order of the New California Republic -- freeze! Hands behind your head!}
+{7637}{}{Stop, outsider. You touched city property. Explain yourself.}
+{7638}{}{Stop right now! Do not dare lay hands on others' belongings!}
+{7640}{}{ [Danger: High risk!]}
+{7641}{}{ [Low risk]}
+{7046}{}{[Crowd: %d nearby witnesses (-%d%% steal chance)]}
+{7047}{}{[Someone nearby spotted your hand in their pocket!]}
+{7048}{}{[%s spotted you - better pull your hand back!]}

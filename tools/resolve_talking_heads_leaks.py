@@ -15,13 +15,13 @@ sys.path.append(os.path.dirname(__file__))
 from engine_full_audit import read_dat2_directory, extract_dat2_file
 
 PROJECT_ROOT = r"E:\FALLOUT Ult pjt"
-GAMEPLAY_PATCH = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat"
-HD_PATCH = r"E:\Fallout2_Ultimate\Fallout2_HD\mods\rpu_russian_uncensored.dat"
+GAMEPLAY_PATCH = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat"
+HD_PATCH = r"E:\Games\Fallout2_Ultimate\Fallout2_HD\mods\rpu_russian_uncensored.dat"
 
-TH_DAT_PATH = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\talking_heads_that_rpu_map_update_patch.dat"
-ECCO_DAT_PATH = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_y_ecco.dat"
-RU_DAT_PATH = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian.dat"
-RPU_DAT_PATH = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu.dat"
+TH_DAT_PATH = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\talking_heads_that_rpu_map_update_patch.dat"
+ECCO_DAT_PATH = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_y_ecco.dat"
+RU_DAT_PATH = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian.dat"
+RPU_DAT_PATH = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu.dat"
 
 # 30 targeted canonical translations for composite/variant lines
 MANUAL_TRANSLATIONS = {

@@ -2,7 +2,7 @@ import argparse
 import os
 import struct
 
-DEFAULT_PROFILE = r"E:\Fallout2_Ultimate\Fallout2_Gameplay"
+DEFAULT_PROFILE = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay"
 SYSTEM_PREFIXES = ("data/", "proto/", "scripts/")
 FULL_PREFIXES = SYSTEM_PREFIXES + ("text/", "art/")
 

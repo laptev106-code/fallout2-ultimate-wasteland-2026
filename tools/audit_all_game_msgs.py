@@ -3,8 +3,8 @@ sys.path.insert(0, '.')
 import tools.engine_full_audit as efa
 import os, re
 
-vfs, collisions, order, stats = efa.build_profile_vfs(r'E:\Fallout2_Ultimate\Fallout2_Gameplay')
-ecco_files = efa.read_dat2_directory(r'E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_y_ecco.dat')
+vfs, collisions, order, stats = efa.build_profile_vfs(r'E:\Games\Fallout2_Ultimate\Fallout2_Gameplay')
+ecco_files = efa.read_dat2_directory(r'E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_y_ecco.dat')
 
 game_msgs = [k for k in vfs if k.startswith('text\\russian\\game\\') and k.endswith('.msg')]
 

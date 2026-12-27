@@ -1,0 +1,646 @@
+/*
+   First Aid/Doctor/Repair healing tweaks:
+   - Fixes several vanilla bugs and inconsistent behavior around healing crippled limbs and HP at the same time
+   - Moved some variables and usable kit items to ini for tweaking
+   - Kits: added charges-based system as alternative to random chance item removal
+   - Kits usage circumvents daily usage limit (but not EXP gain limit)
+   - Critical success multiplier for HP restored (with custom critical chances multipliers)
+*/
+#define SCRIPT_REALNAME             "pbs_healing_skills"
+
+#include "../sfall/sfall.h"
+#include "../sfall/lib.arrays.h"
+#include "../sfall/lib.math.h"
+//#include "../sfall/lib.obj.h"
+#include "../sfall/define_lite.h"
+#include "../sfall/define_extra.h"
+
+#include "../headers/itempid.h"
+
+#include "../_pbs_headers/engine_funcs.h"
+#include "../_pbs_headers/math_ext.h"
+#include "../_pbs_headers/ecco_ids.h"
+#include "../_pbs_headers/ecco_ini.h"
+#include "../_pbs_headers/ecco_log.h"
+#include "../_pbs_headers/ecco_msg.h"
+
+#define COMBAT_STATE_FLEEING     (4)
+
+#define SKILL_ITEM_SKILL         (0)
+#define SKILL_ITEM_SKILL_MOD     (1)
+#define SKILL_ITEM_CRIT_MOD      (2)
+#define SKILL_ITEM_DEPLETEMSG    (3)
+#define SKILL_ITEM_CHARGES       (4)
+#define SKILL_ITEM_COUNT         (5)
+
+#define obj_is_critter(obj)      (obj_type(obj) == OBJ_TYPE_CRITTER)
+#define critter_max_hp(cr)       get_critter_stat(cr, STAT_max_hit_points)
+#define critter_dmg_flags(cr)    get_object_data(cr, OBJ_DATA_DAMAGE_FLAGS)
+#define critter_combat_flags(cr) get_object_data(cr, OBJ_DATA_COMBAT_STATE)
+
+#define clear_critter_flag(cr, offset, flag)  set_object_data(cr, offset, get_object_data(cr, offset) bwand bwnot(flag))
+#define clear_critter_dmg_flag(cr, flag)      clear_critter_flag(cr, OBJ_DATA_DAMAGE_FLAGS, flag)
+#define clear_critter_combat_flag(cr, flag)   clear_critter_flag(cr, OBJ_DATA_COMBAT_STATE, flag)
+
+variable begin
+   ini_use_charges;
+   ini_skill_use_mod;
+   ini_kit_remove_freq;
+   ini_skill_uses_per_day;
+   ini_first_aid_hp;
+   ini_doctor_hp;
+   ini_healer_perk_hp;
+   ini_crit_success_chance_mult;
+   ini_crit_success_mult;
+   ini_crit_fail_chance_mult;
+   ini_crit_fail_max_charges;
+   ini_skill_biases;
+   ini_skill_items;
+   skill_boosters;
+   healable_damage_flags;
+   surv_msg_id;
+end
+
+procedure get_surv_msg(variable num) begin
+   if (surv_msg_id <= 0) then
+      surv_msg_id := add_extra_msg_file("survival_rest.msg");
+   if (surv_msg_id >= 0) then
+      return message_str_game(surv_msg_id, num);
+   return "";
+end
+
+procedure get_skill_daily_limit(variable user, variable skill) begin
+   variable en;
+   if (user == 0) then user := dude_obj;
+   en := get_critter_stat(user, STAT_en);
+   if (skill == SKILL_FIRST_AID) then begin
+      if (en >= 8) then return 5;
+      if (en >= 5) then return 4;
+      return 3;
+   end
+   if (skill == SKILL_DOCTOR) then begin
+      if (en >= 8) then return 4;
+      if (en >= 5) then return 3;
+      return 2;
+   end
+   return ini_skill_uses_per_day;
+end
+
+procedure healing_skill_item_charges(variable item) begin
+   variable charges := get_weapon_ammo_count(item);
+   return charges if charges > 0 else get_proto_data(obj_pid(item), PROTO_MI_CHARGES);
+end
+
+procedure healing_skill_item_fix_charges(variable obj) begin
+   variable curCharges := get_weapon_ammo_count(obj);
+   variable maxCharges := get_proto_data(obj_pid(obj), PROTO_MI_CHARGES);
+   if (curCharges <= 0 or curCharges > maxCharges) then begin
+      curCharges := maxCharges;
+      set_weapon_ammo_count(obj, curCharges);
+   end
+   return curCharges;
+end
+
+procedure kit_pid_is_limited_use(variable pid) begin
+   variable itemData := ini_skill_items[pid];
+   if (not itemData) then return 0;
+   return itemData[SKILL_ITEM_DEPLETEMSG] > 0;
+end
+
+// Schema 1: one saved list of integer ticks per skill and kind. Never persist array IDs.
+procedure qa_history(variable skill, variable attempts, variable add_entry) begin
+   variable key := "med4.v1." + skill + "." + attempts;
+   variable history := load_array(key);
+   variable limit := get_skill_daily_limit(dude_obj, skill) + 2 * attempts;
+   variable i, n := 0, stamp;
+   if (not history) then begin
+      history := create_array_list(0);
+      save_array(key, history);
+   end
+   for (i := 0; i < len_array(history); i++) begin
+      stamp := history[i];
+      if (stamp <= game_time and game_time - stamp < 24 * ONE_GAME_HOUR) then begin
+         history[n] := stamp;
+         n += 1;
+      end
+   end
+   resize_array(history, n);
+   if (n >= limit) then return -1;
+   if (add_entry) then begin
+      resize_array(history, n + 1);
+      history[n] := game_time;
+   end
+   return n;
+end
+
+procedure skill_use_slot_available(variable skill) begin
+   return qa_history(skill,0,0);
+end
+procedure skill_use_slot_add(variable skill) begin
+   return qa_history(skill,0,1);
+end
+procedure skill_attempt_available(variable skill) begin
+   return qa_history(skill,1,0);
+end
+procedure skill_attempt_add(variable skill) begin
+   return qa_history(skill,1,1);
+end
+
+procedure qa_owned(variable target) begin
+   variable states := load_array("med4.down.v1");
+   if (not states or not target) then return 0;
+   return states[get_object_data(target, OBJ_DATA_ID)] != 0;
+end
+
+procedure calc_hp_to_heal(variable user, variable skill, variable isCritical) begin
+   variable
+      healRange := ini_first_aid_hp if skill == SKILL_FIRST_AID else ini_doctor_hp,
+      healMin := healRange[0],
+      healMax := healRange[1];
+   
+   // EcCo addition: critical success
+   if (isCritical) then begin
+      healMin := floor(healMin * ini_crit_success_mult);
+      healMax := ceil(healMax * ini_crit_success_mult);
+   end
+   if (user == dude_obj and (skill == SKILL_FIRST_AID or skill == SKILL_DOCTOR)) then begin
+      variable healerRank := has_trait(TRAIT_PERK, user, PERK_healer);
+      healMin += ini_healer_perk_hp[0] * healerRank;
+      healMax += ini_healer_perk_hp[1] * healerRank;
+   end
+   return random(healMin, healMax);
+end
+
+/**
+ * Similar to roll_check, but allows to customize critical success/failure delta multipliers (in vanilla it is always 1/10).
+ * @arg {int} rollMod
+ * @arg {int} critChance
+ * @arg {int} successMult
+ * @arg {int} failMult
+ * @ret {int}
+ */
+procedure roll_check_ext(variable rollMod, variable critChance, variable successMult, variable failMult) begin
+   variable
+      delta := rollMod - random(1, 100),
+      roll;
+
+   if (delta < 0) then begin
+      return ROLL_CRITICAL_FAILURE if (random(1, 100) <= -delta*failMult) else ROLL_FAILURE;
+   end
+   return ROLL_CRITICAL_SUCCESS if (random(1, 100) <= delta*successMult + critChance) else ROLL_SUCCESS;
+end
+
+// 530: damaged eye
+// 531: crippled left arm
+// 532: crippled right arm
+// 533: crippled right leg
+// 534: crippled left leg
+#define display_uncrippled_msg(dmgFlagIdx, prefixMsgId)     display_msg(sprintf(mstr_skill(prefixMsgId), mstr_skill(530 + dmgFlagIdx)))
+
+/**
+ * A refactored version of skill_use function from the engine, for use with healing skills only. Returns number of healing item charges to consume.
+ * @arg {ObjectPtr} user
+ * @arg {ObjectPtr} target
+ * @arg {int} skill - First Aid, Doctor or Repair
+ * @arg {int} skillBonus
+ * @arg {int} critChanceBonus - bonus to critical success chance
+ * @arg {int} maxAttempts - if >0, limits how many types of healing can be performed, including healing limbs
+ * @ret {int}
+ */
+procedure use_healing_skill(variable user, variable target, variable skill, variable skillBonus, variable critChanceBonus := 0, variable maxAttempts := -1) begin
+   variable curHp, maxHp, isRobot, isRepair, isFirstAid;
+
+   debug_log_fmt("use_healing_skill: user = %s, target = %s, bonus = %d/%d, skill = %d, game_difficulty = %d",
+      obj_name(user), obj_name(target), skillBonus, critChanceBonus, skill, difficulty_level);
+   
+   isRobot := (critter_body_type(target) == CR_BODY_ROBOTIC);
+   isRepair := (skill == SKILL_REPAIR);
+   if (isRepair and not isRobot) then begin
+      // You cannot repair that.
+      display_msg(mstr_skill(553));
+      return 0;
+   end
+   // EcCo: fail early when trying to heal non-organics or non-critters.
+   if (not isRepair and (isRobot or not obj_is_critter(target))) then begin
+      // You fail to do any healing.
+      display_msg(mstr_skill(503));
+      return 0;
+   end
+   if (critter_is_dead(target)) then begin
+      // 512: You can't heal the dead.
+      // 513: Let the dead rest in peace.
+      // 514: It's dead, get over it.
+      display_msg(mstr_skill(512 + random(0, 2)));
+      return 0;
+   end
+   isFirstAid := (skill == SKILL_FIRST_AID);
+   curHp := critter_cur_hp(target);
+   maxHp := critter_max_hp(target);
+   if (curHp >= maxHp and (isFirstAid or not critter_is_crippled(target))) then begin
+      if (user == dude_obj) then begin
+         // 501: You look healty already
+         // 502: %s looks healthy already
+         display_msg(mstr_skill(501)
+            if (target == dude_obj)
+            else sprintf(mstr_skill(502), obj_name(target)));
+      end
+      return 0;
+   end
+   if (isFirstAid and maxAttempts <= 0 and skillBonus <= 0) then begin
+      variable bareCap := (maxHp * 65) / 100;
+      if (bareCap < 1 and maxHp > 0) then bareCap := 1;
+      if (curHp >= bareCap) then begin
+         if (user == dude_obj) then
+            display_msg(get_surv_msg(110));
+         return 0;
+      end
+   end
+   if (maxAttempts <= 0 and (skill_use_slot_available(skill) == -1 or skill_attempt_available(skill) == -1)) then begin
+      // 590: You've taxed your ability with that skill. Wait a while.
+      // 591: You're too tired.
+      // 592: The strain might kill you.
+      display_msg(mstr_skill(590 + random(0, 2)));
+      return 0;
+   end
+
+   variable skillUseSlotAdded, roll, i, prefixMsg, usedLastSlot, usedCharges, healingAttempts,
+      skillLevel := has_skill(user, skill) + ini_skill_biases[skill],
+      critChance := get_critter_stat(user, STAT_crit_chance),
+      critFailMult := (difficulty_level + 1) * ini_crit_fail_chance_mult;
+
+   // Refusal is atomic: no HP roll, charge, slot or animation.
+   if (skill == SKILL_DOCTOR and critter_is_crippled(target)) then begin
+      variable threshold := 65;
+      variable effective := skillLevel + skillBonus;
+      if (get_object_data(target, OBJ_DATA_DAMAGE_FLAGS) bwand (DAM_CRIP_ARM_LEFT bwor DAM_CRIP_ARM_RIGHT bwor DAM_CRIP_LEG_LEFT bwor DAM_CRIP_LEG_RIGHT)) then threshold := 50;
+      if (effective < threshold) then begin
+         if (user == dude_obj) then display_msg(string_format(get_surv_msg(111), effective, threshold));
+         return 0;
+      end
+   end
+   fade_out;
+
+   // Heal crippled limbs.
+   if (not isFirstAid and critter_is_crippled(target)) then begin
+      // Lazy init healable flags
+      if (not healable_damage_flags) then
+         healable_damage_flags := array_fixed([
+            DAM_BLIND,
+            DAM_CRIP_ARM_LEFT,
+            DAM_CRIP_ARM_RIGHT,
+            DAM_CRIP_LEG_RIGHT,
+            DAM_CRIP_LEG_LEFT
+         ]);
+
+      for (i := 0; i < len_array(healable_damage_flags); i++) begin
+         variable reqDoc, effDoc;
+         if (not critter_has_dmg_flag(target, healable_damage_flags[i])) then
+            continue;
+
+         reqDoc := 65 if (healable_damage_flags[i] == DAM_BLIND) else 50;
+         effDoc := skillLevel + skillBonus;
+         if (effDoc < reqDoc) then begin
+            if (user == dude_obj) then
+               display_msg(string_format(get_surv_msg(111), effDoc, reqDoc));
+            continue;
+         end
+
+         healingAttempts += 1;
+         if (maxAttempts <= 0) then
+            call skill_attempt_add(skill);
+         clear_critter_dmg_flag(target, healable_damage_flags[i]);
+         clear_critter_combat_flag(target, COMBAT_STATE_FLEEING);
+         // 520: You heal your %s.
+         // 521: You heal the %s.
+         display_uncrippled_msg(i, 520 if (target == dude_obj) else 521);
+         if ((maxAttempts <= 0) and (skill_use_slot_add(skill) != -1) and (user == dude_obj)) then
+            call show_skill_use_messages(skill);
+
+         usedCharges += 1;
+
+         // EcCo: fix healing beyond available slots
+         if ((maxAttempts <= 0 and (skill_use_slot_available(skill) == -1 or skill_attempt_available(skill) == -1)) or (maxAttempts > 0 and healingAttempts >= maxAttempts)) then begin
+            usedLastSlot := true;
+            break;
+         end
+      end
+   end
+
+   // EcCo change: don't attempt HP healing if target is crippled but at 100% HP.
+   if (curHp < maxHp and not usedLastSlot) then begin
+      if (isFirstAid and maxAttempts <= 0 and skillBonus <= 0) then begin
+         variable bareCap2 := (maxHp * 65) / 100;
+         if (bareCap2 < 1 and maxHp > 0) then bareCap2 := 1;
+         if (curHp >= bareCap2) then begin
+            if (user == dude_obj) then
+               display_msg(get_surv_msg(110));
+            usedLastSlot := true;
+         end
+      end
+   end
+   if (curHp < maxHp and not usedLastSlot) then begin
+      // Restore hit points.
+      healingAttempts += 1;
+      if (maxAttempts <= 0) then
+         call skill_attempt_add(skill);
+      roll := roll_check_ext(skillLevel + skillBonus, critChance + critChanceBonus, ini_crit_success_chance_mult, critFailMult);
+
+      if (is_success(roll)) then begin
+         variable hpToHeal := calc_hp_to_heal(user, skill, is_critical(roll));
+         if (isFirstAid and maxAttempts <= 0 and skillBonus <= 0) then begin
+            variable bareCap3 := (maxHp * 65) / 100;
+            if (bareCap3 < 1 and maxHp > 0) then bareCap3 := 1;
+            if (curHp + hpToHeal > bareCap3) then
+               hpToHeal := math_max(0, bareCap3 - curHp);
+         end
+         critter_heal(target, hpToHeal);
+         if (user == dude_obj) then begin
+            // You heal %d hit points.
+            display_msg(sprintf(mstr_skill(500), math_min(maxHp - curHp, hpToHeal)));
+         end
+
+         clear_critter_combat_flag(target, COMBAT_STATE_FLEEING);
+
+         // EcCo: use up skill slot for HP healing even after cripple healing
+         if ((maxAttempts <= 0) and (skill_use_slot_add(skill) != -1) and (user == dude_obj)) then
+            call show_skill_use_messages(skill);
+
+         usedCharges += 1;
+      end else begin
+         // You fail to do any healing.
+         display_msg(sprintf(mstr_skill(503), how_much(0)));
+         
+         // Remove components on critical failure.
+         if (is_critical(roll) and maxAttempts > usedCharges and ini_crit_fail_max_charges > 0) then
+            usedCharges += random(1, math_min(ini_crit_fail_max_charges, maxAttempts - usedCharges));
+      end
+   end
+
+   // EcCo change: advance time only if some healing was attempted at all.
+   if (user == dude_obj) then begin
+      game_time_advance((ONE_GAME_HOUR if (skill == SKILL_DOCTOR) else (30 * ONE_GAME_MINUTE)) * healingAttempts);
+   end
+
+   fade_in;
+
+   // TODO: not sure if this is needed
+   //exec_map_update_scripts
+   return usedCharges;
+end
+
+/**
+ * Use healing skill booster item's supplies. Returns true when supplies run out.
+ * @arg {ObjectPtr} item - First Aid Kit, Doctor's Bag, etc.
+ * @arg {int} numUses - how many supplies to remove
+ * @ret {bool}
+ */
+procedure use_item_supplies(variable item, variable numUses) begin
+   //display_msg("use_supplies " + ini_use_charges + ", " +  healing_skill_item_charges(item));
+   if (ini_use_charges) then begin
+      variable curCharges := healing_skill_item_charges(item);
+      if (curCharges <= numUses) then
+         return true;
+
+      set_weapon_ammo_count(item, curCharges - numUses);
+   end else
+      return random(1, ini_kit_remove_freq) == 1;
+end
+
+/**
+ * A partial copy of engine's protinst_use_item_on with code pertinent to healing skills. Returns value for set_sfall_return in useobjon_hook.
+ * @arg {ObjectPtr} user - item user
+ * @arg {ObjectPtr} target - target
+ * @arg {ObjectPtr} item - item
+ * @ret {bool}
+ */
+procedure protinst_use_item_on(variable user, variable target, variable item) begin
+   variable begin
+      depletedMsgId;
+      skillBonus := 0;
+      critChanceBonus := 0;
+      skill := -1;
+      maxAttempts;
+      actualAttempts;
+      skillItem := ini_skill_items[obj_pid(item)];
+   end
+   if (skillItem) then begin
+      skill := skillItem[SKILL_ITEM_SKILL];
+      skillBonus := skillItem[SKILL_ITEM_SKILL_MOD];
+      critChanceBonus := skillItem[SKILL_ITEM_CRIT_MOD];
+      depletedMsgId = skillItem[SKILL_ITEM_DEPLETEMSG];
+   end
+   if (skill == -1 or (skill != SKILL_FIRST_AID and skill != SKILL_DOCTOR and skill != SKILL_REPAIR)) then
+      return -1; // use engine handler
+   
+   if (combat_is_initialized) then begin
+      // You cannot do that in combat.
+      if (user == dude_obj) then
+         display_msg(mstr_proto(902));
+      return 0;
+   end
+
+   maxAttempts := healing_skill_item_charges(item)
+      if (depletedMsgId and ini_use_charges)
+      else -1;
+   actualAttempts := use_healing_skill(user, target, skill, skillBonus, critChanceBonus, maxAttempts);
+   if (actualAttempts == 0) then
+      return 0;
+
+   if (not depletedMsgId or not use_item_supplies(item, actualAttempts)) then
+      return 0;
+
+   if (user == dude_obj) then
+      display_msg(mstr_proto(depletedMsgId));
+
+   return 1; // remove the item
+end
+
+/*
+Runs when:
+
+a critter uses an object on another critter. (Or themselves)
+a critter uses an object from inventory screen AND this object does not have "Use" action flag set and it's not active flare or explosive.
+player or AI uses any drug
+This is fired before the object is used, and the relevant use_obj_on script procedures are run. You can disable default item behavior.
+
+NOTE: You can't remove and/or destroy this object during the hookscript (game will crash otherwise). To remove it, return 1.
+
+Critter arg0 - The target
+Critter arg1 - The user
+int     arg2 - The object used
+
+int     ret0 - overrides hard-coded handler and selects what should happen with the item (0 - place it back, 1 - remove it, -1 - use engine handler)
+*/
+procedure useobjon_hook begin
+   variable
+      target := get_sfall_arg,
+      user := get_sfall_arg,
+      item := get_sfall_arg,
+      useItemResult;
+
+   // In vanilla, you can try to "heal" non-critters. Just skip that case.
+   if (obj_type(target) != OBJ_TYPE_CRITTER) then return;
+
+   if (qa_owned(target)) then return;
+   useItemResult := protinst_use_item_on(user, target, item);
+   intface_redraw;
+   if (useItemResult != -1) then
+      set_sfall_return(useItemResult);
+end
+
+/*
+Runs when using any skill on any object.
+
+This is fired before the default handlers are called, which you can override. In this case you should write your own skill use handler entirely, or otherwise nothing will happen (this includes fade in/fade out, time lapsing and messages - all of this can be scripted; to get vanilla text messages - use message_str_game along with sprintf). Suggested use - override First Aid/Doctor skills to buff/nerf them, override Steal skill to disallow observing NPCs inventories in some cases.
+
+Does not run if the script of the object calls script_overrides for using the skill.
+
+Critter arg0 - The user critter
+Obj     arg1 - The target object
+int     arg2 - skill being used
+int     arg3 - skill bonus from items such as first aid kits
+
+int     ret0 - overrides hard-coded handler (-1 - use engine handler, any other value - override; if it is 0, there will be a 10% chance of removing the used medical item)
+*/
+procedure useskill_hook begin
+   variable
+      user := get_sfall_arg,
+      target := get_sfall_arg,
+      skill := get_sfall_arg,
+      skillBonus := get_sfall_arg,
+      isSuccess;
+
+   if (skill == SKILL_FIRST_AID or skill == SKILL_DOCTOR or skill == SKILL_REPAIR) then begin
+      if (qa_owned(target)) then return;
+      isSuccess := use_healing_skill(user, target, skill, skillBonus);
+      set_sfall_return(0 if isSuccess else 1);
+   end
+end
+
+/*
+Runs when using the examine action icon to display the description of an object. You can override the description text. An example usage would be to add an additional description to the item based on player's stats/skills.
+
+Does not run if the script of the object overrides the description.
+
+NOTE: Returning a pointer to the new text received from the get_string_pointer function is still valid, but the method is DEPRECATED and is left for backward compatibility only.
+
+Obj     arg0 - the object
+
+String  ret0 - the new description text to use
+*/
+procedure descriptionobj_hook begin
+   variable
+      obj := get_sfall_arg,
+      objPid := obj_pid(obj),
+      str, curCharges, maxCharges;
+
+   if (not ini_use_charges or (obj_type(obj) != OBJ_TYPE_ITEM) or (not kit_pid_is_limited_use(objPid))) then return;
+
+   str := string_format(mstr_ecco_combat(310), healing_skill_item_fix_charges(obj), get_proto_data(objPid, PROTO_MI_CHARGES));
+   set_sfall_return(proto_data(objPid, it_description) + str);
+end
+
+procedure inventorymove_hook begin
+   variable
+      slot := get_sfall_arg,
+      item := get_sfall_arg,
+      pid := obj_pid(item);
+
+   // Fix crash if item has negative charges (true for some healing items).
+   if (slot == 1 or slot == 2 and proto_data(pid, it_type) == item_type_misc_item) then begin // main hand slots
+      call healing_skill_item_fix_charges(item);
+   end
+end
+
+#define _varstr(var)    ("; "#var" = " + ini_##var)
+#define _rngstr(var)    ("; "#var" = " + debug_array_str(ini_##var))
+
+#define INI_FILE          INI_MISC
+#define INI_SECTION       "HEALING_SKILLS"
+#define INI_SECTION_REST  "HEALING_REST"
+
+procedure apply_rest_heal_time_tweaks begin
+   variable
+      healRest := get_ini_value_def(INI_FILE, INI_SECTION_REST, "heal_time_rest", 180),
+      healTravel := get_ini_value_def(INI_FILE, INI_SECTION_REST, "heal_time_travel", 0);
+
+   if (healRest > 0) then set_rest_heal_time(healRest);
+   set_worldmap_heal_time(healTravel);
+   debug_log_fmt("Passive healing times set: rest = %d, worldmap = %d", healRest, healTravel);
+end
+
+procedure load_skill_items begin
+   variable k, v, arr, prefix := "skill_item_",
+      sect := get_ini_section(INI_FILE, INI_SECTION);
+
+   ini_skill_items := create_array_map;
+   foreach k: v in sect begin
+      if (string_starts_with(k, prefix)) then begin
+         variable pid := atoi(substr(k, strlen(prefix), 0));
+         arr := array_fixed(string_split_ints(v, ","));
+         resize_array(arr, SKILL_ITEM_COUNT);
+         ini_skill_items[pid] := arr;
+      end
+   end
+end
+
+procedure apply_kit_charges_to_proto(variable skipLog := false) begin
+   variable pid, v, n, charges;
+   foreach pid: v in ini_skill_items begin
+      charges := v[SKILL_ITEM_CHARGES];
+      if (charges != 0) then begin
+         //if (not skipLog) then
+         //   debug_log_fmt("set_proto_data(%d, charges, %d)", pid, charges);
+
+         set_proto_data(pid, PROTO_MI_CHARGES, charges);
+         n += 1;
+      end
+   end
+   if (not skipLog) then
+      debug_log_fmt("Applied max charges setting for %d heal items.", n);
+end
+
+procedure start begin
+   if (game_loaded) then begin
+      load_bool_from_ini(skill_use_mod, false);
+      load_bool_from_ini(use_charges, false);
+      call load_skill_items;
+      if (ini_skill_use_mod and ini_use_charges) then
+         call apply_kit_charges_to_proto;
+
+      if (not ini_skill_use_mod) then return;
+
+      load_num_from_ini(kit_remove_freq, 10, 1, 10000);
+      load_num_from_ini(skill_uses_per_day, 3, 1, 10);
+      load_num_from_ini(crit_success_chance_mult, 0.1, 0.0, 1.0);
+      load_num_from_ini(crit_success_mult, 1.0, 1.0, 1000.0);
+      load_num_from_ini(crit_fail_chance_mult, 0.1, 0.0, 1.0);
+      load_num_from_ini(crit_fail_max_charges, 3, 1, 100);
+      load_range_from_ini(first_aid_hp,   1,  5, 0, 10000);
+      load_range_from_ini(doctor_hp,      4, 10, 0, 10000);
+      load_range_from_ini(healer_perk_hp, 4, 10, 0, 10000);
+
+      ini_skill_biases := create_array_map;
+#define _load_bias(sk)    set_array(ini_skill_biases, sk, get_ini_value_def(INI_FILE, INI_SECTION, "skill_bias_"+sk, 0))
+      _load_bias(SKILL_FIRST_AID);
+      _load_bias(SKILL_DOCTOR);
+      _load_bias(SKILL_REPAIR);
+#undef _load_bias
+
+      //display_msg("Loaded: "+_varstr(use_charges)+_varstr(kit_uses)+_varstr(skill_uses_per_day)+_varstr(crit_success_mult)+_rngstr(first_aid_hp)+_rngstr(doctor_hp)+_rngstr(healer_perk_hp));
+
+      register_hook_proc(HOOK_USEOBJON, useobjon_hook);
+      register_hook_proc(HOOK_USESKILL, useskill_hook);
+      register_hook_proc(HOOK_DESCRIPTIONOBJ, descriptionobj_hook);
+      register_hook_proc(HOOK_INVENTORYMOVE, inventorymove_hook);
+
+      debug_log_fmt("Healing Skill mod enabled. Loaded %d skill items.", len_array(ini_skill_items));
+
+      call apply_rest_heal_time_tweaks;
+   end
+end
+
+procedure map_enter_p_proc begin
+   if (ini_skill_use_mod and ini_use_charges) then
+      call apply_kit_charges_to_proto(true);
+end

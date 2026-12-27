@@ -1,0 +1,67 @@
+{
+  "entries": [
+    {
+      "root": "project",
+      "path": "mods/qa_medicine_nagor_revive.dat",
+      "source": "Medicine/project/mods/qa_medicine_nagor_revive.dat",
+      "source_sha256": "74d2250f4d361b13c4807cd39ab3a0d7adfcf6f667d333892f95d42892b10a18",
+      "target_sha256": "355c9e437de04f2902ad766e0cd452236e644397ee270c0dd866e24c62fad1b0"
+    },
+    {
+      "root": "project",
+      "path": "tools/_pbs_fork/gl_pbs_healing_skills.ssl",
+      "source": "Medicine/project/tools/_pbs_fork/gl_pbs_healing_skills.ssl",
+      "source_sha256": "3a348c470d4163ed01cb172a11a1eefdab8799e924b30e46b637be2a6ae41dd0",
+      "target_sha256": "c651ec25a6d84c0466a39d8637f23ac29f9217e2928b675dc4150719381f3b25"
+    },
+    {
+      "root": "project",
+      "path": "tools/gl_companion_revive.int",
+      "source": "Medicine/project/tools/gl_companion_revive.int",
+      "source_sha256": "82e01befa3dae8fbbf05db4ae01ef731ec4f7a9904c18f04ae9352e3a5a42b30",
+      "target_sha256": "baa3916d1040d4ce6332fe64578e996ee35ff02cd4ce4d0fb851afb62f0ee7e9"
+    },
+    {
+      "root": "project",
+      "path": "tools/gl_companion_revive.ssl",
+      "source": "Medicine/project/tools/gl_companion_revive.ssl",
+      "source_sha256": "387eb33bc210d7798f6f7861c920e09f49dd8497971bf4f15715d235c3a0ae8c",
+      "target_sha256": "dcdda517796af9088888b7840e344387f7b42bdccfa3da37ced7a0aeb1a10fbd"
+    },
+    {
+      "root": "project",
+      "path": "tools/gl_pbs_healing_skills.int",
+      "source": "Medicine/project/tools/gl_pbs_healing_skills.int",
+      "source_sha256": "fbe85d3e4bd614137b7f9b6c81bad6275f6247d119760bb7975e898408a49c47",
+      "target_sha256": "dc0d65ea0d794332cfd25668e97edc67e09bb077f8a1f73e02758fc7c5d084ac"
+    },
+    {
+      "root": "project",
+      "path": "tools/gl_survival_rest.int",
+      "source": "Medicine/project/tools/gl_survival_rest.int",
+      "source_sha256": "b7d297ce45f1b8e43effb72e4b4a0e15b8cb9f9689afda38343e37f6d29c6ee5",
+      "target_sha256": "256f8f8d0b8a382394a580ea984c13e546911b4ae5c791fc8928b538e4d560e0"
+    },
+    {
+      "root": "project",
+      "path": "tools/kctorr.int",
+      "source": "Medicine/project/tools/kctorr.int",
+      "source_sha256": "7b037a9966f3547f7bf3a404215cccf22e049c224f0f65bd31c7ba921a43ebd9",
+      "target_sha256": "4ea29b5b350deb8e3b727914d7cecd59c3b27355fc8e8271a76b7cca2a43677d"
+    },
+    {
+      "root": "project",
+      "path": "tools/pack_qa_medicine_revive.py",
+      "source": "Medicine/project/tools/pack_qa_medicine_revive.py",
+      "source_sha256": "41ddf74c6a6ccc91b0cec961c8769cd7f23db6ec05530e5c52eae887568941fb",
+      "target_sha256": "a86e167c96b0e5597c11190402f497f4519fb27fd1dc6821a670db2e886b5cca"
+    },
+    {
+      "root": "installed",
+      "path": "Fallout2_Gameplay/mods/qa_medicine_nagor_revive.dat",
+      "source": "Medicine/project/mods/qa_medicine_nagor_revive.dat",
+      "source_sha256": "74d2250f4d361b13c4807cd39ab3a0d7adfcf6f667d333892f95d42892b10a18",
+      "target_sha256": "355c9e437de04f2902ad766e0cd452236e644397ee270c0dd866e24c62fad1b0"
+    }
+  ]
+}

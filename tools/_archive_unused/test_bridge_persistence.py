@@ -3,7 +3,7 @@ sys.path.insert(0, r"D:\AG games mods\fallout2-ultimate-wasteland-2026\launcher_
 from main import LauncherBridge
 
 print("=== TESTING LAUNCHER BRIDGE READ/SAVE ===")
-bridge = LauncherBridge(r"E:\Fallout2_Ultimate")
+bridge = LauncherBridge(r"E:\Games\Fallout2_Ultimate")
 
 # 1. Read config
 cfg = bridge.read_config()

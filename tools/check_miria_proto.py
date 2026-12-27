@@ -1,6 +1,6 @@
 ﻿import struct, os
 
-dat = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\DB_Enchanced_Miria.dat"
+dat = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\DB_Enchanced_Miria.dat"
 with open(dat, "rb") as f:
     f.seek(-8, os.SEEK_END)
     file_size = f.tell() + 8

@@ -2,7 +2,7 @@ import os
 import zlib
 import struct
 
-dat_path = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian.dat"
+dat_path = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian.dat"
 
 # In Fallout 2 DAT2:
 with open(dat_path, "rb") as f:

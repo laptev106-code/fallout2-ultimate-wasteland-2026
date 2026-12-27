@@ -17,7 +17,7 @@ def extract_file(dat_path, inner_name):
                 return zlib.decompress(data) if is_compressed else data
     return None
 
-base = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods"
+base = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods"
 rpu_lst = extract_file(os.path.join(base, "rpu.dat"), "proto/critters/critters.lst").decode('ascii', errors='ignore').splitlines()
 miria_lst = extract_file(os.path.join(base, "DB_Enchanced_Miria.dat"), "proto/critters/critters.lst").decode('ascii', errors='ignore').splitlines()
 

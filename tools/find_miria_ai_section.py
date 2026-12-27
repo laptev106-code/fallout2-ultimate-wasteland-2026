@@ -26,8 +26,8 @@ def extract_file(dat_path, inner_name):
                 return data
     return None
 
-miria_ai = extract_file(r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\DB_Enchanced_Miria.dat", "data/ai.txt").decode('ascii', errors='replace')
-ecco_ai = extract_file(r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_y_ecco.dat", "data/ai.txt").decode('ascii', errors='replace')
+miria_ai = extract_file(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\DB_Enchanced_Miria.dat", "data/ai.txt").decode('ascii', errors='replace')
+ecco_ai = extract_file(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_y_ecco.dat", "data/ai.txt").decode('ascii', errors='replace')
 
 # Find diff or sections with Miria
 lines = miria_ai.splitlines()

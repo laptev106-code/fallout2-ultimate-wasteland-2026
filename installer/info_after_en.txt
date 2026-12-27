@@ -1,0 +1,47 @@
+﻿INSTALLATION COMPLETE — WELCOME TO THE WASTELAND
+================================================================
+
+HOW TO PLAY
+
+Always launch the game through Fallout2_NextGen_Launcher.exe —
+the "Fallout 2 Ultimate 2026" shortcut on your Desktop (or from
+the Start menu). The Pip-Boy 2000 Plus launcher lets you pick,
+in one click:
+
+  * game profile — Ultimate / Expanded (main) or
+    Canon / Clean (classic);
+  * text and voice language — RU / EN;
+  * resolution, screen mode, game speed and ReShade presets;
+  * options, modules and file integrity check.
+
+Do not start fallout2.exe directly from the profile folders:
+the launcher prepares configuration, language, balance and
+graphics for you. The integrity check button in the launcher
+verifies up to 135 SHA-256 checksums and reports a damaged file.
+
+WHAT COMES NEXT (v1.1+ BRANCH)
+
+The project keeps growing. Planned for upcoming updates:
+  * town law refinement and gunshot hearing mechanics;
+  * revived weak perks and skills;
+  * expanded companion roles and behaviour;
+  * voice-over expansion for talking heads.
+
+HELP THE PROJECT
+
+This build lives thanks to its players. Send bug reports,
+feedback and ideas — they directly shape the next updates.
+The launcher's "Contact & Bug Report" tab collects logs and your
+playthrough "passport" and opens the support bot.
+
+PROJECT CONTACTS
+
+  * Telegram support & bug-report bot:
+    https://t.me/fallout2_ult_support_bot
+    (@fallout2_ult_support_bot)
+  * Boosty — updates and support for the author:
+    https://boosty.to/fallout2ultimate
+  * Author's Threads — dev diary, screenshots and polls:
+    https://www.threads.net/@genix106  (@genix106)
+
+Thank you for installing. Good hunting in the Wasteland!

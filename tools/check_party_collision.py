@@ -2,7 +2,7 @@
 import struct
 
 def find_in_dats(inner_file):
-    base = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods"
+    base = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods"
     with open(os.path.join(base, "mods_order.txt"), "r") as f:
         order = [line.strip() for line in f if line.strip() and not line.startswith(";")]
     for dat in order:

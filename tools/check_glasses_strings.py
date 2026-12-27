@@ -1,4 +1,4 @@
-with open(r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat\scripts\gl_glasses.int", "rb") as f:
+with open(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat\scripts\gl_glasses.int", "rb") as f:
     data = f.read()
 
 # Find strings in binary

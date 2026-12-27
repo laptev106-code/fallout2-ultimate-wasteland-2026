@@ -215,3 +215,10 @@
   text-decoration: underline;
   text-shadow: 0 0 6px var(--phosphor-glow);
 }
+
+.view-page, .feedback-grid > *, .update-banner-info { min-width: 0; }
+.catalog-filters, .update-banner-main, .update-banner-title { flex-wrap: wrap; }
+@media (max-width: 1120px) {
+  .feedback-grid { grid-template-columns: minmax(0,1fr); }
+  .quick-health-bar #quick-health-desc { display:none; }
+}

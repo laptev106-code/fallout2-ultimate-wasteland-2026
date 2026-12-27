@@ -12,7 +12,7 @@ src_map = {
 
 dst_dirs = [
     r"D:\AG games mods\fallout2-ultimate-wasteland-2026\launcher_nextgen\ui\assets\posters",
-    r"E:\Fallout2_Ultimate\launcher_nextgen\ui\assets\posters"
+    r"E:\Games\Fallout2_Ultimate\launcher_nextgen\ui\assets\posters"
 ]
 
 for name, src in src_map.items():

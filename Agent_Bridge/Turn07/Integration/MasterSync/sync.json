@@ -1,0 +1,69 @@
+{
+  "scope": "Canonical master mirrors only; never deploy these containers to live",
+  "entries": [
+    {
+      "root": "project",
+      "path": "mods/dynamic_theft.dat",
+      "source": "Integration/MasterSync/mods_dynamic_theft.dat",
+      "source_sha256": "5a3ff188a4ec696b5dfe284fa0cbf429a9b3e8e571d3ccfc9fc56a81b44ea02a",
+      "target_sha256": "0cbedd0a1142ae1e91216f066d764e212f7e3a33f45d7fe95ee81379e4b3d34e",
+      "proved_source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\dynamic_theft.dat"
+    },
+    {
+      "root": "project",
+      "path": "mods/npc_variety.dat",
+      "source": "Integration/MasterSync/mods_npc_variety.dat",
+      "source_sha256": "5987795f121ae1171c7087734eac7214baca7f01c2f9d255532468974ac4ea6c",
+      "target_sha256": "47d0169a587195809faa0f5fb035b2f5c0a68bc98e571e154c62065702ad9ad1",
+      "proved_source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\npc_variety.dat"
+    },
+    {
+      "root": "project",
+      "path": "mods/tactical_encounters.dat",
+      "source": "Integration/MasterSync/mods_tactical_encounters.dat",
+      "source_sha256": "501cd73c3826ca124cf546fd1dcc1b40c5959be3bfb471ba1f9a47d72b82bfa6",
+      "target_sha256": "143000e04bda70f1ab99a2e91d1690fc2f85f1332d249e041331b2debd8e09af",
+      "proved_source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\tactical_encounters.dat"
+    },
+    {
+      "root": "project",
+      "path": "tools/gl_pbs_steal.int",
+      "source": "Integration/MasterSync/tools_gl_pbs_steal.int",
+      "source_sha256": "41770fcf98668d8315dba4e32388c6fa085d78350315c862a95520440f725b05",
+      "target_sha256": "5ebde83ec4f882e03538e6bb6b31893ad15b30db8f962e82b1a0311b93b6fdfc",
+      "proved_source": "qa_dyn_blk.dat::scripts\\gl_pbs_steal.int"
+    },
+    {
+      "root": "project",
+      "path": "tools/gl_highlighting.int",
+      "source": "Integration/MasterSync/tools_gl_highlighting.int",
+      "source_sha256": "7c956734c9029a370a14c3426bcce9730cb246fed059241427b5bbfe3cc59721",
+      "target_sha256": "986a988269ab6f3a163c1dc695fe0578c93dcf3d4ccbb4f3f0d751e77a3038d6",
+      "proved_source": "qa_phase4_input.dat::scripts\\gl_highlighting.int"
+    },
+    {
+      "root": "project",
+      "path": "tools/gl_qol_interface.int",
+      "source": "Integration/MasterSync/tools_gl_qol_interface.int",
+      "source_sha256": "382e4cff9c73b13adc0dd53a1ef0a59e315b4400579ff503fe1c9116e6537399",
+      "target_sha256": "58a76e38daa12f3a9d96189250489ee0b94a156dd7e0b6b24d6f3e54547c84e7",
+      "proved_source": "qa_phase4_input.dat::scripts\\gl_qol_interface.int"
+    },
+    {
+      "root": "project",
+      "path": "tools/gl_laststand.int",
+      "source": "Integration/MasterSync/tools_gl_laststand.int",
+      "source_sha256": "4706917f26ab6ec268d5ffbd22cf9cffd74a56db7b69a50ed85e49870bf87526",
+      "target_sha256": "04406d1a4144a8fe7ce9b64d3ec489a1224e49c370840aa9003d2bf17bb3efbf",
+      "proved_source": "rpu_russian_uncensored.dat::scripts\\gl_laststand.int"
+    },
+    {
+      "root": "project",
+      "path": "mods/rpu_russian_uncensored.dat/scripts/gl_laststand.int",
+      "source": "Integration/MasterSync/mods_rpu_russian_uncensored.dat_scripts_gl_laststand.int",
+      "source_sha256": "4706917f26ab6ec268d5ffbd22cf9cffd74a56db7b69a50ed85e49870bf87526",
+      "target_sha256": "04406d1a4144a8fe7ce9b64d3ec489a1224e49c370840aa9003d2bf17bb3efbf",
+      "proved_source": "rpu_russian_uncensored.dat::scripts\\gl_laststand.int"
+    }
+  ]
+}

@@ -12,8 +12,8 @@ OUTPUT_DAT = r"E:\FALLOUT Ult pjt\standalone_mods\foxx_rebuild_tribute\KeysHelp.
 
 PROFILES = [
     r"E:\FALLOUT Ult pjt",
-    r"E:\Fallout2_Ultimate\Fallout2_Gameplay",
-    r"E:\Fallout2_Ultimate\Fallout2_HD"
+    r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay",
+    r"E:\Games\Fallout2_Ultimate\Fallout2_HD"
 ]
 
 def build_patched_keyshelp_int():

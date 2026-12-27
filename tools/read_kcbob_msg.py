@@ -21,7 +21,7 @@ def get_file_from_dat(dat_path, target_file):
                 return data
     return None
 
-data = get_file_from_dat(r'E:\Fallout2_Ultimate\Fallout2_Gameplay\master.dat', 'kcbob.msg')
+data = get_file_from_dat(r'E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\master.dat', 'kcbob.msg')
 if data:
     for line in data.decode('cp1251', errors='ignore').splitlines()[:30]:
         print(line)

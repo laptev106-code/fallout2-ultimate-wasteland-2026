@@ -2,7 +2,7 @@
 
 **Дата:** 3 декабря 2026
 **Режим:** READ-ONLY. Ни один файл сборки не изменён; изменены только документы в `Docs\`.
-**Профиль:** `E:\Fallout2_Ultimate\Fallout2_Gameplay` (Ultimate), сверка с `E:\Fallout2_Ultimate\Fallout2_HD` и мастер-репо `E:\FALLOUT Ult pjt`.
+**Профиль:** `E:\Games\Fallout2_Ultimate\Fallout2_Gameplay` (Ultimate), сверка с `E:\Games\Fallout2_Ultimate\Fallout2_HD` и мастер-репо `E:\FALLOUT Ult pjt`.
 **Метод:** собственный Node-ридер sFall-контейнеров (без заголовка, каталог в хвосте, little-endian, zlib/raw-deflate) + полный приоритетный VFS-merge, включая 4 каталога-мода (раньше штатные аудиторы их не видели).
 
 ## 1. Охват прогона

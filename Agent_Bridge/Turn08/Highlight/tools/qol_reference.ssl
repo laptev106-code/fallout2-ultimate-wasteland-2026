@@ -1,0 +1,225 @@
+/*
+   Fallout 2 Ultimate Wasteland Edition 2026
+   Quality of Life Interface Enhancements (gl_qol_interface.ssl)
+   - Click outside inventory/container to close (Fast Exit)
+   - STRICTLY EXCLUDES BARTER (SHOP), DIALOGUE, AND COMBAT to allow
+     mouse quantity selection and trade confirmation without interference!
+   - Fully aware of dual-column inventory (ExpandInventory=1: 570px/673px)
+   - Fully aware of InventoryFilter category tabs (left & right side panels)
+   - Expanded Done /        clickable hit-box for inventory
+   - Optional Auto-Close on Take All / Empty Container
+*/
+
+#pragma sce
+#define SCRIPT_REALNAME "gl_qol_interface"
+
+#include "headers/define.h"
+#include "headers/sfall/sfall.h"
+#include "headers/sfall/define_extra.h"
+
+#define INI_FILE "mods\\gl_qol_interface.ini"
+#define WINTYPE_INV (0)
+
+variable cfg_loaded := 0;
+variable cfg_click_outside := 1;
+variable cfg_expanded_done := 1;
+variable cfg_auto_close_empty := 1;
+variable cfg_take_all_close := 1;
+variable cfg_space_combat_toggle := 1;
+variable loot_had_items_mouse := 0;
+variable loot_had_items_key := 0;
+
+procedure start;
+procedure load_config;
+procedure is_lootable_container_or_corpse(variable l_obj);
+procedure mouseclick_handler;
+procedure keypress_handler;
+procedure invenmove_handler;
+
+procedure load_config begin
+   variable val;
+   if (cfg_loaded) then return;
+
+   val := get_ini_setting(INI_FILE + "|Settings|ClickOutsideClosesInventory");
+   if (val >= 0) then cfg_click_outside := val; else cfg_click_outside := 1;
+
+   val := get_ini_setting(INI_FILE + "|Settings|ExpandedDoneButtonArea");
+   if (val >= 0) then cfg_expanded_done := val; else cfg_expanded_done := 1;
+
+   val := get_ini_setting(INI_FILE + "|Settings|AutoCloseEmptyContainers");
+   if (val >= 0) then cfg_auto_close_empty := val; else cfg_auto_close_empty := 1;
+
+   val := get_ini_setting(INI_FILE + "|Settings|CloseOnTakeAllKey");
+   if (val >= 0) then cfg_take_all_close := val; else cfg_take_all_close := 1;
+
+   val := get_ini_setting(INI_FILE + "|Settings|SpacebarEntersCombat");
+   if (val >= 0) then cfg_space_combat_toggle := val; else cfg_space_combat_toggle := 1;
+
+   cfg_loaded := 1;
+end
+
+procedure is_lootable_container_or_corpse(variable l_obj) begin
+   if (l_obj == 0) then return 0;
+   // Living critters in INTFACELOOT are Steal/Pickpocket targets — never auto-close!
+   if (obj_type(l_obj) == OBJ_TYPE_CRITTER and not(is_critter_dead(l_obj))) then return 0;
+   return 1;
+end
+
+procedure start begin
+   if game_loaded then begin
+      if (sfall_ver_major < 4) then return;
+      loot_had_items_mouse := 0;
+      loot_had_items_key := 0;
+      cfg_loaded := 0;
+      call load_config;
+      register_hook_proc(HOOK_MOUSECLICK, mouseclick_handler);
+      register_hook_proc(HOOK_KEYPRESS, keypress_handler);
+   end
+end
+
+procedure mouseclick_handler begin
+   variable pressed, button, mx, my, wx, wy, ww, wh, gmode;
+   variable eff_ww, eff_wh, min_safe_x, max_safe_x, min_safe_y, max_safe_y;
+   variable l_obj;
+
+   pressed := get_sfall_arg;
+   button  := get_sfall_arg;
+
+   // Handle left mouse button
+   if (button != 0) then return;
+
+   gmode := get_game_mode;
+
+   // 1. ABSOLUTE EXCLUSIONS: Never intercept clicks during Barter (Store), Dialogue, or Combat!
+   // In Barter, the player is buying/selling items and using the quantity selection slider/dialog.
+   if (gmode bwand (BARTER bwor DIALOG bwor COMBAT bwor PCOMBAT bwor COUNTERWIN bwor INTFACEUSE)) then return;
+
+   // 2. Only operate during standard Inventory or Container Loot screens
+   if ((gmode bwand (INVENTORY bwor INTFACELOOT)) == 0) then return;
+   if (not intface_is_shown(WINTYPE_INV)) then return;
+
+   call load_config;
+
+   wx := get_interface_x(WINTYPE_INV);
+   wy := get_interface_y(WINTYPE_INV);
+   ww := get_interface_width(WINTYPE_INV);
+   wh := get_interface_height(WINTYPE_INV);
+
+   mx := get_mouse_x;
+   my := get_mouse_y;
+
+   // Calculate effective dimensions taking into account dual-column inventory (ExpandInventory=1)
+   // INVBOX2.frm = 570x377, LOOT2.frm = 673x376
+   eff_ww := ww;
+   if (eff_ww < 570) then eff_ww := 570;
+   if ((gmode bwand INTFACELOOT) and (eff_ww < 673)) then eff_ww := 673;
+
+   eff_wh := wh;
+   if (eff_wh < 376) then eff_wh := 376;
+
+   // When mouse button is RELEASED (pressed == 0) in container/corpse loot:
+   // Auto-close ONLY if the container/corpse was non-empty on click AND is now empty (never Steal or pre-empty storage!)
+   if (pressed == 0 and (gmode bwand INTFACELOOT)) then begin
+      if (loot_had_items_mouse and cfg_auto_close_empty) then begin
+         loot_had_items_mouse := 0;
+         if (mx >= wx and mx <= (wx + eff_ww) and my >= wy and my <= (wy + eff_wh)) then begin
+            l_obj := loot_obj;
+            if (is_lootable_container_or_corpse(l_obj)) then begin
+               if (inven_ptr(l_obj, 0) == 0) then begin
+                  tap_key(1); // Close newly emptied container/corpse
+                  return;
+               end
+            end
+         end
+      end
+      loot_had_items_mouse := 0;
+      return;
+   end
+
+   if (pressed != 1) then return;
+
+   if (gmode bwand INTFACELOOT) then begin
+      l_obj := loot_obj;
+      loot_had_items_mouse := (is_lootable_container_or_corpse(l_obj) and inven_ptr(l_obj, 0) != 0);
+   end else begin
+      loot_had_items_mouse := 0;
+   end
+
+   // 1. Click outside the inventory/loot window bounds -> Close immediately
+   // Safe margins protect:
+   // - Left side category filter tabs (Weapons, Ammo, Armor, Drugs, Tools, Misc, Caps): wx - 75 .. wx
+   // - Right side container filter tabs: wx + eff_ww .. wx + eff_ww + 75
+   // - Top swap party/container bar: wy - 45 .. wy
+   // - Bottom drop-all/take-all panel: wy + eff_wh .. wy + eff_wh + 50
+   if (cfg_click_outside) then begin
+      min_safe_x := wx - 75;
+      max_safe_x := wx + eff_ww + 75;
+      min_safe_y := wy - 45;
+      max_safe_y := wy + eff_wh + 50;
+
+      // Only close when click is strictly OUTSIDE the interface and all its tabs/panels
+      if (mx < min_safe_x or mx > max_safe_x or my < min_safe_y or my > max_safe_y) then begin
+         tap_key(1); // Simulate ESC
+         set_sfall_return(0);
+         return;
+      end
+   end
+
+   // 2. Click in the expanded Done /        text area (bottom-right plate, left of the red button)
+   // Native red button (wx + eff_ww - 35 .. wx + eff_ww - 5) is handled by the engine.
+   if (cfg_expanded_done) then begin
+      if (mx >= (wx + eff_ww - 140) and mx <= (wx + eff_ww - 36) and my >= (wy + eff_wh - 48) and my <= (wy + eff_wh - 6)) then begin
+         tap_key(1); // Simulate ESC / Done
+         set_sfall_return(0);
+         return;
+      end
+   end
+end
+
+procedure keypress_handler begin
+   variable pressed, scancode, gmode, l_obj;
+   pressed  := get_sfall_arg;
+   scancode := get_sfall_arg;
+
+   call load_config;
+   gmode := get_game_mode;
+
+   // 1. Hotkey 'A' (scancode 30): Take All in Container/Corpse Loot screen ('D'/32 is InvenFilter DropAllButtonKey)
+   if (scancode == 30 and (gmode bwand INTFACELOOT)) then begin
+      if (cfg_take_all_close) then begin
+         l_obj := loot_obj;
+         if (pressed == 1) then begin
+            loot_had_items_key := (is_lootable_container_or_corpse(l_obj) and inven_ptr(l_obj, 0) != 0);
+         end else if (pressed == 0 and loot_had_items_key) then begin
+            loot_had_items_key := 0;
+            if (is_lootable_container_or_corpse(l_obj) and inven_ptr(l_obj, 0) == 0) then begin
+               tap_key(1); // Close container/corpse right after Take All empties it
+            end
+         end else begin
+            loot_had_items_key := 0;
+         end
+      end
+      return;
+   end
+
+   if (pressed != 1) then return;
+
+   // 2. Spacebar (scancode 57):
+   // In combat -> engine naturally ends turn (COMBAT or PCOMBAT flag active).
+   // Out of combat -> pressing Spacebar initiates Combat Mode ('A' key / scancode 30)!
+   if (scancode == 57) then begin
+      if (cfg_space_combat_toggle) then begin
+         // If already in combat, do nothing - let engine process Space as End Turn
+         if (gmode bwand (COMBAT bwor PCOMBAT)) then return;
+
+         // If in special menus, dialogs, inventory, worldmap, automap, pipboy, do nothing
+         if ((gmode != 0) and (gmode != LOCALMAP)) then return;
+         if (intface_is_shown(WINTYPE_INV)) then return;
+
+         // Out of combat peaceful exploration -> initiate combat by simulating 'A' (scancode 30)
+         tap_key(30);
+         set_sfall_return(-1); // Intercept spacebar so it doesn't double-trigger
+         return;
+      end
+   end
+end

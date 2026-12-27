@@ -1,0 +1,1469 @@
+{
+  "den_2v1_exact": [
+    {
+      "dr_mod": 20,
+      "mode": "round",
+      "npc_carry": false,
+      "buggy_p_carry": true,
+      "p_shots_t1_5": [
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "p_cum_t1_5": [
+        1,
+        3,
+        5,
+        7,
+        9
+      ],
+      "b_shots_t1_5": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "b_cum_t1_5": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "win_pct": 19.7,
+      "loss_pct": 80.3,
+      "unfinished_pct": 0.0,
+      "avg_turns": 4.6
+    },
+    {
+      "dr_mod": 20,
+      "mode": "round",
+      "npc_carry": false,
+      "buggy_p_carry": false,
+      "p_shots_t1_5": [
+        1,
+        2,
+        2,
+        1,
+        2
+      ],
+      "p_cum_t1_5": [
+        1,
+        3,
+        5,
+        6,
+        8
+      ],
+      "b_shots_t1_5": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "b_cum_t1_5": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "win_pct": 10.92,
+      "loss_pct": 89.07,
+      "unfinished_pct": 0.0,
+      "avg_turns": 4.63
+    },
+    {
+      "dr_mod": 20,
+      "mode": "frac",
+      "npc_carry": false,
+      "buggy_p_carry": false,
+      "p_shots_t1_5": [
+        1,
+        2,
+        2,
+        1,
+        2
+      ],
+      "p_cum_t1_5": [
+        1,
+        3,
+        5,
+        6,
+        8
+      ],
+      "b_shots_t1_5": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "b_cum_t1_5": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "win_pct": 11.16,
+      "loss_pct": 88.83,
+      "unfinished_pct": 0.0,
+      "avg_turns": 4.62
+    },
+    {
+      "dr_mod": 20,
+      "mode": "frac",
+      "npc_carry": true,
+      "buggy_p_carry": false,
+      "p_shots_t1_5": [
+        1,
+        2,
+        2,
+        1,
+        2
+      ],
+      "p_cum_t1_5": [
+        1,
+        3,
+        5,
+        6,
+        8
+      ],
+      "b_shots_t1_5": [
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "b_cum_t1_5": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "win_pct": 5.27,
+      "loss_pct": 94.73,
+      "unfinished_pct": 0.0,
+      "avg_turns": 3.8
+    },
+    {
+      "dr_mod": 15,
+      "mode": "round",
+      "npc_carry": false,
+      "buggy_p_carry": true,
+      "p_shots_t1_5": [
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "p_cum_t1_5": [
+        1,
+        3,
+        5,
+        7,
+        9
+      ],
+      "b_shots_t1_5": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "b_cum_t1_5": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "win_pct": 20.77,
+      "loss_pct": 79.23,
+      "unfinished_pct": 0.0,
+      "avg_turns": 4.25
+    },
+    {
+      "dr_mod": 15,
+      "mode": "round",
+      "npc_carry": false,
+      "buggy_p_carry": false,
+      "p_shots_t1_5": [
+        1,
+        2,
+        2,
+        1,
+        2
+      ],
+      "p_cum_t1_5": [
+        1,
+        3,
+        5,
+        6,
+        8
+      ],
+      "b_shots_t1_5": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "b_cum_t1_5": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "win_pct": 12.2,
+      "loss_pct": 87.8,
+      "unfinished_pct": 0.0,
+      "avg_turns": 4.31
+    },
+    {
+      "dr_mod": 15,
+      "mode": "frac",
+      "npc_carry": false,
+      "buggy_p_carry": false,
+      "p_shots_t1_5": [
+        1,
+        2,
+        2,
+        1,
+        2
+      ],
+      "p_cum_t1_5": [
+        1,
+        3,
+        5,
+        6,
+        8
+      ],
+      "b_shots_t1_5": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "b_cum_t1_5": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "win_pct": 12.54,
+      "loss_pct": 87.46,
+      "unfinished_pct": 0.0,
+      "avg_turns": 4.33
+    },
+    {
+      "dr_mod": 15,
+      "mode": "frac",
+      "npc_carry": true,
+      "buggy_p_carry": false,
+      "p_shots_t1_5": [
+        1,
+        2,
+        2,
+        1,
+        2
+      ],
+      "p_cum_t1_5": [
+        1,
+        3,
+        5,
+        6,
+        8
+      ],
+      "b_shots_t1_5": [
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "b_cum_t1_5": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "win_pct": 6.41,
+      "loss_pct": 93.59,
+      "unfinished_pct": 0.0,
+      "avg_turns": 3.66
+    },
+    {
+      "dr_mod": 10,
+      "mode": "round",
+      "npc_carry": false,
+      "buggy_p_carry": true,
+      "p_shots_t1_5": [
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "p_cum_t1_5": [
+        1,
+        3,
+        5,
+        7,
+        9
+      ],
+      "b_shots_t1_5": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "b_cum_t1_5": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "win_pct": 22.33,
+      "loss_pct": 77.67,
+      "unfinished_pct": 0.0,
+      "avg_turns": 4.02
+    },
+    {
+      "dr_mod": 10,
+      "mode": "round",
+      "npc_carry": false,
+      "buggy_p_carry": false,
+      "p_shots_t1_5": [
+        1,
+        2,
+        2,
+        1,
+        2
+      ],
+      "p_cum_t1_5": [
+        1,
+        3,
+        5,
+        6,
+        8
+      ],
+      "b_shots_t1_5": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "b_cum_t1_5": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "win_pct": 13.95,
+      "loss_pct": 86.05,
+      "unfinished_pct": 0.0,
+      "avg_turns": 4.1
+    },
+    {
+      "dr_mod": 10,
+      "mode": "frac",
+      "npc_carry": false,
+      "buggy_p_carry": false,
+      "p_shots_t1_5": [
+        1,
+        2,
+        2,
+        1,
+        2
+      ],
+      "p_cum_t1_5": [
+        1,
+        3,
+        5,
+        6,
+        8
+      ],
+      "b_shots_t1_5": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "b_cum_t1_5": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "win_pct": 13.41,
+      "loss_pct": 86.59,
+      "unfinished_pct": 0.0,
+      "avg_turns": 4.07
+    },
+    {
+      "dr_mod": 10,
+      "mode": "frac",
+      "npc_carry": true,
+      "buggy_p_carry": false,
+      "p_shots_t1_5": [
+        1,
+        2,
+        2,
+        1,
+        2
+      ],
+      "p_cum_t1_5": [
+        1,
+        3,
+        5,
+        6,
+        8
+      ],
+      "b_shots_t1_5": [
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "b_cum_t1_5": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "win_pct": 7.11,
+      "loss_pct": 92.89,
+      "unfinished_pct": 0.0,
+      "avg_turns": 3.51
+    },
+    {
+      "dr_mod": 0,
+      "mode": "round",
+      "npc_carry": false,
+      "buggy_p_carry": true,
+      "p_shots_t1_5": [
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "p_cum_t1_5": [
+        1,
+        3,
+        5,
+        7,
+        9
+      ],
+      "b_shots_t1_5": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "b_cum_t1_5": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "win_pct": 24.47,
+      "loss_pct": 75.53,
+      "unfinished_pct": 0.0,
+      "avg_turns": 3.61
+    },
+    {
+      "dr_mod": 0,
+      "mode": "round",
+      "npc_carry": false,
+      "buggy_p_carry": false,
+      "p_shots_t1_5": [
+        1,
+        2,
+        2,
+        1,
+        2
+      ],
+      "p_cum_t1_5": [
+        1,
+        3,
+        5,
+        6,
+        8
+      ],
+      "b_shots_t1_5": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "b_cum_t1_5": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "win_pct": 16.94,
+      "loss_pct": 83.06,
+      "unfinished_pct": 0.0,
+      "avg_turns": 3.69
+    },
+    {
+      "dr_mod": 0,
+      "mode": "frac",
+      "npc_carry": false,
+      "buggy_p_carry": false,
+      "p_shots_t1_5": [
+        1,
+        2,
+        2,
+        1,
+        2
+      ],
+      "p_cum_t1_5": [
+        1,
+        3,
+        5,
+        6,
+        8
+      ],
+      "b_shots_t1_5": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "b_cum_t1_5": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "win_pct": 16.58,
+      "loss_pct": 83.42,
+      "unfinished_pct": 0.0,
+      "avg_turns": 3.69
+    },
+    {
+      "dr_mod": 0,
+      "mode": "frac",
+      "npc_carry": true,
+      "buggy_p_carry": false,
+      "p_shots_t1_5": [
+        1,
+        2,
+        2,
+        1,
+        2
+      ],
+      "p_cum_t1_5": [
+        1,
+        3,
+        5,
+        6,
+        8
+      ],
+      "b_shots_t1_5": [
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "b_cum_t1_5": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "win_pct": 9.18,
+      "loss_pct": 90.82,
+      "unfinished_pct": 0.0,
+      "avg_turns": 3.27
+    }
+  ],
+  "ag03_bc_matrix": [
+    {
+      "bc": "BC0_noPerk",
+      "weights": [
+        0.2,
+        0.25,
+        0.25,
+        0.2,
+        0.1,
+        0.0
+      ],
+      "ammo": "363_FMJ",
+      "finesse": false,
+      "torso_crit": 51.99,
+      "A": {
+        "crit": 19.37,
+        "delta_vs_A": 0.0,
+        "L18_rel_torso": 0.92
+      },
+      "B5": {
+        "crit": 19.37,
+        "delta_vs_A": 0.0,
+        "L18_rel_torso": 0.92
+      },
+      "B4": {
+        "crit": 24.47,
+        "delta_vs_A": 5.09,
+        "L18_rel_torso": 1.05
+      },
+      "B3": {
+        "crit": 32.61,
+        "delta_vs_A": 13.24,
+        "L18_rel_torso": 1.27
+      }
+    },
+    {
+      "bc": "BC0_noPerk",
+      "weights": [
+        0.2,
+        0.25,
+        0.25,
+        0.2,
+        0.1,
+        0.0
+      ],
+      "ammo": "363_FMJ",
+      "finesse": true,
+      "torso_crit": 50.25,
+      "A": {
+        "crit": 8.81,
+        "delta_vs_A": 0.0,
+        "L18_rel_torso": 0.46
+      },
+      "B5": {
+        "crit": 8.81,
+        "delta_vs_A": 0.0,
+        "L18_rel_torso": 0.46
+      },
+      "B4": {
+        "crit": 15.35,
+        "delta_vs_A": 6.54,
+        "L18_rel_torso": 0.69
+      },
+      "B3": {
+        "crit": 25.81,
+        "delta_vs_A": 17.01,
+        "L18_rel_torso": 1.05
+      }
+    },
+    {
+      "bc": "BC0_noPerk",
+      "weights": [
+        0.2,
+        0.25,
+        0.25,
+        0.2,
+        0.1,
+        0.0
+      ],
+      "ammo": "642_AP",
+      "finesse": false,
+      "torso_crit": 47.17,
+      "A": {
+        "crit": 33.98,
+        "delta_vs_A": 0.0,
+        "L18_rel_torso": 1.09
+      },
+      "B5": {
+        "crit": 33.98,
+        "delta_vs_A": 0.0,
+        "L18_rel_torso": 1.09
+      },
+      "B4": {
+        "crit": 35.93,
+        "delta_vs_A": 1.95,
+        "L18_rel_torso": 1.12
+      },
+      "B3": {
+        "crit": 39.04,
+        "delta_vs_A": 5.06,
+        "L18_rel_torso": 1.18
+      }
+    },
+    {
+      "bc": "BC0_noPerk",
+      "weights": [
+        0.2,
+        0.25,
+        0.25,
+        0.2,
+        0.1,
+        0.0
+      ],
+      "ammo": "642_AP",
+      "finesse": true,
+      "torso_crit": 45.4,
+      "A": {
+        "crit": 23.25,
+        "delta_vs_A": 0.0,
+        "L18_rel_torso": 0.86
+      },
+      "B5": {
+        "crit": 23.25,
+        "delta_vs_A": 0.0,
+        "L18_rel_torso": 0.86
+      },
+      "B4": {
+        "crit": 26.67,
+        "delta_vs_A": 3.42,
+        "L18_rel_torso": 0.94
+      },
+      "B3": {
+        "crit": 32.13,
+        "delta_vs_A": 8.88,
+        "L18_rel_torso": 1.08
+      }
+    },
+    {
+      "bc": "BC20_BetterCrit",
+      "weights": [
+        0.0,
+        0.25,
+        0.25,
+        0.2,
+        0.1,
+        0.2
+      ],
+      "ammo": "363_FMJ",
+      "finesse": false,
+      "torso_crit": 55.17,
+      "A": {
+        "crit": 21.5,
+        "delta_vs_A": 0.0,
+        "L18_rel_torso": 0.95
+      },
+      "B5": {
+        "crit": 31.68,
+        "delta_vs_A": 10.19,
+        "L18_rel_torso": 1.22
+      },
+      "B4": {
+        "crit": 36.77,
+        "delta_vs_A": 15.28,
+        "L18_rel_torso": 1.36
+      },
+      "B3": {
+        "crit": 44.92,
+        "delta_vs_A": 23.43,
+        "L18_rel_torso": 1.58
+      }
+    },
+    {
+      "bc": "BC20_BetterCrit",
+      "weights": [
+        0.0,
+        0.25,
+        0.25,
+        0.2,
+        0.1,
+        0.2
+      ],
+      "ammo": "363_FMJ",
+      "finesse": true,
+      "torso_crit": 51.7,
+      "A": {
+        "crit": 9.77,
+        "delta_vs_A": 0.0,
+        "L18_rel_torso": 0.48
+      },
+      "B5": {
+        "crit": 22.85,
+        "delta_vs_A": 13.08,
+        "L18_rel_torso": 0.93
+      },
+      "B4": {
+        "crit": 29.39,
+        "delta_vs_A": 19.62,
+        "L18_rel_torso": 1.15
+      },
+      "B3": {
+        "crit": 39.86,
+        "delta_vs_A": 30.09,
+        "L18_rel_torso": 1.51
+      }
+    },
+    {
+      "bc": "BC20_BetterCrit",
+      "weights": [
+        0.0,
+        0.25,
+        0.25,
+        0.2,
+        0.1,
+        0.2
+      ],
+      "ammo": "642_AP",
+      "finesse": false,
+      "torso_crit": 52.75,
+      "A": {
+        "crit": 37.71,
+        "delta_vs_A": 0.0,
+        "L18_rel_torso": 1.13
+      },
+      "B5": {
+        "crit": 41.6,
+        "delta_vs_A": 3.89,
+        "L18_rel_torso": 1.2
+      },
+      "B4": {
+        "crit": 43.54,
+        "delta_vs_A": 5.84,
+        "L18_rel_torso": 1.23
+      },
+      "B3": {
+        "crit": 46.65,
+        "delta_vs_A": 8.95,
+        "L18_rel_torso": 1.29
+      }
+    },
+    {
+      "bc": "BC20_BetterCrit",
+      "weights": [
+        0.0,
+        0.25,
+        0.25,
+        0.2,
+        0.1,
+        0.2
+      ],
+      "ammo": "642_AP",
+      "finesse": true,
+      "torso_crit": 49.22,
+      "A": {
+        "crit": 25.8,
+        "delta_vs_A": 0.0,
+        "L18_rel_torso": 0.89
+      },
+      "B5": {
+        "crit": 32.63,
+        "delta_vs_A": 6.83,
+        "L18_rel_torso": 1.05
+      },
+      "B4": {
+        "crit": 36.04,
+        "delta_vs_A": 10.25,
+        "L18_rel_torso": 1.13
+      },
+      "B3": {
+        "crit": 41.51,
+        "delta_vs_A": 15.71,
+        "L18_rel_torso": 1.26
+      }
+    },
+    {
+      "bc": "HH_BC20_netM10",
+      "weights": [
+        0.3,
+        0.25,
+        0.25,
+        0.2,
+        0.0,
+        0.0
+      ],
+      "ammo": "363_FMJ",
+      "finesse": false,
+      "torso_crit": 44.29,
+      "A": {
+        "crit": 18.31,
+        "delta_vs_A": 0.0,
+        "L18_rel_torso": 0.93
+      },
+      "B5": {
+        "crit": 18.31,
+        "delta_vs_A": 0.0,
+        "L18_rel_torso": 0.93
+      },
+      "B4": {
+        "crit": 18.31,
+        "delta_vs_A": 0.0,
+        "L18_rel_torso": 0.93
+      },
+      "B3": {
+        "crit": 26.46,
+        "delta_vs_A": 8.15,
+        "L18_rel_torso": 1.16
+      }
+    },
+    {
+      "bc": "HH_BC20_netM10",
+      "weights": [
+        0.3,
+        0.25,
+        0.25,
+        0.2,
+        0.0,
+        0.0
+      ],
+      "ammo": "363_FMJ",
+      "finesse": true,
+      "torso_crit": 41.68,
+      "A": {
+        "crit": 8.32,
+        "delta_vs_A": 0.0,
+        "L18_rel_torso": 0.5
+      },
+      "B5": {
+        "crit": 8.32,
+        "delta_vs_A": 0.0,
+        "L18_rel_torso": 0.5
+      },
+      "B4": {
+        "crit": 8.32,
+        "delta_vs_A": 0.0,
+        "L18_rel_torso": 0.5
+      },
+      "B3": {
+        "crit": 18.79,
+        "delta_vs_A": 10.46,
+        "L18_rel_torso": 0.92
+      }
+    },
+    {
+      "bc": "HH_BC20_netM10",
+      "weights": [
+        0.3,
+        0.25,
+        0.25,
+        0.2,
+        0.0,
+        0.0
+      ],
+      "ammo": "642_AP",
+      "finesse": false,
+      "torso_crit": 42.04,
+      "A": {
+        "crit": 32.12,
+        "delta_vs_A": 0.0,
+        "L18_rel_torso": 1.08
+      },
+      "B5": {
+        "crit": 32.12,
+        "delta_vs_A": 0.0,
+        "L18_rel_torso": 1.08
+      },
+      "B4": {
+        "crit": 32.12,
+        "delta_vs_A": 0.0,
+        "L18_rel_torso": 1.08
+      },
+      "B3": {
+        "crit": 35.23,
+        "delta_vs_A": 3.11,
+        "L18_rel_torso": 1.13
+      }
+    },
+    {
+      "bc": "HH_BC20_netM10",
+      "weights": [
+        0.3,
+        0.25,
+        0.25,
+        0.2,
+        0.0,
+        0.0
+      ],
+      "ammo": "642_AP",
+      "finesse": true,
+      "torso_crit": 39.39,
+      "A": {
+        "crit": 21.98,
+        "delta_vs_A": 0.0,
+        "L18_rel_torso": 0.88
+      },
+      "B5": {
+        "crit": 21.98,
+        "delta_vs_A": 0.0,
+        "L18_rel_torso": 0.88
+      },
+      "B4": {
+        "crit": 21.98,
+        "delta_vs_A": 0.0,
+        "L18_rel_torso": 0.88
+      },
+      "B3": {
+        "crit": 27.44,
+        "delta_vs_A": 5.46,
+        "L18_rel_torso": 1.02
+      }
+    }
+  ],
+  "first_aid_markov": [
+    {
+      "eff": 45,
+      "lk": 5,
+      "diff": 0,
+      "hp_chance": 45,
+      "probs": {
+        "norm_succ": 0.3879,
+        "crit_succ": 0.0621,
+        "norm_fail": 0.5269,
+        "crit_fail": 0.0231
+      },
+      "gpt_no_crit_exact": {
+        "attempts": 7.95,
+        "successes": 3.5776
+      },
+      "real_with_crits": {
+        "attempts": 7.059,
+        "successes": 3.1765,
+        "game_hours": 3.53
+      }
+    },
+    {
+      "eff": 45,
+      "lk": 5,
+      "diff": 1,
+      "hp_chance": 45,
+      "probs": {
+        "norm_succ": 0.3879,
+        "crit_succ": 0.0621,
+        "norm_fail": 0.5038,
+        "crit_fail": 0.0462
+      },
+      "gpt_no_crit_exact": {
+        "attempts": 7.95,
+        "successes": 3.5776
+      },
+      "real_with_crits": {
+        "attempts": 7.132,
+        "successes": 3.2095,
+        "game_hours": 3.57
+      }
+    },
+    {
+      "eff": 45,
+      "lk": 5,
+      "diff": 2,
+      "hp_chance": 45,
+      "probs": {
+        "norm_succ": 0.3879,
+        "crit_succ": 0.0621,
+        "norm_fail": 0.4807,
+        "crit_fail": 0.0693
+      },
+      "gpt_no_crit_exact": {
+        "attempts": 7.95,
+        "successes": 3.5776
+      },
+      "real_with_crits": {
+        "attempts": 7.206,
+        "successes": 3.2429,
+        "game_hours": 3.6
+      }
+    }
+  ],
+  "ag16_matrix": [
+    {
+      "base_b": 7,
+      "cur_a": 8,
+      "carry_in": 1,
+      "cost_c": 3,
+      "T_stay": [
+        2,
+        3,
+        5
+      ],
+      "T_step1": [
+        2,
+        2,
+        4
+      ],
+      "loses_now": false,
+      "loses_2t": true,
+      "old_modulo_blocks": false,
+      "mismatch_old_vs_exact": true
+    },
+    {
+      "base_b": 7,
+      "cur_a": 9,
+      "carry_in": 2,
+      "cost_c": 3,
+      "T_stay": [
+        3,
+        2,
+        5
+      ],
+      "T_step1": [
+        2,
+        3,
+        5
+      ],
+      "loses_now": true,
+      "loses_2t": false,
+      "old_modulo_blocks": true,
+      "mismatch_old_vs_exact": false
+    },
+    {
+      "base_b": 7,
+      "cur_a": 8,
+      "carry_in": 1,
+      "cost_c": 4,
+      "T_stay": [
+        2,
+        1,
+        3
+      ],
+      "T_step1": [
+        1,
+        2,
+        3
+      ],
+      "loses_now": true,
+      "loses_2t": false,
+      "old_modulo_blocks": true,
+      "mismatch_old_vs_exact": false
+    },
+    {
+      "base_b": 7,
+      "cur_a": 9,
+      "carry_in": 2,
+      "cost_c": 4,
+      "T_stay": [
+        2,
+        2,
+        4
+      ],
+      "T_step1": [
+        2,
+        1,
+        3
+      ],
+      "loses_now": false,
+      "loses_2t": true,
+      "old_modulo_blocks": false,
+      "mismatch_old_vs_exact": true
+    },
+    {
+      "base_b": 8,
+      "cur_a": 9,
+      "carry_in": 1,
+      "cost_c": 3,
+      "T_stay": [
+        3,
+        2,
+        5
+      ],
+      "T_step1": [
+        2,
+        3,
+        5
+      ],
+      "loses_now": true,
+      "loses_2t": false,
+      "old_modulo_blocks": true,
+      "mismatch_old_vs_exact": false
+    },
+    {
+      "base_b": 8,
+      "cur_a": 10,
+      "carry_in": 2,
+      "cost_c": 3,
+      "T_stay": [
+        3,
+        3,
+        6
+      ],
+      "T_step1": [
+        3,
+        2,
+        5
+      ],
+      "loses_now": false,
+      "loses_2t": true,
+      "old_modulo_blocks": false,
+      "mismatch_old_vs_exact": true
+    },
+    {
+      "base_b": 8,
+      "cur_a": 8,
+      "carry_in": 0,
+      "cost_c": 4,
+      "T_stay": [
+        2,
+        2,
+        4
+      ],
+      "T_step1": [
+        1,
+        2,
+        3
+      ],
+      "loses_now": true,
+      "loses_2t": true,
+      "old_modulo_blocks": true,
+      "mismatch_old_vs_exact": false
+    },
+    {
+      "base_b": 8,
+      "cur_a": 10,
+      "carry_in": 2,
+      "cost_c": 4,
+      "T_stay": [
+        2,
+        2,
+        4
+      ],
+      "T_step1": [
+        2,
+        2,
+        4
+      ],
+      "loses_now": false,
+      "loses_2t": false,
+      "old_modulo_blocks": false,
+      "mismatch_old_vs_exact": false
+    },
+    {
+      "base_b": 8,
+      "cur_a": 10,
+      "carry_in": 2,
+      "cost_c": 5,
+      "T_stay": [
+        2,
+        1,
+        3
+      ],
+      "T_step1": [
+        1,
+        2,
+        3
+      ],
+      "loses_now": true,
+      "loses_2t": false,
+      "old_modulo_blocks": true,
+      "mismatch_old_vs_exact": false
+    },
+    {
+      "base_b": 9,
+      "cur_a": 9,
+      "carry_in": 0,
+      "cost_c": 3,
+      "T_stay": [
+        3,
+        3,
+        6
+      ],
+      "T_step1": [
+        2,
+        3,
+        5
+      ],
+      "loses_now": true,
+      "loses_2t": true,
+      "old_modulo_blocks": true,
+      "mismatch_old_vs_exact": false
+    },
+    {
+      "base_b": 9,
+      "cur_a": 10,
+      "carry_in": 1,
+      "cost_c": 4,
+      "T_stay": [
+        2,
+        2,
+        4
+      ],
+      "T_step1": [
+        2,
+        2,
+        4
+      ],
+      "loses_now": false,
+      "loses_2t": false,
+      "old_modulo_blocks": false,
+      "mismatch_old_vs_exact": false
+    },
+    {
+      "base_b": 9,
+      "cur_a": 10,
+      "carry_in": 1,
+      "cost_c": 5,
+      "T_stay": [
+        2,
+        1,
+        3
+      ],
+      "T_step1": [
+        1,
+        2,
+        3
+      ],
+      "loses_now": true,
+      "loses_2t": false,
+      "old_modulo_blocks": true,
+      "mismatch_old_vs_exact": false
+    },
+    {
+      "base_b": 9,
+      "cur_a": 11,
+      "carry_in": 2,
+      "cost_c": 5,
+      "T_stay": [
+        2,
+        2,
+        4
+      ],
+      "T_step1": [
+        2,
+        1,
+        3
+      ],
+      "loses_now": false,
+      "loses_2t": true,
+      "old_modulo_blocks": false,
+      "mismatch_old_vs_exact": true
+    },
+    {
+      "base_b": 10,
+      "cur_a": 11,
+      "carry_in": 1,
+      "cost_c": 3,
+      "T_stay": [
+        3,
+        4,
+        7
+      ],
+      "T_step1": [
+        3,
+        3,
+        6
+      ],
+      "loses_now": false,
+      "loses_2t": true,
+      "old_modulo_blocks": false,
+      "mismatch_old_vs_exact": true
+    },
+    {
+      "base_b": 10,
+      "cur_a": 12,
+      "carry_in": 2,
+      "cost_c": 3,
+      "T_stay": [
+        4,
+        3,
+        7
+      ],
+      "T_step1": [
+        3,
+        4,
+        7
+      ],
+      "loses_now": true,
+      "loses_2t": false,
+      "old_modulo_blocks": true,
+      "mismatch_old_vs_exact": false
+    },
+    {
+      "base_b": 10,
+      "cur_a": 10,
+      "carry_in": 0,
+      "cost_c": 4,
+      "T_stay": [
+        2,
+        3,
+        5
+      ],
+      "T_step1": [
+        2,
+        2,
+        4
+      ],
+      "loses_now": false,
+      "loses_2t": true,
+      "old_modulo_blocks": false,
+      "mismatch_old_vs_exact": true
+    },
+    {
+      "base_b": 10,
+      "cur_a": 12,
+      "carry_in": 2,
+      "cost_c": 4,
+      "T_stay": [
+        3,
+        2,
+        5
+      ],
+      "T_step1": [
+        2,
+        3,
+        5
+      ],
+      "loses_now": true,
+      "loses_2t": false,
+      "old_modulo_blocks": true,
+      "mismatch_old_vs_exact": false
+    },
+    {
+      "base_b": 10,
+      "cur_a": 10,
+      "carry_in": 0,
+      "cost_c": 5,
+      "T_stay": [
+        2,
+        2,
+        4
+      ],
+      "T_step1": [
+        1,
+        2,
+        3
+      ],
+      "loses_now": true,
+      "loses_2t": true,
+      "old_modulo_blocks": true,
+      "mismatch_old_vs_exact": false
+    },
+    {
+      "base_b": 10,
+      "cur_a": 12,
+      "carry_in": 2,
+      "cost_c": 6,
+      "T_stay": [
+        2,
+        1,
+        3
+      ],
+      "T_step1": [
+        1,
+        2,
+        3
+      ],
+      "loses_now": true,
+      "loses_2t": false,
+      "old_modulo_blocks": true,
+      "mismatch_old_vs_exact": false
+    }
+  ]
+}

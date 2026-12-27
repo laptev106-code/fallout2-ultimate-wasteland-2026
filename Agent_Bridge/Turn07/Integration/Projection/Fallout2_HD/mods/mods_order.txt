@@ -1,0 +1,50 @@
+; Fallout 2: Ultimate Wasteland 2026 - Master Priority Order
+; Base RPU Core
+rpu.dat
+; Additional Animations & Effects
+rpu_alternative_explosions.dat
+rpu_enhanced_worldmap.dat
+rpu_extended_flamer.dat
+rpu_improved_mysterious_stranger.dat
+rpu_rifle_animations.dat
+rpu_wakizashi_animations.dat
+; Upscaled UI & Pip-Boy Notes
+fo2_interface_upscaled.dat
+fo2_pip_timers.dat
+; resurrection_interface.dat
+DB_MapBlurFX.dat
+; Talking Heads Models & Audio
+cassidy_head.dat
+cassidy_voice_joey_bracken_hq.dat
+talking_heads.dat
+armored_talking_heads_speech.dat
+; en_Cassidy_Voice.dat
+npc_armor.dat
+DB_Enchanced_Miria.dat
+; Tactical & Quality of Life
+party_orders.dat
+fo2tweaks.dat
+InventoryFilter.dat
+; Translations (Base Russian Text)
+rpu_russian.dat
+upu_russian_sound.dat
+; en_Voice.dat
+; Talking Heads Compatibility & Russian Lip-Sync (Top Priority)
+talking_heads_that_rpu_map_update_patch.dat
+; Authentic Uncensored Translation & Dialogue Rework (Final Override)
+foxx_rebuild_tribute.dat
+rpu_russian_uncensored.dat
+KeysHelp.dat
+; [Canon/Clean disabled] wasteland_voices.dat
+; [Canon/Clean disabled] dynamic_theft.dat
+english_female_dialog_fix.dat
+english_intro_captions_fix.dat
+
+; [TEST] phase4 purely visual fidgets
+qa_phase4_fidgets.dat
+
+; Arroyo Nagor/Smoke cloning & rescue fix (EN female dialog priority)
+arroyo_nagor_fix.dat
+
+; turn07: source-audited corrected resources
+turn07_hd_common_fixes.dat

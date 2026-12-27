@@ -1,0 +1,27 @@
+{
+  "scope": "Gameplay only; never deploy this DAT to Canon",
+  "before": {
+    "E:\\FALLOUT Ult pjt\\tools\\gl_highlighting.ssl": "feb030f92c32fd614c6edd66052b542fea5452a7cbc61469897178f050714de7",
+    "E:\\FALLOUT Ult pjt\\tools\\gl_highlighting.int": "c36b3ade76362b2b8edb5677edf73bbe7ec044346d6fc712dfacfdf8f7b38e74",
+    "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\qa_phase4_input.dat": "d84c441289b8219960663d310a34fc6e4d83c45879bbe7812efe0d67736e22cb",
+    "E:\\FALLOUT Ult pjt\\mods\\qa_phase4_input.dat": "d84c441289b8219960663d310a34fc6e4d83c45879bbe7812efe0d67736e22cb"
+  },
+  "after": {
+    "tools\\gl_highlighting.ssl": {
+      "size": 21762,
+      "sha256": "836612cc021c0975a7683be5e4ff0c5e69748fc82371ec7783b06e46998a0bb5"
+    },
+    "tools\\gl_highlighting.int": {
+      "size": 13218,
+      "sha256": "7ffdd9d14b84d15438044da11e29785e235f848f3ac39b76fee17cbcc1b8ce9a"
+    },
+    "mods\\qa_phase4_input.dat": {
+      "size": 4981,
+      "sha256": "f7645709d72beea7904700bb8a57c70a72fe090832273777fb31bbbb56b7a060"
+    }
+  },
+  "donor": "7c956734c9029a370a14c3426bcce9730cb246fed059241427b5bbfe3cc59721",
+  "compiler": "99c6bc86861a451047ab84a776b918b20e588303b36a98f77f81df3decc7cfcf",
+  "qol_original_both_raw_and_zlib": "382e4cff9c73b13adc0dd53a1ef0a59e315b4400579ff503fe1c9116e6537399",
+  "verified": "normalized INT procedures 1..15: ApplyOutlines = FIX-181; every other procedure = Turn07; strings/global table equal"
+}

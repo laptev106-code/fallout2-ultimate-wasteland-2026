@@ -1,0 +1,162 @@
+/*
+ * [ТЕСТИРУЕТСЯ] Smooth Arrow Move (gl_smooth_arrow.ssl)
+ * Плавная стрелка вне боя с бегом/ходьбой по клику на пустую землю.
+ * В бою возвращается классический гекс (цена пути в ОД и красные кресты).
+ * Совместим с sFall 5.1.5.1, без правки VAULT13.GAM и без прямых записей в память.
+ */
+
+#define SCRIPT_REALNAME     "gl_smooth_arrow"
+
+#include "define.h"
+#include "sfall.h"
+
+#define INI_PATH            "mods\\smooth_arrow.ini"
+#define INI_SECTION         "SmoothArrow"
+
+variable cfg_enabled := 1;
+variable cfg_auto_arrow := 1;
+variable pending_move := 0;
+variable restore_cursor := 0;
+
+procedure is_on_interface_bar begin
+   variable mx, my, sw, sh, bar_left, bar_right;
+   if (intface_is_hidden) then begin
+      return 0;
+   end
+   sw := get_screen_width;
+   sh := get_screen_height;
+   mx := get_mouse_x;
+   my := get_mouse_y;
+   bar_left := (sw - 640) / 2;
+   bar_right := bar_left + 640;
+   if (my >= (sh - 99) andAlso mx >= bar_left andAlso mx <= bar_right) then begin
+      return 1;
+   end
+   return 0;
+end
+
+procedure can_move_with_arrow begin
+   if (cfg_enabled == 0) then return 0;
+   if (get_game_mode != 0) then return 0;
+   if (combat_is_initialized) then return 0;
+   if (get_cursor_mode != CURSOR_COMMAND) then return 0;
+   if (tile_under_cursor < 0) then return 0;
+   if (is_on_interface_bar) then return 0;
+   if (obj_under_cursor(-1, 1) != 0) then return 0;
+   return 1;
+end
+
+procedure mouseclick_handler begin
+   variable pressed, button;
+   pressed := get_sfall_arg;
+   button := get_sfall_arg;
+
+   if (button != 0) then begin
+      return;
+   end
+
+   if (pressed != 0) then begin
+        if (restore_cursor > 0) then begin
+            restore_cursor := 0;
+            set_global_script_repeat(0);
+            if (get_game_mode == 0 and not combat_is_initialized and get_cursor_mode == CURSOR_MOVEMENT) then set_cursor_mode(CURSOR_COMMAND);
+        end
+      if (can_move_with_arrow) then begin
+         pending_move := 1;
+      end else begin
+         pending_move := 0;
+      end
+      return;
+   end
+
+   // LMB release: если нажали и отпустили на пустой земле в режиме стрелки,
+   // переключаем курсор в CURSOR_MOVEMENT на текущий кадр, чтобы _gmouse_handle_event
+   // запустил штатный _dude_move / _dude_run (учитывая AlwaysRun и Shift).
+   // Ставим restore_cursor := 2, так как OnMainLoop (start) вызывается внутри
+   // MainGameLoopHook сразу после get_input_() и ДО game_handle_input_().
+   if (pending_move != 0) then begin
+      pending_move := 0;
+      if (can_move_with_arrow) then begin
+         set_cursor_mode(CURSOR_MOVEMENT);
+         restore_cursor := 2;
+         set_global_script_repeat(1);
+      end
+   end
+end
+
+procedure gamemodechange_handler begin
+   variable prev_mode, cur_mode, was_combat, is_combat;
+    pending_move := 0;
+   if (cfg_enabled == 0 orElse cfg_auto_arrow == 0) then begin
+      return;
+   end
+   // arg0 = exit flag, arg1 = previousGameMode
+   prev_mode := get_sfall_arg_at(1);
+   cur_mode := get_game_mode;
+
+   was_combat := (prev_mode bwand COMBAT);
+   is_combat := (cur_mode bwand COMBAT);
+
+   if (was_combat == 0 andAlso is_combat != 0) then begin
+      pending_move := 0;
+      restore_cursor := 0;
+      set_global_script_repeat(0);
+      if (get_cursor_mode == CURSOR_COMMAND) then begin
+         set_cursor_mode(CURSOR_MOVEMENT);
+      end
+   end else if (was_combat != 0 andAlso is_combat == 0 andAlso cur_mode == 0) then begin
+      if (get_cursor_mode == CURSOR_MOVEMENT) then begin
+         set_cursor_mode(CURSOR_COMMAND);
+      end
+   end
+end
+
+procedure map_enter_p_proc begin
+   pending_move := 0;
+   restore_cursor := 0;
+   set_global_script_repeat(0);
+   if (cfg_enabled != 0 andAlso cfg_auto_arrow != 0) then begin
+      if (combat_is_initialized == 0 andAlso get_game_mode == 0) then begin
+         if (get_cursor_mode == CURSOR_MOVEMENT) then begin
+            set_cursor_mode(CURSOR_COMMAND);
+         end
+      end
+   end
+end
+
+procedure start begin
+   if (game_loaded) then begin
+      cfg_enabled := get_ini_setting(INI_PATH + "|" + INI_SECTION + "|Enabled");
+      if (cfg_enabled < 0) then cfg_enabled := 1;
+
+      cfg_auto_arrow := get_ini_setting(INI_PATH + "|" + INI_SECTION + "|AutoArrowOutOfCombat");
+      if (cfg_auto_arrow < 0) then cfg_auto_arrow := 1;
+
+      if (cfg_enabled != 0) then begin
+         register_hook_proc(HOOK_MOUSECLICK, mouseclick_handler);
+         register_hook_proc(HOOK_GAMEMODECHANGE, gamemodechange_handler);
+         if (cfg_auto_arrow != 0 andAlso combat_is_initialized == 0 andAlso get_game_mode == 0) then begin
+            if (get_cursor_mode == CURSOR_MOVEMENT) then begin
+               set_cursor_mode(CURSOR_COMMAND);
+            end
+         end
+      end
+      set_global_script_repeat(0);
+      return;
+   end
+
+   if (restore_cursor > 1) then begin
+      restore_cursor -= 1;
+      return;
+   end
+
+   if (restore_cursor == 1) then begin
+      restore_cursor := 0;
+      set_global_script_repeat(0);
+      if (cfg_enabled != 0 andAlso combat_is_initialized == 0 andAlso get_game_mode == 0) then begin
+         if (get_cursor_mode == CURSOR_MOVEMENT) then begin
+            set_cursor_mode(CURSOR_COMMAND);
+         end
+      end
+   end
+end

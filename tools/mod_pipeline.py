@@ -9,8 +9,8 @@ COMPILER_EXE = os.path.join(TOOLS_DIR, "compile.exe")
 HEADERS_DIR = os.path.join(TOOLS_DIR, "headers")
 
 PROFILES = [
-    r"E:\Fallout2_Ultimate\Fallout2_Gameplay",
-    r"E:\Fallout2_Ultimate\Fallout2_HD"
+    r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay",
+    r"E:\Games\Fallout2_Ultimate\Fallout2_HD"
 ]
 
 def compile_ssl(ssl_path, out_int_path=None):

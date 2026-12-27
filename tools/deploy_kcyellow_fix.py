@@ -63,32 +63,38 @@ en_kcyellow = """{100}{}{You see a large, mangy, buff colored dog with a feral l
 
 bases = [
     r"E:\FALLOUT Ult pjt\mods\rpu_russian_uncensored.dat",
-    r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat",
-    r"E:\Fallout2_Ultimate\Fallout2_HD\mods\rpu_russian_uncensored.dat"
+    r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat",
+    r"E:\Games\Fallout2_Ultimate\Fallout2_HD\mods\rpu_russian_uncensored.dat"
 ]
 
 compiled_int = r"E:\FALLOUT Ult pjt\tools\kcyellow.int"
 
-for b in bases:
-    script_dir = os.path.join(b, "scripts")
-    ru_dir = os.path.join(b, "text", "russian", "dialog")
-    en_dir = os.path.join(b, "text", "english", "dialog")
+# LEGACY: former deployment wrote directly into both profiles. No CLI deployment.
+if __name__ == "__main__":
+    raise SystemExit("Disabled legacy deployment. Use a staged, profile-specific build; live profiles were not modified.")
 
-    os.makedirs(script_dir, exist_ok=True)
-    os.makedirs(ru_dir, exist_ok=True)
-    os.makedirs(en_dir, exist_ok=True)
 
-    # 1. Copy kcyellow.int
-    shutil.copy2(compiled_int, os.path.join(script_dir, "kcyellow.int"))
+def _legacy_deploy_disabled():
+    for b in bases:
+        script_dir = os.path.join(b, "scripts")
+        ru_dir = os.path.join(b, "text", "russian", "dialog")
+        en_dir = os.path.join(b, "text", "english", "dialog")
 
-    # 2. Write ru msg
-    with open(os.path.join(ru_dir, "kcyellow.msg"), "wb") as f:
-        f.write(ru_kcyellow.encode("cp1251"))
+        os.makedirs(script_dir, exist_ok=True)
+        os.makedirs(ru_dir, exist_ok=True)
+        os.makedirs(en_dir, exist_ok=True)
 
-    # 3. Write en msg
-    with open(os.path.join(en_dir, "kcyellow.msg"), "wb") as f:
-        f.write(en_kcyellow.encode("latin1"))
+        # 1. Copy kcyellow.int
+        shutil.copy2(compiled_int, os.path.join(script_dir, "kcyellow.int"))
 
-    print(f"Deployed kcyellow fix to {b}")
+        # 2. Write ru msg
+        with open(os.path.join(ru_dir, "kcyellow.msg"), "wb") as f:
+            f.write(ru_kcyellow.encode("cp1251"))
 
-print("ALL DEPLOYMENTS COMPLETED!")
+        # 3. Write en msg
+        with open(os.path.join(en_dir, "kcyellow.msg"), "wb") as f:
+            f.write(en_kcyellow.encode("latin1"))
+
+        print(f"Deployed kcyellow fix to {b}")
+
+    print("ALL DEPLOYMENTS COMPLETED!")

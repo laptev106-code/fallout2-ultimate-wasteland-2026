@@ -1,0 +1,2987 @@
+[
+  {
+    "profile": "Fallout2_HD",
+    "dat": "turn07_hd_common_fixes.dat",
+    "before_sha256": "624b8e09215ad066fd6798c324c8acd7432dff751b92c099dec7e5b36b90ac02",
+    "after_sha256": "b0ca6ae626a017865ffa5764d5cd9227fe008d6e5b1f21d29b51aba1114de0c6",
+    "size": 243727,
+    "old_entries": 32,
+    "new_entries": 43,
+    "unchanged": 26,
+    "files": {
+      "text\\russian\\dialog_female\\hczaius.msg": {
+        "before_sha256": "d006dbd2683d3d349fd96a76c3ecb44af5ff4167664d85f176669821a00fbdda",
+        "after_sha256": "3b0a98ef5877aecc8b8c74ce576245d73b8101eb5e6c3c3243fb648653a62150",
+        "source": "rpu_russian_uncensored.dat",
+        "added": [
+          1130
+        ]
+      },
+      "text\\russian\\dialog_female\\ncwritee.msg": {
+        "before_sha256": "38fd46f0c9433013a824592dedc3c3f9d9ebf0a188b386eda01aca3a6bbc0075",
+        "after_sha256": "300e756ce2bbe8505e1a772584970b984a82252289ecff54331e315a345930cf",
+        "source": "rpu_russian_uncensored.dat",
+        "added": [
+          390,
+          391,
+          392,
+          393,
+          394,
+          395,
+          396,
+          397,
+          398,
+          399
+        ]
+      },
+      "text\\russian\\dialog_female\\rcascgrd.msg": {
+        "before_sha256": "7658008a2f26337ffc2baa78a341d4652a862a92c849950f44ad70b6e6e007f0",
+        "after_sha256": "9d7926a279d3794b0a9405d9ff8fb96c99fea699fd8f884c655a6d82c8a2b796",
+        "source": "rpu_russian_uncensored.dat",
+        "added": [
+          133
+        ]
+      },
+      "text\\russian\\dialog_female\\vcrandal.msg": {
+        "before_sha256": "ec8d3c0f482b2a3c81f74bb855c8fb3ee8ca72a857a264aedd5b098e2ed31be8",
+        "after_sha256": "d23d8ce6cbff001d7b7ee723f9a8d7d0fcc2e3ac1c0f80a7e5be2f9eb488378e",
+        "source": "rpu_russian_uncensored.dat",
+        "added": [
+          111
+        ]
+      },
+      "text\\english\\dialog\\hcsteve.msg": {
+        "before_sha256": "b5626d7953774e24c2ec5315284de118f616cd64cb27f7ecd85b0e1f4a40787d",
+        "after_sha256": "9b2e2f9632a6806bf8cd6693b9c69612d176a106ab2b40753473f58a418d4155",
+        "source": "turn07_hd_common_fixes.dat",
+        "added": [
+          7700,
+          7701,
+          7702
+        ]
+      },
+      "text\\english\\dialog_female\\hcsteve.msg": {
+        "before_sha256": "e09e8b9747b7a2fd63fa9fd7355ed5c9bd8fb119967246e1a404336c09cbf3e1",
+        "after_sha256": "1cd5c375c8b41c75996b71749c66fc100ad7dbd859fc42a1c9b9a09a99ddfc84",
+        "source": "english_female_dialog_fix.dat",
+        "added": [
+          7700,
+          7701,
+          7702
+        ]
+      },
+      "text\\english\\dialog\\ncftully.msg": {
+        "before_sha256": "625c2ade8528664a857ac37e01818d929bb84376bac6a34728e4796fcebfe8d1",
+        "after_sha256": "7d978685548cab7f88c67af4be0da6d60d9f77a1a9747fe2ff120daf6762f11e",
+        "source": "turn07_hd_common_fixes.dat",
+        "added": [
+          7702,
+          7703
+        ]
+      },
+      "text\\english\\dialog_female\\ncftully.msg": {
+        "before_sha256": "590845a0bb23cb629902cb9c59a1691cc53ba4c1e4382e8696c0ca6394851fd7",
+        "after_sha256": "e3bb65ef489b84f908e8f040a428ac98f1da33c4a446dce618728f28bfe076bc",
+        "source": "english_female_dialog_fix.dat",
+        "added": [
+          7702,
+          7703,
+          7708
+        ]
+      },
+      "text\\english\\dialog\\ncstulit.msg": {
+        "before_sha256": "e5e69fc2f617a945892a374964ce021ec702b4fa3742bcc09ac58d5d7faf0f2a",
+        "after_sha256": "9742e960c877b8473b5278648861ab2b7eb0f67c6e2e1aee06424bf8935f5541",
+        "source": "turn07_hd_common_fixes.dat",
+        "added": [
+          7703
+        ]
+      },
+      "text\\english\\dialog_female\\ncstulit.msg": {
+        "before_sha256": "0297015343f2a6c62601ab22530426055e113531a71662f1d2345a656397bf9b",
+        "after_sha256": "9f0bbbb953db1c825c343e2b0f13fdcef05593d3f59cbb606b6e53196a09760b",
+        "source": "english_female_dialog_fix.dat",
+        "added": [
+          7703
+        ]
+      },
+      "text\\english\\dialog\\vcbarkus.msg": {
+        "before_sha256": "ee0486bfc3c3e20bce63893eac08c19ca8472e5070e4c132b53bbdcb59298152",
+        "after_sha256": "075a733929829e93acf8cf494300f819aa09e139454a3f90a971cfc38b06f17c",
+        "source": "turn07_hd_common_fixes.dat",
+        "added": [
+          7700,
+          7701,
+          7702,
+          7703,
+          7704
+        ]
+      },
+      "text\\english\\dialog_female\\vcbarkus.msg": {
+        "before_sha256": "e10fa77464908364658d28618f1d8a736119306b26988be4ed0ad2c2e90d5fd2",
+        "after_sha256": "c2f3815b43aa1dc74cd3e5212500207ef3c022c0c51ad1802ff61a3d2ed13ef5",
+        "source": "english_female_dialog_fix.dat",
+        "added": [
+          7700,
+          7701,
+          7702,
+          7703,
+          7704
+        ]
+      },
+      "text\\english\\dialog\\vcgreg.msg": {
+        "before_sha256": "85ea39db70ea853fb19cbf1a61177626dc44aa895b11aff6bf9a34fa89094bc4",
+        "after_sha256": "7809e802fb9cd08f5bf1f1727d0e55c22e0738840472a499237288ff6291d1ca",
+        "source": "turn07_hd_common_fixes.dat",
+        "added": [
+          7700,
+          7701,
+          7702,
+          7703,
+          7704
+        ]
+      },
+      "text\\english\\dialog_female\\vcgreg.msg": {
+        "before_sha256": "3d03b1aa2478a36942334ff2635ea2eb643f79ee482f71feaeb1ad42a171132e",
+        "after_sha256": "c884d5029bfb529cccae0a15a204fe85adeed758d299bae43686333a0386fb7a",
+        "source": "english_female_dialog_fix.dat",
+        "added": [
+          7700,
+          7701,
+          7702,
+          7703,
+          7704
+        ]
+      },
+      "text\\english\\dialog\\vcstark.msg": {
+        "before_sha256": "5e04b45b79a4c9233b15853620157b2b31acf6b18839baa19cd3e8c70bbe839f",
+        "after_sha256": "6a22cb13428ffe748a94db27142cfcd80dd7b4e377825f523b2d0f9480bcf895",
+        "source": "turn07_hd_common_fixes.dat",
+        "added": [
+          7700,
+          7701,
+          7702,
+          7703,
+          7704
+        ]
+      },
+      "text\\english\\dialog_female\\vcstark.msg": {
+        "before_sha256": "19f602c343d4332b350bf7cebc080a07826d3ee390416e8dee00274f3e87c8ae",
+        "after_sha256": "06f40cc3de64384371d9133eb786c6dd5a3316cde264ff91b5b2c64bf06a8f12",
+        "source": "english_female_dialog_fix.dat",
+        "added": [
+          7700,
+          7701,
+          7702,
+          7703,
+          7704
+        ]
+      },
+      "text\\english\\dialog\\vcmainwk.msg": {
+        "before_sha256": "bbefb6c732e107510780fbf69832bc72bab48f8c7b64837e3ecc65bd1635e58f",
+        "after_sha256": "6da5f1f9d8f8565adeba73ffcd2f6798507ed3783f7f32bd51ec6ae7e7c954ec",
+        "source": "rpu.dat",
+        "added": [
+          7700,
+          7701,
+          7702,
+          7703,
+          7704,
+          7705,
+          7706
+        ]
+      }
+    },
+    "rows": [
+      {
+        "key": "text\\russian\\dialog_female\\hczaius.msg",
+        "id": 1130,
+        "tag": "",
+        "text_sha256": "bb7208bc9b5d7c04f1236a82a0093a5e33f40423d5ba8d4266f7092c3ba43b62",
+        "donor": "text\\russian\\dialog\\hczaius.msg",
+        "donor_sha256": "e2632ebb31209963bcbabe865bd47f6f6adb0e1c3cf173eaa84c9663174fa52c",
+        "donor_id": 1130,
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "c679746ee1fe357de6d596cb096443fc8f38bd8212f8878dcc3f41d71ce400b9",
+        "offset": "0x2ab2",
+        "route": [
+          "talk_p_proc",
+          "Node008"
+        ],
+        "operation": "message_str",
+        "range": [
+          1130,
+          1130
+        ]
+      },
+      {
+        "key": "text\\russian\\dialog_female\\ncwritee.msg",
+        "id": 390,
+        "tag": "",
+        "text_sha256": "8073b79de950b23a42ec08aef255eb5c6c1511f48dde9acee9c791d0364ec91d",
+        "donor": "text\\russian\\dialog_female\\ncwritee.msg",
+        "donor_sha256": "38fd46f0c9433013a824592dedc3c3f9d9ebf0a188b386eda01aca3a6bbc0075",
+        "donor_id": 10390,
+        "int_source": "rpu.dat",
+        "int_sha256": "f79c003f6343111741efbca5013c13ec2f1786ea85649ee7485d773a1ce2f224",
+        "offset": "0x6fb8",
+        "route": [
+          "talk_p_proc",
+          "Node025"
+        ],
+        "operation": "message_str",
+        "range": [
+          390,
+          399
+        ]
+      },
+      {
+        "key": "text\\russian\\dialog_female\\ncwritee.msg",
+        "id": 391,
+        "tag": "",
+        "text_sha256": "1a9a7ed820c78136cd7a54688a49a16b9bd2f984404d4bf434c606fed570129b",
+        "donor": "text\\russian\\dialog_female\\ncwritee.msg",
+        "donor_sha256": "38fd46f0c9433013a824592dedc3c3f9d9ebf0a188b386eda01aca3a6bbc0075",
+        "donor_id": 10391,
+        "int_source": "rpu.dat",
+        "int_sha256": "f79c003f6343111741efbca5013c13ec2f1786ea85649ee7485d773a1ce2f224",
+        "offset": "0x6fb8",
+        "route": [
+          "talk_p_proc",
+          "Node025"
+        ],
+        "operation": "message_str",
+        "range": [
+          390,
+          399
+        ]
+      },
+      {
+        "key": "text\\russian\\dialog_female\\ncwritee.msg",
+        "id": 392,
+        "tag": "",
+        "text_sha256": "0201a4e0f446e0edc657b2a10922caec63c503033386c01e574117b10092c5f5",
+        "donor": "text\\russian\\dialog_female\\ncwritee.msg",
+        "donor_sha256": "38fd46f0c9433013a824592dedc3c3f9d9ebf0a188b386eda01aca3a6bbc0075",
+        "donor_id": 10392,
+        "int_source": "rpu.dat",
+        "int_sha256": "f79c003f6343111741efbca5013c13ec2f1786ea85649ee7485d773a1ce2f224",
+        "offset": "0x6fb8",
+        "route": [
+          "talk_p_proc",
+          "Node025"
+        ],
+        "operation": "message_str",
+        "range": [
+          390,
+          399
+        ]
+      },
+      {
+        "key": "text\\russian\\dialog_female\\ncwritee.msg",
+        "id": 393,
+        "tag": "",
+        "text_sha256": "0042b6090c4c7e76bdf4d63d77aeede6f154c870fdc1795219e9cdc661ec1ec4",
+        "donor": "text\\russian\\dialog_female\\ncwritee.msg",
+        "donor_sha256": "38fd46f0c9433013a824592dedc3c3f9d9ebf0a188b386eda01aca3a6bbc0075",
+        "donor_id": 10393,
+        "int_source": "rpu.dat",
+        "int_sha256": "f79c003f6343111741efbca5013c13ec2f1786ea85649ee7485d773a1ce2f224",
+        "offset": "0x6fb8",
+        "route": [
+          "talk_p_proc",
+          "Node025"
+        ],
+        "operation": "message_str",
+        "range": [
+          390,
+          399
+        ]
+      },
+      {
+        "key": "text\\russian\\dialog_female\\ncwritee.msg",
+        "id": 394,
+        "tag": "",
+        "text_sha256": "cd52ce56de6ddbf0a3325de1de5240ba2913a9d55b6074213ddcb0443c206f1b",
+        "donor": "text\\russian\\dialog_female\\ncwritee.msg",
+        "donor_sha256": "38fd46f0c9433013a824592dedc3c3f9d9ebf0a188b386eda01aca3a6bbc0075",
+        "donor_id": 10394,
+        "int_source": "rpu.dat",
+        "int_sha256": "f79c003f6343111741efbca5013c13ec2f1786ea85649ee7485d773a1ce2f224",
+        "offset": "0x6fb8",
+        "route": [
+          "talk_p_proc",
+          "Node025"
+        ],
+        "operation": "message_str",
+        "range": [
+          390,
+          399
+        ]
+      },
+      {
+        "key": "text\\russian\\dialog_female\\ncwritee.msg",
+        "id": 395,
+        "tag": "",
+        "text_sha256": "917270575a69171c9c66788c10306849c46d280428519cfbac2fc58b342194a2",
+        "donor": "text\\russian\\dialog_female\\ncwritee.msg",
+        "donor_sha256": "38fd46f0c9433013a824592dedc3c3f9d9ebf0a188b386eda01aca3a6bbc0075",
+        "donor_id": 10395,
+        "int_source": "rpu.dat",
+        "int_sha256": "f79c003f6343111741efbca5013c13ec2f1786ea85649ee7485d773a1ce2f224",
+        "offset": "0x6fb8",
+        "route": [
+          "talk_p_proc",
+          "Node025"
+        ],
+        "operation": "message_str",
+        "range": [
+          390,
+          399
+        ]
+      },
+      {
+        "key": "text\\russian\\dialog_female\\ncwritee.msg",
+        "id": 396,
+        "tag": "",
+        "text_sha256": "1fd01986eaf8a97c5f0c8bce34df8c52c5fc83deb8b6de893cebe04de4624502",
+        "donor": "text\\russian\\dialog_female\\ncwritee.msg",
+        "donor_sha256": "38fd46f0c9433013a824592dedc3c3f9d9ebf0a188b386eda01aca3a6bbc0075",
+        "donor_id": 10396,
+        "int_source": "rpu.dat",
+        "int_sha256": "f79c003f6343111741efbca5013c13ec2f1786ea85649ee7485d773a1ce2f224",
+        "offset": "0x6fb8",
+        "route": [
+          "talk_p_proc",
+          "Node025"
+        ],
+        "operation": "message_str",
+        "range": [
+          390,
+          399
+        ]
+      },
+      {
+        "key": "text\\russian\\dialog_female\\ncwritee.msg",
+        "id": 397,
+        "tag": "",
+        "text_sha256": "a2049bd6d3b64638eea4f8eb750ae3bf3a33a670422e7e4051111e0218bd6c60",
+        "donor": "text\\russian\\dialog_female\\ncwritee.msg",
+        "donor_sha256": "38fd46f0c9433013a824592dedc3c3f9d9ebf0a188b386eda01aca3a6bbc0075",
+        "donor_id": 10397,
+        "int_source": "rpu.dat",
+        "int_sha256": "f79c003f6343111741efbca5013c13ec2f1786ea85649ee7485d773a1ce2f224",
+        "offset": "0x6fb8",
+        "route": [
+          "talk_p_proc",
+          "Node025"
+        ],
+        "operation": "message_str",
+        "range": [
+          390,
+          399
+        ]
+      },
+      {
+        "key": "text\\russian\\dialog_female\\ncwritee.msg",
+        "id": 398,
+        "tag": "",
+        "text_sha256": "672cf63b99b90b4373fd31bad4ef55ff79c497ac689994f96dfe75927c77aa3d",
+        "donor": "text\\russian\\dialog_female\\ncwritee.msg",
+        "donor_sha256": "38fd46f0c9433013a824592dedc3c3f9d9ebf0a188b386eda01aca3a6bbc0075",
+        "donor_id": 10398,
+        "int_source": "rpu.dat",
+        "int_sha256": "f79c003f6343111741efbca5013c13ec2f1786ea85649ee7485d773a1ce2f224",
+        "offset": "0x6fb8",
+        "route": [
+          "talk_p_proc",
+          "Node025"
+        ],
+        "operation": "message_str",
+        "range": [
+          390,
+          399
+        ]
+      },
+      {
+        "key": "text\\russian\\dialog_female\\ncwritee.msg",
+        "id": 399,
+        "tag": "",
+        "text_sha256": "b3586bf947ebab0d7804df22a559e09bbbd54a40a1451da98b67ea0ee6521a0c",
+        "donor": "text\\russian\\dialog_female\\ncwritee.msg",
+        "donor_sha256": "38fd46f0c9433013a824592dedc3c3f9d9ebf0a188b386eda01aca3a6bbc0075",
+        "donor_id": 10399,
+        "int_source": "rpu.dat",
+        "int_sha256": "f79c003f6343111741efbca5013c13ec2f1786ea85649ee7485d773a1ce2f224",
+        "offset": "0x6fb8",
+        "route": [
+          "talk_p_proc",
+          "Node025"
+        ],
+        "operation": "message_str",
+        "range": [
+          390,
+          399
+        ]
+      },
+      {
+        "key": "text\\russian\\dialog_female\\rcascgrd.msg",
+        "id": 133,
+        "tag": "",
+        "text_sha256": "859066f3f909137ccb7225a3e5488f39a345380e867b2a34407ee556d8dcc1cd",
+        "donor": "text\\russian\\dialog_female\\rcascgrd.msg",
+        "donor_sha256": "7658008a2f26337ffc2baa78a341d4652a862a92c849950f44ad70b6e6e007f0",
+        "donor_id": 10133,
+        "int_source": "rpu.dat",
+        "int_sha256": "71ada818d3af824acd7afc547220821975b0a30120ddfb864ba192dd3e540afe",
+        "offset": "0x758",
+        "route": [
+          "critter_p_proc"
+        ],
+        "operation": "message_str",
+        "range": [
+          133,
+          142
+        ]
+      },
+      {
+        "key": "text\\russian\\dialog_female\\vcrandal.msg",
+        "id": 111,
+        "tag": "",
+        "text_sha256": "17dd0e2d4eb8df4788982eee21bb703b026db0ad5745e7207a83ab7979b166a7",
+        "donor": "text\\russian\\dialog\\vcrandal.msg",
+        "donor_sha256": "81a3d96e457d6ef4f415a04148c392f1f8fa831fcfcd17d62e74fb0df16efb0d",
+        "donor_id": 111,
+        "int_source": "rpu.dat",
+        "int_sha256": "fbe1633ed67326882789cf136a40c7bb1955b576e84a40748243470a8d583150",
+        "offset": "0x2bb4",
+        "route": [
+          "timed_event_p_proc",
+          "Node005"
+        ],
+        "operation": "message_str",
+        "range": [
+          110,
+          111
+        ]
+      },
+      {
+        "key": "text\\english\\dialog\\hcsteve.msg",
+        "id": 7700,
+        "tag": "STEVE18",
+        "text_sha256": "687f9dac289163c0dd9e44c78c018ff0d5938000cd2bb3e1ed75f04616536669",
+        "donor": "text\\english\\dialog\\hcsteve.msg",
+        "donor_ids": [
+          149,
+          152
+        ],
+        "literal_space_offset": 368,
+        "tag_source": "text\\russian\\dialog\\hcsteve.msg",
+        "tag_source_sha256": "c97b15a484534209688ccbf00e074e8cd4d6726ac5451892cc0a721e6031a7d1",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "b369f599a1f7a0fb4236ab19a25860260960d778cdfb18efe0205ee29e1bd914",
+        "offset": "0x32e8",
+        "route": [
+          "talk_p_proc",
+          "Node013"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "d0759a384c6909c230f12b8622d0536f7fb548e278a77ee279886e89eabcd5ca",
+        "original_offset": "0x325e",
+        "original_sequence": "c0010000025dc0010000025dc0010000009581059001000001708039c0010000025dc0010000009881058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\hcsteve.msg",
+        "id": 7700,
+        "tag": "STEVE18",
+        "text_sha256": "687f9dac289163c0dd9e44c78c018ff0d5938000cd2bb3e1ed75f04616536669",
+        "donor": "text\\english\\dialog_female\\hcsteve.msg",
+        "donor_ids": [
+          149,
+          152
+        ],
+        "literal_space_offset": 368,
+        "tag_source": "text\\russian\\dialog_female\\hcsteve.msg",
+        "tag_source_sha256": "ca271b0f97b8e1eff313ae597bbad979c246643943a01d07cbacec25fcfbe60b",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "b369f599a1f7a0fb4236ab19a25860260960d778cdfb18efe0205ee29e1bd914",
+        "offset": "0x32e8",
+        "route": [
+          "talk_p_proc",
+          "Node013"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "d0759a384c6909c230f12b8622d0536f7fb548e278a77ee279886e89eabcd5ca",
+        "original_offset": "0x325e",
+        "original_sequence": "c0010000025dc0010000025dc0010000009581059001000001708039c0010000025dc0010000009881058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\hcsteve.msg",
+        "id": 7701,
+        "tag": "STEVE19",
+        "text_sha256": "ae460e178ec57a2e3c2fc8619da36c114a619a6e038eaa1a23cdb6112bae0e22",
+        "donor": "text\\english\\dialog\\hcsteve.msg",
+        "donor_ids": [
+          150,
+          152
+        ],
+        "literal_space_offset": 368,
+        "tag_source": "text\\russian\\dialog\\hcsteve.msg",
+        "tag_source_sha256": "c97b15a484534209688ccbf00e074e8cd4d6726ac5451892cc0a721e6031a7d1",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "b369f599a1f7a0fb4236ab19a25860260960d778cdfb18efe0205ee29e1bd914",
+        "offset": "0x332a",
+        "route": [
+          "talk_p_proc",
+          "Node013"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "d0759a384c6909c230f12b8622d0536f7fb548e278a77ee279886e89eabcd5ca",
+        "original_offset": "0x32be",
+        "original_sequence": "c0010000025dc0010000025dc0010000009681059001000001708039c0010000025dc0010000009881058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\hcsteve.msg",
+        "id": 7701,
+        "tag": "STEVE19",
+        "text_sha256": "ae460e178ec57a2e3c2fc8619da36c114a619a6e038eaa1a23cdb6112bae0e22",
+        "donor": "text\\english\\dialog_female\\hcsteve.msg",
+        "donor_ids": [
+          150,
+          152
+        ],
+        "literal_space_offset": 368,
+        "tag_source": "text\\russian\\dialog_female\\hcsteve.msg",
+        "tag_source_sha256": "ca271b0f97b8e1eff313ae597bbad979c246643943a01d07cbacec25fcfbe60b",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "b369f599a1f7a0fb4236ab19a25860260960d778cdfb18efe0205ee29e1bd914",
+        "offset": "0x332a",
+        "route": [
+          "talk_p_proc",
+          "Node013"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "d0759a384c6909c230f12b8622d0536f7fb548e278a77ee279886e89eabcd5ca",
+        "original_offset": "0x32be",
+        "original_sequence": "c0010000025dc0010000025dc0010000009681059001000001708039c0010000025dc0010000009881058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\hcsteve.msg",
+        "id": 7702,
+        "tag": "STEVE20",
+        "text_sha256": "be7696f17ccfc5205f8ee0b20cf940955267e865e3e69103852e1294d15c1b3f",
+        "donor": "text\\english\\dialog\\hcsteve.msg",
+        "donor_ids": [
+          151,
+          152
+        ],
+        "literal_space_offset": 368,
+        "tag_source": "text\\russian\\dialog\\hcsteve.msg",
+        "tag_source_sha256": "c97b15a484534209688ccbf00e074e8cd4d6726ac5451892cc0a721e6031a7d1",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "b369f599a1f7a0fb4236ab19a25860260960d778cdfb18efe0205ee29e1bd914",
+        "offset": "0x3358",
+        "route": [
+          "talk_p_proc",
+          "Node013"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "d0759a384c6909c230f12b8622d0536f7fb548e278a77ee279886e89eabcd5ca",
+        "original_offset": "0x330c",
+        "original_sequence": "c0010000025dc0010000025dc0010000009781059001000001708039c0010000025dc0010000009881058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\hcsteve.msg",
+        "id": 7702,
+        "tag": "STEVE20",
+        "text_sha256": "be7696f17ccfc5205f8ee0b20cf940955267e865e3e69103852e1294d15c1b3f",
+        "donor": "text\\english\\dialog_female\\hcsteve.msg",
+        "donor_ids": [
+          151,
+          152
+        ],
+        "literal_space_offset": 368,
+        "tag_source": "text\\russian\\dialog_female\\hcsteve.msg",
+        "tag_source_sha256": "ca271b0f97b8e1eff313ae597bbad979c246643943a01d07cbacec25fcfbe60b",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "b369f599a1f7a0fb4236ab19a25860260960d778cdfb18efe0205ee29e1bd914",
+        "offset": "0x3358",
+        "route": [
+          "talk_p_proc",
+          "Node013"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "d0759a384c6909c230f12b8622d0536f7fb548e278a77ee279886e89eabcd5ca",
+        "original_offset": "0x330c",
+        "original_sequence": "c0010000025dc0010000025dc0010000009781059001000001708039c0010000025dc0010000009881058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\ncftully.msg",
+        "id": 7702,
+        "tag": "TULLY21",
+        "text_sha256": "34e7c00f8e1bec3abe70535a73b7bbf12dc690dff93fb4673a1906f343c48e72",
+        "donor": "text\\english\\dialog\\ncftully.msg",
+        "donor_ids": [
+          450,
+          452
+        ],
+        "literal_space_offset": null,
+        "tag_source": "text\\russian\\dialog\\ncftully.msg",
+        "tag_source_sha256": "3d7c34c08f17b477fe139592a53b42f691abbc6ee49feff0f6d36acce5cc7f09",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "07293d7cf7470b91dc050c49190943ac7789f9e8678b2a9a1c90ffffc6541b09",
+        "offset": "0x3f72",
+        "route": [
+          "talk_p_proc",
+          "Node007",
+          "Node021",
+          "Node022",
+          "Node023",
+          "Node027",
+          "Node017"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "1c1e8e54469c564624badcdf21e442c17761cebaf6ffb5fc3fe24e2af391c0a7",
+        "original_offset": "0x3f4a",
+        "original_sequence": "c001000001acc001000001acc001000001c28105c001000001acc001000001c481058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\ncftully.msg",
+        "id": 7702,
+        "tag": "TULLY21",
+        "text_sha256": "34e7c00f8e1bec3abe70535a73b7bbf12dc690dff93fb4673a1906f343c48e72",
+        "donor": "text\\english\\dialog_female\\ncftully.msg",
+        "donor_ids": [
+          450,
+          452
+        ],
+        "literal_space_offset": null,
+        "tag_source": "text\\russian\\dialog_female\\ncftully.msg",
+        "tag_source_sha256": "9ac64d908e6be5872634a80162ff01cca6ac685dd9519061cc59d62114a97d2b",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "07293d7cf7470b91dc050c49190943ac7789f9e8678b2a9a1c90ffffc6541b09",
+        "offset": "0x3f72",
+        "route": [
+          "talk_p_proc",
+          "Node007",
+          "Node021",
+          "Node022",
+          "Node023",
+          "Node027",
+          "Node017"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "1c1e8e54469c564624badcdf21e442c17761cebaf6ffb5fc3fe24e2af391c0a7",
+        "original_offset": "0x3f4a",
+        "original_sequence": "c001000001acc001000001acc001000001c28105c001000001acc001000001c481058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\ncftully.msg",
+        "id": 7703,
+        "tag": "TULLY22",
+        "text_sha256": "74fd55b2b089403aa2e265ed569349919ca3acc1fa449b5dd5041d394fce7c28",
+        "donor": "text\\english\\dialog\\ncftully.msg",
+        "donor_ids": [
+          450,
+          451
+        ],
+        "literal_space_offset": null,
+        "tag_source": "text\\russian\\dialog\\ncftully.msg",
+        "tag_source_sha256": "3d7c34c08f17b477fe139592a53b42f691abbc6ee49feff0f6d36acce5cc7f09",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "07293d7cf7470b91dc050c49190943ac7789f9e8678b2a9a1c90ffffc6541b09",
+        "offset": "0x3fd0",
+        "route": [
+          "talk_p_proc",
+          "Node007",
+          "Node021",
+          "Node022",
+          "Node023",
+          "Node027",
+          "Node017"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "1c1e8e54469c564624badcdf21e442c17761cebaf6ffb5fc3fe24e2af391c0a7",
+        "original_offset": "0x3fc0",
+        "original_sequence": "c001000001acc001000001acc001000001c28105c001000001acc001000001c381058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\ncftully.msg",
+        "id": 7703,
+        "tag": "TULLY22",
+        "text_sha256": "74fd55b2b089403aa2e265ed569349919ca3acc1fa449b5dd5041d394fce7c28",
+        "donor": "text\\english\\dialog_female\\ncftully.msg",
+        "donor_ids": [
+          450,
+          451
+        ],
+        "literal_space_offset": null,
+        "tag_source": "text\\russian\\dialog_female\\ncftully.msg",
+        "tag_source_sha256": "9ac64d908e6be5872634a80162ff01cca6ac685dd9519061cc59d62114a97d2b",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "07293d7cf7470b91dc050c49190943ac7789f9e8678b2a9a1c90ffffc6541b09",
+        "offset": "0x3fd0",
+        "route": [
+          "talk_p_proc",
+          "Node007",
+          "Node021",
+          "Node022",
+          "Node023",
+          "Node027",
+          "Node017"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "1c1e8e54469c564624badcdf21e442c17761cebaf6ffb5fc3fe24e2af391c0a7",
+        "original_offset": "0x3fc0",
+        "original_sequence": "c001000001acc001000001acc001000001c28105c001000001acc001000001c381058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\ncftully.msg",
+        "id": 7708,
+        "tag": "TULLY58",
+        "text_sha256": "ec7056fbac49d92e16c981a2caed1120beae0b25d1e4e7e35eb6a8acf74184fd",
+        "donor": "text\\english\\dialog_female\\ncftully.msg",
+        "donor_ids": [
+          760,
+          761
+        ],
+        "literal_space_offset": null,
+        "tag_source": "text\\russian\\dialog_female\\ncftully.msg",
+        "tag_source_sha256": "9ac64d908e6be5872634a80162ff01cca6ac685dd9519061cc59d62114a97d2b",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "07293d7cf7470b91dc050c49190943ac7789f9e8678b2a9a1c90ffffc6541b09",
+        "offset": "0x5a2a",
+        "route": [
+          "talk_p_proc",
+          "Node007",
+          "Node989",
+          "Node029",
+          "Node044",
+          "Node047"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "1c1e8e54469c564624badcdf21e442c17761cebaf6ffb5fc3fe24e2af391c0a7",
+        "original_offset": "0x5a72",
+        "original_sequence": "c001000001acc001000001acc001000002f88105c001000001acc001000002f981058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\ncstulit.msg",
+        "id": 7703,
+        "tag": "STUL4",
+        "text_sha256": "b00ce06ed95c697923ae5a9d57efdf0ebcd5da18fc384083efdb089fe23a2f32",
+        "donor": "text\\english\\dialog\\ncstulit.msg",
+        "donor_ids": [
+          240,
+          243
+        ],
+        "literal_space_offset": null,
+        "tag_source": "text\\russian\\dialog\\ncstulit.msg",
+        "tag_source_sha256": "6cbaa048d7a454fa3a5dae913c3a34319230eaad56976df40d7d7fa1ee27a9e2",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "289f656406580dad6804307b324fe1544e9a0cc90d75383248a88ca2e0bcdaa6",
+        "offset": "0x3c66",
+        "route": [
+          "talk_p_proc",
+          "Node006"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "e5030120bb3316a8636afde73a3036a82f50d8dbc859fbb461b92c0bb8320666",
+        "original_offset": "0x3c50",
+        "original_sequence": "c001000001bcc001000001bcc001000000f08105c001000001bcc001000000f381058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\ncstulit.msg",
+        "id": 7703,
+        "tag": "STUL4",
+        "text_sha256": "b00ce06ed95c697923ae5a9d57efdf0ebcd5da18fc384083efdb089fe23a2f32",
+        "donor": "text\\english\\dialog_female\\ncstulit.msg",
+        "donor_ids": [
+          240,
+          243
+        ],
+        "literal_space_offset": null,
+        "tag_source": "text\\russian\\dialog_female\\ncstulit.msg",
+        "tag_source_sha256": "80fc12953ffd1c0abd271d382151fd6150e2339e3a570ae2468e8ba5bf71445c",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "289f656406580dad6804307b324fe1544e9a0cc90d75383248a88ca2e0bcdaa6",
+        "offset": "0x3c66",
+        "route": [
+          "talk_p_proc",
+          "Node006"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "e5030120bb3316a8636afde73a3036a82f50d8dbc859fbb461b92c0bb8320666",
+        "original_offset": "0x3c50",
+        "original_sequence": "c001000001bcc001000001bcc001000000f08105c001000001bcc001000000f381058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcbarkus.msg",
+        "id": 7700,
+        "tag": "BARK10",
+        "text_sha256": "b9fb9f8525fbc34128165d568653732abd513ccdbb1e72fc032581e76eb683cf",
+        "donor": "text\\english\\dialog\\vcbarkus.msg",
+        "donor_ids": [
+          132,
+          133
+        ],
+        "literal_space_offset": 402,
+        "tag_source": "text\\russian\\dialog\\vcbarkus.msg",
+        "tag_source_sha256": "3b45f950a889255d9f363408e89f89f34d32539487309e114e8c5f3ec4101e77",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "e2c87c6e310eaa591de7be417de06be2497e833f20cc02e48f06e5a83e4c18b9",
+        "offset": "0x2f7c",
+        "route": [
+          "talk_p_proc",
+          "Node003",
+          "Node004",
+          "Node007"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "864e430db4b565a6ad124d8b5d818f5ba0a5573bafb8b50ebd266f2eab116d9b",
+        "original_offset": "0x2f22",
+        "original_sequence": "c00100000079c00100000079c0010000008481059001000001928039c00100000079c0010000008581058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\vcbarkus.msg",
+        "id": 7700,
+        "tag": "BARK10",
+        "text_sha256": "b9fb9f8525fbc34128165d568653732abd513ccdbb1e72fc032581e76eb683cf",
+        "donor": "text\\english\\dialog_female\\vcbarkus.msg",
+        "donor_ids": [
+          132,
+          133
+        ],
+        "literal_space_offset": 402,
+        "tag_source": "text\\russian\\dialog_female\\vcbarkus.msg",
+        "tag_source_sha256": "5f37ac42a202ff90e8ae10461128c0f1d4d6c39126af5e564c7da4f7ff5a1ebe",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "e2c87c6e310eaa591de7be417de06be2497e833f20cc02e48f06e5a83e4c18b9",
+        "offset": "0x2f7c",
+        "route": [
+          "talk_p_proc",
+          "Node003",
+          "Node004",
+          "Node007"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "864e430db4b565a6ad124d8b5d818f5ba0a5573bafb8b50ebd266f2eab116d9b",
+        "original_offset": "0x2f22",
+        "original_sequence": "c00100000079c00100000079c0010000008481059001000001928039c00100000079c0010000008581058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcbarkus.msg",
+        "id": 7701,
+        "tag": "BARK50",
+        "text_sha256": "a37b0dd94b0f7a7bd893ece77473bedce637e161a7f99f35c94c5bed548e5b86",
+        "donor": "text\\english\\dialog\\vcbarkus.msg",
+        "donor_ids": [
+          257,
+          261
+        ],
+        "literal_space_offset": null,
+        "tag_source": "text\\russian\\dialog\\vcbarkus.msg",
+        "tag_source_sha256": "3b45f950a889255d9f363408e89f89f34d32539487309e114e8c5f3ec4101e77",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "e2c87c6e310eaa591de7be417de06be2497e833f20cc02e48f06e5a83e4c18b9",
+        "offset": "0x5112",
+        "route": [
+          "talk_p_proc",
+          "Node003",
+          "Node027",
+          "Node028",
+          "Node028b",
+          "Node031"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "864e430db4b565a6ad124d8b5d818f5ba0a5573bafb8b50ebd266f2eab116d9b",
+        "original_offset": "0x50aa",
+        "original_sequence": "c00100000079c00100000079c001000001018105c00100000079c0010000010581058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\vcbarkus.msg",
+        "id": 7701,
+        "tag": "BARK50",
+        "text_sha256": "a37b0dd94b0f7a7bd893ece77473bedce637e161a7f99f35c94c5bed548e5b86",
+        "donor": "text\\english\\dialog_female\\vcbarkus.msg",
+        "donor_ids": [
+          257,
+          261
+        ],
+        "literal_space_offset": null,
+        "tag_source": "text\\russian\\dialog_female\\vcbarkus.msg",
+        "tag_source_sha256": "5f37ac42a202ff90e8ae10461128c0f1d4d6c39126af5e564c7da4f7ff5a1ebe",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "e2c87c6e310eaa591de7be417de06be2497e833f20cc02e48f06e5a83e4c18b9",
+        "offset": "0x5112",
+        "route": [
+          "talk_p_proc",
+          "Node003",
+          "Node027",
+          "Node028",
+          "Node028b",
+          "Node031"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "864e430db4b565a6ad124d8b5d818f5ba0a5573bafb8b50ebd266f2eab116d9b",
+        "original_offset": "0x50aa",
+        "original_sequence": "c00100000079c00100000079c001000001018105c00100000079c0010000010581058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcbarkus.msg",
+        "id": 7702,
+        "tag": "BARK51",
+        "text_sha256": "494acb8f9664a2c2e0af40091ca82b850c14bce85ca95c4ef642320eec732b93",
+        "donor": "text\\english\\dialog\\vcbarkus.msg",
+        "donor_ids": [
+          258,
+          261
+        ],
+        "literal_space_offset": null,
+        "tag_source": "text\\russian\\dialog\\vcbarkus.msg",
+        "tag_source_sha256": "3b45f950a889255d9f363408e89f89f34d32539487309e114e8c5f3ec4101e77",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "e2c87c6e310eaa591de7be417de06be2497e833f20cc02e48f06e5a83e4c18b9",
+        "offset": "0x5150",
+        "route": [
+          "talk_p_proc",
+          "Node003",
+          "Node027",
+          "Node028",
+          "Node028b",
+          "Node031"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "864e430db4b565a6ad124d8b5d818f5ba0a5573bafb8b50ebd266f2eab116d9b",
+        "original_offset": "0x5100",
+        "original_sequence": "c00100000079c00100000079c001000001028105c00100000079c0010000010581058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\vcbarkus.msg",
+        "id": 7702,
+        "tag": "BARK51",
+        "text_sha256": "494acb8f9664a2c2e0af40091ca82b850c14bce85ca95c4ef642320eec732b93",
+        "donor": "text\\english\\dialog_female\\vcbarkus.msg",
+        "donor_ids": [
+          258,
+          261
+        ],
+        "literal_space_offset": null,
+        "tag_source": "text\\russian\\dialog_female\\vcbarkus.msg",
+        "tag_source_sha256": "5f37ac42a202ff90e8ae10461128c0f1d4d6c39126af5e564c7da4f7ff5a1ebe",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "e2c87c6e310eaa591de7be417de06be2497e833f20cc02e48f06e5a83e4c18b9",
+        "offset": "0x5150",
+        "route": [
+          "talk_p_proc",
+          "Node003",
+          "Node027",
+          "Node028",
+          "Node028b",
+          "Node031"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "864e430db4b565a6ad124d8b5d818f5ba0a5573bafb8b50ebd266f2eab116d9b",
+        "original_offset": "0x5100",
+        "original_sequence": "c00100000079c00100000079c001000001028105c00100000079c0010000010581058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcbarkus.msg",
+        "id": 7703,
+        "tag": "BARK52",
+        "text_sha256": "a35e851a2b236c77c9ef56480090bb0dfcfa5ad1fc5092090ff7d27514771037",
+        "donor": "text\\english\\dialog\\vcbarkus.msg",
+        "donor_ids": [
+          259,
+          261
+        ],
+        "literal_space_offset": null,
+        "tag_source": "text\\russian\\dialog\\vcbarkus.msg",
+        "tag_source_sha256": "3b45f950a889255d9f363408e89f89f34d32539487309e114e8c5f3ec4101e77",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "e2c87c6e310eaa591de7be417de06be2497e833f20cc02e48f06e5a83e4c18b9",
+        "offset": "0x518e",
+        "route": [
+          "talk_p_proc",
+          "Node003",
+          "Node027",
+          "Node028",
+          "Node028b",
+          "Node031"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "864e430db4b565a6ad124d8b5d818f5ba0a5573bafb8b50ebd266f2eab116d9b",
+        "original_offset": "0x5156",
+        "original_sequence": "c00100000079c00100000079c001000001038105c00100000079c0010000010581058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\vcbarkus.msg",
+        "id": 7703,
+        "tag": "BARK52",
+        "text_sha256": "a35e851a2b236c77c9ef56480090bb0dfcfa5ad1fc5092090ff7d27514771037",
+        "donor": "text\\english\\dialog_female\\vcbarkus.msg",
+        "donor_ids": [
+          259,
+          261
+        ],
+        "literal_space_offset": null,
+        "tag_source": "text\\russian\\dialog_female\\vcbarkus.msg",
+        "tag_source_sha256": "5f37ac42a202ff90e8ae10461128c0f1d4d6c39126af5e564c7da4f7ff5a1ebe",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "e2c87c6e310eaa591de7be417de06be2497e833f20cc02e48f06e5a83e4c18b9",
+        "offset": "0x518e",
+        "route": [
+          "talk_p_proc",
+          "Node003",
+          "Node027",
+          "Node028",
+          "Node028b",
+          "Node031"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "864e430db4b565a6ad124d8b5d818f5ba0a5573bafb8b50ebd266f2eab116d9b",
+        "original_offset": "0x5156",
+        "original_sequence": "c00100000079c00100000079c001000001038105c00100000079c0010000010581058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcbarkus.msg",
+        "id": 7704,
+        "tag": "BARK53",
+        "text_sha256": "1fc8ba788a1f7b34704f2db0e0f71ad809845694c652ab4d1e95b58ae932633e",
+        "donor": "text\\english\\dialog\\vcbarkus.msg",
+        "donor_ids": [
+          260,
+          261
+        ],
+        "literal_space_offset": null,
+        "tag_source": "text\\russian\\dialog\\vcbarkus.msg",
+        "tag_source_sha256": "3b45f950a889255d9f363408e89f89f34d32539487309e114e8c5f3ec4101e77",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "e2c87c6e310eaa591de7be417de06be2497e833f20cc02e48f06e5a83e4c18b9",
+        "offset": "0x51cc",
+        "route": [
+          "talk_p_proc",
+          "Node003",
+          "Node027",
+          "Node028",
+          "Node028b",
+          "Node031"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "864e430db4b565a6ad124d8b5d818f5ba0a5573bafb8b50ebd266f2eab116d9b",
+        "original_offset": "0x51ac",
+        "original_sequence": "c00100000079c00100000079c001000001048105c00100000079c0010000010581058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\vcbarkus.msg",
+        "id": 7704,
+        "tag": "BARK53",
+        "text_sha256": "1fc8ba788a1f7b34704f2db0e0f71ad809845694c652ab4d1e95b58ae932633e",
+        "donor": "text\\english\\dialog_female\\vcbarkus.msg",
+        "donor_ids": [
+          260,
+          261
+        ],
+        "literal_space_offset": null,
+        "tag_source": "text\\russian\\dialog_female\\vcbarkus.msg",
+        "tag_source_sha256": "5f37ac42a202ff90e8ae10461128c0f1d4d6c39126af5e564c7da4f7ff5a1ebe",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "e2c87c6e310eaa591de7be417de06be2497e833f20cc02e48f06e5a83e4c18b9",
+        "offset": "0x51cc",
+        "route": [
+          "talk_p_proc",
+          "Node003",
+          "Node027",
+          "Node028",
+          "Node028b",
+          "Node031"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "864e430db4b565a6ad124d8b5d818f5ba0a5573bafb8b50ebd266f2eab116d9b",
+        "original_offset": "0x51ac",
+        "original_sequence": "c00100000079c00100000079c001000001048105c00100000079c0010000010581058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcgreg.msg",
+        "id": 7700,
+        "tag": "GREG13",
+        "text_sha256": "de63a39357d4079fae7be17d7630dfa27440f904126efaf0cf14b323f9d33d25",
+        "donor": "text\\english\\dialog\\vcgreg.msg",
+        "donor_ids": [
+          175,
+          177
+        ],
+        "literal_space_offset": 400,
+        "tag_source": "text\\russian\\dialog\\vcgreg.msg",
+        "tag_source_sha256": "613bd21affdf303312a459afe2ab92c0d7bbf1d9c14c5ab5cd7cc9e0e3c75337",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "a7f9ddd6de871f6e637df00b0e717d5048abcd7b3f8a393158c6719dbf14cf47",
+        "offset": "0x38a6",
+        "route": [
+          "talk_p_proc",
+          "Node031",
+          "Node022"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "53845cf6f616f149a5317a4fd276056999c9fe7b85cf076ff07b1379da872581",
+        "original_offset": "0x384e",
+        "original_sequence": "c00100000075c00100000075c001000000af81059001000001908039c00100000075c001000000b181058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\vcgreg.msg",
+        "id": 7700,
+        "tag": "GREG13",
+        "text_sha256": "de63a39357d4079fae7be17d7630dfa27440f904126efaf0cf14b323f9d33d25",
+        "donor": "text\\english\\dialog_female\\vcgreg.msg",
+        "donor_ids": [
+          175,
+          177
+        ],
+        "literal_space_offset": 400,
+        "tag_source": "text\\russian\\dialog_female\\vcgreg.msg",
+        "tag_source_sha256": "21ee8a626ac4d9b7a56422a31593992f5765fe87b157c6de0d4c79002d556704",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "a7f9ddd6de871f6e637df00b0e717d5048abcd7b3f8a393158c6719dbf14cf47",
+        "offset": "0x38a6",
+        "route": [
+          "talk_p_proc",
+          "Node031",
+          "Node022"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "53845cf6f616f149a5317a4fd276056999c9fe7b85cf076ff07b1379da872581",
+        "original_offset": "0x384e",
+        "original_sequence": "c00100000075c00100000075c001000000af81059001000001908039c00100000075c001000000b181058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcgreg.msg",
+        "id": 7701,
+        "tag": "GREG14",
+        "text_sha256": "9b465a3e75abb5830ec7f7a713d4bd02fe704c6b29616906fb312b093bbbeaaa",
+        "donor": "text\\english\\dialog\\vcgreg.msg",
+        "donor_ids": [
+          176,
+          177
+        ],
+        "literal_space_offset": 400,
+        "tag_source": "text\\russian\\dialog\\vcgreg.msg",
+        "tag_source_sha256": "613bd21affdf303312a459afe2ab92c0d7bbf1d9c14c5ab5cd7cc9e0e3c75337",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "a7f9ddd6de871f6e637df00b0e717d5048abcd7b3f8a393158c6719dbf14cf47",
+        "offset": "0x38bc",
+        "route": [
+          "talk_p_proc",
+          "Node031",
+          "Node022"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "53845cf6f616f149a5317a4fd276056999c9fe7b85cf076ff07b1379da872581",
+        "original_offset": "0x3884",
+        "original_sequence": "c00100000075c00100000075c001000000b081059001000001908039c00100000075c001000000b181058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\vcgreg.msg",
+        "id": 7701,
+        "tag": "GREG14",
+        "text_sha256": "9b465a3e75abb5830ec7f7a713d4bd02fe704c6b29616906fb312b093bbbeaaa",
+        "donor": "text\\english\\dialog_female\\vcgreg.msg",
+        "donor_ids": [
+          176,
+          177
+        ],
+        "literal_space_offset": 400,
+        "tag_source": "text\\russian\\dialog_female\\vcgreg.msg",
+        "tag_source_sha256": "21ee8a626ac4d9b7a56422a31593992f5765fe87b157c6de0d4c79002d556704",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "a7f9ddd6de871f6e637df00b0e717d5048abcd7b3f8a393158c6719dbf14cf47",
+        "offset": "0x38bc",
+        "route": [
+          "talk_p_proc",
+          "Node031",
+          "Node022"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "53845cf6f616f149a5317a4fd276056999c9fe7b85cf076ff07b1379da872581",
+        "original_offset": "0x3884",
+        "original_sequence": "c00100000075c00100000075c001000000b081059001000001908039c00100000075c001000000b181058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcgreg.msg",
+        "id": 7702,
+        "tag": "GREG20",
+        "text_sha256": "e20c0f33091914f66349c1d77a3d09f5db5202af85a8b2787173f567cdbc6a73",
+        "donor": "text\\english\\dialog\\vcgreg.msg",
+        "donor_ids": [
+          187,
+          188
+        ],
+        "literal_space_offset": 400,
+        "tag_source": "text\\russian\\dialog\\vcgreg.msg",
+        "tag_source_sha256": "613bd21affdf303312a459afe2ab92c0d7bbf1d9c14c5ab5cd7cc9e0e3c75337",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "a7f9ddd6de871f6e637df00b0e717d5048abcd7b3f8a393158c6719dbf14cf47",
+        "offset": "0x3b42",
+        "route": [
+          "talk_p_proc",
+          "Node031",
+          "Node022",
+          "Node022a",
+          "Node023",
+          "Node024",
+          "Node025"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "53845cf6f616f149a5317a4fd276056999c9fe7b85cf076ff07b1379da872581",
+        "original_offset": "0x3b2a",
+        "original_sequence": "c00100000075c00100000075c001000000bb81059001000001908039c00100000075c001000000bc81058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\vcgreg.msg",
+        "id": 7702,
+        "tag": "GREG20",
+        "text_sha256": "e20c0f33091914f66349c1d77a3d09f5db5202af85a8b2787173f567cdbc6a73",
+        "donor": "text\\english\\dialog_female\\vcgreg.msg",
+        "donor_ids": [
+          187,
+          188
+        ],
+        "literal_space_offset": 400,
+        "tag_source": "text\\russian\\dialog_female\\vcgreg.msg",
+        "tag_source_sha256": "21ee8a626ac4d9b7a56422a31593992f5765fe87b157c6de0d4c79002d556704",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "a7f9ddd6de871f6e637df00b0e717d5048abcd7b3f8a393158c6719dbf14cf47",
+        "offset": "0x3b42",
+        "route": [
+          "talk_p_proc",
+          "Node031",
+          "Node022",
+          "Node022a",
+          "Node023",
+          "Node024",
+          "Node025"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "53845cf6f616f149a5317a4fd276056999c9fe7b85cf076ff07b1379da872581",
+        "original_offset": "0x3b2a",
+        "original_sequence": "c00100000075c00100000075c001000000bb81059001000001908039c00100000075c001000000bc81058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcgreg.msg",
+        "id": 7703,
+        "tag": "GREG21",
+        "text_sha256": "e23878c1785bc5fc9d06bfa1f97f29052ef864275b0f4c97b044ba871a0d6ac4",
+        "donor": "text\\english\\dialog\\vcgreg.msg",
+        "donor_ids": [
+          187,
+          189
+        ],
+        "literal_space_offset": 400,
+        "tag_source": "text\\russian\\dialog\\vcgreg.msg",
+        "tag_source_sha256": "613bd21affdf303312a459afe2ab92c0d7bbf1d9c14c5ab5cd7cc9e0e3c75337",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "a7f9ddd6de871f6e637df00b0e717d5048abcd7b3f8a393158c6719dbf14cf47",
+        "offset": "0x3b72",
+        "route": [
+          "talk_p_proc",
+          "Node031",
+          "Node022",
+          "Node022a",
+          "Node023",
+          "Node024",
+          "Node025"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "53845cf6f616f149a5317a4fd276056999c9fe7b85cf076ff07b1379da872581",
+        "original_offset": "0x3b7a",
+        "original_sequence": "c00100000075c00100000075c001000000bb81059001000001908039c00100000075c001000000bd81058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\vcgreg.msg",
+        "id": 7703,
+        "tag": "GREG21",
+        "text_sha256": "e23878c1785bc5fc9d06bfa1f97f29052ef864275b0f4c97b044ba871a0d6ac4",
+        "donor": "text\\english\\dialog_female\\vcgreg.msg",
+        "donor_ids": [
+          187,
+          189
+        ],
+        "literal_space_offset": 400,
+        "tag_source": "text\\russian\\dialog_female\\vcgreg.msg",
+        "tag_source_sha256": "21ee8a626ac4d9b7a56422a31593992f5765fe87b157c6de0d4c79002d556704",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "a7f9ddd6de871f6e637df00b0e717d5048abcd7b3f8a393158c6719dbf14cf47",
+        "offset": "0x3b72",
+        "route": [
+          "talk_p_proc",
+          "Node031",
+          "Node022",
+          "Node022a",
+          "Node023",
+          "Node024",
+          "Node025"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "53845cf6f616f149a5317a4fd276056999c9fe7b85cf076ff07b1379da872581",
+        "original_offset": "0x3b7a",
+        "original_sequence": "c00100000075c00100000075c001000000bb81059001000001908039c00100000075c001000000bd81058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcgreg.msg",
+        "id": 7704,
+        "tag": "GREG22",
+        "text_sha256": "6ef2ac314f8891859bdb616567aeaab6d29bcf673cb4d36fd91a1bbbc06f9966",
+        "donor": "text\\english\\dialog\\vcgreg.msg",
+        "donor_ids": [
+          187,
+          190
+        ],
+        "literal_space_offset": 400,
+        "tag_source": "text\\russian\\dialog\\vcgreg.msg",
+        "tag_source_sha256": "613bd21affdf303312a459afe2ab92c0d7bbf1d9c14c5ab5cd7cc9e0e3c75337",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "a7f9ddd6de871f6e637df00b0e717d5048abcd7b3f8a393158c6719dbf14cf47",
+        "offset": "0x3ba2",
+        "route": [
+          "talk_p_proc",
+          "Node031",
+          "Node022",
+          "Node022a",
+          "Node023",
+          "Node024",
+          "Node025"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "53845cf6f616f149a5317a4fd276056999c9fe7b85cf076ff07b1379da872581",
+        "original_offset": "0x3bca",
+        "original_sequence": "c00100000075c00100000075c001000000bb81059001000001908039c00100000075c001000000be81058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\vcgreg.msg",
+        "id": 7704,
+        "tag": "GREG22",
+        "text_sha256": "6ef2ac314f8891859bdb616567aeaab6d29bcf673cb4d36fd91a1bbbc06f9966",
+        "donor": "text\\english\\dialog_female\\vcgreg.msg",
+        "donor_ids": [
+          187,
+          190
+        ],
+        "literal_space_offset": 400,
+        "tag_source": "text\\russian\\dialog_female\\vcgreg.msg",
+        "tag_source_sha256": "21ee8a626ac4d9b7a56422a31593992f5765fe87b157c6de0d4c79002d556704",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "a7f9ddd6de871f6e637df00b0e717d5048abcd7b3f8a393158c6719dbf14cf47",
+        "offset": "0x3ba2",
+        "route": [
+          "talk_p_proc",
+          "Node031",
+          "Node022",
+          "Node022a",
+          "Node023",
+          "Node024",
+          "Node025"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "53845cf6f616f149a5317a4fd276056999c9fe7b85cf076ff07b1379da872581",
+        "original_offset": "0x3bca",
+        "original_sequence": "c00100000075c00100000075c001000000bb81059001000001908039c00100000075c001000000be81058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcstark.msg",
+        "id": 7700,
+        "tag": "STARK75",
+        "text_sha256": "d9c928f8de7ce34853006749f3367775619ecfb1eda62fe6056344ad4a5c306f",
+        "donor": "text\\english\\dialog\\vcstark.msg",
+        "donor_ids": [
+          319,
+          322
+        ],
+        "literal_space_offset": 422,
+        "tag_source": "text\\russian\\dialog\\vcstark.msg",
+        "tag_source_sha256": "36c328b63229428dce078f63fac2807d86606ee4017d161ebd3d59be7b59928f",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "9cb77f1fc6728c89731b0513ddc8057bfac007ee5cb6e198b2d88c036e7dafe2",
+        "offset": "0x5b68",
+        "route": [
+          "talk_p_proc",
+          "Node064",
+          "Node016",
+          "Node050",
+          "Node051",
+          "Node052",
+          "Node053",
+          "Node054",
+          "Node055"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "c782ebbd3416fbb2cb73417b2d468528e86e9b5478809d663ee8220abc846c24",
+        "original_offset": "0x5b08",
+        "original_sequence": "c0010000007bc0010000007bc0010000013f81059001000001a68039c0010000007bc0010000014281058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\vcstark.msg",
+        "id": 7700,
+        "tag": "STARK75",
+        "text_sha256": "d9c928f8de7ce34853006749f3367775619ecfb1eda62fe6056344ad4a5c306f",
+        "donor": "text\\english\\dialog_female\\vcstark.msg",
+        "donor_ids": [
+          319,
+          322
+        ],
+        "literal_space_offset": 422,
+        "tag_source": "text\\russian\\dialog_female\\vcstark.msg",
+        "tag_source_sha256": "e73b52e1e09d0c08f9e13ce9f8c8c152a1c0ce7fe5655f288df71e1672516f68",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "9cb77f1fc6728c89731b0513ddc8057bfac007ee5cb6e198b2d88c036e7dafe2",
+        "offset": "0x5b68",
+        "route": [
+          "talk_p_proc",
+          "Node064",
+          "Node016",
+          "Node050",
+          "Node051",
+          "Node052",
+          "Node053",
+          "Node054",
+          "Node055"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "c782ebbd3416fbb2cb73417b2d468528e86e9b5478809d663ee8220abc846c24",
+        "original_offset": "0x5b08",
+        "original_sequence": "c0010000007bc0010000007bc0010000013f81059001000001a68039c0010000007bc0010000014281058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcstark.msg",
+        "id": 7701,
+        "tag": "STARK76",
+        "text_sha256": "cdff8ce9752e362fe9f6341b390648161a7d189e4bfcde2316abc3cbf4712d7a",
+        "donor": "text\\english\\dialog\\vcstark.msg",
+        "donor_ids": [
+          320,
+          322
+        ],
+        "literal_space_offset": 422,
+        "tag_source": "text\\russian\\dialog\\vcstark.msg",
+        "tag_source_sha256": "36c328b63229428dce078f63fac2807d86606ee4017d161ebd3d59be7b59928f",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "9cb77f1fc6728c89731b0513ddc8057bfac007ee5cb6e198b2d88c036e7dafe2",
+        "offset": "0x5b96",
+        "route": [
+          "talk_p_proc",
+          "Node064",
+          "Node016",
+          "Node050",
+          "Node051",
+          "Node052",
+          "Node053",
+          "Node054",
+          "Node055"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "c782ebbd3416fbb2cb73417b2d468528e86e9b5478809d663ee8220abc846c24",
+        "original_offset": "0x5b56",
+        "original_sequence": "c0010000007bc0010000007bc0010000014081059001000001a68039c0010000007bc0010000014281058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\vcstark.msg",
+        "id": 7701,
+        "tag": "STARK76",
+        "text_sha256": "cdff8ce9752e362fe9f6341b390648161a7d189e4bfcde2316abc3cbf4712d7a",
+        "donor": "text\\english\\dialog_female\\vcstark.msg",
+        "donor_ids": [
+          320,
+          322
+        ],
+        "literal_space_offset": 422,
+        "tag_source": "text\\russian\\dialog_female\\vcstark.msg",
+        "tag_source_sha256": "e73b52e1e09d0c08f9e13ce9f8c8c152a1c0ce7fe5655f288df71e1672516f68",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "9cb77f1fc6728c89731b0513ddc8057bfac007ee5cb6e198b2d88c036e7dafe2",
+        "offset": "0x5b96",
+        "route": [
+          "talk_p_proc",
+          "Node064",
+          "Node016",
+          "Node050",
+          "Node051",
+          "Node052",
+          "Node053",
+          "Node054",
+          "Node055"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "c782ebbd3416fbb2cb73417b2d468528e86e9b5478809d663ee8220abc846c24",
+        "original_offset": "0x5b56",
+        "original_sequence": "c0010000007bc0010000007bc0010000014081059001000001a68039c0010000007bc0010000014281058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcstark.msg",
+        "id": 7702,
+        "tag": "STARK77",
+        "text_sha256": "8025721f482c4c0ccd23888bdf3749b60ece7c54ca4ffeeed1e189bcb06fe8b5",
+        "donor": "text\\english\\dialog\\vcstark.msg",
+        "donor_ids": [
+          321,
+          322
+        ],
+        "literal_space_offset": 422,
+        "tag_source": "text\\russian\\dialog\\vcstark.msg",
+        "tag_source_sha256": "36c328b63229428dce078f63fac2807d86606ee4017d161ebd3d59be7b59928f",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "9cb77f1fc6728c89731b0513ddc8057bfac007ee5cb6e198b2d88c036e7dafe2",
+        "offset": "0x5bac",
+        "route": [
+          "talk_p_proc",
+          "Node064",
+          "Node016",
+          "Node050",
+          "Node051",
+          "Node052",
+          "Node053",
+          "Node054",
+          "Node055"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "c782ebbd3416fbb2cb73417b2d468528e86e9b5478809d663ee8220abc846c24",
+        "original_offset": "0x5b8c",
+        "original_sequence": "c0010000007bc0010000007bc0010000014181059001000001a68039c0010000007bc0010000014281058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\vcstark.msg",
+        "id": 7702,
+        "tag": "STARK77",
+        "text_sha256": "8025721f482c4c0ccd23888bdf3749b60ece7c54ca4ffeeed1e189bcb06fe8b5",
+        "donor": "text\\english\\dialog_female\\vcstark.msg",
+        "donor_ids": [
+          321,
+          322
+        ],
+        "literal_space_offset": 422,
+        "tag_source": "text\\russian\\dialog_female\\vcstark.msg",
+        "tag_source_sha256": "e73b52e1e09d0c08f9e13ce9f8c8c152a1c0ce7fe5655f288df71e1672516f68",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "9cb77f1fc6728c89731b0513ddc8057bfac007ee5cb6e198b2d88c036e7dafe2",
+        "offset": "0x5bac",
+        "route": [
+          "talk_p_proc",
+          "Node064",
+          "Node016",
+          "Node050",
+          "Node051",
+          "Node052",
+          "Node053",
+          "Node054",
+          "Node055"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "c782ebbd3416fbb2cb73417b2d468528e86e9b5478809d663ee8220abc846c24",
+        "original_offset": "0x5b8c",
+        "original_sequence": "c0010000007bc0010000007bc0010000014181059001000001a68039c0010000007bc0010000014281058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcstark.msg",
+        "id": 7703,
+        "tag": "STARK78",
+        "text_sha256": "e09b6ac10adc5e4e3c32d8742184f818071b30c68f49a9b33ef8d29f062fb3d8",
+        "donor": "text\\english\\dialog\\vcstark.msg",
+        "donor_ids": [
+          327,
+          328
+        ],
+        "literal_space_offset": 422,
+        "tag_source": "text\\russian\\dialog\\vcstark.msg",
+        "tag_source_sha256": "36c328b63229428dce078f63fac2807d86606ee4017d161ebd3d59be7b59928f",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "9cb77f1fc6728c89731b0513ddc8057bfac007ee5cb6e198b2d88c036e7dafe2",
+        "offset": "0x5e08",
+        "route": [
+          "talk_p_proc",
+          "Node064",
+          "Node056"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "c782ebbd3416fbb2cb73417b2d468528e86e9b5478809d663ee8220abc846c24",
+        "original_offset": "0x5e08",
+        "original_sequence": "c0010000007bc0010000007bc0010000014781059001000001a68039c0010000007bc0010000014881058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\vcstark.msg",
+        "id": 7703,
+        "tag": "STARK78",
+        "text_sha256": "e09b6ac10adc5e4e3c32d8742184f818071b30c68f49a9b33ef8d29f062fb3d8",
+        "donor": "text\\english\\dialog_female\\vcstark.msg",
+        "donor_ids": [
+          327,
+          328
+        ],
+        "literal_space_offset": 422,
+        "tag_source": "text\\russian\\dialog_female\\vcstark.msg",
+        "tag_source_sha256": "e73b52e1e09d0c08f9e13ce9f8c8c152a1c0ce7fe5655f288df71e1672516f68",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "9cb77f1fc6728c89731b0513ddc8057bfac007ee5cb6e198b2d88c036e7dafe2",
+        "offset": "0x5e08",
+        "route": [
+          "talk_p_proc",
+          "Node064",
+          "Node056"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "c782ebbd3416fbb2cb73417b2d468528e86e9b5478809d663ee8220abc846c24",
+        "original_offset": "0x5e08",
+        "original_sequence": "c0010000007bc0010000007bc0010000014781059001000001a68039c0010000007bc0010000014881058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcstark.msg",
+        "id": 7704,
+        "tag": "STARK83",
+        "text_sha256": "2edec0289ba109223d7759826c5ee0c1072ad9298490ea334872d1a3d7646661",
+        "donor": "text\\english\\dialog\\vcstark.msg",
+        "donor_ids": [
+          345,
+          346
+        ],
+        "literal_space_offset": 422,
+        "tag_source": "text\\russian\\dialog\\vcstark.msg",
+        "tag_source_sha256": "36c328b63229428dce078f63fac2807d86606ee4017d161ebd3d59be7b59928f",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "9cb77f1fc6728c89731b0513ddc8057bfac007ee5cb6e198b2d88c036e7dafe2",
+        "offset": "0x6290",
+        "route": [
+          "talk_p_proc",
+          "Node064",
+          "Node060"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "c782ebbd3416fbb2cb73417b2d468528e86e9b5478809d663ee8220abc846c24",
+        "original_offset": "0x62b0",
+        "original_sequence": "c0010000007bc0010000007bc0010000015981059001000001a68039c0010000007bc0010000015a81058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\vcstark.msg",
+        "id": 7704,
+        "tag": "STARK83",
+        "text_sha256": "2edec0289ba109223d7759826c5ee0c1072ad9298490ea334872d1a3d7646661",
+        "donor": "text\\english\\dialog_female\\vcstark.msg",
+        "donor_ids": [
+          345,
+          346
+        ],
+        "literal_space_offset": 422,
+        "tag_source": "text\\russian\\dialog_female\\vcstark.msg",
+        "tag_source_sha256": "e73b52e1e09d0c08f9e13ce9f8c8c152a1c0ce7fe5655f288df71e1672516f68",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "9cb77f1fc6728c89731b0513ddc8057bfac007ee5cb6e198b2d88c036e7dafe2",
+        "offset": "0x6290",
+        "route": [
+          "talk_p_proc",
+          "Node064",
+          "Node060"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "c782ebbd3416fbb2cb73417b2d468528e86e9b5478809d663ee8220abc846c24",
+        "original_offset": "0x62b0",
+        "original_sequence": "c0010000007bc0010000007bc0010000015981059001000001a68039c0010000007bc0010000015a81058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcmainwk.msg",
+        "id": 7700,
+        "tag": "VCVAL1",
+        "text_sha256": "86e3d961082580c650b6f56c4cf0049f514bbc16ee91b7bb04147fe98f1bb763",
+        "donor": "text\\english\\dialog\\vcmainwk.msg",
+        "donor_ids": [
+          123,
+          125
+        ],
+        "literal_space_offset": 402,
+        "tag_source": "text\\russian\\dialog\\vcmainwk.msg",
+        "tag_source_sha256": "c745fd106969831ae58328a41ef1eb8f5a93d03fb394fb84278c86d01e0d3516",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "5960eb1844cb157b3aea17b77e688f6da3cb4b2ae52996e39d53d0ad75dceb32",
+        "offset": "0x32da",
+        "route": [
+          "talk_p_proc",
+          "Node009"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "d374240ff702ae96c02da610a47da30c942154faaa0b339311cc9857946d2020",
+        "original_offset": "0x3284",
+        "original_sequence": "c001000003ccc001000003ccc0010000007b81059001000001928039c001000003ccc0010000007d81058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcmainwk.msg",
+        "id": 7701,
+        "tag": "VCVAL2",
+        "text_sha256": "1af9a149389b942d9cb96acf87d9e101bf75ccda9112373f1e0996bf7b3f54d9",
+        "donor": "text\\english\\dialog\\vcmainwk.msg",
+        "donor_ids": [
+          124,
+          125
+        ],
+        "literal_space_offset": 402,
+        "tag_source": "text\\russian\\dialog\\vcmainwk.msg",
+        "tag_source_sha256": "c745fd106969831ae58328a41ef1eb8f5a93d03fb394fb84278c86d01e0d3516",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "5960eb1844cb157b3aea17b77e688f6da3cb4b2ae52996e39d53d0ad75dceb32",
+        "offset": "0x32f0",
+        "route": [
+          "talk_p_proc",
+          "Node009"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "d374240ff702ae96c02da610a47da30c942154faaa0b339311cc9857946d2020",
+        "original_offset": "0x32ba",
+        "original_sequence": "c001000003ccc001000003ccc0010000007c81059001000001928039c001000003ccc0010000007d81058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcmainwk.msg",
+        "id": 7702,
+        "tag": "VCVAL26",
+        "text_sha256": "3541488cfd6325d1112f27d2d28f50da371762354c1beb04fabf3e81cc6cce13",
+        "donor": "text\\english\\dialog\\vcmainwk.msg",
+        "donor_ids": [
+          207,
+          208
+        ],
+        "literal_space_offset": 402,
+        "tag_source": "text\\russian\\dialog\\vcmainwk.msg",
+        "tag_source_sha256": "c745fd106969831ae58328a41ef1eb8f5a93d03fb394fb84278c86d01e0d3516",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "5960eb1844cb157b3aea17b77e688f6da3cb4b2ae52996e39d53d0ad75dceb32",
+        "offset": "0x441c",
+        "route": [
+          "talk_p_proc",
+          "Node027",
+          "Node028",
+          "Node029",
+          "Node030",
+          "Node031"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "d374240ff702ae96c02da610a47da30c942154faaa0b339311cc9857946d2020",
+        "original_offset": "0x43f2",
+        "original_sequence": "c001000003ccc001000003ccc001000000cf81059001000001928039c001000003ccc001000000d081058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcmainwk.msg",
+        "id": 7703,
+        "tag": "VCVAL32",
+        "text_sha256": "6414379319db08c4201e1122b11a3cfdf8bf832de69a256dd00025616a1cb374",
+        "donor": "text\\english\\dialog\\vcmainwk.msg",
+        "donor_ids": [
+          224,
+          225
+        ],
+        "literal_space_offset": 402,
+        "tag_source": "text\\russian\\dialog\\vcmainwk.msg",
+        "tag_source_sha256": "c745fd106969831ae58328a41ef1eb8f5a93d03fb394fb84278c86d01e0d3516",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "5960eb1844cb157b3aea17b77e688f6da3cb4b2ae52996e39d53d0ad75dceb32",
+        "offset": "0x47ca",
+        "route": [
+          "talk_p_proc",
+          "Node027",
+          "Node033",
+          "Node034"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "d374240ff702ae96c02da610a47da30c942154faaa0b339311cc9857946d2020",
+        "original_offset": "0x47c0",
+        "original_sequence": "c001000003ccc001000003ccc001000000e081059001000001928039c001000003ccc001000000e181058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcmainwk.msg",
+        "id": 7704,
+        "tag": "VCVAL35",
+        "text_sha256": "52d2b3171625ac9223f7e3d6b0d23ce3d134b4c708e856d00cedcd8464210ee0",
+        "donor": "text\\english\\dialog\\vcmainwk.msg",
+        "donor_ids": [
+          234,
+          235
+        ],
+        "literal_space_offset": 402,
+        "tag_source": "text\\russian\\dialog\\vcmainwk.msg",
+        "tag_source_sha256": "c745fd106969831ae58328a41ef1eb8f5a93d03fb394fb84278c86d01e0d3516",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "5960eb1844cb157b3aea17b77e688f6da3cb4b2ae52996e39d53d0ad75dceb32",
+        "offset": "0x4c14",
+        "route": [
+          "talk_p_proc",
+          "Node027",
+          "Node033",
+          "Node035"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "d374240ff702ae96c02da610a47da30c942154faaa0b339311cc9857946d2020",
+        "original_offset": "0x4c22",
+        "original_sequence": "c001000003ccc001000003ccc001000000ea81059001000001928039c001000003ccc001000000eb81058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcmainwk.msg",
+        "id": 7705,
+        "tag": "VCVAL44",
+        "text_sha256": "bcd22611d4a37f0202e11cf1380689f09282e0548dc44570195b4181d56c35fc",
+        "donor": "text\\english\\dialog\\vcmainwk.msg",
+        "donor_ids": [
+          344,
+          345
+        ],
+        "literal_space_offset": 402,
+        "tag_source": "text\\russian\\dialog\\vcmainwk.msg",
+        "tag_source_sha256": "c745fd106969831ae58328a41ef1eb8f5a93d03fb394fb84278c86d01e0d3516",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "5960eb1844cb157b3aea17b77e688f6da3cb4b2ae52996e39d53d0ad75dceb32",
+        "offset": "0x668c",
+        "route": [
+          "talk_p_proc",
+          "Node041"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "d374240ff702ae96c02da610a47da30c942154faaa0b339311cc9857946d2020",
+        "original_offset": "0x66ae",
+        "original_sequence": "c001000003ccc001000003ccc0010000015881059001000001928039c001000003ccc0010000015981058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcmainwk.msg",
+        "id": 7706,
+        "tag": "VCVAL45",
+        "text_sha256": "1d00659ed6976dfb6121406ae23b1dfc8df974b3ab2f220f61b02ef717960e55",
+        "donor": "text\\english\\dialog\\vcmainwk.msg",
+        "donor_ids": [
+          344,
+          346
+        ],
+        "literal_space_offset": 402,
+        "tag_source": "text\\russian\\dialog\\vcmainwk.msg",
+        "tag_source_sha256": "c745fd106969831ae58328a41ef1eb8f5a93d03fb394fb84278c86d01e0d3516",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "5960eb1844cb157b3aea17b77e688f6da3cb4b2ae52996e39d53d0ad75dceb32",
+        "offset": "0x66a2",
+        "route": [
+          "talk_p_proc",
+          "Node041"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "d374240ff702ae96c02da610a47da30c942154faaa0b339311cc9857946d2020",
+        "original_offset": "0x66e4",
+        "original_sequence": "c001000003ccc001000003ccc0010000015881059001000001928039c001000003ccc0010000015a81058039811e"
+      }
+    ]
+  },
+  {
+    "profile": "Fallout2_Gameplay",
+    "dat": "turn07_gameplay_fixes.dat",
+    "before_sha256": "e1fb83081109bec26b55a4644bbe75f05026b7c2e62517e6b7fe0060a3944c78",
+    "after_sha256": "3aebc26b69554901af12ce25552962f7d331923b66be148862fb5d585f76648e",
+    "size": 271048,
+    "old_entries": 41,
+    "new_entries": 46,
+    "unchanged": 36,
+    "files": {
+      "text\\english\\dialog\\hcsteve.msg": {
+        "before_sha256": "b5626d7953774e24c2ec5315284de118f616cd64cb27f7ecd85b0e1f4a40787d",
+        "after_sha256": "9b2e2f9632a6806bf8cd6693b9c69612d176a106ab2b40753473f58a418d4155",
+        "source": "turn07_gameplay_fixes.dat",
+        "added": [
+          7700,
+          7701,
+          7702
+        ]
+      },
+      "text\\english\\dialog_female\\hcsteve.msg": {
+        "before_sha256": "e09e8b9747b7a2fd63fa9fd7355ed5c9bd8fb119967246e1a404336c09cbf3e1",
+        "after_sha256": "1cd5c375c8b41c75996b71749c66fc100ad7dbd859fc42a1c9b9a09a99ddfc84",
+        "source": "english_female_dialog_fix.dat",
+        "added": [
+          7700,
+          7701,
+          7702
+        ]
+      },
+      "text\\english\\dialog\\ncftully.msg": {
+        "before_sha256": "625c2ade8528664a857ac37e01818d929bb84376bac6a34728e4796fcebfe8d1",
+        "after_sha256": "7d978685548cab7f88c67af4be0da6d60d9f77a1a9747fe2ff120daf6762f11e",
+        "source": "turn07_gameplay_fixes.dat",
+        "added": [
+          7702,
+          7703
+        ]
+      },
+      "text\\english\\dialog_female\\ncftully.msg": {
+        "before_sha256": "590845a0bb23cb629902cb9c59a1691cc53ba4c1e4382e8696c0ca6394851fd7",
+        "after_sha256": "e3bb65ef489b84f908e8f040a428ac98f1da33c4a446dce618728f28bfe076bc",
+        "source": "english_female_dialog_fix.dat",
+        "added": [
+          7702,
+          7703,
+          7708
+        ]
+      },
+      "text\\english\\dialog\\ncstulit.msg": {
+        "before_sha256": "e5e69fc2f617a945892a374964ce021ec702b4fa3742bcc09ac58d5d7faf0f2a",
+        "after_sha256": "9742e960c877b8473b5278648861ab2b7eb0f67c6e2e1aee06424bf8935f5541",
+        "source": "turn07_gameplay_fixes.dat",
+        "added": [
+          7703
+        ]
+      },
+      "text\\english\\dialog_female\\ncstulit.msg": {
+        "before_sha256": "0297015343f2a6c62601ab22530426055e113531a71662f1d2345a656397bf9b",
+        "after_sha256": "9f0bbbb953db1c825c343e2b0f13fdcef05593d3f59cbb606b6e53196a09760b",
+        "source": "english_female_dialog_fix.dat",
+        "added": [
+          7703
+        ]
+      },
+      "text\\english\\dialog\\vcbarkus.msg": {
+        "before_sha256": "ee0486bfc3c3e20bce63893eac08c19ca8472e5070e4c132b53bbdcb59298152",
+        "after_sha256": "075a733929829e93acf8cf494300f819aa09e139454a3f90a971cfc38b06f17c",
+        "source": "turn07_gameplay_fixes.dat",
+        "added": [
+          7700,
+          7701,
+          7702,
+          7703,
+          7704
+        ]
+      },
+      "text\\english\\dialog_female\\vcbarkus.msg": {
+        "before_sha256": "e10fa77464908364658d28618f1d8a736119306b26988be4ed0ad2c2e90d5fd2",
+        "after_sha256": "c2f3815b43aa1dc74cd3e5212500207ef3c022c0c51ad1802ff61a3d2ed13ef5",
+        "source": "english_female_dialog_fix.dat",
+        "added": [
+          7700,
+          7701,
+          7702,
+          7703,
+          7704
+        ]
+      },
+      "text\\english\\dialog\\vcgreg.msg": {
+        "before_sha256": "85ea39db70ea853fb19cbf1a61177626dc44aa895b11aff6bf9a34fa89094bc4",
+        "after_sha256": "7809e802fb9cd08f5bf1f1727d0e55c22e0738840472a499237288ff6291d1ca",
+        "source": "turn07_gameplay_fixes.dat",
+        "added": [
+          7700,
+          7701,
+          7702,
+          7703,
+          7704
+        ]
+      },
+      "text\\english\\dialog_female\\vcgreg.msg": {
+        "before_sha256": "3d03b1aa2478a36942334ff2635ea2eb643f79ee482f71feaeb1ad42a171132e",
+        "after_sha256": "c884d5029bfb529cccae0a15a204fe85adeed758d299bae43686333a0386fb7a",
+        "source": "english_female_dialog_fix.dat",
+        "added": [
+          7700,
+          7701,
+          7702,
+          7703,
+          7704
+        ]
+      }
+    },
+    "rows": [
+      {
+        "key": "text\\english\\dialog\\hcsteve.msg",
+        "id": 7700,
+        "tag": "STEVE18",
+        "text_sha256": "687f9dac289163c0dd9e44c78c018ff0d5938000cd2bb3e1ed75f04616536669",
+        "donor": "text\\english\\dialog\\hcsteve.msg",
+        "donor_ids": [
+          149,
+          152
+        ],
+        "literal_space_offset": 368,
+        "tag_source": "text\\russian\\dialog\\hcsteve.msg",
+        "tag_source_sha256": "c97b15a484534209688ccbf00e074e8cd4d6726ac5451892cc0a721e6031a7d1",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "b369f599a1f7a0fb4236ab19a25860260960d778cdfb18efe0205ee29e1bd914",
+        "offset": "0x32e8",
+        "route": [
+          "talk_p_proc",
+          "Node013"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "d0759a384c6909c230f12b8622d0536f7fb548e278a77ee279886e89eabcd5ca",
+        "original_offset": "0x325e",
+        "original_sequence": "c0010000025dc0010000025dc0010000009581059001000001708039c0010000025dc0010000009881058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\hcsteve.msg",
+        "id": 7700,
+        "tag": "STEVE18",
+        "text_sha256": "687f9dac289163c0dd9e44c78c018ff0d5938000cd2bb3e1ed75f04616536669",
+        "donor": "text\\english\\dialog_female\\hcsteve.msg",
+        "donor_ids": [
+          149,
+          152
+        ],
+        "literal_space_offset": 368,
+        "tag_source": "text\\russian\\dialog_female\\hcsteve.msg",
+        "tag_source_sha256": "ca271b0f97b8e1eff313ae597bbad979c246643943a01d07cbacec25fcfbe60b",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "b369f599a1f7a0fb4236ab19a25860260960d778cdfb18efe0205ee29e1bd914",
+        "offset": "0x32e8",
+        "route": [
+          "talk_p_proc",
+          "Node013"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "d0759a384c6909c230f12b8622d0536f7fb548e278a77ee279886e89eabcd5ca",
+        "original_offset": "0x325e",
+        "original_sequence": "c0010000025dc0010000025dc0010000009581059001000001708039c0010000025dc0010000009881058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\hcsteve.msg",
+        "id": 7701,
+        "tag": "STEVE19",
+        "text_sha256": "ae460e178ec57a2e3c2fc8619da36c114a619a6e038eaa1a23cdb6112bae0e22",
+        "donor": "text\\english\\dialog\\hcsteve.msg",
+        "donor_ids": [
+          150,
+          152
+        ],
+        "literal_space_offset": 368,
+        "tag_source": "text\\russian\\dialog\\hcsteve.msg",
+        "tag_source_sha256": "c97b15a484534209688ccbf00e074e8cd4d6726ac5451892cc0a721e6031a7d1",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "b369f599a1f7a0fb4236ab19a25860260960d778cdfb18efe0205ee29e1bd914",
+        "offset": "0x332a",
+        "route": [
+          "talk_p_proc",
+          "Node013"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "d0759a384c6909c230f12b8622d0536f7fb548e278a77ee279886e89eabcd5ca",
+        "original_offset": "0x32be",
+        "original_sequence": "c0010000025dc0010000025dc0010000009681059001000001708039c0010000025dc0010000009881058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\hcsteve.msg",
+        "id": 7701,
+        "tag": "STEVE19",
+        "text_sha256": "ae460e178ec57a2e3c2fc8619da36c114a619a6e038eaa1a23cdb6112bae0e22",
+        "donor": "text\\english\\dialog_female\\hcsteve.msg",
+        "donor_ids": [
+          150,
+          152
+        ],
+        "literal_space_offset": 368,
+        "tag_source": "text\\russian\\dialog_female\\hcsteve.msg",
+        "tag_source_sha256": "ca271b0f97b8e1eff313ae597bbad979c246643943a01d07cbacec25fcfbe60b",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "b369f599a1f7a0fb4236ab19a25860260960d778cdfb18efe0205ee29e1bd914",
+        "offset": "0x332a",
+        "route": [
+          "talk_p_proc",
+          "Node013"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "d0759a384c6909c230f12b8622d0536f7fb548e278a77ee279886e89eabcd5ca",
+        "original_offset": "0x32be",
+        "original_sequence": "c0010000025dc0010000025dc0010000009681059001000001708039c0010000025dc0010000009881058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\hcsteve.msg",
+        "id": 7702,
+        "tag": "STEVE20",
+        "text_sha256": "be7696f17ccfc5205f8ee0b20cf940955267e865e3e69103852e1294d15c1b3f",
+        "donor": "text\\english\\dialog\\hcsteve.msg",
+        "donor_ids": [
+          151,
+          152
+        ],
+        "literal_space_offset": 368,
+        "tag_source": "text\\russian\\dialog\\hcsteve.msg",
+        "tag_source_sha256": "c97b15a484534209688ccbf00e074e8cd4d6726ac5451892cc0a721e6031a7d1",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "b369f599a1f7a0fb4236ab19a25860260960d778cdfb18efe0205ee29e1bd914",
+        "offset": "0x3358",
+        "route": [
+          "talk_p_proc",
+          "Node013"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "d0759a384c6909c230f12b8622d0536f7fb548e278a77ee279886e89eabcd5ca",
+        "original_offset": "0x330c",
+        "original_sequence": "c0010000025dc0010000025dc0010000009781059001000001708039c0010000025dc0010000009881058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\hcsteve.msg",
+        "id": 7702,
+        "tag": "STEVE20",
+        "text_sha256": "be7696f17ccfc5205f8ee0b20cf940955267e865e3e69103852e1294d15c1b3f",
+        "donor": "text\\english\\dialog_female\\hcsteve.msg",
+        "donor_ids": [
+          151,
+          152
+        ],
+        "literal_space_offset": 368,
+        "tag_source": "text\\russian\\dialog_female\\hcsteve.msg",
+        "tag_source_sha256": "ca271b0f97b8e1eff313ae597bbad979c246643943a01d07cbacec25fcfbe60b",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "b369f599a1f7a0fb4236ab19a25860260960d778cdfb18efe0205ee29e1bd914",
+        "offset": "0x3358",
+        "route": [
+          "talk_p_proc",
+          "Node013"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "d0759a384c6909c230f12b8622d0536f7fb548e278a77ee279886e89eabcd5ca",
+        "original_offset": "0x330c",
+        "original_sequence": "c0010000025dc0010000025dc0010000009781059001000001708039c0010000025dc0010000009881058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\ncftully.msg",
+        "id": 7702,
+        "tag": "TULLY21",
+        "text_sha256": "34e7c00f8e1bec3abe70535a73b7bbf12dc690dff93fb4673a1906f343c48e72",
+        "donor": "text\\english\\dialog\\ncftully.msg",
+        "donor_ids": [
+          450,
+          452
+        ],
+        "literal_space_offset": null,
+        "tag_source": "text\\russian\\dialog\\ncftully.msg",
+        "tag_source_sha256": "3d7c34c08f17b477fe139592a53b42f691abbc6ee49feff0f6d36acce5cc7f09",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "07293d7cf7470b91dc050c49190943ac7789f9e8678b2a9a1c90ffffc6541b09",
+        "offset": "0x3f72",
+        "route": [
+          "talk_p_proc",
+          "Node007",
+          "Node021",
+          "Node022",
+          "Node023",
+          "Node027",
+          "Node017"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "1c1e8e54469c564624badcdf21e442c17761cebaf6ffb5fc3fe24e2af391c0a7",
+        "original_offset": "0x3f4a",
+        "original_sequence": "c001000001acc001000001acc001000001c28105c001000001acc001000001c481058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\ncftully.msg",
+        "id": 7702,
+        "tag": "TULLY21",
+        "text_sha256": "34e7c00f8e1bec3abe70535a73b7bbf12dc690dff93fb4673a1906f343c48e72",
+        "donor": "text\\english\\dialog_female\\ncftully.msg",
+        "donor_ids": [
+          450,
+          452
+        ],
+        "literal_space_offset": null,
+        "tag_source": "text\\russian\\dialog_female\\ncftully.msg",
+        "tag_source_sha256": "9ac64d908e6be5872634a80162ff01cca6ac685dd9519061cc59d62114a97d2b",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "07293d7cf7470b91dc050c49190943ac7789f9e8678b2a9a1c90ffffc6541b09",
+        "offset": "0x3f72",
+        "route": [
+          "talk_p_proc",
+          "Node007",
+          "Node021",
+          "Node022",
+          "Node023",
+          "Node027",
+          "Node017"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "1c1e8e54469c564624badcdf21e442c17761cebaf6ffb5fc3fe24e2af391c0a7",
+        "original_offset": "0x3f4a",
+        "original_sequence": "c001000001acc001000001acc001000001c28105c001000001acc001000001c481058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\ncftully.msg",
+        "id": 7703,
+        "tag": "TULLY22",
+        "text_sha256": "74fd55b2b089403aa2e265ed569349919ca3acc1fa449b5dd5041d394fce7c28",
+        "donor": "text\\english\\dialog\\ncftully.msg",
+        "donor_ids": [
+          450,
+          451
+        ],
+        "literal_space_offset": null,
+        "tag_source": "text\\russian\\dialog\\ncftully.msg",
+        "tag_source_sha256": "3d7c34c08f17b477fe139592a53b42f691abbc6ee49feff0f6d36acce5cc7f09",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "07293d7cf7470b91dc050c49190943ac7789f9e8678b2a9a1c90ffffc6541b09",
+        "offset": "0x3fd0",
+        "route": [
+          "talk_p_proc",
+          "Node007",
+          "Node021",
+          "Node022",
+          "Node023",
+          "Node027",
+          "Node017"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "1c1e8e54469c564624badcdf21e442c17761cebaf6ffb5fc3fe24e2af391c0a7",
+        "original_offset": "0x3fc0",
+        "original_sequence": "c001000001acc001000001acc001000001c28105c001000001acc001000001c381058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\ncftully.msg",
+        "id": 7703,
+        "tag": "TULLY22",
+        "text_sha256": "74fd55b2b089403aa2e265ed569349919ca3acc1fa449b5dd5041d394fce7c28",
+        "donor": "text\\english\\dialog_female\\ncftully.msg",
+        "donor_ids": [
+          450,
+          451
+        ],
+        "literal_space_offset": null,
+        "tag_source": "text\\russian\\dialog_female\\ncftully.msg",
+        "tag_source_sha256": "9ac64d908e6be5872634a80162ff01cca6ac685dd9519061cc59d62114a97d2b",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "07293d7cf7470b91dc050c49190943ac7789f9e8678b2a9a1c90ffffc6541b09",
+        "offset": "0x3fd0",
+        "route": [
+          "talk_p_proc",
+          "Node007",
+          "Node021",
+          "Node022",
+          "Node023",
+          "Node027",
+          "Node017"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "1c1e8e54469c564624badcdf21e442c17761cebaf6ffb5fc3fe24e2af391c0a7",
+        "original_offset": "0x3fc0",
+        "original_sequence": "c001000001acc001000001acc001000001c28105c001000001acc001000001c381058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\ncftully.msg",
+        "id": 7708,
+        "tag": "TULLY58",
+        "text_sha256": "ec7056fbac49d92e16c981a2caed1120beae0b25d1e4e7e35eb6a8acf74184fd",
+        "donor": "text\\english\\dialog_female\\ncftully.msg",
+        "donor_ids": [
+          760,
+          761
+        ],
+        "literal_space_offset": null,
+        "tag_source": "text\\russian\\dialog_female\\ncftully.msg",
+        "tag_source_sha256": "9ac64d908e6be5872634a80162ff01cca6ac685dd9519061cc59d62114a97d2b",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "07293d7cf7470b91dc050c49190943ac7789f9e8678b2a9a1c90ffffc6541b09",
+        "offset": "0x5a2a",
+        "route": [
+          "talk_p_proc",
+          "Node007",
+          "Node989",
+          "Node029",
+          "Node044",
+          "Node047"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "1c1e8e54469c564624badcdf21e442c17761cebaf6ffb5fc3fe24e2af391c0a7",
+        "original_offset": "0x5a72",
+        "original_sequence": "c001000001acc001000001acc001000002f88105c001000001acc001000002f981058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\ncstulit.msg",
+        "id": 7703,
+        "tag": "STUL4",
+        "text_sha256": "b00ce06ed95c697923ae5a9d57efdf0ebcd5da18fc384083efdb089fe23a2f32",
+        "donor": "text\\english\\dialog\\ncstulit.msg",
+        "donor_ids": [
+          240,
+          243
+        ],
+        "literal_space_offset": null,
+        "tag_source": "text\\russian\\dialog\\ncstulit.msg",
+        "tag_source_sha256": "6cbaa048d7a454fa3a5dae913c3a34319230eaad56976df40d7d7fa1ee27a9e2",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "289f656406580dad6804307b324fe1544e9a0cc90d75383248a88ca2e0bcdaa6",
+        "offset": "0x3c66",
+        "route": [
+          "talk_p_proc",
+          "Node006"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "e5030120bb3316a8636afde73a3036a82f50d8dbc859fbb461b92c0bb8320666",
+        "original_offset": "0x3c50",
+        "original_sequence": "c001000001bcc001000001bcc001000000f08105c001000001bcc001000000f381058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\ncstulit.msg",
+        "id": 7703,
+        "tag": "STUL4",
+        "text_sha256": "b00ce06ed95c697923ae5a9d57efdf0ebcd5da18fc384083efdb089fe23a2f32",
+        "donor": "text\\english\\dialog_female\\ncstulit.msg",
+        "donor_ids": [
+          240,
+          243
+        ],
+        "literal_space_offset": null,
+        "tag_source": "text\\russian\\dialog_female\\ncstulit.msg",
+        "tag_source_sha256": "80fc12953ffd1c0abd271d382151fd6150e2339e3a570ae2468e8ba5bf71445c",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "289f656406580dad6804307b324fe1544e9a0cc90d75383248a88ca2e0bcdaa6",
+        "offset": "0x3c66",
+        "route": [
+          "talk_p_proc",
+          "Node006"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "e5030120bb3316a8636afde73a3036a82f50d8dbc859fbb461b92c0bb8320666",
+        "original_offset": "0x3c50",
+        "original_sequence": "c001000001bcc001000001bcc001000000f08105c001000001bcc001000000f381058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcbarkus.msg",
+        "id": 7700,
+        "tag": "BARK10",
+        "text_sha256": "b9fb9f8525fbc34128165d568653732abd513ccdbb1e72fc032581e76eb683cf",
+        "donor": "text\\english\\dialog\\vcbarkus.msg",
+        "donor_ids": [
+          132,
+          133
+        ],
+        "literal_space_offset": 402,
+        "tag_source": "text\\russian\\dialog\\vcbarkus.msg",
+        "tag_source_sha256": "3b45f950a889255d9f363408e89f89f34d32539487309e114e8c5f3ec4101e77",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "e2c87c6e310eaa591de7be417de06be2497e833f20cc02e48f06e5a83e4c18b9",
+        "offset": "0x2f7c",
+        "route": [
+          "talk_p_proc",
+          "Node003",
+          "Node004",
+          "Node007"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "864e430db4b565a6ad124d8b5d818f5ba0a5573bafb8b50ebd266f2eab116d9b",
+        "original_offset": "0x2f22",
+        "original_sequence": "c00100000079c00100000079c0010000008481059001000001928039c00100000079c0010000008581058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\vcbarkus.msg",
+        "id": 7700,
+        "tag": "BARK10",
+        "text_sha256": "b9fb9f8525fbc34128165d568653732abd513ccdbb1e72fc032581e76eb683cf",
+        "donor": "text\\english\\dialog_female\\vcbarkus.msg",
+        "donor_ids": [
+          132,
+          133
+        ],
+        "literal_space_offset": 402,
+        "tag_source": "text\\russian\\dialog_female\\vcbarkus.msg",
+        "tag_source_sha256": "5f37ac42a202ff90e8ae10461128c0f1d4d6c39126af5e564c7da4f7ff5a1ebe",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "e2c87c6e310eaa591de7be417de06be2497e833f20cc02e48f06e5a83e4c18b9",
+        "offset": "0x2f7c",
+        "route": [
+          "talk_p_proc",
+          "Node003",
+          "Node004",
+          "Node007"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "864e430db4b565a6ad124d8b5d818f5ba0a5573bafb8b50ebd266f2eab116d9b",
+        "original_offset": "0x2f22",
+        "original_sequence": "c00100000079c00100000079c0010000008481059001000001928039c00100000079c0010000008581058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcbarkus.msg",
+        "id": 7701,
+        "tag": "BARK50",
+        "text_sha256": "a37b0dd94b0f7a7bd893ece77473bedce637e161a7f99f35c94c5bed548e5b86",
+        "donor": "text\\english\\dialog\\vcbarkus.msg",
+        "donor_ids": [
+          257,
+          261
+        ],
+        "literal_space_offset": null,
+        "tag_source": "text\\russian\\dialog\\vcbarkus.msg",
+        "tag_source_sha256": "3b45f950a889255d9f363408e89f89f34d32539487309e114e8c5f3ec4101e77",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "e2c87c6e310eaa591de7be417de06be2497e833f20cc02e48f06e5a83e4c18b9",
+        "offset": "0x5112",
+        "route": [
+          "talk_p_proc",
+          "Node003",
+          "Node027",
+          "Node028",
+          "Node028b",
+          "Node031"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "864e430db4b565a6ad124d8b5d818f5ba0a5573bafb8b50ebd266f2eab116d9b",
+        "original_offset": "0x50aa",
+        "original_sequence": "c00100000079c00100000079c001000001018105c00100000079c0010000010581058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\vcbarkus.msg",
+        "id": 7701,
+        "tag": "BARK50",
+        "text_sha256": "a37b0dd94b0f7a7bd893ece77473bedce637e161a7f99f35c94c5bed548e5b86",
+        "donor": "text\\english\\dialog_female\\vcbarkus.msg",
+        "donor_ids": [
+          257,
+          261
+        ],
+        "literal_space_offset": null,
+        "tag_source": "text\\russian\\dialog_female\\vcbarkus.msg",
+        "tag_source_sha256": "5f37ac42a202ff90e8ae10461128c0f1d4d6c39126af5e564c7da4f7ff5a1ebe",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "e2c87c6e310eaa591de7be417de06be2497e833f20cc02e48f06e5a83e4c18b9",
+        "offset": "0x5112",
+        "route": [
+          "talk_p_proc",
+          "Node003",
+          "Node027",
+          "Node028",
+          "Node028b",
+          "Node031"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "864e430db4b565a6ad124d8b5d818f5ba0a5573bafb8b50ebd266f2eab116d9b",
+        "original_offset": "0x50aa",
+        "original_sequence": "c00100000079c00100000079c001000001018105c00100000079c0010000010581058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcbarkus.msg",
+        "id": 7702,
+        "tag": "BARK51",
+        "text_sha256": "494acb8f9664a2c2e0af40091ca82b850c14bce85ca95c4ef642320eec732b93",
+        "donor": "text\\english\\dialog\\vcbarkus.msg",
+        "donor_ids": [
+          258,
+          261
+        ],
+        "literal_space_offset": null,
+        "tag_source": "text\\russian\\dialog\\vcbarkus.msg",
+        "tag_source_sha256": "3b45f950a889255d9f363408e89f89f34d32539487309e114e8c5f3ec4101e77",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "e2c87c6e310eaa591de7be417de06be2497e833f20cc02e48f06e5a83e4c18b9",
+        "offset": "0x5150",
+        "route": [
+          "talk_p_proc",
+          "Node003",
+          "Node027",
+          "Node028",
+          "Node028b",
+          "Node031"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "864e430db4b565a6ad124d8b5d818f5ba0a5573bafb8b50ebd266f2eab116d9b",
+        "original_offset": "0x5100",
+        "original_sequence": "c00100000079c00100000079c001000001028105c00100000079c0010000010581058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\vcbarkus.msg",
+        "id": 7702,
+        "tag": "BARK51",
+        "text_sha256": "494acb8f9664a2c2e0af40091ca82b850c14bce85ca95c4ef642320eec732b93",
+        "donor": "text\\english\\dialog_female\\vcbarkus.msg",
+        "donor_ids": [
+          258,
+          261
+        ],
+        "literal_space_offset": null,
+        "tag_source": "text\\russian\\dialog_female\\vcbarkus.msg",
+        "tag_source_sha256": "5f37ac42a202ff90e8ae10461128c0f1d4d6c39126af5e564c7da4f7ff5a1ebe",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "e2c87c6e310eaa591de7be417de06be2497e833f20cc02e48f06e5a83e4c18b9",
+        "offset": "0x5150",
+        "route": [
+          "talk_p_proc",
+          "Node003",
+          "Node027",
+          "Node028",
+          "Node028b",
+          "Node031"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "864e430db4b565a6ad124d8b5d818f5ba0a5573bafb8b50ebd266f2eab116d9b",
+        "original_offset": "0x5100",
+        "original_sequence": "c00100000079c00100000079c001000001028105c00100000079c0010000010581058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcbarkus.msg",
+        "id": 7703,
+        "tag": "BARK52",
+        "text_sha256": "a35e851a2b236c77c9ef56480090bb0dfcfa5ad1fc5092090ff7d27514771037",
+        "donor": "text\\english\\dialog\\vcbarkus.msg",
+        "donor_ids": [
+          259,
+          261
+        ],
+        "literal_space_offset": null,
+        "tag_source": "text\\russian\\dialog\\vcbarkus.msg",
+        "tag_source_sha256": "3b45f950a889255d9f363408e89f89f34d32539487309e114e8c5f3ec4101e77",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "e2c87c6e310eaa591de7be417de06be2497e833f20cc02e48f06e5a83e4c18b9",
+        "offset": "0x518e",
+        "route": [
+          "talk_p_proc",
+          "Node003",
+          "Node027",
+          "Node028",
+          "Node028b",
+          "Node031"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "864e430db4b565a6ad124d8b5d818f5ba0a5573bafb8b50ebd266f2eab116d9b",
+        "original_offset": "0x5156",
+        "original_sequence": "c00100000079c00100000079c001000001038105c00100000079c0010000010581058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\vcbarkus.msg",
+        "id": 7703,
+        "tag": "BARK52",
+        "text_sha256": "a35e851a2b236c77c9ef56480090bb0dfcfa5ad1fc5092090ff7d27514771037",
+        "donor": "text\\english\\dialog_female\\vcbarkus.msg",
+        "donor_ids": [
+          259,
+          261
+        ],
+        "literal_space_offset": null,
+        "tag_source": "text\\russian\\dialog_female\\vcbarkus.msg",
+        "tag_source_sha256": "5f37ac42a202ff90e8ae10461128c0f1d4d6c39126af5e564c7da4f7ff5a1ebe",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "e2c87c6e310eaa591de7be417de06be2497e833f20cc02e48f06e5a83e4c18b9",
+        "offset": "0x518e",
+        "route": [
+          "talk_p_proc",
+          "Node003",
+          "Node027",
+          "Node028",
+          "Node028b",
+          "Node031"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "864e430db4b565a6ad124d8b5d818f5ba0a5573bafb8b50ebd266f2eab116d9b",
+        "original_offset": "0x5156",
+        "original_sequence": "c00100000079c00100000079c001000001038105c00100000079c0010000010581058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcbarkus.msg",
+        "id": 7704,
+        "tag": "BARK53",
+        "text_sha256": "1fc8ba788a1f7b34704f2db0e0f71ad809845694c652ab4d1e95b58ae932633e",
+        "donor": "text\\english\\dialog\\vcbarkus.msg",
+        "donor_ids": [
+          260,
+          261
+        ],
+        "literal_space_offset": null,
+        "tag_source": "text\\russian\\dialog\\vcbarkus.msg",
+        "tag_source_sha256": "3b45f950a889255d9f363408e89f89f34d32539487309e114e8c5f3ec4101e77",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "e2c87c6e310eaa591de7be417de06be2497e833f20cc02e48f06e5a83e4c18b9",
+        "offset": "0x51cc",
+        "route": [
+          "talk_p_proc",
+          "Node003",
+          "Node027",
+          "Node028",
+          "Node028b",
+          "Node031"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "864e430db4b565a6ad124d8b5d818f5ba0a5573bafb8b50ebd266f2eab116d9b",
+        "original_offset": "0x51ac",
+        "original_sequence": "c00100000079c00100000079c001000001048105c00100000079c0010000010581058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\vcbarkus.msg",
+        "id": 7704,
+        "tag": "BARK53",
+        "text_sha256": "1fc8ba788a1f7b34704f2db0e0f71ad809845694c652ab4d1e95b58ae932633e",
+        "donor": "text\\english\\dialog_female\\vcbarkus.msg",
+        "donor_ids": [
+          260,
+          261
+        ],
+        "literal_space_offset": null,
+        "tag_source": "text\\russian\\dialog_female\\vcbarkus.msg",
+        "tag_source_sha256": "5f37ac42a202ff90e8ae10461128c0f1d4d6c39126af5e564c7da4f7ff5a1ebe",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "e2c87c6e310eaa591de7be417de06be2497e833f20cc02e48f06e5a83e4c18b9",
+        "offset": "0x51cc",
+        "route": [
+          "talk_p_proc",
+          "Node003",
+          "Node027",
+          "Node028",
+          "Node028b",
+          "Node031"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "864e430db4b565a6ad124d8b5d818f5ba0a5573bafb8b50ebd266f2eab116d9b",
+        "original_offset": "0x51ac",
+        "original_sequence": "c00100000079c00100000079c001000001048105c00100000079c0010000010581058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcgreg.msg",
+        "id": 7700,
+        "tag": "GREG13",
+        "text_sha256": "de63a39357d4079fae7be17d7630dfa27440f904126efaf0cf14b323f9d33d25",
+        "donor": "text\\english\\dialog\\vcgreg.msg",
+        "donor_ids": [
+          175,
+          177
+        ],
+        "literal_space_offset": 400,
+        "tag_source": "text\\russian\\dialog\\vcgreg.msg",
+        "tag_source_sha256": "613bd21affdf303312a459afe2ab92c0d7bbf1d9c14c5ab5cd7cc9e0e3c75337",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "a7f9ddd6de871f6e637df00b0e717d5048abcd7b3f8a393158c6719dbf14cf47",
+        "offset": "0x38a6",
+        "route": [
+          "talk_p_proc",
+          "Node031",
+          "Node022"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "53845cf6f616f149a5317a4fd276056999c9fe7b85cf076ff07b1379da872581",
+        "original_offset": "0x384e",
+        "original_sequence": "c00100000075c00100000075c001000000af81059001000001908039c00100000075c001000000b181058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\vcgreg.msg",
+        "id": 7700,
+        "tag": "GREG13",
+        "text_sha256": "de63a39357d4079fae7be17d7630dfa27440f904126efaf0cf14b323f9d33d25",
+        "donor": "text\\english\\dialog_female\\vcgreg.msg",
+        "donor_ids": [
+          175,
+          177
+        ],
+        "literal_space_offset": 400,
+        "tag_source": "text\\russian\\dialog_female\\vcgreg.msg",
+        "tag_source_sha256": "21ee8a626ac4d9b7a56422a31593992f5765fe87b157c6de0d4c79002d556704",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "a7f9ddd6de871f6e637df00b0e717d5048abcd7b3f8a393158c6719dbf14cf47",
+        "offset": "0x38a6",
+        "route": [
+          "talk_p_proc",
+          "Node031",
+          "Node022"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "53845cf6f616f149a5317a4fd276056999c9fe7b85cf076ff07b1379da872581",
+        "original_offset": "0x384e",
+        "original_sequence": "c00100000075c00100000075c001000000af81059001000001908039c00100000075c001000000b181058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcgreg.msg",
+        "id": 7701,
+        "tag": "GREG14",
+        "text_sha256": "9b465a3e75abb5830ec7f7a713d4bd02fe704c6b29616906fb312b093bbbeaaa",
+        "donor": "text\\english\\dialog\\vcgreg.msg",
+        "donor_ids": [
+          176,
+          177
+        ],
+        "literal_space_offset": 400,
+        "tag_source": "text\\russian\\dialog\\vcgreg.msg",
+        "tag_source_sha256": "613bd21affdf303312a459afe2ab92c0d7bbf1d9c14c5ab5cd7cc9e0e3c75337",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "a7f9ddd6de871f6e637df00b0e717d5048abcd7b3f8a393158c6719dbf14cf47",
+        "offset": "0x38bc",
+        "route": [
+          "talk_p_proc",
+          "Node031",
+          "Node022"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "53845cf6f616f149a5317a4fd276056999c9fe7b85cf076ff07b1379da872581",
+        "original_offset": "0x3884",
+        "original_sequence": "c00100000075c00100000075c001000000b081059001000001908039c00100000075c001000000b181058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\vcgreg.msg",
+        "id": 7701,
+        "tag": "GREG14",
+        "text_sha256": "9b465a3e75abb5830ec7f7a713d4bd02fe704c6b29616906fb312b093bbbeaaa",
+        "donor": "text\\english\\dialog_female\\vcgreg.msg",
+        "donor_ids": [
+          176,
+          177
+        ],
+        "literal_space_offset": 400,
+        "tag_source": "text\\russian\\dialog_female\\vcgreg.msg",
+        "tag_source_sha256": "21ee8a626ac4d9b7a56422a31593992f5765fe87b157c6de0d4c79002d556704",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "a7f9ddd6de871f6e637df00b0e717d5048abcd7b3f8a393158c6719dbf14cf47",
+        "offset": "0x38bc",
+        "route": [
+          "talk_p_proc",
+          "Node031",
+          "Node022"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "53845cf6f616f149a5317a4fd276056999c9fe7b85cf076ff07b1379da872581",
+        "original_offset": "0x3884",
+        "original_sequence": "c00100000075c00100000075c001000000b081059001000001908039c00100000075c001000000b181058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcgreg.msg",
+        "id": 7702,
+        "tag": "GREG20",
+        "text_sha256": "e20c0f33091914f66349c1d77a3d09f5db5202af85a8b2787173f567cdbc6a73",
+        "donor": "text\\english\\dialog\\vcgreg.msg",
+        "donor_ids": [
+          187,
+          188
+        ],
+        "literal_space_offset": 400,
+        "tag_source": "text\\russian\\dialog\\vcgreg.msg",
+        "tag_source_sha256": "613bd21affdf303312a459afe2ab92c0d7bbf1d9c14c5ab5cd7cc9e0e3c75337",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "a7f9ddd6de871f6e637df00b0e717d5048abcd7b3f8a393158c6719dbf14cf47",
+        "offset": "0x3b42",
+        "route": [
+          "talk_p_proc",
+          "Node031",
+          "Node022",
+          "Node022a",
+          "Node023",
+          "Node024",
+          "Node025"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "53845cf6f616f149a5317a4fd276056999c9fe7b85cf076ff07b1379da872581",
+        "original_offset": "0x3b2a",
+        "original_sequence": "c00100000075c00100000075c001000000bb81059001000001908039c00100000075c001000000bc81058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\vcgreg.msg",
+        "id": 7702,
+        "tag": "GREG20",
+        "text_sha256": "e20c0f33091914f66349c1d77a3d09f5db5202af85a8b2787173f567cdbc6a73",
+        "donor": "text\\english\\dialog_female\\vcgreg.msg",
+        "donor_ids": [
+          187,
+          188
+        ],
+        "literal_space_offset": 400,
+        "tag_source": "text\\russian\\dialog_female\\vcgreg.msg",
+        "tag_source_sha256": "21ee8a626ac4d9b7a56422a31593992f5765fe87b157c6de0d4c79002d556704",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "a7f9ddd6de871f6e637df00b0e717d5048abcd7b3f8a393158c6719dbf14cf47",
+        "offset": "0x3b42",
+        "route": [
+          "talk_p_proc",
+          "Node031",
+          "Node022",
+          "Node022a",
+          "Node023",
+          "Node024",
+          "Node025"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "53845cf6f616f149a5317a4fd276056999c9fe7b85cf076ff07b1379da872581",
+        "original_offset": "0x3b2a",
+        "original_sequence": "c00100000075c00100000075c001000000bb81059001000001908039c00100000075c001000000bc81058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcgreg.msg",
+        "id": 7703,
+        "tag": "GREG21",
+        "text_sha256": "e23878c1785bc5fc9d06bfa1f97f29052ef864275b0f4c97b044ba871a0d6ac4",
+        "donor": "text\\english\\dialog\\vcgreg.msg",
+        "donor_ids": [
+          187,
+          189
+        ],
+        "literal_space_offset": 400,
+        "tag_source": "text\\russian\\dialog\\vcgreg.msg",
+        "tag_source_sha256": "613bd21affdf303312a459afe2ab92c0d7bbf1d9c14c5ab5cd7cc9e0e3c75337",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "a7f9ddd6de871f6e637df00b0e717d5048abcd7b3f8a393158c6719dbf14cf47",
+        "offset": "0x3b72",
+        "route": [
+          "talk_p_proc",
+          "Node031",
+          "Node022",
+          "Node022a",
+          "Node023",
+          "Node024",
+          "Node025"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "53845cf6f616f149a5317a4fd276056999c9fe7b85cf076ff07b1379da872581",
+        "original_offset": "0x3b7a",
+        "original_sequence": "c00100000075c00100000075c001000000bb81059001000001908039c00100000075c001000000bd81058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\vcgreg.msg",
+        "id": 7703,
+        "tag": "GREG21",
+        "text_sha256": "e23878c1785bc5fc9d06bfa1f97f29052ef864275b0f4c97b044ba871a0d6ac4",
+        "donor": "text\\english\\dialog_female\\vcgreg.msg",
+        "donor_ids": [
+          187,
+          189
+        ],
+        "literal_space_offset": 400,
+        "tag_source": "text\\russian\\dialog_female\\vcgreg.msg",
+        "tag_source_sha256": "21ee8a626ac4d9b7a56422a31593992f5765fe87b157c6de0d4c79002d556704",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "a7f9ddd6de871f6e637df00b0e717d5048abcd7b3f8a393158c6719dbf14cf47",
+        "offset": "0x3b72",
+        "route": [
+          "talk_p_proc",
+          "Node031",
+          "Node022",
+          "Node022a",
+          "Node023",
+          "Node024",
+          "Node025"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "53845cf6f616f149a5317a4fd276056999c9fe7b85cf076ff07b1379da872581",
+        "original_offset": "0x3b7a",
+        "original_sequence": "c00100000075c00100000075c001000000bb81059001000001908039c00100000075c001000000bd81058039811e"
+      },
+      {
+        "key": "text\\english\\dialog\\vcgreg.msg",
+        "id": 7704,
+        "tag": "GREG22",
+        "text_sha256": "6ef2ac314f8891859bdb616567aeaab6d29bcf673cb4d36fd91a1bbbc06f9966",
+        "donor": "text\\english\\dialog\\vcgreg.msg",
+        "donor_ids": [
+          187,
+          190
+        ],
+        "literal_space_offset": 400,
+        "tag_source": "text\\russian\\dialog\\vcgreg.msg",
+        "tag_source_sha256": "613bd21affdf303312a459afe2ab92c0d7bbf1d9c14c5ab5cd7cc9e0e3c75337",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "a7f9ddd6de871f6e637df00b0e717d5048abcd7b3f8a393158c6719dbf14cf47",
+        "offset": "0x3ba2",
+        "route": [
+          "talk_p_proc",
+          "Node031",
+          "Node022",
+          "Node022a",
+          "Node023",
+          "Node024",
+          "Node025"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "53845cf6f616f149a5317a4fd276056999c9fe7b85cf076ff07b1379da872581",
+        "original_offset": "0x3bca",
+        "original_sequence": "c00100000075c00100000075c001000000bb81059001000001908039c00100000075c001000000be81058039811e"
+      },
+      {
+        "key": "text\\english\\dialog_female\\vcgreg.msg",
+        "id": 7704,
+        "tag": "GREG22",
+        "text_sha256": "6ef2ac314f8891859bdb616567aeaab6d29bcf673cb4d36fd91a1bbbc06f9966",
+        "donor": "text\\english\\dialog_female\\vcgreg.msg",
+        "donor_ids": [
+          187,
+          190
+        ],
+        "literal_space_offset": 400,
+        "tag_source": "text\\russian\\dialog_female\\vcgreg.msg",
+        "tag_source_sha256": "21ee8a626ac4d9b7a56422a31593992f5765fe87b157c6de0d4c79002d556704",
+        "int_source": "talking_heads_that_rpu_map_update_patch.dat",
+        "int_sha256": "a7f9ddd6de871f6e637df00b0e717d5048abcd7b3f8a393158c6719dbf14cf47",
+        "offset": "0x3ba2",
+        "route": [
+          "talk_p_proc",
+          "Node031",
+          "Node022",
+          "Node022a",
+          "Node023",
+          "Node024",
+          "Node025"
+        ],
+        "operation": "gsay_reply",
+        "original_int": "rpu.dat",
+        "original_int_sha256": "53845cf6f616f149a5317a4fd276056999c9fe7b85cf076ff07b1379da872581",
+        "original_offset": "0x3bca",
+        "original_sequence": "c00100000075c00100000075c001000000bb81059001000001908039c00100000075c001000000be81058039811e"
+      }
+    ]
+  }
+]

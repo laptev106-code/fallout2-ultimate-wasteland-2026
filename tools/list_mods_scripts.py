@@ -16,7 +16,7 @@ def list_dat2(dat_path):
         return files
 
 for dat_name in ["fo2tweaks.dat", "sfall.dat", "InventoryFilter.dat"]:
-    p = os.path.join(r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods", dat_name)
+    p = os.path.join(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods", dat_name)
     if os.path.exists(p):
         files = list_dat2(p)
         print(f"=== {dat_name} ({len(files)} files) ===")

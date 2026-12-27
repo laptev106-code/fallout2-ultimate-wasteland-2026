@@ -29,7 +29,7 @@ def extract_from_dat(dat_path, target_names, out_dir):
                     f.seek(cur_pos)
 
 if __name__ == '__main__':
-    rpu = r'E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu.dat'
+    rpu = r'E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu.dat'
     out = r'D:\AG games mods\fallout2-ultimate-wasteland-2026\tools\extracted_rpu'
     os.makedirs(out, exist_ok=True)
     extract_from_dat(rpu, ['ecpariah.int', 'vckuri', 'tribe02'], out)

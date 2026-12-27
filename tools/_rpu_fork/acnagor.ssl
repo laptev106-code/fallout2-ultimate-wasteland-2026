@@ -1,0 +1,667 @@
+/*
+	Copyright 1998-2003 Interplay Entertainment Corp.  All rights reserved.
+*/
+
+/*
+        Name:
+        Location:
+        Description:
+
+        Log:
+           Please note any changes that have been made to the file in Updated. Then comment
+           the code which you have changed/altered/commented out. Please, do not delete any
+           code which was written.
+
+           Created:
+
+           Updated:
+*/
+
+/* Include Files */
+
+/* Note, the Following Lines need to be in this order so that
+   the script will be compilable. The define Name is referenced
+   in a module from define.h and used in command.h. Please do
+   not change the ordering.
+        -rwh2   11/13/97
+*/
+#define SCRIPT_REALNAME "acnagor"
+#include "../headers/define.h"
+//#include "../headers/<TownName.h>"
+
+#define NAME                    SCRIPT_ACNAGOR
+#define TOWN_REP_VAR            (GVAR_TOWN_REP_ARROYO)
+
+#include "../headers/command.h"
+#include "../headers/modreact.h"
+
+#define RUNNING_TILE            (9114)
+#include "../headers/define_extra.h"
+
+/* Standard Script Procedures */
+procedure start;
+procedure critter_p_proc;
+procedure pickup_p_proc;
+procedure talk_p_proc;
+procedure destroy_p_proc;
+procedure look_at_p_proc;
+procedure description_p_proc;
+procedure use_skill_on_p_proc;
+procedure damage_p_proc;
+procedure map_enter_p_proc;
+procedure map_exit_p_proc;
+procedure timed_event_p_proc;
+
+/* Script Specific Procedure Calls */
+procedure Node998;                                      // This Node is Always Combat
+procedure Node999;                                      // This Node is Always Ending
+
+
+// The next lines are added in by the Designer Tool.
+// Do NOT add in any lines here.
+//~~~~~~~~~~~~~~~~ DESIGNER TOOL STARTS HERE
+
+procedure Node001;
+procedure Node002;
+procedure Node002a;
+procedure Node003;
+procedure Node003a;
+procedure Node003b;
+procedure Node004;
+procedure Node005;
+procedure Node006;
+procedure Node006a;
+procedure Node006b;
+procedure Node007;
+procedure Node007a;
+procedure Node008;
+procedure Node009;
+procedure Node010;
+procedure Node011;
+procedure Node012;
+procedure Node013;
+procedure Node014;
+procedure Node015;
+procedure Node016;
+procedure Node017;
+procedure Node018;
+
+//~~~~~~~~~~~~~~~~ DESIGN TOOL ENDS HERE
+// The Following lines are for anything that is not needed to be
+// seen by the design Tool
+
+
+/* Local Variables which are saved. All Local Variables need to be
+   prepended by LVAR_ */
+#define LVAR_Herebefore                 (4)
+#define LVAR_Hostile                    (5)
+#define LVAR_Personal_Enemy             (6)
+#define LVAR_Drop_Karma                 (7)
+#define LVAR_Gave_Xp                    (8)
+
+/* Imported variables from the Map scripts. These should only be
+   pointers and variables that need not be saved. If a variable
+   Needs to be saved, make it a map variable (MVAR_) */
+
+import variable Nagor_Tile;
+
+/* Local variables which do not need to be saved between map changes. */
+variable Only_Once:=0;
+
+procedure start begin
+end
+
+/* This procedure will get called each time that the map is first entered. It will
+   set up the Team number and AI packet for this critter. This will override the
+   default from the prototype, and needs to be set in scripts. */
+#define dog_stage global_var(GVAR_ARROYO_DOG)
+#define escort get_sfall_global_int("NAG_ALLY")
+#define chasing get_sfall_global_int("NAG_CHAS")
+#define at_home (cur_map_index == MAP_ARROYO_VILLAGE)
+#define in_garden (cur_map_index == MAP_ARROYO_WILDERNESS)
+#define in_party is_in_array(self_obj,party_member_list(false))
+#define home_tile (15487)
+
+procedure end_escort begin
+   variable actor;
+   if (not escort) then return;
+   set_sfall_global("NAG_ALLY",0);
+   set_sfall_global("NAG_STOP",0);
+   foreach (actor in party_member_list(false)) begin
+      if (get_object_data(actor,OBJ_DATA_SCRIPT_INDEX) + 1 != SCRIPT_ACNAGOR) then continue;
+      party_remove(actor);
+      set_team(actor,TEAM_ARROYO);
+      set_ai(actor,AI_ARROYO_VILLAGER);
+      if (actor != self_obj) then destroy_object(actor);
+      break;
+   end
+end
+
+procedure show_home begin
+   if (not at_home) then return;
+   if (dog_stage == DOG_RUN_OFF or get_sfall_global_int("NAG_LOST") or (escort and dog_stage == DOG_ACCEPTED and not get_sfall_global_int("NAG_STOP"))) then begin
+      if (self_visible) then set_self_invisible;
+      if (self_tile != 5000) then move_to(self_obj,5000,2);
+      return;
+   end
+   if (self_tile == 5000 or self_tile == RUNNING_TILE or not self_visible) then begin
+      critter_attempt_placement(self_obj,home_tile,0);
+      set_self_visible;
+   end
+   Nagor_Tile := self_tile;
+end
+
+// Knocked-out and hidden actors need not receive critter_p_proc. A map-local
+// timer also handles expiry while the player is away and survives a save/load.
+procedure timed_event_p_proc begin
+   if (fixed_param != 4401 or not in_garden or in_party) then return;
+   if (dog_stage != DOG_RUN_OFF) then begin
+      destroy_self;
+      return;
+   end
+   if (not chasing) then begin
+      set_sfall_global("NAG_MISS",1);
+      set_self_visible;
+      kill_critter(self_obj,ANIM_fall_front_sf);
+      return;
+   end
+   if (not self_visible and tile_distance_objs(self_obj,dude_obj) <= 7) then begin
+      set_self_visible;
+      anim(self_obj,ANIM_fall_back,0);
+   end
+   add_timer_event(self_obj,game_ticks(2),4401);
+end
+
+procedure map_enter_p_proc begin
+   Only_Once := 0;
+   if (in_party) then begin
+      if (get_sfall_global_int("NAG_STOP") or (not at_home and not in_garden) or (dog_stage != DOG_ACCEPTED and not (in_garden and dog_stage == DOG_RETURNED))) then begin
+         call end_escort;
+         destroy_self;
+         return;
+      end
+      set_self_team(TEAM_PLAYER);
+      return;
+   end
+   set_self_team(TEAM_ARROYO);
+   set_self_ai(AI_ARROYO_VILLAGER);
+   call show_home;
+end
+
+procedure map_exit_p_proc begin
+   if (at_home and not in_party and (dog_stage == DOG_RUN_OFF or escort)) then call show_home;
+end
+
+procedure finish_smoke(variable rescued) begin
+   if (dog_stage == DOG_FINISHED_GOOD or get_sfall_global_int("NAG_DEAD")) then return;
+   if (rescued and (dog_stage != DOG_RUN_OFF or not chasing)) then return;
+   if (not rescued and dog_stage != DOG_RETURNED) then return;
+   set_sfall_global("NAG_CHAS",0);
+   set_sfall_global("NAG_SAVE",1);
+   set_global_var(GVAR_ARROYO_DOG,DOG_FINISHED_GOOD);
+   call end_escort;
+   if (not get_sfall_global_int("NAG_PAID")) then begin
+      set_sfall_global("NAG_PAID",1);
+      give_xp(EXP_RETURN_SMOKE);
+   end
+end
+
+/* Every heartbeat that the critter gets, this procedure will be called. Anything from
+   Movement to attacking the player on sight can be placed in here.*/
+procedure critter_p_proc begin
+   if (in_party) then begin
+      if (get_sfall_global_int("NAG_STOP") or dog_stage == DOG_DEAD or dog_stage == DOG_FINISHED_BAD or dog_stage == DOG_FINISHED_GOOD or (at_home and dog_stage == DOG_RETURNED)) then begin
+         call end_escort;
+         destroy_self;
+         return;
+      end
+      if (not combat_is_initialized and tile_distance_objs(self_obj,dude_obj) > 5) then
+         self_run_to_tile(tile_num_in_direction(dude_tile,random(0,5),2));
+      return;
+   end
+   if (in_garden) then begin
+      if (dog_stage != DOG_RUN_OFF) then begin
+         destroy_self;
+         return;
+      end
+      if (not chasing) then begin
+         set_self_visible;
+         set_sfall_global("NAG_MISS",1);
+         kill_critter(self_obj,ANIM_fall_front_sf);
+         return;
+      end
+      if (not self_visible and tile_distance_objs(self_obj,dude_obj) <= 7) then begin
+         set_self_visible;
+         anim(self_obj,ANIM_fall_back,0);
+      end
+      return;
+   end
+   if (at_home and (not self_visible or self_tile == 5000)) then begin
+      call show_home;
+      return;
+   end
+
+/* If the critter is mad at the player for any reason, it will attack and remember to attack
+   the player should the game be saved and loaded repeatedly. Additionally, if any special
+   actions need to be taken by the critter based on previous combat, the critter will remember
+   this as well. */
+
+   if ((local_var(LVAR_Hostile) == 2) and (self_can_see_dude)) then begin
+       set_local_var(LVAR_Hostile,1);
+       attack(dude_obj);
+   end
+
+   if ( (REP_ENEMY_ARROYO) and (self_can_see_dude) ) then begin //added and (self_can_see_dude) by killap
+       attack(dude_obj);
+   end
+
+   if ((cur_map_index == MAP_ARROYO_VILLAGE) and (global_var(GVAR_ARROYO_DOG) == DOG_RUN_OFF) and (get_sfall_global_int("NAG_SAVE") == 0)) then begin
+       self_run_to_tile(RUNNING_TILE);
+   end
+
+   if ((cur_map_index == MAP_ARROYO_VILLAGE) and (self_tile == RUNNING_TILE)) then begin
+       set_self_invisible;          // go invis
+       move_to(self_obj,5000,2);
+   end
+
+
+   if (escort and not (get_game_mode bwand DIALOG)) then call show_home;
+   Nagor_Tile:=self_tile;
+
+end
+
+/* Whenever the critter takes damage of any type, this procedure will be called. Things
+   like setting ENEMY_ and LVAR_Personal_Enemy can be set here. */
+procedure damage_p_proc begin
+
+/* If the player causes damage to this critter, then he will instantly consider the player
+   his personal enemy. In Critter_Proc or through dialog, actions will be taken against
+   the player for his evil acts. */
+   if (source_obj == dude_obj) then begin
+       set_local_var(LVAR_Personal_Enemy,1);
+       set_global_var(GVAR_ENEMY_ARROYO,1);
+   end
+
+end
+
+/* Any time that the player is caught stealing from this critter, Pickup_proc will be called.
+   In here, various things can happen. The most common response is instant hostility which
+   will be remembered. */
+procedure pickup_p_proc begin
+   if (source_obj == dude_obj) then begin
+       set_local_var(LVAR_Hostile,2);
+   end
+end
+
+/* The dialog system is setup and prepares the player to talk to this NPC. Where To Go
+   written by designers are placed in here. Additionally, Reactions are generated and
+   stored which affects player interactions. */
+procedure talk_p_proc begin
+   if (in_party) then begin
+      floater(504);
+      return;
+   end
+   Evil_Critter:=0;
+   Slavery_Tolerant:=SLAVE_VERY_INTOLERANT;
+   Karma_Perception:=KARMA_PERCEPTION1;
+
+   CheckKarma;
+
+   GetReaction;
+
+   if (reached_tl_4) then begin
+       start_gdialog(NAME,self_obj,4,-1,-1);
+       gSay_Start;
+           call Node016;
+       gSay_End;
+       end_dialogue;
+   end
+
+   else if ((cur_map_index == MAP_ARROYO_WILDERNESS) and (get_sfall_global_int("NAG_CHAS") == 1)) then begin
+       floater(500);
+   end
+
+   else if ((cur_map_index == MAP_ARROYO_WILDERNESS) and (get_sfall_global_int("NAG_ALLY") == 1)) then begin
+       floater(504);
+   end
+
+   else if (global_var(GVAR_ARROYO_DOG) == DOG_RUN_OFF) then begin
+       floater(131);
+   end
+
+   else if (global_var(GVAR_ARROYO_DOG) == DOG_ACCEPTED) then begin
+       set_local_var(LVAR_Herebefore,1);
+       start_gdialog(NAME,self_obj,4,-1,-1);
+       gSay_Start;
+           call Node005;
+       gSay_End;
+       end_dialogue;
+   end
+
+   else if (global_var(GVAR_ARROYO_DOG) == DOG_DEAD) then begin
+       set_local_var(LVAR_Herebefore,1);
+       start_gdialog(NAME,self_obj,4,-1,-1);
+       gSay_Start;
+           call Node006;
+       gSay_End;
+       end_dialogue;
+   end
+
+   else if (global_var(GVAR_ARROYO_DOG) == DOG_RETURNED) then begin
+       set_local_var(LVAR_Herebefore,1);
+       start_gdialog(NAME,self_obj,4,-1,-1);
+       gSay_Start;
+           call Node009;
+       gSay_End;
+       end_dialogue;
+   end
+
+   else if (global_var(GVAR_ARROYO_DOG) == DOG_FINISHED_GOOD) then begin
+       call Node010;
+   end
+
+   else if (global_var(GVAR_ARROYO_DOG) == DOG_FINISHED_BAD) then begin
+       call Node011;
+   end
+
+   else if (reached_tl_3) then begin
+       call Node015;
+   end
+
+   else if (reached_tl_2) then begin
+       start_gdialog(NAME,self_obj,4,-1,-1);
+       gSay_Start;
+           call Node014;
+       gSay_End;
+       end_dialogue;
+   end
+
+   else if (reached_tl_1) then begin
+       start_gdialog(NAME,self_obj,4,-1,-1);
+       gSay_Start;
+           call Node013;
+       gSay_End;
+       end_dialogue;
+   end
+
+   else if (dude_iq < 4) then begin //moved here by killap
+       start_gdialog(NAME,self_obj,4,-1,-1);
+       gSay_Start;
+           call Node012;
+       gSay_End;
+       end_dialogue;
+   end
+
+   else if (local_var(LVAR_Herebefore) == 0) then begin
+       set_local_var(LVAR_Herebefore,1);
+       start_gdialog(NAME,self_obj,4,-1,-1);
+       gSay_Start;
+           call Node001;
+       gSay_End;
+       end_dialogue;
+   end
+end
+
+/* This procedure gets called only on the death of this NPC. Special things like
+   incrementing the death count for reputation purposes and Enemy Counters are placed
+   in here. */
+procedure destroy_p_proc begin
+   if (in_garden and get_sfall_global_int("NAG_SAVE")) then return;
+   if (escort) then call end_escort;
+   set_sfall_global("NAG_LOST",1);
+   set_sfall_global("NAG_CHAS",0);
+   if (source_obj == dude_obj) then begin
+      inc_good_critter
+      set_global_var(GVAR_ENEMY_ARROYO,1);
+   end
+end
+
+/* Look_at_p_proc gets called any time that the player passes the cursor over any object.
+   This should only hold the most cursory of glances for the player. */
+procedure look_at_p_proc begin
+   script_overrides;
+   if ((cur_map_index == MAP_ARROYO_WILDERNESS) and (get_sfall_global_int("NAG_CHAS") == 1)) then
+       display_msg(mstr(501));
+   else if ((global_var(GVAR_ARROYO_DOG) >= DOG_FINISHED_GOOD) or (global_var(GVAR_ARROYO_DOG) == DOG_RETURNED)) then
+       display_msg(mstr(300));
+   else
+       display_msg(mstr(100));
+end
+
+/* The player will see more indepth descriptions from this procedure. They are actively
+   looking at the critter and want more information. Things like names can be added here
+   if the critter is known to the player. */
+procedure description_p_proc begin
+   script_overrides;
+   if ((cur_map_index == MAP_ARROYO_WILDERNESS) and (get_sfall_global_int("NAG_CHAS") == 1)) then
+       display_msg(mstr(501));
+   else
+       display_msg(mstr(101));
+end
+
+/* Any time a skill is used on a critter this call is made. This can be to give examinations
+   for things like Doctor skill or messages for various other skills. */
+procedure use_skill_on_p_proc begin
+   variable animal;
+   if (not in_garden or not chasing or dog_stage != DOG_RUN_OFF or in_party) then return;
+   if (action_being_used != SKILL_FIRST_AID and action_being_used != SKILL_DOCTOR) then return;
+   script_overrides;
+   if (combat_is_initialized or get_sfall_global_int("NAG_DEAD") or not self_visible) then return;
+   foreach (animal in list_as_array(LIST_CRITTERS)) begin
+      if (get_object_data(animal,OBJ_DATA_SCRIPT_INDEX)+1 != SCRIPT_ACDOG or (critter_state(animal) bwand CRITTER_IS_DEAD)) then continue;
+      party_add(animal);
+      if (not is_in_array(animal,party_member_list(false))) then return;
+      rm_timer_event(self_obj);
+      call finish_smoke(1);
+      set_object_data(self_obj,OBJ_DATA_DAMAGE_FLAGS,get_object_data(self_obj,OBJ_DATA_DAMAGE_FLAGS) bwand bwnot(DAM_KNOCKED_OUT));
+      display_msg(mstr(502));
+      destroy_self;
+      return;
+   end
+end
+
+/* Should the Player ever cause the NPC too much discomfort that he desires to attack the player,
+   this call will be made. Essentially, it stores the Hostile vaule so that the critter remembers
+   he was once hostile towards the player.*/
+procedure Node998 begin
+   set_local_var(LVAR_Hostile,2);
+end
+
+/* Anytime that there is a need for an ending to dialog, this node is to be called. It will just
+   exit from the dialog system without any reprisals from the NPC. */
+procedure Node999 begin
+end
+
+
+// Not lines are allowed to be added below here
+// The Following lines are from the Design Tool
+//~~~~~~~~~~~~~~~~ DESIGN TOOL STARTS HERE
+
+procedure Node001 begin
+   Reply(102);
+
+   BOption(103,Node002,004);
+   NOption(104,Node003,004);
+end
+
+procedure Node002 begin
+   Reply(105);
+
+   NOption(106,Node003,004);
+   BOption(107,Node002a,004);
+end
+
+procedure Node002a begin
+   call end_escort;
+   set_global_var(GVAR_ARROYO_DOG,DOG_RUN_OFF);
+   set_sfall_global("NAG_CHAS", 1);
+   set_sfall_global("NAG_TIME", game_time);
+   set_sfall_global("NAG_DEAD", 0);
+   if (local_var(LVAR_Drop_Karma) == 0) then begin
+       set_local_var(LVAR_Drop_Karma,1);
+       inc_general_rep(REP_BONUS_ARROYO_LIED_ABOUT_DOG);
+   end
+end
+
+procedure Node003 begin
+   Reply(108);
+
+   NOption(109,Node003a,004);
+   NOption(110,Node003b,004);
+   BOption(111,Node002,004);
+end
+
+procedure Node003a begin
+   set_global_var(GVAR_ARROYO_DOG,DOG_ACCEPTED);
+   call Node004;
+end
+
+procedure Node003b begin
+   set_global_var(GVAR_ARROYO_DOG,DOG_ACCEPTED);
+end
+
+procedure Node004 begin
+   Reply(112);
+
+   if ((get_sfall_global_int("NAG_ALLY") == 0) and ((dude_charisma >= 6) or (has_skill(dude_obj, SKILL_SPEECH) >= 45))) then
+       NOption(505,Node018,004);
+   NOption(113,Node999,004);
+end
+
+procedure Node005 begin
+   Reply(114);
+
+   if ((get_sfall_global_int("NAG_ALLY") == 0) and ((dude_charisma >= 6) or (has_skill(dude_obj, SKILL_SPEECH) >= 45))) then
+       NOption(505,Node018,004);
+   NOption(115,Node004,004);
+   NOption(116,Node999,004);
+end
+
+procedure Node006 begin
+   Reply(117);
+
+   BOption(118,Node006a,004);
+   NOption(119,Node006b,004);
+end
+
+procedure Node006a begin
+   if (local_var(LVAR_Drop_Karma) == 0) then begin
+       set_local_var(LVAR_Drop_Karma,1);
+       inc_general_rep(REP_BONUS_ARROYO_LIED_ABOUT_DOG);
+   end
+end
+
+procedure Node006b begin
+   call end_escort;
+   set_global_var(GVAR_ARROYO_DOG,DOG_FINISHED_BAD);
+   call Node007;
+end
+
+procedure Node007 begin
+   Reply(120);
+
+   NOption(121,Node008,004);
+   BOption(122,Node007a,004);
+end
+
+procedure Node007a begin
+   call end_escort;
+   if (local_var(LVAR_Drop_Karma) == 0) then begin
+       set_local_var(LVAR_Drop_Karma,1);
+       inc_general_rep(REP_BONUS_ARROYO_LIED_ABOUT_DOG);
+   end
+   set_global_var(GVAR_ARROYO_DOG,DOG_RUN_OFF);
+   set_sfall_global("NAG_DEAD", 1);
+   set_sfall_global("NAG_CHAS", 0);
+end
+
+procedure Node008 begin
+   Reply(123);
+
+   NOption(124,Node999,004);
+end
+
+procedure Node009 begin
+   call finish_smoke(0);
+   if (local_var(LVAR_Drop_Karma) == 0) then begin
+       set_local_var(LVAR_Drop_Karma,1);
+       inc_general_rep(REP_BONUS_ARROYO_RETURNED_DOG);
+   end
+
+   Reply(125);
+
+   NOption(126,Node999,004);
+end
+
+procedure Node010 begin
+   floater(127);
+end
+
+procedure Node011 begin
+   floater(128);
+end
+
+procedure Node012 begin
+   Reply(129);
+
+   NLowOption(130,Node999);
+end
+
+procedure Node013 begin
+   Reply(200);
+
+   NLowOption(202,Node999);
+   NOption(203,Node999,004);
+end
+
+procedure Node014 begin
+   Reply(204);
+
+   NLowOption(206,Node999);
+   NOption(207,Node999,004);
+end
+
+procedure Node015 begin
+   floater(208);
+end
+
+procedure Node016 begin
+   Reply(210);
+
+   NLowOption(212,Node017);
+   NOption(213,Node017,004);
+end
+
+procedure Node017 begin
+   // PC saved Smoke, but Morlis cooks him by TL4
+   if (global_var(GVAR_ARROYO_DOG) == DOG_FINISHED_GOOD) then
+      NMessage(214);
+   else
+      // Else, it dies in an unspecified way
+      NMessage(215);
+end
+
+procedure Node018 begin
+   variable actor;
+   if (not at_home or escort or dog_stage != DOG_ACCEPTED) then begin
+      call Node999;
+      return;
+   end
+   // Keep the original and its local quest variables in the village.
+   actor := create_object_sid(PID_PRIMITIVE_VILLAGER_MALE,0,0,SCRIPT_ACNAGOR);
+   if (actor) then begin
+      critter_attempt_placement(actor,self_tile,0);
+      if (tile_num(actor) > 0) then party_add(actor);
+      if (is_in_array(actor,party_member_list(false))) then begin
+         set_sfall_global("NAG_STOP",0);
+         set_sfall_global("NAG_ALLY",1);
+         set_team(actor,TEAM_PLAYER);
+         add_obj_to_inven(actor,create_object(PID_SPEAR,0,0));
+         Reply(506);
+         NOption(507,Node999,004);
+         return;
+      end
+      destroy_object(actor);
+   end
+   call Node004;
+end

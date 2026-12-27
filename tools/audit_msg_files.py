@@ -1,7 +1,7 @@
 ﻿import os
 import re
 
-dialog_dir = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat\text\russian\dialog"
+dialog_dir = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat\text\russian\dialog"
 
 def audit_msg(filepath):
     errors = []

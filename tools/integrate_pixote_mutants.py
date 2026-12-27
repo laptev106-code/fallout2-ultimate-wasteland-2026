@@ -7,14 +7,14 @@ from tools.engine_full_audit import read_dat2_directory, extract_dat2_file
 from tools.build_foxx_tribute_pack import pack_to_dat2
 
 FOXX_CRITTER = r"E:\Games\Fallout 2 (Expansion Version)\critter.dat"
-OUR_CRITTER = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\critter.dat"
+OUR_CRITTER = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\critter.dat"
 TRIBUTE_DATA_DIR = r"E:\FALLOUT Ult pjt\standalone_mods\foxx_rebuild_tribute\data"
 TRIBUTE_DAT_PATH = r"E:\FALLOUT Ult pjt\standalone_mods\foxx_rebuild_tribute\foxx_rebuild_tribute.dat"
 
 PROFILES = [
     r"E:\FALLOUT Ult pjt",
-    r"E:\Fallout2_Ultimate\Fallout2_Gameplay",
-    r"E:\Fallout2_Ultimate\Fallout2_HD"
+    r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay",
+    r"E:\Games\Fallout2_Ultimate\Fallout2_HD"
 ]
 
 def main():

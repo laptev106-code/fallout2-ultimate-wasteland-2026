@@ -1,0 +1,3406 @@
+{
+  "provenance": [
+    {
+      "pid": 8,
+      "name": "10mm Pistol",
+      "master": {
+        "cost": 250
+      },
+      "rpu": null,
+      "ecco": {
+        "cost": 250
+      },
+      "uwe_d": {
+        "cost": 250,
+        "winner": "rpu_y_ecco.dat"
+      }
+    },
+    {
+      "pid": 10,
+      "name": "Hunting Rifle",
+      "master": {
+        "cost": 1000
+      },
+      "rpu": null,
+      "ecco": {
+        "cost": 1000
+      },
+      "uwe_d": {
+        "cost": 1000,
+        "winner": "ecco_top_compat.dat"
+      }
+    },
+    {
+      "pid": 15,
+      "name": "Plasma Rifle",
+      "master": {
+        "cost": 4000
+      },
+      "rpu": null,
+      "ecco": {
+        "cost": 4500
+      },
+      "uwe_d": {
+        "cost": 4500,
+        "winner": "rpu_y_ecco.dat"
+      }
+    },
+    {
+      "pid": 23,
+      "name": "Assault Rifle",
+      "master": {
+        "cost": 1300
+      },
+      "rpu": null,
+      "ecco": {
+        "cost": 1600
+      },
+      "uwe_d": {
+        "cost": 1600,
+        "winner": "rpu_y_ecco.dat"
+      }
+    },
+    {
+      "pid": 45,
+      "name": "Throwing Knife",
+      "master": {
+        "cost": 100
+      },
+      "rpu": null,
+      "ecco": {
+        "cost": 75
+      },
+      "uwe_d": {
+        "cost": 75,
+        "winner": "combat_ballistics.dat"
+      }
+    },
+    {
+      "pid": 94,
+      "name": "Shotgun",
+      "master": {
+        "cost": 800
+      },
+      "rpu": null,
+      "ecco": {
+        "cost": 750
+      },
+      "uwe_d": {
+        "cost": 750,
+        "winner": "combat_ballistics.dat"
+      }
+    },
+    {
+      "pid": 115,
+      "name": "Super Sledge",
+      "master": {
+        "cost": 3750
+      },
+      "rpu": null,
+      "ecco": {
+        "cost": 3750
+      },
+      "uwe_d": {
+        "cost": 3750,
+        "winner": "rpu_y_ecco.dat"
+      }
+    },
+    {
+      "pid": 143,
+      "name": "Sniper Rifle",
+      "master": {
+        "cost": 2200
+      },
+      "rpu": null,
+      "ecco": {
+        "cost": 2700
+      },
+      "uwe_d": {
+        "cost": 2700,
+        "winner": "rpu_y_ecco.dat"
+      }
+    },
+    {
+      "pid": 233,
+      "name": "Turbo Plasma Rifle",
+      "master": {
+        "cost": 10000
+      },
+      "rpu": null,
+      "ecco": {
+        "cost": 6500
+      },
+      "uwe_d": {
+        "cost": 6500,
+        "winner": "rpu_y_ecco.dat"
+      }
+    },
+    {
+      "pid": 242,
+      "name": "Combat Shotgun",
+      "master": {
+        "cost": 2750
+      },
+      "rpu": null,
+      "ecco": {
+        "cost": 1750
+      },
+      "uwe_d": {
+        "cost": 1750,
+        "winner": "combat_ballistics.dat"
+      }
+    },
+    {
+      "pid": 350,
+      "name": "Bozar",
+      "master": {
+        "cost": 5250
+      },
+      "rpu": null,
+      "ecco": {
+        "cost": 6000
+      },
+      "uwe_d": {
+        "cost": 6000,
+        "winner": "combat_ballistics.dat"
+      }
+    },
+    {
+      "pid": 392,
+      "name": "M72 Gauss Rifle",
+      "master": {
+        "cost": 8250
+      },
+      "rpu": null,
+      "ecco": {
+        "cost": 5750
+      },
+      "uwe_d": {
+        "cost": 5750,
+        "winner": "rpu_y_ecco.dat"
+      }
+    },
+    {
+      "pid": 396,
+      "name": "YK32 Pulse Pistol",
+      "master": {
+        "cost": 12500
+      },
+      "rpu": null,
+      "ecco": {
+        "cost": 7500
+      },
+      "uwe_d": {
+        "cost": 7500,
+        "winner": "rpu_y_ecco.dat"
+      }
+    },
+    {
+      "pid": 407,
+      "name": "Mega Power Fist",
+      "master": {
+        "cost": 2200
+      },
+      "rpu": null,
+      "ecco": {
+        "cost": 3000
+      },
+      "uwe_d": {
+        "cost": 3000,
+        "winner": "rpu_y_ecco.dat"
+      }
+    },
+    {
+      "pid": 29,
+      "name": "10mm JHP",
+      "master": {
+        "cost": 75
+      },
+      "rpu": null,
+      "ecco": {
+        "cost": 75
+      },
+      "uwe_d": {
+        "cost": 75,
+        "winner": "rpu_y_ecco.dat"
+      }
+    },
+    {
+      "pid": 34,
+      "name": ".223 FMJ",
+      "master": {
+        "cost": 200
+      },
+      "rpu": null,
+      "ecco": {
+        "cost": 150
+      },
+      "uwe_d": {
+        "cost": 150,
+        "winner": "rpu_y_ecco.dat"
+      }
+    },
+    {
+      "pid": 95,
+      "name": "12 ga. Buckshot",
+      "master": {
+        "cost": 225
+      },
+      "rpu": null,
+      "ecco": {
+        "cost": 115
+      },
+      "uwe_d": {
+        "cost": 115,
+        "winner": "combat_ballistics.dat"
+      }
+    },
+    {
+      "pid": 610,
+      "name": ".50 BMG",
+      "master": null,
+      "rpu": null,
+      "ecco": null,
+      "uwe_d": {
+        "cost": 250,
+        "winner": "rpu_y_ecco.dat"
+      }
+    },
+    {
+      "pid": 614,
+      "name": "12 ga. Slugs",
+      "master": null,
+      "rpu": null,
+      "ecco": null,
+      "uwe_d": {
+        "cost": 135,
+        "winner": "rpu_y_ecco.dat"
+      }
+    },
+    {
+      "pid": 363,
+      "name": "7.62mm FMJ",
+      "master": {
+        "cost": 150
+      },
+      "rpu": null,
+      "ecco": {
+        "cost": 200
+      },
+      "uwe_d": {
+        "cost": 200,
+        "winner": "rpu_y_ecco.dat"
+      }
+    },
+    {
+      "pid": 642,
+      "name": "7.62mm AP",
+      "master": null,
+      "rpu": null,
+      "ecco": null,
+      "uwe_d": {
+        "cost": 400,
+        "winner": "rpu_y_ecco.dat"
+      }
+    },
+    {
+      "pid": 357,
+      "name": ".45 Caliber",
+      "master": {
+        "cost": 75
+      },
+      "rpu": null,
+      "ecco": {
+        "cost": 150
+      },
+      "uwe_d": {
+        "cost": 150,
+        "winner": "rpu_y_ecco.dat"
+      }
+    },
+    {
+      "pid": 359,
+      "name": "4.7mm Caseless",
+      "master": {
+        "cost": 600
+      },
+      "rpu": null,
+      "ecco": {
+        "cost": 600
+      },
+      "uwe_d": {
+        "cost": 600,
+        "winner": "rpu_y_ecco.dat"
+      }
+    },
+    {
+      "pid": 1,
+      "name": "Leather Armor",
+      "master": {
+        "cost": 700
+      },
+      "rpu": null,
+      "ecco": {
+        "cost": 700
+      },
+      "uwe_d": {
+        "cost": 700,
+        "winner": "rpu_y_ecco.dat"
+      }
+    },
+    {
+      "pid": 3,
+      "name": "Power Armor",
+      "master": {
+        "cost": 12500
+      },
+      "rpu": null,
+      "ecco": {
+        "cost": 10500
+      },
+      "uwe_d": {
+        "cost": 10500,
+        "winner": "rpu_y_ecco.dat"
+      }
+    },
+    {
+      "pid": 17,
+      "name": "Combat Armor",
+      "master": {
+        "cost": 6500
+      },
+      "rpu": null,
+      "ecco": {
+        "cost": 5500
+      },
+      "uwe_d": {
+        "cost": 5500,
+        "winner": "rpu_y_ecco.dat"
+      }
+    },
+    {
+      "pid": 232,
+      "name": "Hardened Power Armor",
+      "master": {
+        "cost": 15000
+      },
+      "rpu": null,
+      "ecco": {
+        "cost": 12500
+      },
+      "uwe_d": {
+        "cost": 12500,
+        "winner": "rpu_y_ecco.dat"
+      }
+    },
+    {
+      "pid": 348,
+      "name": "Advanced Power Armor",
+      "master": {
+        "cost": 20000
+      },
+      "rpu": null,
+      "ecco": {
+        "cost": 15000
+      },
+      "uwe_d": {
+        "cost": 15000,
+        "winner": "rpu_y_ecco.dat"
+      }
+    },
+    {
+      "pid": 40,
+      "name": "Stimpak",
+      "master": {
+        "cost": 175
+      },
+      "rpu": null,
+      "ecco": {
+        "cost": 150
+      },
+      "uwe_d": {
+        "cost": 150,
+        "winner": "rpu_y_ecco.dat"
+      }
+    },
+    {
+      "pid": 144,
+      "name": "Super Stimpak",
+      "master": {
+        "cost": 350
+      },
+      "rpu": null,
+      "ecco": {
+        "cost": 350
+      },
+      "uwe_d": {
+        "cost": 350,
+        "winner": "rpu_y_ecco.dat"
+      }
+    }
+  ],
+  "contour1_ref": {
+    "ag01": [
+      {
+        "case": "CH5_EcCo_first_orig",
+        "R": 85,
+        "CH": 5,
+        "A": 0,
+        "after_1": [
+          65,
+          85
+        ],
+        "after_2": [
+          65,
+          85
+        ],
+        "cb_expect": 65,
+        "cb_pass": true,
+        "final": 77
+      },
+      {
+        "case": "CH8_EcCo_first_orig",
+        "R": 85,
+        "CH": 8,
+        "A": 6,
+        "after_1": [
+          65,
+          85
+        ],
+        "after_2": [
+          71,
+          71
+        ],
+        "cb_expect": 51,
+        "cb_pass": false,
+        "final": 71
+      },
+      {
+        "case": "CH8_Aura_first_orig",
+        "R": 85,
+        "CH": 8,
+        "A": 6,
+        "after_1": [
+          91,
+          91
+        ],
+        "after_2": [
+          71,
+          91
+        ],
+        "cb_expect": 71,
+        "cb_pass": true,
+        "final": 83
+      },
+      {
+        "case": "CH8_EcCo_first_patchedE",
+        "R": 85,
+        "CH": 8,
+        "A": 6,
+        "after_1": [
+          65,
+          85
+        ],
+        "after_2": [
+          71,
+          91
+        ],
+        "cb_expect": 71,
+        "cb_pass": true,
+        "final": 83
+      },
+      {
+        "case": "CH8_Aura_first_patchedE",
+        "R": 85,
+        "CH": 8,
+        "A": 6,
+        "after_1": [
+          91,
+          91
+        ],
+        "after_2": [
+          71,
+          91
+        ],
+        "cb_expect": 71,
+        "cb_pass": true,
+        "final": 83
+      },
+      {
+        "case": "CH2_EcCo_first_orig",
+        "R": 85,
+        "CH": 2,
+        "A": -3,
+        "after_1": [
+          65,
+          85
+        ],
+        "after_2": [
+          62,
+          62
+        ],
+        "cb_expect": 42,
+        "cb_pass": false,
+        "final": 62
+      },
+      {
+        "case": "CH2_EcCo_first_patchedE",
+        "R": 85,
+        "CH": 2,
+        "A": -3,
+        "after_1": [
+          65,
+          85
+        ],
+        "after_2": [
+          62,
+          82
+        ],
+        "cb_expect": 62,
+        "cb_pass": true,
+        "final": 74
+      },
+      {
+        "case": "CH8_R105_EcCo_first_orig",
+        "R": 105,
+        "CH": 8,
+        "A": 6,
+        "after_1": [
+          85,
+          105
+        ],
+        "after_2": [
+          91,
+          91
+        ],
+        "cb_expect": 71,
+        "cb_pass": false,
+        "final": 91
+      },
+      {
+        "case": "CH8_R105_EcCo_first_patchedE",
+        "R": 105,
+        "CH": 8,
+        "A": 6,
+        "after_1": [
+          85,
+          105
+        ],
+        "after_2": [
+          91,
+          111
+        ],
+        "cb_expect": 91,
+        "cb_pass": true,
+        "final": 87
+      },
+      {
+        "case": "CH2_R25_EcCo_first_patchedE",
+        "R": 25,
+        "CH": 2,
+        "A": -3,
+        "after_1": [
+          5,
+          25
+        ],
+        "after_2": [
+          5,
+          22
+        ],
+        "cb_expect": 2,
+        "cb_pass": false,
+        "final": 5
+      }
+    ],
+    "note": "AG-02 withdrawn (both CT and EcCo sync arg+ret); revert temp E: edit in CB:1177-1192. G02 remains open P0 test D2."
+  },
+  "contour2_stacking": {
+    "stacking": [
+      {
+        "label": "Novice_R80",
+        "R0": 80,
+        "head_x_cover15": {
+          "y00": 80,
+          "y10": 40,
+          "y01": 70,
+          "y11": 27,
+          "inter": -3
+        },
+        "head_x_dark20": {
+          "y00": 80,
+          "y10": 40,
+          "y01": 60,
+          "y11": 20,
+          "inter": 0
+        },
+        "worst_head": 0,
+        "worst_torso": 16,
+        "counter_torso_no_cover_no_cqb": 40
+      },
+      {
+        "label": "Mid_R110",
+        "R0": 110,
+        "head_x_cover15": {
+          "y00": 95,
+          "y10": 70,
+          "y01": 85,
+          "y11": 55,
+          "inter": -5
+        },
+        "head_x_dark20": {
+          "y00": 95,
+          "y10": 70,
+          "y01": 90,
+          "y11": 50,
+          "inter": -15
+        },
+        "worst_head": 14,
+        "worst_torso": 44,
+        "counter_torso_no_cover_no_cqb": 70
+      },
+      {
+        "label": "Sniper_R145",
+        "R0": 145,
+        "head_x_cover15": {
+          "y00": 95,
+          "y10": 95,
+          "y01": 85,
+          "y11": 80,
+          "inter": -5
+        },
+        "head_x_dark20": {
+          "y00": 95,
+          "y10": 95,
+          "y01": 95,
+          "y11": 85,
+          "inter": -10
+        },
+        "worst_head": 34,
+        "worst_torso": 79,
+        "counter_torso_no_cover_no_cqb": 95
+      }
+    ],
+    "cover_breakeven": [
+      {
+        "p_cover": 0.2,
+        "p_two_shots": 0.36,
+        "p_one_open_plus15": 0.35,
+        "diff_open_minus_2cover": -0.01,
+        "open_wins_raw": false
+      },
+      {
+        "p_cover": 0.3,
+        "p_two_shots": 0.51,
+        "p_one_open_plus15": 0.45,
+        "diff_open_minus_2cover": -0.06,
+        "open_wins_raw": false
+      },
+      {
+        "p_cover": 0.45,
+        "p_two_shots": 0.6975,
+        "p_one_open_plus15": 0.6,
+        "diff_open_minus_2cover": -0.0975,
+        "open_wins_raw": false
+      },
+      {
+        "p_cover": 0.6,
+        "p_two_shots": 0.84,
+        "p_one_open_plus15": 0.75,
+        "diff_open_minus_2cover": -0.09,
+        "open_wins_raw": false
+      },
+      {
+        "p_cover": 0.75,
+        "p_two_shots": 0.9375,
+        "p_one_open_plus15": 0.9,
+        "diff_open_minus_2cover": -0.0375,
+        "open_wins_raw": false
+      },
+      {
+        "p_cover": 0.85,
+        "p_two_shots": 0.9775,
+        "p_one_open_plus15": 0.95,
+        "diff_open_minus_2cover": -0.0275,
+        "open_wins_raw": false
+      },
+      {
+        "p_cover": 0.9,
+        "p_two_shots": 0.99,
+        "p_one_open_plus15": 0.95,
+        "diff_open_minus_2cover": -0.04,
+        "open_wins_raw": false
+      }
+    ]
+  },
+  "contour2_head_models": [
+    {
+      "target": "Raider_Light_0_20",
+      "ammo": "363_FMJ",
+      "finesse": false,
+      "torso_crit": 69.8,
+      "torso_norm": 29.7,
+      "head_norm": 38.61,
+      "models": {
+        "Head_ModA_live": {
+          "crit": 60.14,
+          "L18_dmg_ap": 6.18,
+          "L18_t_dmg_ap": 5.27,
+          "L18_ratio": 1.17,
+          "L24_dmg_ap": 7.29,
+          "L24_t_dmg_ap": 10.42,
+          "L24_ratio": 0.7
+        },
+        "Head_DT80_sev3": {
+          "crit": 60.14,
+          "L18_dmg_ap": 6.18,
+          "L18_t_dmg_ap": 5.27,
+          "L18_ratio": 1.17,
+          "L24_dmg_ap": 7.29,
+          "L24_t_dmg_ap": 10.42,
+          "L24_ratio": 0.7
+        },
+        "Head_ModB4_sev4": {
+          "crit": 62.62,
+          "L18_dmg_ap": 6.33,
+          "L18_t_dmg_ap": 5.27,
+          "L18_ratio": 1.2,
+          "L24_dmg_ap": 7.57,
+          "L24_t_dmg_ap": 10.42,
+          "L24_ratio": 0.73
+        },
+        "Head_ModB_sev3": {
+          "crit": 63.94,
+          "L18_dmg_ap": 6.41,
+          "L18_t_dmg_ap": 5.27,
+          "L18_ratio": 1.22,
+          "L24_dmg_ap": 7.72,
+          "L24_t_dmg_ap": 10.42,
+          "L24_ratio": 0.74
+        },
+        "Head_ModC_sev2": {
+          "crit": 65.59,
+          "L18_dmg_ap": 6.52,
+          "L18_t_dmg_ap": 5.27,
+          "L18_ratio": 1.24,
+          "L24_dmg_ap": 7.91,
+          "L24_t_dmg_ap": 10.42,
+          "L24_ratio": 0.76
+        }
+      }
+    },
+    {
+      "target": "Raider_Light_0_20",
+      "ammo": "363_FMJ",
+      "finesse": true,
+      "torso_crit": 63.86,
+      "torso_norm": 19.8,
+      "head_norm": 25.74,
+      "models": {
+        "Head_ModA_live": {
+          "crit": 40.1,
+          "L18_dmg_ap": 4.3,
+          "L18_t_dmg_ap": 4.46,
+          "L18_ratio": 0.96,
+          "L24_dmg_ap": 4.86,
+          "L24_t_dmg_ap": 9.41,
+          "L24_ratio": 0.52
+        },
+        "Head_DT80_sev3": {
+          "crit": 40.1,
+          "L18_dmg_ap": 4.3,
+          "L18_t_dmg_ap": 4.46,
+          "L18_ratio": 0.96,
+          "L24_dmg_ap": 4.86,
+          "L24_t_dmg_ap": 9.41,
+          "L24_ratio": 0.52
+        },
+        "Head_ModB4_sev4": {
+          "crit": 50.0,
+          "L18_dmg_ap": 5.03,
+          "L18_t_dmg_ap": 4.46,
+          "L18_ratio": 1.13,
+          "L24_dmg_ap": 5.98,
+          "L24_t_dmg_ap": 9.41,
+          "L24_ratio": 0.64
+        },
+        "Head_ModB_sev3": {
+          "crit": 55.28,
+          "L18_dmg_ap": 5.43,
+          "L18_t_dmg_ap": 4.46,
+          "L18_ratio": 1.22,
+          "L24_dmg_ap": 6.58,
+          "L24_t_dmg_ap": 9.41,
+          "L24_ratio": 0.7
+        },
+        "Head_ModC_sev2": {
+          "crit": 61.88,
+          "L18_dmg_ap": 5.92,
+          "L18_t_dmg_ap": 4.46,
+          "L18_ratio": 1.33,
+          "L24_dmg_ap": 7.32,
+          "L24_t_dmg_ap": 9.41,
+          "L24_ratio": 0.78
+        }
+      }
+    },
+    {
+      "target": "Raider_Light_0_20",
+      "ammo": "642_AP",
+      "finesse": false,
+      "torso_crit": 57.42,
+      "torso_norm": 26.4,
+      "head_norm": 34.32,
+      "models": {
+        "Head_ModA_live": {
+          "crit": 53.46,
+          "L18_dmg_ap": 5.49,
+          "L18_t_dmg_ap": 4.62,
+          "L18_ratio": 1.19,
+          "L24_dmg_ap": 6.48,
+          "L24_t_dmg_ap": 8.6,
+          "L24_ratio": 0.75
+        },
+        "Head_DT80_sev3": {
+          "crit": 53.46,
+          "L18_dmg_ap": 5.49,
+          "L18_t_dmg_ap": 4.62,
+          "L18_ratio": 1.19,
+          "L24_dmg_ap": 6.48,
+          "L24_t_dmg_ap": 8.6,
+          "L24_ratio": 0.75
+        },
+        "Head_ModB4_sev4": {
+          "crit": 53.46,
+          "L18_dmg_ap": 5.49,
+          "L18_t_dmg_ap": 4.62,
+          "L18_ratio": 1.19,
+          "L24_dmg_ap": 6.48,
+          "L24_t_dmg_ap": 8.6,
+          "L24_ratio": 0.75
+        },
+        "Head_ModB_sev3": {
+          "crit": 53.46,
+          "L18_dmg_ap": 5.49,
+          "L18_t_dmg_ap": 4.62,
+          "L18_ratio": 1.19,
+          "L24_dmg_ap": 6.48,
+          "L24_t_dmg_ap": 8.6,
+          "L24_ratio": 0.75
+        },
+        "Head_ModC_sev2": {
+          "crit": 53.46,
+          "L18_dmg_ap": 5.49,
+          "L18_t_dmg_ap": 4.62,
+          "L18_ratio": 1.19,
+          "L24_dmg_ap": 6.48,
+          "L24_t_dmg_ap": 8.6,
+          "L24_ratio": 0.75
+        }
+      }
+    },
+    {
+      "target": "Raider_Light_0_20",
+      "ammo": "642_AP",
+      "finesse": true,
+      "torso_crit": 57.42,
+      "torso_norm": 26.4,
+      "head_norm": 34.32,
+      "models": {
+        "Head_ModA_live": {
+          "crit": 53.46,
+          "L18_dmg_ap": 5.73,
+          "L18_t_dmg_ap": 5.11,
+          "L18_ratio": 1.12,
+          "L24_dmg_ap": 6.48,
+          "L24_t_dmg_ap": 8.6,
+          "L24_ratio": 0.75
+        },
+        "Head_DT80_sev3": {
+          "crit": 53.46,
+          "L18_dmg_ap": 5.73,
+          "L18_t_dmg_ap": 5.11,
+          "L18_ratio": 1.12,
+          "L24_dmg_ap": 6.48,
+          "L24_t_dmg_ap": 8.6,
+          "L24_ratio": 0.75
+        },
+        "Head_ModB4_sev4": {
+          "crit": 53.46,
+          "L18_dmg_ap": 5.73,
+          "L18_t_dmg_ap": 5.11,
+          "L18_ratio": 1.12,
+          "L24_dmg_ap": 6.48,
+          "L24_t_dmg_ap": 8.6,
+          "L24_ratio": 0.75
+        },
+        "Head_ModB_sev3": {
+          "crit": 53.46,
+          "L18_dmg_ap": 5.73,
+          "L18_t_dmg_ap": 5.11,
+          "L18_ratio": 1.12,
+          "L24_dmg_ap": 6.48,
+          "L24_t_dmg_ap": 8.6,
+          "L24_ratio": 0.75
+        },
+        "Head_ModC_sev2": {
+          "crit": 53.46,
+          "L18_dmg_ap": 5.73,
+          "L18_t_dmg_ap": 5.11,
+          "L18_ratio": 1.12,
+          "L24_dmg_ap": 6.48,
+          "L24_t_dmg_ap": 8.6,
+          "L24_ratio": 0.75
+        }
+      }
+    },
+    {
+      "target": "Guard_Med_4_30",
+      "ammo": "363_FMJ",
+      "finesse": false,
+      "torso_crit": 66.52,
+      "torso_norm": 24.24,
+      "head_norm": 31.51,
+      "models": {
+        "Head_ModA_live": {
+          "crit": 49.09,
+          "L18_dmg_ap": 5.04,
+          "L18_t_dmg_ap": 4.44,
+          "L18_ratio": 1.14,
+          "L24_dmg_ap": 5.95,
+          "L24_t_dmg_ap": 9.86,
+          "L24_ratio": 0.6
+        },
+        "Head_DT80_sev3": {
+          "crit": 49.82,
+          "L18_dmg_ap": 5.09,
+          "L18_t_dmg_ap": 4.44,
+          "L18_ratio": 1.15,
+          "L24_dmg_ap": 6.03,
+          "L24_t_dmg_ap": 9.86,
+          "L24_ratio": 0.61
+        },
+        "Head_ModB4_sev4": {
+          "crit": 55.66,
+          "L18_dmg_ap": 5.45,
+          "L18_t_dmg_ap": 4.44,
+          "L18_ratio": 1.23,
+          "L24_dmg_ap": 6.69,
+          "L24_t_dmg_ap": 9.86,
+          "L24_ratio": 0.68
+        },
+        "Head_ModB_sev3": {
+          "crit": 59.16,
+          "L18_dmg_ap": 5.66,
+          "L18_t_dmg_ap": 4.44,
+          "L18_ratio": 1.28,
+          "L24_dmg_ap": 7.09,
+          "L24_t_dmg_ap": 9.86,
+          "L24_ratio": 0.72
+        },
+        "Head_ModC_sev2": {
+          "crit": 63.54,
+          "L18_dmg_ap": 5.93,
+          "L18_t_dmg_ap": 4.44,
+          "L18_ratio": 1.34,
+          "L24_dmg_ap": 7.59,
+          "L24_t_dmg_ap": 9.86,
+          "L24_ratio": 0.77
+        }
+      }
+    },
+    {
+      "target": "Guard_Med_4_30",
+      "ammo": "363_FMJ",
+      "finesse": true,
+      "torso_crit": 61.07,
+      "torso_norm": 15.15,
+      "head_norm": 19.7,
+      "models": {
+        "Head_ModA_live": {
+          "crit": 30.68,
+          "L18_dmg_ap": 3.29,
+          "L18_t_dmg_ap": 3.78,
+          "L18_ratio": 0.87,
+          "L24_dmg_ap": 3.72,
+          "L24_t_dmg_ap": 8.94,
+          "L24_ratio": 0.42
+        },
+        "Head_DT80_sev3": {
+          "crit": 31.14,
+          "L18_dmg_ap": 3.32,
+          "L18_t_dmg_ap": 3.78,
+          "L18_ratio": 0.88,
+          "L24_dmg_ap": 3.77,
+          "L24_t_dmg_ap": 8.94,
+          "L24_ratio": 0.42
+        },
+        "Head_ModB4_sev4": {
+          "crit": 44.07,
+          "L18_dmg_ap": 4.28,
+          "L18_t_dmg_ap": 3.78,
+          "L18_ratio": 1.13,
+          "L24_dmg_ap": 5.23,
+          "L24_t_dmg_ap": 8.94,
+          "L24_ratio": 0.59
+        },
+        "Head_ModB_sev3": {
+          "crit": 51.21,
+          "L18_dmg_ap": 4.81,
+          "L18_t_dmg_ap": 3.78,
+          "L18_ratio": 1.27,
+          "L24_dmg_ap": 6.04,
+          "L24_t_dmg_ap": 8.94,
+          "L24_ratio": 0.68
+        },
+        "Head_ModC_sev2": {
+          "crit": 60.13,
+          "L18_dmg_ap": 5.48,
+          "L18_t_dmg_ap": 3.78,
+          "L18_ratio": 1.45,
+          "L24_dmg_ap": 7.05,
+          "L24_t_dmg_ap": 8.94,
+          "L24_ratio": 0.79
+        }
+      }
+    },
+    {
+      "target": "Guard_Med_4_30",
+      "ammo": "642_AP",
+      "finesse": false,
+      "torso_crit": 57.42,
+      "torso_norm": 26.4,
+      "head_norm": 34.32,
+      "models": {
+        "Head_ModA_live": {
+          "crit": 53.46,
+          "L18_dmg_ap": 5.49,
+          "L18_t_dmg_ap": 4.62,
+          "L18_ratio": 1.19,
+          "L24_dmg_ap": 6.48,
+          "L24_t_dmg_ap": 8.6,
+          "L24_ratio": 0.75
+        },
+        "Head_DT80_sev3": {
+          "crit": 53.46,
+          "L18_dmg_ap": 5.49,
+          "L18_t_dmg_ap": 4.62,
+          "L18_ratio": 1.19,
+          "L24_dmg_ap": 6.48,
+          "L24_t_dmg_ap": 8.6,
+          "L24_ratio": 0.75
+        },
+        "Head_ModB4_sev4": {
+          "crit": 53.46,
+          "L18_dmg_ap": 5.49,
+          "L18_t_dmg_ap": 4.62,
+          "L18_ratio": 1.19,
+          "L24_dmg_ap": 6.48,
+          "L24_t_dmg_ap": 8.6,
+          "L24_ratio": 0.75
+        },
+        "Head_ModB_sev3": {
+          "crit": 53.46,
+          "L18_dmg_ap": 5.49,
+          "L18_t_dmg_ap": 4.62,
+          "L18_ratio": 1.19,
+          "L24_dmg_ap": 6.48,
+          "L24_t_dmg_ap": 8.6,
+          "L24_ratio": 0.75
+        },
+        "Head_ModC_sev2": {
+          "crit": 53.46,
+          "L18_dmg_ap": 5.49,
+          "L18_t_dmg_ap": 4.62,
+          "L18_ratio": 1.19,
+          "L24_dmg_ap": 6.48,
+          "L24_t_dmg_ap": 8.6,
+          "L24_ratio": 0.75
+        }
+      }
+    },
+    {
+      "target": "Guard_Med_4_30",
+      "ammo": "642_AP",
+      "finesse": true,
+      "torso_crit": 55.84,
+      "torso_norm": 23.76,
+      "head_norm": 30.89,
+      "models": {
+        "Head_ModA_live": {
+          "crit": 48.11,
+          "L18_dmg_ap": 5.16,
+          "L18_t_dmg_ap": 4.73,
+          "L18_ratio": 1.09,
+          "L24_dmg_ap": 5.83,
+          "L24_t_dmg_ap": 8.33,
+          "L24_ratio": 0.7
+        },
+        "Head_DT80_sev3": {
+          "crit": 48.11,
+          "L18_dmg_ap": 5.16,
+          "L18_t_dmg_ap": 4.73,
+          "L18_ratio": 1.09,
+          "L24_dmg_ap": 5.83,
+          "L24_t_dmg_ap": 8.33,
+          "L24_ratio": 0.7
+        },
+        "Head_ModB4_sev4": {
+          "crit": 50.09,
+          "L18_dmg_ap": 5.31,
+          "L18_t_dmg_ap": 4.73,
+          "L18_ratio": 1.12,
+          "L24_dmg_ap": 6.06,
+          "L24_t_dmg_ap": 8.33,
+          "L24_ratio": 0.73
+        },
+        "Head_ModB_sev3": {
+          "crit": 51.15,
+          "L18_dmg_ap": 5.39,
+          "L18_t_dmg_ap": 4.73,
+          "L18_ratio": 1.14,
+          "L24_dmg_ap": 6.18,
+          "L24_t_dmg_ap": 8.33,
+          "L24_ratio": 0.74
+        },
+        "Head_ModC_sev2": {
+          "crit": 52.47,
+          "L18_dmg_ap": 5.48,
+          "L18_t_dmg_ap": 4.73,
+          "L18_ratio": 1.16,
+          "L24_dmg_ap": 6.32,
+          "L24_t_dmg_ap": 8.33,
+          "L24_ratio": 0.76
+        }
+      }
+    },
+    {
+      "target": "Enclave_PID250_15_55",
+      "ammo": "363_FMJ",
+      "finesse": false,
+      "torso_crit": 55.17,
+      "torso_norm": 10.62,
+      "head_norm": 13.8,
+      "models": {
+        "Head_ModA_live": {
+          "crit": 21.5,
+          "L18_dmg_ap": 2.21,
+          "L18_t_dmg_ap": 2.32,
+          "L18_ratio": 0.95,
+          "L24_dmg_ap": 2.61,
+          "L24_t_dmg_ap": 8.03,
+          "L24_ratio": 0.32
+        },
+        "Head_DT80_sev3": {
+          "crit": 23.39,
+          "L18_dmg_ap": 2.33,
+          "L18_t_dmg_ap": 2.32,
+          "L18_ratio": 1.0,
+          "L24_dmg_ap": 2.82,
+          "L24_t_dmg_ap": 8.03,
+          "L24_ratio": 0.35
+        },
+        "Head_ModB4_sev4": {
+          "crit": 36.77,
+          "L18_dmg_ap": 3.15,
+          "L18_t_dmg_ap": 2.32,
+          "L18_ratio": 1.36,
+          "L24_dmg_ap": 4.33,
+          "L24_t_dmg_ap": 8.03,
+          "L24_ratio": 0.54
+        },
+        "Head_ModB_sev3": {
+          "crit": 44.92,
+          "L18_dmg_ap": 3.65,
+          "L18_t_dmg_ap": 2.32,
+          "L18_ratio": 1.58,
+          "L24_dmg_ap": 5.26,
+          "L24_t_dmg_ap": 8.03,
+          "L24_ratio": 0.65
+        },
+        "Head_ModC_sev2": {
+          "crit": 55.11,
+          "L18_dmg_ap": 4.28,
+          "L18_t_dmg_ap": 2.32,
+          "L18_ratio": 1.85,
+          "L24_dmg_ap": 6.41,
+          "L24_t_dmg_ap": 8.03,
+          "L24_ratio": 0.8
+        }
+      }
+    },
+    {
+      "target": "Enclave_PID250_15_55",
+      "ammo": "363_FMJ",
+      "finesse": true,
+      "torso_crit": 51.7,
+      "torso_norm": 4.83,
+      "head_norm": 6.27,
+      "models": {
+        "Head_ModA_live": {
+          "crit": 9.77,
+          "L18_dmg_ap": 1.05,
+          "L18_t_dmg_ap": 2.17,
+          "L18_ratio": 0.48,
+          "L24_dmg_ap": 1.18,
+          "L24_t_dmg_ap": 7.44,
+          "L24_ratio": 0.16
+        },
+        "Head_DT80_sev3": {
+          "crit": 10.63,
+          "L18_dmg_ap": 1.11,
+          "L18_t_dmg_ap": 2.17,
+          "L18_ratio": 0.51,
+          "L24_dmg_ap": 1.28,
+          "L24_t_dmg_ap": 7.44,
+          "L24_ratio": 0.17
+        },
+        "Head_ModB4_sev4": {
+          "crit": 29.39,
+          "L18_dmg_ap": 2.5,
+          "L18_t_dmg_ap": 2.17,
+          "L18_ratio": 1.15,
+          "L24_dmg_ap": 3.4,
+          "L24_t_dmg_ap": 7.44,
+          "L24_ratio": 0.46
+        },
+        "Head_ModB_sev3": {
+          "crit": 39.86,
+          "L18_dmg_ap": 3.28,
+          "L18_t_dmg_ap": 2.17,
+          "L18_ratio": 1.51,
+          "L24_dmg_ap": 4.59,
+          "L24_t_dmg_ap": 7.44,
+          "L24_ratio": 0.62
+        },
+        "Head_ModC_sev2": {
+          "crit": 52.94,
+          "L18_dmg_ap": 4.25,
+          "L18_t_dmg_ap": 2.17,
+          "L18_ratio": 1.95,
+          "L24_dmg_ap": 6.07,
+          "L24_t_dmg_ap": 7.44,
+          "L24_ratio": 0.82
+        }
+      }
+    },
+    {
+      "target": "Enclave_PID250_15_55",
+      "ammo": "642_AP",
+      "finesse": false,
+      "torso_crit": 52.75,
+      "torso_norm": 18.62,
+      "head_norm": 24.21,
+      "models": {
+        "Head_ModA_live": {
+          "crit": 37.71,
+          "L18_dmg_ap": 3.87,
+          "L18_t_dmg_ap": 3.43,
+          "L18_ratio": 1.13,
+          "L24_dmg_ap": 4.57,
+          "L24_t_dmg_ap": 7.81,
+          "L24_ratio": 0.59
+        },
+        "Head_DT80_sev3": {
+          "crit": 40.33,
+          "L18_dmg_ap": 4.04,
+          "L18_t_dmg_ap": 3.43,
+          "L18_ratio": 1.18,
+          "L24_dmg_ap": 4.87,
+          "L24_t_dmg_ap": 7.81,
+          "L24_ratio": 0.62
+        },
+        "Head_ModB4_sev4": {
+          "crit": 43.54,
+          "L18_dmg_ap": 4.23,
+          "L18_t_dmg_ap": 3.43,
+          "L18_ratio": 1.23,
+          "L24_dmg_ap": 5.23,
+          "L24_t_dmg_ap": 7.81,
+          "L24_ratio": 0.67
+        },
+        "Head_ModB_sev3": {
+          "crit": 46.65,
+          "L18_dmg_ap": 4.43,
+          "L18_t_dmg_ap": 3.43,
+          "L18_ratio": 1.29,
+          "L24_dmg_ap": 5.58,
+          "L24_t_dmg_ap": 7.81,
+          "L24_ratio": 0.71
+        },
+        "Head_ModC_sev2": {
+          "crit": 50.54,
+          "L18_dmg_ap": 4.67,
+          "L18_t_dmg_ap": 3.43,
+          "L18_ratio": 1.36,
+          "L24_dmg_ap": 6.02,
+          "L24_t_dmg_ap": 7.81,
+          "L24_ratio": 0.77
+        }
+      }
+    },
+    {
+      "target": "Enclave_PID250_15_55",
+      "ammo": "642_AP",
+      "finesse": true,
+      "torso_crit": 49.22,
+      "torso_norm": 12.74,
+      "head_norm": 16.56,
+      "models": {
+        "Head_ModA_live": {
+          "crit": 25.8,
+          "L18_dmg_ap": 2.77,
+          "L18_t_dmg_ap": 3.11,
+          "L18_ratio": 0.89,
+          "L24_dmg_ap": 3.13,
+          "L24_t_dmg_ap": 7.22,
+          "L24_ratio": 0.43
+        },
+        "Head_DT80_sev3": {
+          "crit": 27.59,
+          "L18_dmg_ap": 2.9,
+          "L18_t_dmg_ap": 3.11,
+          "L18_ratio": 0.93,
+          "L24_dmg_ap": 3.33,
+          "L24_t_dmg_ap": 7.22,
+          "L24_ratio": 0.46
+        },
+        "Head_ModB4_sev4": {
+          "crit": 36.04,
+          "L18_dmg_ap": 3.53,
+          "L18_t_dmg_ap": 3.11,
+          "L18_ratio": 1.13,
+          "L24_dmg_ap": 4.29,
+          "L24_t_dmg_ap": 7.22,
+          "L24_ratio": 0.59
+        },
+        "Head_ModB_sev3": {
+          "crit": 41.51,
+          "L18_dmg_ap": 3.93,
+          "L18_t_dmg_ap": 3.11,
+          "L18_ratio": 1.26,
+          "L24_dmg_ap": 4.9,
+          "L24_t_dmg_ap": 7.22,
+          "L24_ratio": 0.68
+        },
+        "Head_ModC_sev2": {
+          "crit": 48.34,
+          "L18_dmg_ap": 4.44,
+          "L18_t_dmg_ap": 3.11,
+          "L18_ratio": 1.43,
+          "L24_dmg_ap": 5.68,
+          "L24_t_dmg_ap": 7.22,
+          "L24_ratio": 0.79
+        }
+      }
+    }
+  ],
+  "contour3_weapons": {
+    "dp_player": [
+      {
+        "target": "Unarmored_25",
+        "dist": "d4_100pct",
+        "buck_A_p20": {
+          "avg_hit": 20.0,
+          "p_kill": {
+            "1": 11.54,
+            "2": 62.02,
+            "3": 86.54,
+            "4": 95.64,
+            "5": 98.66,
+            "6": 99.6,
+            "7": 99.89,
+            "8": 99.97,
+            "9": 99.99
+          }
+        },
+        "buck_B_p10": {
+          "avg_hit": 22.5,
+          "p_kill": {
+            "1": 27.4,
+            "2": 69.95,
+            "3": 89.51,
+            "4": 96.63,
+            "5": 98.97,
+            "6": 99.7,
+            "7": 99.91,
+            "8": 99.98,
+            "9": 99.99
+          }
+        },
+        "buck_C_0": {
+          "avg_hit": 25.0,
+          "p_kill": {
+            "1": 40.38,
+            "2": 76.44,
+            "3": 91.95,
+            "4": 97.45,
+            "5": 99.23,
+            "6": 99.77,
+            "7": 99.93,
+            "8": 99.98,
+            "9": 99.99
+          }
+        },
+        "slug_614": {
+          "avg_hit": 20.0,
+          "p_kill": {
+            "1": 11.54,
+            "2": 62.02,
+            "3": 86.54,
+            "4": 95.64,
+            "5": 98.66,
+            "6": 99.6,
+            "7": 99.89,
+            "8": 99.97,
+            "9": 99.99
+          }
+        }
+      },
+      {
+        "target": "Unarmored_25",
+        "dist": "d10_75pct",
+        "buck_A_p20": {
+          "avg_hit": 15.15,
+          "p_kill": {
+            "1": 0.0,
+            "2": 51.92,
+            "3": 81.13,
+            "4": 93.3,
+            "5": 97.76,
+            "6": 99.28,
+            "7": 99.78,
+            "8": 99.93,
+            "9": 99.98
+          }
+        },
+        "buck_B_p10": {
+          "avg_hit": 16.92,
+          "p_kill": {
+            "1": 0.0,
+            "2": 55.92,
+            "3": 84.13,
+            "4": 94.8,
+            "5": 98.39,
+            "6": 99.52,
+            "7": 99.86,
+            "8": 99.96,
+            "9": 99.99
+          }
+        },
+        "buck_C_0": {
+          "avg_hit": 18.85,
+          "p_kill": {
+            "1": 0.0,
+            "2": 56.25,
+            "3": 84.37,
+            "4": 94.92,
+            "5": 98.44,
+            "6": 99.54,
+            "7": 99.87,
+            "8": 99.96,
+            "9": 99.99
+          }
+        },
+        "slug_614": {
+          "avg_hit": 15.15,
+          "p_kill": {
+            "1": 0.0,
+            "2": 51.92,
+            "3": 81.13,
+            "4": 93.3,
+            "5": 97.76,
+            "6": 99.28,
+            "7": 99.78,
+            "8": 99.93,
+            "9": 99.98
+          }
+        }
+      },
+      {
+        "target": "Bandit_55_2_25",
+        "dist": "d4_100pct",
+        "buck_A_p20": {
+          "avg_hit": 12.38,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 5.53,
+            "5": 28.14,
+            "6": 54.81,
+            "7": 75.36,
+            "8": 87.92,
+            "9": 94.54
+          }
+        },
+        "buck_B_p10": {
+          "avg_hit": 14.63,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.87,
+            "4": 24.16,
+            "5": 53.34,
+            "6": 75.43,
+            "7": 88.43,
+            "8": 94.99,
+            "9": 97.97
+          }
+        },
+        "buck_C_0": {
+          "avg_hit": 16.88,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 11.49,
+            "4": 42.12,
+            "5": 69.2,
+            "6": 85.7,
+            "7": 93.96,
+            "8": 97.62,
+            "9": 99.11
+          }
+        },
+        "slug_614": {
+          "avg_hit": 19.0,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 27.39,
+            "4": 59.02,
+            "5": 80.39,
+            "6": 91.61,
+            "7": 96.68,
+            "8": 98.77,
+            "9": 99.56
+          }
+        }
+      },
+      {
+        "target": "Bandit_55_2_25",
+        "dist": "d10_75pct",
+        "buck_A_p20": {
+          "avg_hit": 9.23,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.52,
+            "6": 11.02,
+            "7": 31.68,
+            "8": 54.53,
+            "9": 73.14
+          }
+        },
+        "buck_B_p10": {
+          "avg_hit": 11.0,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.31,
+            "5": 13.14,
+            "6": 36.85,
+            "7": 60.76,
+            "8": 78.46,
+            "9": 89.26
+          }
+        },
+        "buck_C_0": {
+          "avg_hit": 12.62,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 7.26,
+            "5": 31.0,
+            "6": 57.49,
+            "7": 77.23,
+            "8": 89.02,
+            "9": 95.11
+          }
+        },
+        "slug_614": {
+          "avg_hit": 14.31,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.19,
+            "4": 21.85,
+            "5": 50.9,
+            "6": 73.72,
+            "7": 87.48,
+            "8": 94.53,
+            "9": 97.76
+          }
+        }
+      },
+      {
+        "target": "Metal_90_5_40",
+        "dist": "d4_100pct",
+        "buck_A_p20": {
+          "avg_hit": 7.5,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0,
+            "8": 0.0,
+            "9": 0.0
+          }
+        },
+        "buck_B_p10": {
+          "avg_hit": 9.38,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0,
+            "8": 0.14,
+            "9": 2.12
+          }
+        },
+        "buck_C_0": {
+          "avg_hit": 11.25,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 1.04,
+            "8": 7.32,
+            "9": 21.01
+          }
+        },
+        "slug_614": {
+          "avg_hit": 14.08,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.03,
+            "6": 4.55,
+            "7": 19.52,
+            "8": 41.09,
+            "9": 61.99
+          }
+        }
+      },
+      {
+        "target": "Metal_90_5_40",
+        "dist": "d10_75pct",
+        "buck_A_p20": {
+          "avg_hit": 5.69,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0,
+            "8": 0.0,
+            "9": 0.0
+          }
+        },
+        "buck_B_p10": {
+          "avg_hit": 7.08,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0,
+            "8": 0.0,
+            "9": 0.0
+          }
+        },
+        "buck_C_0": {
+          "avg_hit": 8.46,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0,
+            "8": 0.0,
+            "9": 0.14
+          }
+        },
+        "slug_614": {
+          "avg_hit": 10.62,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.06,
+            "8": 2.49,
+            "9": 11.59
+          }
+        }
+      },
+      {
+        "target": "Enclave_150_15_55",
+        "dist": "d4_100pct",
+        "buck_A_p20": {
+          "avg_hit": 1.59,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0,
+            "8": 0.0,
+            "9": 0.0
+          }
+        },
+        "buck_B_p10": {
+          "avg_hit": 2.22,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0,
+            "8": 0.0,
+            "9": 0.0
+          }
+        },
+        "buck_C_0": {
+          "avg_hit": 2.86,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0,
+            "8": 0.0,
+            "9": 0.0
+          }
+        },
+        "slug_614": {
+          "avg_hit": 4.94,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0,
+            "8": 0.0,
+            "9": 0.0
+          }
+        }
+      },
+      {
+        "target": "Enclave_150_15_55",
+        "dist": "d10_75pct",
+        "buck_A_p20": {
+          "avg_hit": 1.31,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0,
+            "8": 0.0,
+            "9": 0.0
+          }
+        },
+        "buck_B_p10": {
+          "avg_hit": 1.77,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0,
+            "8": 0.0,
+            "9": 0.0
+          }
+        },
+        "buck_C_0": {
+          "avg_hit": 2.23,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0,
+            "8": 0.0,
+            "9": 0.0
+          }
+        },
+        "slug_614": {
+          "avg_hit": 3.77,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0,
+            "8": 0.0,
+            "9": 0.0
+          }
+        }
+      }
+    ],
+    "dp_enemy_vs_player": [
+      {
+        "target": "Player_Naked_45",
+        "buck_A_p20": {
+          "avg_hit": 20.0,
+          "p_kill": {
+            "1": 0.0,
+            "2": 9.0,
+            "3": 36.79,
+            "4": 62.74,
+            "5": 80.19,
+            "6": 90.18
+          }
+        },
+        "buck_B_p10": {
+          "avg_hit": 22.5,
+          "p_kill": {
+            "1": 0.0,
+            "2": 22.54,
+            "3": 51.13,
+            "4": 72.86,
+            "5": 86.15,
+            "6": 93.33
+          }
+        },
+        "buck_C_0": {
+          "avg_hit": 25.0,
+          "p_kill": {
+            "1": 0.0,
+            "2": 33.0,
+            "3": 62.11,
+            "4": 80.55,
+            "5": 90.63,
+            "6": 95.69
+          }
+        }
+      },
+      {
+        "target": "Player_Leather_60",
+        "buck_A_p20": {
+          "avg_hit": 13.5,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 3.07,
+            "5": 15.75,
+            "6": 34.96
+          }
+        },
+        "buck_B_p10": {
+          "avg_hit": 15.75,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.36,
+            "4": 12.92,
+            "5": 33.75,
+            "6": 54.97
+          }
+        },
+        "buck_C_0": {
+          "avg_hit": 18.0,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 5.69,
+            "4": 24.96,
+            "5": 48.32,
+            "6": 68.02
+          }
+        }
+      },
+      {
+        "target": "Player_Metal_75",
+        "buck_A_p20": {
+          "avg_hit": 10.0,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.04
+          }
+        },
+        "buck_B_p10": {
+          "avg_hit": 12.0,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.11,
+            "6": 2.96
+          }
+        },
+        "buck_C_0": {
+          "avg_hit": 14.0,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.02,
+            "5": 3.24,
+            "6": 13.38
+          }
+        }
+      },
+      {
+        "target": "Player_Combat_90",
+        "buck_A_p20": {
+          "avg_hit": 7.5,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.0
+          }
+        },
+        "buck_B_p10": {
+          "avg_hit": 9.38,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.0
+          }
+        },
+        "buck_C_0": {
+          "avg_hit": 11.25,
+          "p_kill": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.0
+          }
+        }
+      }
+    ],
+    "mc_den_2v1": [
+      {
+        "dr_mod": 20,
+        "N": 1000,
+        "win_pct": 15.7,
+        "ci95_pct": [
+          13.4,
+          18.0
+        ],
+        "avg_turns": 4.7,
+        "avg_hp_left_on_win": 11.6,
+        "unfinished_pct": 0.0
+      },
+      {
+        "dr_mod": 10,
+        "N": 1000,
+        "win_pct": 19.3,
+        "ci95_pct": [
+          16.9,
+          21.7
+        ],
+        "avg_turns": 4.08,
+        "avg_hp_left_on_win": 13.3,
+        "unfinished_pct": 0.0
+      },
+      {
+        "dr_mod": 0,
+        "N": 1000,
+        "win_pct": 23.5,
+        "ci95_pct": [
+          20.9,
+          26.1
+        ],
+        "avg_turns": 3.63,
+        "avg_hp_left_on_win": 15.4,
+        "unfinished_pct": 0.0
+      }
+    ],
+    "ammo_stats": {
+      "29": {
+        "name": "10mm JHP",
+        "dr": 10,
+        "mult": 3,
+        "div": 2,
+        "pack": 24,
+        "cost": 75
+      },
+      "34": {
+        "name": ".223 FMJ",
+        "dr": -10,
+        "mult": 1,
+        "div": 1,
+        "pack": 30,
+        "cost": 150
+      },
+      "35": {
+        "name": "5mm JHP",
+        "dr": 5,
+        "mult": 4,
+        "div": 3,
+        "pack": 40,
+        "cost": 120
+      },
+      "36": {
+        "name": "5mm AP",
+        "dr": -35,
+        "mult": 1,
+        "div": 1,
+        "pack": 40,
+        "cost": 150
+      },
+      "39": {
+        "name": "Micro Fusion Cell",
+        "dr": -10,
+        "mult": 1,
+        "div": 1,
+        "pack": 30,
+        "cost": 480
+      },
+      "95": {
+        "name": "12 ga. Buckshot",
+        "dr": 20,
+        "mult": 5,
+        "div": 4,
+        "pack": 10,
+        "cost": 115
+      },
+      "357": {
+        "name": ".45 Caliber",
+        "dr": 0,
+        "mult": 1,
+        "div": 1,
+        "pack": 20,
+        "cost": 150
+      },
+      "358": {
+        "name": "2mm EC",
+        "dr": -50,
+        "mult": 1,
+        "div": 1,
+        "pack": 10,
+        "cost": 250
+      },
+      "359": {
+        "name": "4.7mm Caseless",
+        "dr": -40,
+        "mult": 1,
+        "div": 1,
+        "pack": 50,
+        "cost": 600
+      },
+      "363": {
+        "name": "7.62mm FMJ",
+        "dr": -10,
+        "mult": 1,
+        "div": 1,
+        "pack": 20,
+        "cost": 200
+      },
+      "610": {
+        "name": ".50 BMG",
+        "dr": -50,
+        "mult": 1,
+        "div": 1,
+        "pack": 5,
+        "cost": 250
+      },
+      "614": {
+        "name": "12 ga. Slugs",
+        "dr": -20,
+        "mult": 1,
+        "div": 1,
+        "pack": 10,
+        "cost": 135
+      },
+      "642": {
+        "name": "7.62mm AP",
+        "dr": -50,
+        "mult": 4,
+        "div": 5,
+        "pack": 20,
+        "cost": 400
+      }
+    },
+    "branches": [
+      {
+        "weapon": "Small_10mm_8",
+        "ap": 4,
+        "range": 18,
+        "ammo": "10mm JHP (29)",
+        "cost_per_shot": 3.12,
+        "avg_vs_med_4_30": 3.15,
+        "avg_vs_hvy_15_55": 0.0,
+        "atks_2t_8ap": [
+          2,
+          2
+        ],
+        "atks_2t_9ap": [
+          2,
+          2
+        ],
+        "atks_2t_10ap": [
+          2,
+          3
+        ],
+        "dmg_2t_9ap_hvy": 0.0
+      },
+      {
+        "weapon": "Small_AR_23_single",
+        "ap": 5,
+        "range": 40,
+        "ammo": "5mm JHP (35)",
+        "cost_per_shot": 3.0,
+        "avg_vs_med_4_30": 7.8,
+        "avg_vs_hvy_15_55": 0.0,
+        "atks_2t_8ap": [
+          1,
+          2
+        ],
+        "atks_2t_9ap": [
+          1,
+          2
+        ],
+        "atks_2t_10ap": [
+          2,
+          2
+        ],
+        "dmg_2t_9ap_hvy": 0.0
+      },
+      {
+        "weapon": "Small_CSG_242_buck",
+        "ap": 5,
+        "range": 26,
+        "ammo": "12ga Buck (95)",
+        "cost_per_shot": 11.5,
+        "avg_vs_med_4_30": 10.0,
+        "avg_vs_hvy_15_55": 1.56,
+        "atks_2t_8ap": [
+          1,
+          2
+        ],
+        "atks_2t_9ap": [
+          1,
+          2
+        ],
+        "atks_2t_10ap": [
+          2,
+          2
+        ],
+        "dmg_2t_9ap_hvy": 4.7
+      },
+      {
+        "weapon": "Small_CSG_242_slug",
+        "ap": 5,
+        "range": 26,
+        "ammo": "12ga Slug (614)",
+        "cost_per_shot": 13.5,
+        "avg_vs_med_4_30": 16.74,
+        "avg_vs_hvy_15_55": 4.94,
+        "atks_2t_8ap": [
+          1,
+          2
+        ],
+        "atks_2t_9ap": [
+          1,
+          2
+        ],
+        "atks_2t_10ap": [
+          2,
+          2
+        ],
+        "dmg_2t_9ap_hvy": 14.8
+      },
+      {
+        "weapon": "Small_Sniper_143_FMJ",
+        "ap": 6,
+        "range": 50,
+        "ammo": "7.62 FMJ (363)",
+        "cost_per_shot": 10.0,
+        "avg_vs_med_4_30": 24.24,
+        "avg_vs_hvy_15_55": 10.62,
+        "atks_2t_8ap": [
+          1,
+          1
+        ],
+        "atks_2t_9ap": [
+          1,
+          1
+        ],
+        "atks_2t_10ap": [
+          1,
+          2
+        ],
+        "dmg_2t_9ap_hvy": 21.2
+      },
+      {
+        "weapon": "Small_Sniper_143_AP",
+        "ap": 6,
+        "range": 50,
+        "ammo": "7.62 AP (642)",
+        "cost_per_shot": 20.0,
+        "avg_vs_med_4_30": 26.4,
+        "avg_vs_hvy_15_55": 18.62,
+        "atks_2t_8ap": [
+          1,
+          1
+        ],
+        "atks_2t_9ap": [
+          1,
+          1
+        ],
+        "atks_2t_10ap": [
+          1,
+          2
+        ],
+        "dmg_2t_9ap_hvy": 37.2
+      },
+      {
+        "weapon": "Big_Bozar_350_single",
+        "ap": 6,
+        "range": 40,
+        "ammo": ".223 AP/spec (610)",
+        "cost_per_shot": 50.0,
+        "avg_vs_med_4_30": 72.5,
+        "avg_vs_hvy_15_55": 60.8,
+        "atks_2t_8ap": [
+          1,
+          1
+        ],
+        "atks_2t_9ap": [
+          1,
+          1
+        ],
+        "atks_2t_10ap": [
+          1,
+          2
+        ],
+        "dmg_2t_9ap_hvy": 121.6
+      },
+      {
+        "weapon": "Small_Gauss_392",
+        "ap": 5,
+        "range": 50,
+        "ammo": "2mm EC (358)",
+        "cost_per_shot": 25.0,
+        "avg_vs_med_4_30": 40.0,
+        "avg_vs_hvy_15_55": 29.92,
+        "atks_2t_8ap": [
+          1,
+          2
+        ],
+        "atks_2t_9ap": [
+          1,
+          2
+        ],
+        "atks_2t_10ap": [
+          2,
+          2
+        ],
+        "dmg_2t_9ap_hvy": 89.8
+      },
+      {
+        "weapon": "Energy_TurboPl_233",
+        "ap": 4,
+        "range": 35,
+        "ammo": "MFC (39)",
+        "cost_per_shot": 16.0,
+        "avg_vs_med_4_30": 40.2,
+        "avg_vs_hvy_15_55": 18.15,
+        "atks_2t_8ap": [
+          2,
+          2
+        ],
+        "atks_2t_9ap": [
+          2,
+          2
+        ],
+        "atks_2t_10ap": [
+          2,
+          3
+        ],
+        "dmg_2t_9ap_hvy": 72.6
+      },
+      {
+        "weapon": "Energy_Plasma_15",
+        "ap": 5,
+        "range": 25,
+        "ammo": "MFC (39)",
+        "cost_per_shot": 16.0,
+        "avg_vs_med_4_30": 40.2,
+        "avg_vs_hvy_15_55": 18.15,
+        "atks_2t_8ap": [
+          1,
+          2
+        ],
+        "atks_2t_9ap": [
+          1,
+          2
+        ],
+        "atks_2t_10ap": [
+          2,
+          2
+        ],
+        "dmg_2t_9ap_hvy": 54.4
+      },
+      {
+        "weapon": "Melee_Sledge_115",
+        "ap": 4,
+        "range": 1,
+        "ammo": "none",
+        "cost_per_shot": 0.0,
+        "avg_vs_med_4_30": 15.4,
+        "avg_vs_hvy_15_55": 4.95,
+        "atks_2t_8ap": [
+          2,
+          2
+        ],
+        "atks_2t_9ap": [
+          2,
+          2
+        ],
+        "atks_2t_10ap": [
+          2,
+          3
+        ],
+        "dmg_2t_9ap_hvy": 19.8
+      },
+      {
+        "weapon": "Unarmed_PFist_407",
+        "ap": 3,
+        "range": 1,
+        "ammo": "SEC (2/hit)",
+        "cost_per_shot": 0.0,
+        "avg_vs_med_4_30": 18.2,
+        "avg_vs_hvy_15_55": 6.75,
+        "atks_2t_8ap": [
+          2,
+          3
+        ],
+        "atks_2t_9ap": [
+          3,
+          3
+        ],
+        "atks_2t_10ap": [
+          3,
+          3
+        ],
+        "dmg_2t_9ap_hvy": 40.5
+      },
+      {
+        "weapon": "Throw_Knife_45",
+        "ap": 4,
+        "range": 16,
+        "ammo": "knife (recoverable)",
+        "cost_per_shot": 0.0,
+        "avg_vs_med_4_30": 4.2,
+        "avg_vs_hvy_15_55": 0.0,
+        "atks_2t_8ap": [
+          2,
+          2
+        ],
+        "atks_2t_9ap": [
+          2,
+          2
+        ],
+        "atks_2t_10ap": [
+          2,
+          3
+        ],
+        "dmg_2t_9ap_hvy": 0.0
+      }
+    ]
+  },
+  "contour4_companions": {
+    "bleedout": [
+      {
+        "name": "Maria (human)",
+        "max_hp": 35,
+        "EN": 5,
+        "kind": "human",
+        "v3_fatal_normal_over_cur": 90,
+        "v3_fatal_fire_over_cur": 90,
+        "old_overkill_cap": 17,
+        "full_hp_lethal_normal": 125,
+        "full_hp_lethal_fire": 125,
+        "at_10hp_lethal_normal": 100,
+        "at_10hp_lethal_fire": 100,
+        "turns_light_150": 27.0,
+        "turns_serious_150": 16.5,
+        "turns_crit_150": 9.0
+      },
+      {
+        "name": "Vic (human)",
+        "max_hp": 60,
+        "EN": 6,
+        "kind": "human",
+        "v3_fatal_normal_over_cur": 95,
+        "v3_fatal_fire_over_cur": 90,
+        "old_overkill_cap": 30,
+        "full_hp_lethal_normal": 155,
+        "full_hp_lethal_fire": 150,
+        "at_10hp_lethal_normal": 105,
+        "at_10hp_lethal_fire": 100,
+        "turns_light_150": 28.5,
+        "turns_serious_150": 18.0,
+        "turns_crit_150": 10.5
+      },
+      {
+        "name": "Sulik (human)",
+        "max_hp": 66,
+        "EN": 8,
+        "kind": "human",
+        "v3_fatal_normal_over_cur": 97,
+        "v3_fatal_fire_over_cur": 90,
+        "old_overkill_cap": 33,
+        "full_hp_lethal_normal": 163,
+        "full_hp_lethal_fire": 156,
+        "at_10hp_lethal_normal": 107,
+        "at_10hp_lethal_fire": 100,
+        "turns_light_150": 30.0,
+        "turns_serious_150": 19.5,
+        "turns_crit_150": 10.5
+      },
+      {
+        "name": "Cassidy (human)",
+        "max_hp": 80,
+        "EN": 6,
+        "kind": "human",
+        "v3_fatal_normal_over_cur": 100,
+        "v3_fatal_fire_over_cur": 90,
+        "old_overkill_cap": 40,
+        "full_hp_lethal_normal": 180,
+        "full_hp_lethal_fire": 170,
+        "at_10hp_lethal_normal": 110,
+        "at_10hp_lethal_fire": 100,
+        "turns_light_150": 28.5,
+        "turns_serious_150": 18.0,
+        "turns_crit_150": 10.5
+      },
+      {
+        "name": "Marcus (mutant)",
+        "max_hp": 130,
+        "EN": 10,
+        "kind": "mutant",
+        "v3_fatal_normal_over_cur": 113,
+        "v3_fatal_fire_over_cur": 103,
+        "old_overkill_cap": 50,
+        "full_hp_lethal_normal": 243,
+        "full_hp_lethal_fire": 233,
+        "at_10hp_lethal_normal": 123,
+        "at_10hp_lethal_fire": 113,
+        "turns_light_150": 31.5,
+        "turns_serious_150": 21.0,
+        "turns_crit_150": 12.0
+      },
+      {
+        "name": "Skynet/Robo (robot)",
+        "max_hp": 100,
+        "EN": 7,
+        "kind": "robot",
+        "v3_fatal_normal_over_cur": 105,
+        "v3_fatal_fire_over_cur": 95,
+        "old_overkill_cap": 50,
+        "full_hp_lethal_normal": 205,
+        "full_hp_lethal_fire": 195,
+        "at_10hp_lethal_normal": 115,
+        "at_10hp_lethal_fire": 105,
+        "turns_light_150": 28.5,
+        "turns_serious_150": 18.0,
+        "turns_crit_150": 10.5
+      }
+    ],
+    "lof_step_ap": [
+      {
+        "base_ap": 7,
+        "shot_cost": 3,
+        "atks_2t_stay": 4,
+        "atks_2t_step1": 4,
+        "loses_shot": false,
+        "old_d_modulo_blocks": false
+      },
+      {
+        "base_ap": 7,
+        "shot_cost": 4,
+        "atks_2t_stay": 3,
+        "atks_2t_step1": 3,
+        "loses_shot": false,
+        "old_d_modulo_blocks": false
+      },
+      {
+        "base_ap": 7,
+        "shot_cost": 5,
+        "atks_2t_stay": 2,
+        "atks_2t_step1": 2,
+        "loses_shot": false,
+        "old_d_modulo_blocks": false
+      },
+      {
+        "base_ap": 7,
+        "shot_cost": 6,
+        "atks_2t_stay": 2,
+        "atks_2t_step1": 2,
+        "loses_shot": false,
+        "old_d_modulo_blocks": false
+      },
+      {
+        "base_ap": 8,
+        "shot_cost": 3,
+        "atks_2t_stay": 5,
+        "atks_2t_step1": 5,
+        "loses_shot": false,
+        "old_d_modulo_blocks": false
+      },
+      {
+        "base_ap": 8,
+        "shot_cost": 4,
+        "atks_2t_stay": 4,
+        "atks_2t_step1": 3,
+        "loses_shot": true,
+        "old_d_modulo_blocks": true
+      },
+      {
+        "base_ap": 8,
+        "shot_cost": 5,
+        "atks_2t_stay": 3,
+        "atks_2t_step1": 3,
+        "loses_shot": false,
+        "old_d_modulo_blocks": false
+      },
+      {
+        "base_ap": 8,
+        "shot_cost": 6,
+        "atks_2t_stay": 2,
+        "atks_2t_step1": 2,
+        "loses_shot": false,
+        "old_d_modulo_blocks": false
+      },
+      {
+        "base_ap": 9,
+        "shot_cost": 3,
+        "atks_2t_stay": 6,
+        "atks_2t_step1": 5,
+        "loses_shot": true,
+        "old_d_modulo_blocks": true
+      },
+      {
+        "base_ap": 9,
+        "shot_cost": 4,
+        "atks_2t_stay": 4,
+        "atks_2t_step1": 4,
+        "loses_shot": false,
+        "old_d_modulo_blocks": false
+      },
+      {
+        "base_ap": 9,
+        "shot_cost": 5,
+        "atks_2t_stay": 3,
+        "atks_2t_step1": 3,
+        "loses_shot": false,
+        "old_d_modulo_blocks": false
+      },
+      {
+        "base_ap": 9,
+        "shot_cost": 6,
+        "atks_2t_stay": 2,
+        "atks_2t_step1": 2,
+        "loses_shot": false,
+        "old_d_modulo_blocks": false
+      },
+      {
+        "base_ap": 10,
+        "shot_cost": 3,
+        "atks_2t_stay": 6,
+        "atks_2t_step1": 6,
+        "loses_shot": false,
+        "old_d_modulo_blocks": false
+      },
+      {
+        "base_ap": 10,
+        "shot_cost": 4,
+        "atks_2t_stay": 5,
+        "atks_2t_step1": 4,
+        "loses_shot": true,
+        "old_d_modulo_blocks": false
+      },
+      {
+        "base_ap": 10,
+        "shot_cost": 5,
+        "atks_2t_stay": 4,
+        "atks_2t_step1": 3,
+        "loses_shot": true,
+        "old_d_modulo_blocks": true
+      },
+      {
+        "base_ap": 10,
+        "shot_cost": 6,
+        "atks_2t_stay": 3,
+        "atks_2t_step1": 3,
+        "loses_shot": false,
+        "old_d_modulo_blocks": false
+      }
+    ]
+  },
+  "contour5_economy": {
+    "barter_table": [
+      {
+        "barter": 25,
+        "diff": 0,
+        "buy_mult": 1.183,
+        "sell_weapon": 0.155,
+        "sell_ammo": 0.325,
+        "sell_drug": 0.271,
+        "sell_armor": 0.181,
+        "sell_misc": 0.361
+      },
+      {
+        "barter": 25,
+        "diff": 1,
+        "buy_mult": 1.479,
+        "sell_weapon": 0.155,
+        "sell_ammo": 0.325,
+        "sell_drug": 0.271,
+        "sell_armor": 0.181,
+        "sell_misc": 0.361
+      },
+      {
+        "barter": 25,
+        "diff": 2,
+        "buy_mult": 1.774,
+        "sell_weapon": 0.155,
+        "sell_ammo": 0.325,
+        "sell_drug": 0.271,
+        "sell_armor": 0.181,
+        "sell_misc": 0.361
+      },
+      {
+        "barter": 40,
+        "diff": 0,
+        "buy_mult": 1.072,
+        "sell_weapon": 0.171,
+        "sell_ammo": 0.358,
+        "sell_drug": 0.298,
+        "sell_armor": 0.199,
+        "sell_misc": 0.398
+      },
+      {
+        "barter": 40,
+        "diff": 1,
+        "buy_mult": 1.34,
+        "sell_weapon": 0.171,
+        "sell_ammo": 0.358,
+        "sell_drug": 0.298,
+        "sell_armor": 0.199,
+        "sell_misc": 0.398
+      },
+      {
+        "barter": 40,
+        "diff": 2,
+        "buy_mult": 1.608,
+        "sell_weapon": 0.171,
+        "sell_ammo": 0.358,
+        "sell_drug": 0.298,
+        "sell_armor": 0.199,
+        "sell_misc": 0.398
+      },
+      {
+        "barter": 60,
+        "diff": 0,
+        "buy_mult": 0.953,
+        "sell_weapon": 0.192,
+        "sell_ammo": 0.401,
+        "sell_drug": 0.334,
+        "sell_armor": 0.223,
+        "sell_misc": 0.446
+      },
+      {
+        "barter": 60,
+        "diff": 1,
+        "buy_mult": 1.191,
+        "sell_weapon": 0.192,
+        "sell_ammo": 0.401,
+        "sell_drug": 0.334,
+        "sell_armor": 0.223,
+        "sell_misc": 0.446
+      },
+      {
+        "barter": 60,
+        "diff": 2,
+        "buy_mult": 1.429,
+        "sell_weapon": 0.192,
+        "sell_ammo": 0.401,
+        "sell_drug": 0.334,
+        "sell_armor": 0.223,
+        "sell_misc": 0.446
+      },
+      {
+        "barter": 80,
+        "diff": 0,
+        "buy_mult": 0.858,
+        "sell_weapon": 0.212,
+        "sell_ammo": 0.445,
+        "sell_drug": 0.37,
+        "sell_armor": 0.247,
+        "sell_misc": 0.494
+      },
+      {
+        "barter": 80,
+        "diff": 1,
+        "buy_mult": 1.072,
+        "sell_weapon": 0.212,
+        "sell_ammo": 0.445,
+        "sell_drug": 0.37,
+        "sell_armor": 0.247,
+        "sell_misc": 0.494
+      },
+      {
+        "barter": 80,
+        "diff": 2,
+        "buy_mult": 1.286,
+        "sell_weapon": 0.212,
+        "sell_ammo": 0.445,
+        "sell_drug": 0.37,
+        "sell_armor": 0.247,
+        "sell_misc": 0.494
+      },
+      {
+        "barter": 100,
+        "diff": 0,
+        "buy_mult": 0.78,
+        "sell_weapon": 0.233,
+        "sell_ammo": 0.488,
+        "sell_drug": 0.407,
+        "sell_armor": 0.271,
+        "sell_misc": 0.542
+      },
+      {
+        "barter": 100,
+        "diff": 1,
+        "buy_mult": 0.975,
+        "sell_weapon": 0.233,
+        "sell_ammo": 0.488,
+        "sell_drug": 0.407,
+        "sell_armor": 0.271,
+        "sell_misc": 0.542
+      },
+      {
+        "barter": 100,
+        "diff": 2,
+        "buy_mult": 1.169,
+        "sell_weapon": 0.233,
+        "sell_ammo": 0.488,
+        "sell_drug": 0.407,
+        "sell_armor": 0.271,
+        "sell_misc": 0.542
+      }
+    ],
+    "den_combat_loop": [
+      {
+        "barter": 25,
+        "loot_2_bandits_mix": 201.9,
+        "burn_1_pack_buck_plus_1_stim": 613.6,
+        "net_with_stim": -411.7,
+        "net_no_stim_FA": 31.8
+      },
+      {
+        "barter": 40,
+        "loot_2_bandits_mix": 222.1,
+        "burn_1_pack_buck_plus_1_stim": 556.1,
+        "net_with_stim": -334.0,
+        "net_no_stim_FA": 68.0
+      },
+      {
+        "barter": 60,
+        "loot_2_bandits_mix": 249.0,
+        "burn_1_pack_buck_plus_1_stim": 494.3,
+        "net_with_stim": -245.3,
+        "net_no_stim_FA": 112.0
+      }
+    ],
+    "jet_arbitrage": [
+      {
+        "barter": 40,
+        "MT": 0,
+        "jet_base": 125,
+        "buy_reno": 83.8,
+        "sell_redding": 82.0,
+        "profit_per_dose": -1.8
+      },
+      {
+        "barter": 80,
+        "MT": 0,
+        "jet_base": 125,
+        "buy_reno": 67.0,
+        "sell_redding": 101.9,
+        "profit_per_dose": 34.9
+      },
+      {
+        "barter": 100,
+        "MT": 1,
+        "jet_base": 125,
+        "buy_reno": 45.7,
+        "sell_redding": 123.7,
+        "profit_per_dose": 78.1
+      }
+    ],
+    "theft_ev": [
+      {
+        "steal": 40,
+        "crowd": "Alone",
+        "perk": "noPP",
+        "p_clean": 0.276,
+        "p_caught": 0.724,
+        "breakeven_C_over_V": 0.38
+      },
+      {
+        "steal": 40,
+        "crowd": "Alone",
+        "perk": "Pickpocket",
+        "p_clean": 0.276,
+        "p_caught": 0.724,
+        "breakeven_C_over_V": 0.38
+      },
+      {
+        "steal": 40,
+        "crowd": "MidCrowd_24",
+        "perk": "noPP",
+        "p_clean": 0.036,
+        "p_caught": 0.964,
+        "breakeven_C_over_V": 0.04
+      },
+      {
+        "steal": 40,
+        "crowd": "MidCrowd_24",
+        "perk": "Pickpocket",
+        "p_clean": 0.086,
+        "p_caught": 0.914,
+        "breakeven_C_over_V": 0.09
+      },
+      {
+        "steal": 40,
+        "crowd": "HeavyCrowd_45",
+        "perk": "noPP",
+        "p_clean": 0.03,
+        "p_caught": 0.97,
+        "breakeven_C_over_V": 0.03
+      },
+      {
+        "steal": 40,
+        "crowd": "HeavyCrowd_45",
+        "perk": "Pickpocket",
+        "p_clean": 0.03,
+        "p_caught": 0.97,
+        "breakeven_C_over_V": 0.03
+      },
+      {
+        "steal": 60,
+        "crowd": "Alone",
+        "perk": "noPP",
+        "p_clean": 0.46,
+        "p_caught": 0.54,
+        "breakeven_C_over_V": 0.85
+      },
+      {
+        "steal": 60,
+        "crowd": "Alone",
+        "perk": "Pickpocket",
+        "p_clean": 0.46,
+        "p_caught": 0.54,
+        "breakeven_C_over_V": 0.85
+      },
+      {
+        "steal": 60,
+        "crowd": "MidCrowd_24",
+        "perk": "noPP",
+        "p_clean": 0.156,
+        "p_caught": 0.844,
+        "breakeven_C_over_V": 0.18
+      },
+      {
+        "steal": 60,
+        "crowd": "MidCrowd_24",
+        "perk": "Pickpocket",
+        "p_clean": 0.206,
+        "p_caught": 0.794,
+        "breakeven_C_over_V": 0.26
+      },
+      {
+        "steal": 60,
+        "crowd": "HeavyCrowd_45",
+        "perk": "noPP",
+        "p_clean": 0.03,
+        "p_caught": 0.97,
+        "breakeven_C_over_V": 0.03
+      },
+      {
+        "steal": 60,
+        "crowd": "HeavyCrowd_45",
+        "perk": "Pickpocket",
+        "p_clean": 0.124,
+        "p_caught": 0.875,
+        "breakeven_C_over_V": 0.14
+      },
+      {
+        "steal": 80,
+        "crowd": "Alone",
+        "perk": "noPP",
+        "p_clean": 0.644,
+        "p_caught": 0.356,
+        "breakeven_C_over_V": 1.81
+      },
+      {
+        "steal": 80,
+        "crowd": "Alone",
+        "perk": "Pickpocket",
+        "p_clean": 0.644,
+        "p_caught": 0.356,
+        "breakeven_C_over_V": 1.81
+      },
+      {
+        "steal": 80,
+        "crowd": "MidCrowd_24",
+        "perk": "noPP",
+        "p_clean": 0.276,
+        "p_caught": 0.724,
+        "breakeven_C_over_V": 0.38
+      },
+      {
+        "steal": 80,
+        "crowd": "MidCrowd_24",
+        "perk": "Pickpocket",
+        "p_clean": 0.326,
+        "p_caught": 0.674,
+        "breakeven_C_over_V": 0.48
+      },
+      {
+        "steal": 80,
+        "crowd": "HeavyCrowd_45",
+        "perk": "noPP",
+        "p_clean": 0.15,
+        "p_caught": 0.85,
+        "breakeven_C_over_V": 0.18
+      },
+      {
+        "steal": 80,
+        "crowd": "HeavyCrowd_45",
+        "perk": "Pickpocket",
+        "p_clean": 0.244,
+        "p_caught": 0.756,
+        "breakeven_C_over_V": 0.32
+      },
+      {
+        "steal": 100,
+        "crowd": "Alone",
+        "perk": "noPP",
+        "p_clean": 0.828,
+        "p_caught": 0.172,
+        "breakeven_C_over_V": 4.81
+      },
+      {
+        "steal": 100,
+        "crowd": "Alone",
+        "perk": "Pickpocket",
+        "p_clean": 0.828,
+        "p_caught": 0.172,
+        "breakeven_C_over_V": 4.81
+      },
+      {
+        "steal": 100,
+        "crowd": "MidCrowd_24",
+        "perk": "noPP",
+        "p_clean": 0.396,
+        "p_caught": 0.604,
+        "breakeven_C_over_V": 0.66
+      },
+      {
+        "steal": 100,
+        "crowd": "MidCrowd_24",
+        "perk": "Pickpocket",
+        "p_clean": 0.446,
+        "p_caught": 0.554,
+        "breakeven_C_over_V": 0.81
+      },
+      {
+        "steal": 100,
+        "crowd": "HeavyCrowd_45",
+        "perk": "noPP",
+        "p_clean": 0.27,
+        "p_caught": 0.73,
+        "breakeven_C_over_V": 0.37
+      },
+      {
+        "steal": 100,
+        "crowd": "HeavyCrowd_45",
+        "perk": "Pickpocket",
+        "p_clean": 0.365,
+        "p_caught": 0.635,
+        "breakeven_C_over_V": 0.57
+      }
+    ]
+  },
+  "contour6_builds": {
+    "budget_table": [
+      {
+        "build": "Base_noGifted_IN5",
+        "IN": 5,
+        "gifted": false,
+        "sp_per_level": 15,
+        "SP_L4": 45,
+        "SP_L10": 135,
+        "SP_L18": 255,
+        "perks_L18": 6
+      },
+      {
+        "build": "Gifted_IN6",
+        "IN": 6,
+        "gifted": true,
+        "sp_per_level": 12,
+        "SP_L4": 36,
+        "SP_L10": 108,
+        "SP_L18": 204,
+        "perks_L18": 6
+      },
+      {
+        "build": "Tech_noGifted_IN8",
+        "IN": 8,
+        "gifted": false,
+        "sp_per_level": 21,
+        "SP_L4": 63,
+        "SP_L10": 189,
+        "SP_L18": 357,
+        "perks_L18": 6
+      },
+      {
+        "build": "Tech_Gifted_IN9",
+        "IN": 9,
+        "gifted": true,
+        "sp_per_level": 18,
+        "SP_L4": 54,
+        "SP_L10": 162,
+        "SP_L18": 306,
+        "perks_L18": 6
+      }
+    ],
+    "breakpoints": [
+      {
+        "skill": "First Aid (6)",
+        "target": "50% (safe heal) / 90% (crit reliability)",
+        "bias": 0,
+        "sheet_need_no_kit": 50,
+        "sheet_need_kit30": 20
+      },
+      {
+        "skill": "Doctor (7)",
+        "target": "50% (limb) / 65% (eyes)",
+        "bias": -10,
+        "sheet_need_no_kit": "60 / 75",
+        "sheet_need_kit30": "30 / 45"
+      },
+      {
+        "skill": "Repair (13)",
+        "target": "70/80/100 + Craft 130/180 (w/ Science)",
+        "bias": -20,
+        "sheet_need_no_kit": "90–120",
+        "sheet_need_kit30": "50–80 (Tool +20/40)"
+      },
+      {
+        "skill": "Outdoorsman (17)",
+        "target": "80% edge-entry cap",
+        "bias": 0,
+        "sheet_need_no_kit": "80 (70 w/ Ranger/Pathf)",
+        "sheet_need_kit30": "n/a"
+      }
+    ]
+  },
+  "contour7_medicine_worldmap": {
+    "stimpak_efficiency": [
+      {
+        "deficit": 15,
+        "FA": 30,
+        "stim40_raw": 13.8,
+        "stim40_eff": 13.8,
+        "stim40_caps_per_hp": 21.74,
+        "stim144_eff": 15,
+        "stim144_caps_per_hp": 36.67,
+        "stim144_waste_hp": 60.0
+      },
+      {
+        "deficit": 15,
+        "FA": 50,
+        "stim40_raw": 15.0,
+        "stim40_eff": 15,
+        "stim40_caps_per_hp": 20.0,
+        "stim144_eff": 15,
+        "stim144_caps_per_hp": 36.67,
+        "stim144_waste_hp": 60.0
+      },
+      {
+        "deficit": 15,
+        "FA": 80,
+        "stim40_raw": 16.8,
+        "stim40_eff": 15,
+        "stim40_caps_per_hp": 20.0,
+        "stim144_eff": 15,
+        "stim144_caps_per_hp": 36.67,
+        "stim144_waste_hp": 60.0
+      },
+      {
+        "deficit": 15,
+        "FA": 125,
+        "stim40_raw": 19.5,
+        "stim40_eff": 15,
+        "stim40_caps_per_hp": 20.0,
+        "stim144_eff": 15,
+        "stim144_caps_per_hp": 36.67,
+        "stim144_waste_hp": 60.0
+      },
+      {
+        "deficit": 30,
+        "FA": 30,
+        "stim40_raw": 13.8,
+        "stim40_eff": 13.8,
+        "stim40_caps_per_hp": 21.74,
+        "stim144_eff": 30,
+        "stim144_caps_per_hp": 18.33,
+        "stim144_waste_hp": 45.0
+      },
+      {
+        "deficit": 30,
+        "FA": 50,
+        "stim40_raw": 15.0,
+        "stim40_eff": 15.0,
+        "stim40_caps_per_hp": 20.0,
+        "stim144_eff": 30,
+        "stim144_caps_per_hp": 18.33,
+        "stim144_waste_hp": 45.0
+      },
+      {
+        "deficit": 30,
+        "FA": 80,
+        "stim40_raw": 16.8,
+        "stim40_eff": 16.8,
+        "stim40_caps_per_hp": 17.86,
+        "stim144_eff": 30,
+        "stim144_caps_per_hp": 18.33,
+        "stim144_waste_hp": 45.0
+      },
+      {
+        "deficit": 30,
+        "FA": 125,
+        "stim40_raw": 19.5,
+        "stim40_eff": 19.5,
+        "stim40_caps_per_hp": 15.38,
+        "stim144_eff": 30,
+        "stim144_caps_per_hp": 18.33,
+        "stim144_waste_hp": 45.0
+      },
+      {
+        "deficit": 45,
+        "FA": 30,
+        "stim40_raw": 13.8,
+        "stim40_eff": 13.8,
+        "stim40_caps_per_hp": 21.74,
+        "stim144_eff": 45,
+        "stim144_caps_per_hp": 12.22,
+        "stim144_waste_hp": 30.0
+      },
+      {
+        "deficit": 45,
+        "FA": 50,
+        "stim40_raw": 15.0,
+        "stim40_eff": 15.0,
+        "stim40_caps_per_hp": 20.0,
+        "stim144_eff": 45,
+        "stim144_caps_per_hp": 12.22,
+        "stim144_waste_hp": 30.0
+      },
+      {
+        "deficit": 45,
+        "FA": 80,
+        "stim40_raw": 16.8,
+        "stim40_eff": 16.8,
+        "stim40_caps_per_hp": 17.86,
+        "stim144_eff": 45,
+        "stim144_caps_per_hp": 12.22,
+        "stim144_waste_hp": 30.0
+      },
+      {
+        "deficit": 45,
+        "FA": 125,
+        "stim40_raw": 19.5,
+        "stim40_eff": 19.5,
+        "stim40_caps_per_hp": 15.38,
+        "stim144_eff": 45,
+        "stim144_caps_per_hp": 12.22,
+        "stim144_waste_hp": 30.0
+      },
+      {
+        "deficit": 75,
+        "FA": 30,
+        "stim40_raw": 13.8,
+        "stim40_eff": 13.8,
+        "stim40_caps_per_hp": 21.74,
+        "stim144_eff": 75,
+        "stim144_caps_per_hp": 7.33,
+        "stim144_waste_hp": 0.0
+      },
+      {
+        "deficit": 75,
+        "FA": 50,
+        "stim40_raw": 15.0,
+        "stim40_eff": 15.0,
+        "stim40_caps_per_hp": 20.0,
+        "stim144_eff": 75,
+        "stim144_caps_per_hp": 7.33,
+        "stim144_waste_hp": 0.0
+      },
+      {
+        "deficit": 75,
+        "FA": 80,
+        "stim40_raw": 16.8,
+        "stim40_eff": 16.8,
+        "stim40_caps_per_hp": 17.86,
+        "stim144_eff": 75,
+        "stim144_caps_per_hp": 7.33,
+        "stim144_waste_hp": 0.0
+      },
+      {
+        "deficit": 75,
+        "FA": 125,
+        "stim40_raw": 19.5,
+        "stim40_eff": 19.5,
+        "stim40_caps_per_hp": 15.38,
+        "stim144_eff": 75,
+        "stim144_caps_per_hp": 7.33,
+        "stim144_waste_hp": 0.0
+      }
+    ],
+    "broke_crippled": {
+      "fa_p_succ": 0.45,
+      "fa_attempts": [
+        {
+          "n": 1,
+          "p_at_least_1_succ": 45.0
+        },
+        {
+          "n": 2,
+          "p_at_least_1_succ": 69.75
+        },
+        {
+          "n": 3,
+          "p_at_least_1_succ": 83.36
+        },
+        {
+          "n": 4,
+          "p_at_least_1_succ": 90.85
+        },
+        {
+          "n": 5,
+          "p_at_least_1_succ": 94.97
+        }
+      ],
+      "exp_attempts_25_to_50": 6.94,
+      "doc_eff_no_bag": 25,
+      "doc_eff_bag30": 55,
+      "limb_threshold": 50,
+      "eye_threshold": 65
+    },
+    "tactical_entry": [
+      {
+        "profile": "Combat_Novice_Day",
+        "O": 25,
+        "S": 0,
+        "edge_entry_pct": 25
+      },
+      {
+        "profile": "Outdoorsman50_Day",
+        "O": 50,
+        "S": 0,
+        "edge_entry_pct": 50
+      },
+      {
+        "profile": "Ranger_O70_Day",
+        "O": 80,
+        "S": 0,
+        "edge_entry_pct": 80
+      },
+      {
+        "profile": "Thief_S80_Day",
+        "O": 30,
+        "S": 60,
+        "edge_entry_pct": 60
+      },
+      {
+        "profile": "Thief_Ghost_S80_Night",
+        "O": 30,
+        "S": 75,
+        "edge_entry_pct": 75
+      },
+      {
+        "profile": "Thief_Ghost_Party4_Night",
+        "O": 30,
+        "S": 75,
+        "edge_entry_pct": 65
+      }
+    ],
+    "worldmap": {
+      "current_ddraw": {
+        "WorldMapEncounterFix": 1,
+        "WorldMapEncounterRate": 28
+      },
+      "data_probs": {
+        "forced": 1.0,
+        "frequent": 0.07,
+        "common": 0.05,
+        "uncommon": 0.03,
+        "rare": 0.02
+      },
+      "note": "Exact route E[N] computed previously in worldmap audit; Fix=1 decouples tick frequency from modern CPU clock."
+    }
+  }
+}

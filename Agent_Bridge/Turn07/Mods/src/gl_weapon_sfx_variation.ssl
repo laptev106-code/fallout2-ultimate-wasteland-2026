@@ -1,0 +1,168 @@
+#include "sfall_5151_sound.h"
+// Single-level array helper from the installed EcCo version (no deep-copy side effects).
+procedure array_fixed(variable arr) begin
+   fix_array(arr);
+   return arr;
+end
+
+procedure array_random_value(variable arr) begin
+   return get_array(arr, array_key(arr, random(0, len_array(arr) - 1)));
+end
+#include "headers/sfall/define_lite.h"
+#include "headers/sfall/define_extra.h"
+
+#define SCRIPT_REALNAME       "weapon_sfx_variation"
+
+#include "E:/Projects/Fallout2_DevKit/repos/fo2_ecco/scripts_src/_pbs_headers/ecco_log.h"
+
+#include "headers/sfall/lib.math.h"
+procedure string_split_ints(variable str := "", variable split := ",") begin
+   variable n := 0;
+   variable list, result, val;
+
+   if (str == "" or typeof(str) != VALTYPE_STR) then
+      return temp_array_list(0);
+
+   list := string_split(str, split);
+   result := temp_array_list(0);
+   foreach (val in list) begin
+      if (val != "") then begin
+         resize_array(result, n + 1);
+         result[n] := atoi(val);
+         n++;
+      end
+   end
+   return result;
+end
+
+// Only used EcCo helper from _pbs_headers/engine_funcs.h.
+procedure item_w_damage_type(variable critter, variable weapon) begin
+   return get_proto_data(obj_pid(weapon), PROTO_WP_DMG_TYPE)
+      if weapon
+      else (get_proto_data(obj_pid(critter), PROTO_CR_DMG_TYPE)
+         if obj_type(critter) == OBJ_TYPE_CRITTER
+         else DMG_normal_dam);
+end
+
+
+variable begin
+   load_config_attempted;
+   sfx_config;
+   variations_code;
+   variations_pid;
+   snd_lookup_weapon_type;
+end
+
+#define WEAPON_SOUND_EFFECT_READY         (0)
+#define WEAPON_SOUND_EFFECT_ATTACK        (1)
+#define WEAPON_SOUND_EFFECT_OUT_OF_AMMO   (2)
+#define WEAPON_SOUND_EFFECT_AMMO_FLYING   (3)
+#define WEAPON_SOUND_EFFECT_HIT           (4)
+
+#define CONFIG_PATH     "config\\sfx_weapon.ini"
+
+procedure load_config begin
+   if (load_config_attempted) then return sfx_config;
+
+   load_config_attempted := true;
+
+   sfx_config := get_ini_config_db(CONFIG_PATH);
+
+   if (not sfx_config) then begin
+      debug_err("Failed to load config " CONFIG_PATH);
+      return;
+   end
+
+   snd_lookup_weapon_type := array_fixed([
+      'R', // Ready/Reload
+      'A', // Attack
+      'O', // Out of ammo
+      'F', // Firing
+      'H' // Hit
+   ]);
+
+   return sfx_config;
+end
+
+procedure item_w_is_grenade(variable weapon) begin
+   variable damageType := item_w_damage_type(0, weapon);
+   return damageType == DMG_explosion or damageType == DMG_plasma or damageType == DMG_emp;
+end
+
+procedure material_code_by_material(variable material) begin
+   if (material == MATERIAL_TYPE_GLASS or material == MATERIAL_TYPE_METAL or material == MATERIAL_TYPE_PLASTIC) then
+      return 'M';
+   
+   if (material == MATERIAL_TYPE_WOOD) then
+      return 'W';
+
+   if (material == MATERIAL_TYPE_DIRT or material == MATERIAL_TYPE_STONE or material == MATERIAL_TYPE_CEMENT) then
+      return 'S';
+
+   return 'F';
+end
+
+procedure buildsfxweapon_handler begin
+   if (not load_config) then return;
+
+   variable
+      effectType := get_sfall_arg,
+      weapon := get_sfall_arg,
+      attackType := get_sfall_arg,
+      target := get_sfall_arg;
+
+   variable effectTypeCode, weaponSoundCode, attackTypeCode, materialCode, variantCode,
+      weaponPid, result, configKey, variantList;
+
+   weaponPid := obj_pid(weapon);
+   weaponSoundCode := get_proto_data(obj_pid(weapon), PROTO_WP_SOUND) bwand 0xFF;
+   effectTypeCode := snd_lookup_weapon_type[effectType];
+
+   if (effectType != WEAPON_SOUND_EFFECT_READY and effectType != WEAPON_SOUND_EFFECT_OUT_OF_AMMO) then begin
+      attackTypeCode := 2
+         if attackType != ATKTYPE_LWEP1 and attackType != ATKTYPE_RWEP1 and attackType != ATKTYPE_PUNCH
+         else 1;
+   end else
+      attackTypeCode := 1;
+
+   configKey := string_format3("%d_%c%1d", weaponPid, effectTypeCode, attackTypeCode);
+   variantList := sfx_config.variant_pid[configKey];
+   if (not variantList) then begin
+      configKey := string_format3("%d_%c%1d", weaponSoundCode, effectTypeCode, attackTypeCode);
+      variantList := sfx_config.variant_code[configKey];
+      if (not variantList) then return;
+   end
+
+   variantList := string_split_ints(variantList, ",");
+
+   if (effectTypeCode != 'H' or target == 0 or item_w_is_grenade(weapon)) then begin
+      materialCode = 'X';
+   end else begin
+      variable type := obj_type(target), targetPid := obj_pid(target), material;
+      switch (type) begin
+         case OBJ_TYPE_ITEM:
+            material := get_proto_data(targetPid, PROTO_IT_MATERIAL);
+         case OBJ_TYPE_SCENERY:
+            material := get_proto_data(targetPid, PROTO_SC_MATERIAL);
+         case OBJ_TYPE_WALL:
+            material := get_proto_data(targetPid, PROTO_WL_MATERIAL);
+         default:
+            material := -1;
+      end
+      materialCode := material_code_by_material(material);
+   end
+
+   variantCode := array_random_value(variantList);
+
+   result := string_format5("W%c%c%1d%cXX%1d", effectTypeCode, weaponSoundCode, attackTypeCode, materialCode, variantCode);
+
+   debug_log("gsnd_build_weapon_sfx_name hook for " + obj_name(weapon) + ", effect: "+ effectType + ", result: " + result);
+   set_sfall_return(result);
+end
+
+procedure start begin
+   if (not game_loaded) then return;
+
+   register_hook_proc(HOOK_BUILDSFXWEAPON, buildsfxweapon_handler);
+   debug_log("Initialized.");
+end

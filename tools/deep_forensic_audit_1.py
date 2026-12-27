@@ -4,8 +4,8 @@ from engine_full_audit import build_profile_vfs, read_vfs_text, read_dat2_direct
 
 print('--- DEEP FORENSIC AUDIT PASS ---')
 
-gp_dir = r'E:\Fallout2_Ultimate\Fallout2_Gameplay'
-hd_dir = r'E:\Fallout2_Ultimate\Fallout2_HD'
+gp_dir = r'E:\Games\Fallout2_Ultimate\Fallout2_Gameplay'
+hd_dir = r'E:\Games\Fallout2_Ultimate\Fallout2_HD'
 
 # 1. Check all global scripts (gl_*.int) in both profiles
 for pname, pdir in [('Gameplay', gp_dir), ('HD', hd_dir)]:

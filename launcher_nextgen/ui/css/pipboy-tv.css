@@ -1,0 +1,53 @@
+/* FIX-168: the TV is a curved phosphor tube, not a floating icon. */
+.app-sidebar .sidebar-vaultboy { padding:6px; background:linear-gradient(145deg,#29332b,#131c16 67%,#1d2920); }
+#pipboy-tv-screen {
+  height:clamp(148px,27vh,211px); min-height:0;
+  border:0; border-radius:8px;
+  background:#101710 url("../assets/vault_boy_pipboy_crt.jpg") center/100% 100% no-repeat;
+  box-shadow:0 0 0 1px #0a110b,0 1px 5px #000b;
+}
+#pipboy-tv-screen::after {
+  inset:1px; border-radius:inherit; z-index:8;
+  background:linear-gradient(150deg,#d2e8cc13,transparent 19%,transparent 84%,#151f16a1);
+  box-shadow:inset 0 1px #b6cba328,inset 0 -2px 3px #010501a1; 
+}
+#pipboy-tv-screen.crt-channel-zap::before { inset:8.7% 8.6% 8.4%; border-radius:9% / 11%; z-index:6; }
+.tuner-picture-tube {
+  position:absolute; inset:8.7% 8.6% 8.4%; z-index:2;
+  overflow:hidden; isolation:isolate; border-radius:9% / 11%;
+  background:#08140c url("../assets/crt_screen_bg.png") center/100% 100%;
+  box-shadow:0 0 0 2px #07110a,inset 0 0 8px #000;
+}
+#pipboy-tv-screen .tuner-channel-program.crt-hologram {
+  position:absolute; inset:0; width:100%; height:100%; max-width:none; max-height:none;
+  display:flex; align-items:center; justify-content:center; padding:8%;
+  filter:none;
+  background:radial-gradient(ellipse at 50% 45%,#1d4229,#0b2014 60%,#040e08 100%);
+  overflow:hidden;
+}
+.tuner-actor {
+  position:relative; z-index:1; width:100%; height:100%; max-width:138px; max-height:138px;
+  object-fit:contain; object-position:center center;
+  filter:drop-shadow(0 0 8px rgba(98, 255, 137, 0.58)) drop-shadow(0 0 16px rgba(0, 255, 102, 0.24));
+}
+#pipboy-tv-screen .tuner-photo-shading {
+  position:absolute; z-index:4; inset:0; pointer-events:none; border-radius:inherit;
+  background:
+    repeating-linear-gradient(to bottom,#010a0321 0 1px,transparent 1px 3px),
+    radial-gradient(ellipse at 38% 5%,#cae9c538,transparent 56%),
+    radial-gradient(ellipse at 50% 49%,transparent 49%,#010602aa 100%);
+  box-shadow:inset 0 1px 3px #000c,inset 0 0 11px #03140997;
+}
+#pipboy-tv-screen .crt-scanline-overlay { opacity:.26; background-size:100% 3px; }
+#pipboy-tv-screen .tuner-interference { z-index:3; }
+#pipboy-tv-screen .crt-channel-badge {
+  top:5px; left:7px; color:#cee7bb; background:#132f20b5;
+  border-color:#83a78b63; font-size:8px; padding:1px 4px; 
+}
+body.crt-mode-off #pipboy-tv-screen .tuner-photo-shading {
+  background:radial-gradient(ellipse at center,transparent 54%,#030f096b 100%);
+}
+@media (max-height:650px) {
+  #pipboy-tv-screen { height:clamp(129px,24.5vh,160px); }
+}
+

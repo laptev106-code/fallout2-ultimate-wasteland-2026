@@ -1,0 +1,142 @@
+{
+  "created_utc": "2026-12-17T06:40:58.626186+00:00",
+  "scope": "Tool candidate only; paths relative to project. No changes to the game, save data or worktree by the test.",
+  "files": [
+    {
+      "relative": "tools/engine_full_audit.py",
+      "original_sha256": "8b282019a28e55b479fc0c25460a00b173074466869e1f376bd354e432029955",
+      "candidate_sha256": "52dfd2366b009915146e8b297c945ff3285e3e41fb1be8b030be77c4d49c2a84",
+      "bytes": 71555
+    },
+    {
+      "relative": "tools/deep_balance_audit.py",
+      "original_sha256": "a57092b6442d61a11c783894f14075fb5f2e40dc3fa783a3d894907e6546d4cb",
+      "candidate_sha256": "17cfb519c9a4b0906f28b73150d115bf2894825eb372dae4bc945e3763c7dd72",
+      "bytes": 22412
+    },
+    {
+      "relative": "tools/switch_balance_preset.py",
+      "original_sha256": "ecc08a69f9aea5c76b66fbe9ac2c00776be1ccab7cabfcdafc2bd38676077b69",
+      "candidate_sha256": "ad2cb3131a71b4f501a44d6b910fdb36df7498e5dea3de02e2f2bd43bf1e13dd",
+      "bytes": 19118
+    },
+    {
+      "relative": "tools/pack_dat.py",
+      "original_sha256": "e019c41f216b24fd218260e75e2e1252472b2e24e3331130b48bafdbed626906",
+      "candidate_sha256": "ecb6c2f3ad7f72a918ff06145248b08cb8dd11d6b4c131654963b0886f266d17",
+      "bytes": 1952
+    },
+    {
+      "relative": "tools/deploy_kcyellow_fix.py",
+      "original_sha256": "2e64828212f035749ee1d341dadb5807e1ea158ddcea7373f08e1e5d5d2ebd48",
+      "candidate_sha256": "0be5fed9861cd71992d762063533d85537ab867cc4e71074f120f1b96158137d",
+      "bytes": 5401
+    },
+    {
+      "relative": "tools/build_run3_balance.py",
+      "original_sha256": "8758f2282847455482a2e0dd74883be20ecfa3e6c293fde1e15800d2248d54a5",
+      "candidate_sha256": "1389dddac7743c60b47fb647618d8e56600fc288f486dcd61001d1e3f360dea9",
+      "bytes": 27009
+    }
+  ],
+  "isolated_h4": {
+    "test_script": "../test_staged_tools.py",
+    "test_sha256": "812790da64073033c09811310fe61243ad6c4d0a70cf6728b5346a2003eb8e90",
+    "exit": 0,
+    "passed_groups": 11,
+    "keys": 207,
+    "ini_files": 10,
+    "checks": [
+      "read-only diff; stale marker ignored; HD refused",
+      "busy game refusal at first write gate",
+      "rework to baseline to rework: exact SHA, only changed files backed up, unknown bytes unchanged",
+      "forced replacement #3 failure and forced drug limit error: automatic exact rollback",
+      "QoL captured but not applied",
+      "altered reference refused",
+      "mixed CRCRLF/BOM/spacing/duplicate handling",
+      "DAT2 total_size/tree/zlib/bounds",
+      "CE palette normalization and broken-input rejection",
+      "legacy stand-alone invocation disabled (AST only; no legacy execution)",
+      "fixture removed, source INIs/order byte-identical"
+    ],
+    "limits": "Only private fixture INIs written. Process-busy refusal was simulated. Isolated deep checks use the real read-only winner index, not a game clone. Multi-file rollback on caught errors is not power-loss atomic."
+  },
+  "base": {
+    "Fallout2_Gameplay": {
+      "order": "a5e41f32305737aea94e28a2d43bdb628b7d5cf6162715aa6d56b2b048bba9a6",
+      "layers": 46,
+      "records": 63689,
+      "winners": 51369,
+      "engine_pass": 42,
+      "engine_warn": 7,
+      "engine_fail": 7,
+      "deep_rc": 0
+    },
+    "Fallout2_HD": {
+      "order": "c9844bf571a7039d7e4b0395960c31509b36f4919343f1ed222cb3e45c18215a",
+      "layers": 34,
+      "records": 62777,
+      "winners": 51054,
+      "engine_pass": 42,
+      "engine_warn": 7,
+      "engine_fail": 7,
+      "deep_rc": 0
+    }
+  },
+  "projection": {
+    "Fallout2_Gameplay": {
+      "order": "068837f73cdad6434d707618f2ac9a2d0bfdcdf0d6c8129283ab77b91819f974",
+      "med_sha": "74d2250f4d361b13c4807cd39ab3a0d7adfcf6f667d333892f95d42892b10a18",
+      "turn07_sha": "e1fb83081109bec26b55a4644bbe75f05026b7c2e62517e6b7fe0060a3944c78",
+      "layers": 47,
+      "records": 63730,
+      "winners": 51371,
+      "engine_pass": 44,
+      "engine_warn": 7,
+      "engine_fail": 0,
+      "deep_rc": 0,
+      "dialogs": 187972,
+      "nonempty_tag_fields": 10255,
+      "recipe_outputs": 44
+    },
+    "Fallout2_HD": {
+      "order": "cf5c2ca66040dd2d61d8506b7a3bd6ae4d0d7607285ac8324c825e216ac008ec",
+      "turn07_sha": "624b8e09215ad066fd6798c324c8acd7432dff751b92c099dec7e5b36b90ac02",
+      "layers": 35,
+      "records": 62809,
+      "winners": 51056,
+      "ce_dat_separate": 20,
+      "engine_pass": 44,
+      "engine_warn": 7,
+      "engine_fail": 0,
+      "deep_rc": 0,
+      "dialogs": 185937,
+      "nonempty_tag_fields": 9902
+    }
+  },
+  "deep_negatives": [
+    "explicit baseline vs current rework: exit 1, mismatch 207 keys",
+    "absent HD: exit 1",
+    "in-memory rejection: missing leather armor PRO, wrong mcbaltha INT, leaked HD gl_pbs_steal, HD EcCo order"
+  ],
+  "protected_quest_winners": {
+    "mcvegeir": [
+      48,
+      "8ee4fd4399c18022de967cdd705ff36597f627750bbf2b5a00436bc1c2a54156"
+    ],
+    "mcbaltha": [
+      65,
+      "a60b56fc179a9b61c019362aeead2e64ef158a47c11f000afa78204aa0aa4c2b"
+    ],
+    "dcsmitty": [
+      59,
+      "5e2068a51857726db14a659174a746728755b8d80b031620d04024b799c7f881"
+    ]
+  },
+  "projection_notes": [
+    "In-scope sFall active base, ordered, loose layers and all payloads; runtime saves/maps/automap/worldmap excluded. Loose counts can change while external programs run.",
+    "L3 variation warnings remain: common EN M/F nonempty-field differences GP 772 to 2; HD 1066 to 195. Not a complete parity claim. Inherited repeated {000} in 4 exact file hashes with no script references; 2 identical duplicates.",
+    "1260 declared fidget FRM names for resolved sets. 13 inherited unresolved names and missing franc/bp and cat/gp phoneme FRMs remain warnings.",
+    "No interactive testing or CE runtime certification."
+  ]
+}

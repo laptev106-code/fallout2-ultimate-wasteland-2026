@@ -2,8 +2,8 @@ import os
 import re
 
 REPO_DIR = r"e:\FALLOUT Ult pjt"
-GP_DIR = r"E:\Fallout2_Ultimate\Fallout2_Gameplay"
-HD_DIR = r"E:\Fallout2_Ultimate\Fallout2_HD"
+GP_DIR = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay"
+HD_DIR = r"E:\Games\Fallout2_Ultimate\Fallout2_HD"
 
 def build_changelog():
     registry_path = os.path.join(REPO_DIR, "PATCHES_REGISTRY.md")

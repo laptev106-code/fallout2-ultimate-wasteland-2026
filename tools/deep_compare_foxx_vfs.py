@@ -5,7 +5,7 @@ sys.path.insert(0, r"E:\FALLOUT Ult pjt")
 from tools.engine_full_audit import read_dat2_directory, extract_dat2_file
 
 FOXX_MASTER = r"E:\Games\Fallout 2 (Expansion Version)\master.dat"
-GAMEPLAY_DIR = r"E:\Fallout2_Ultimate\Fallout2_Gameplay"
+GAMEPLAY_DIR = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay"
 
 def build_vfs_map(profile_dir):
     mods_order_file = os.path.join(profile_dir, "mods", "mods_order.txt")

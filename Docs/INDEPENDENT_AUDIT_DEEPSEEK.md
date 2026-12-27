@@ -2,9 +2,9 @@
 
 > **Роль:** независимый Red Team / QA (технический + геймдизайнерский аудит).
 > **Дата:** 2026-12-02.
-> **Профиль аудита:** `E:\Fallout2_Ultimate\Fallout2_Gameplay` (пресет `rework_2026`, sFall `5.1.5.1`).
+> **Профиль аудита:** `E:\Games\Fallout2_Ultimate\Fallout2_Gameplay` (пресет `rework_2026`, sFall `5.1.5.1`).
 > **Мастер-репозиторий:** `E:\FALLOUT Ult pjt`.
-> **Изолированный профиль:** `E:\Fallout2_Ultimate\Fallout2_HD` (только чтение, не изменялся).
+> **Изолированный профиль:** `E:\Games\Fallout2_Ultimate\Fallout2_HD` (только чтение, не изменялся).
 > **Режим:** строго read-only. Ни один файл сборки, скрипт, INI или профиль не изменялся. Создан только этот отчёт.
 > **Метод:** сверка `PRODUCT.md` / `PROJECT_MAP.md` / `FALLOUT_LORE_CANON.md` / секции 0 `Fallout.md` с фактическим кодом (`.ssl`), INI, MSG, содержимым `.dat` (через штатный `tools/engine_full_audit.read_dat2_directory`), живым `sfall-log.txt` и двумя read-only аудитами.
 
@@ -42,7 +42,7 @@
 **Файлы:**
 * `E:\FALLOUT Ult pjt\mods\` — файла `ecco_top_compat.dat` **нет** (проверка `ls` и прямое открытие → `FileNotFoundError`);
 * `E:\FALLOUT Ult pjt\mods\mods_order.txt` — 37 строк, **не содержит** `ecco_top_compat.dat`, `dynamic_theft.dat`, `KeysHelp.dat`, при этом **содержит** `resurrection_interface.dat` (в Gameplay он закомментирован) и не содержит `DB_MapBlurFX.dat` (в Gameplay он активен, строка 15);
-* `E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\mods_order.txt` — 41 строка, порядок актуальный (`ecco_top_compat.dat` #38, `KeysHelp.dat` #39, `wasteland_voices.dat` #40, `dynamic_theft.dat` #41).
+* `E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\mods_order.txt` — 41 строка, порядок актуальный (`ecco_top_compat.dat` #38, `KeysHelp.dat` #39, `wasteland_voices.dat` #40, `dynamic_theft.dat` #41).
 
 **Механизм:** `PRODUCT.md` §3 объявляет мастер-репо источником правды, но 38-файловый compat-слой (в нём `scripts\gl_pbs_steal.int` 17 800 Б, `scripts\gl_rpg26.int` 6 604 Б, `text\russian\game\perk.msg`, `text\*\game\skill.msg`, `text\*\game\rpg26.msg`, 6 диалогов `vcdrtroy`) в репозитории отсутствует. Любая пересборка/установка из репо даёт профиль **без** описаний перков, без формул навыков в `skill.msg`, без кражи FIX-96/100/101 и без `gl_rpg26`. При этом `engine_full_audit.py` этого не увидит: он читает `mods_order.txt` профиля, а не репозитория.
 
@@ -147,7 +147,7 @@ if (obj_type(obj) == OBJ_TYPE_CRITTER) then
 
 #### M-7. В живом логе 9× `Error: Message string #107/108/109 not found`
 
-**Файл:** `E:\Fallout2_Ultimate\Fallout2_Gameplay\sfall-log.txt`, строки 162–164 (`intface_init`), 642–644, 1022–1024 (сразу после сохранения `SLOT20`).
+**Файл:** `E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\sfall-log.txt`, строки 162–164 (`intface_init`), 642–644, 1022–1024 (сразу после сохранения `SLOT20`).
 
 **Что исключено проверкой:** `perk.msg` во всех слоях (`master.dat`, `rpu.dat`, `rpu_russian_uncensored.dat`, `ecco_top_compat.dat`) содержит одинаковый набор 240 ID, и `{107}{108}{109}` в нём **есть**; `custom.msg` (мастер/rpu/uncensored/WV) содержит ванильные `{0..104}` без потерь; `rpg26.msg` — ровно `{100..105}`. Значит дефект не в перках и не в `custom.msg`, а в другом потребителе `mstr_*` (или в MSG, добавленном модом поверх базового).
 
@@ -248,7 +248,7 @@ if (obj_type(obj) == OBJ_TYPE_CRITTER) then
 > Все патчи — без переписывания архитектуры: правка одной функции/строки + пересборка соответствующего `.dat` и `checksums.json`.
 
 **C-1 (мастер-репо):**
-1. `cp "E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\ecco_top_compat.dat" "E:\FALLOUT Ult pjt\mods\"` (файла нет вообще).
+1. `cp "E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\ecco_top_compat.dat" "E:\FALLOUT Ult pjt\mods\"` (файла нет вообще).
 2. Перегенерировать `E:\FALLOUT Ult pjt\mods\mods_order.txt` из боевого профиля (41 строка) либо, надёжнее, добавить в `tools/build_run3_balance.py::sync_inis_and_mirror()` копирование `mods_order.txt`, `ecco_top_compat.dat`, `wasteland_voices.dat`, `dynamic_theft.dat` в мастер-репо — чтобы рассинхрон не возникал снова.
 3. Добавить в `engine_full_audit.py` проверку «каждый активный слой `mods_order.txt` существует и в `PROJ/mods`, и в профиле» — сейчас такой проверки нет.
 

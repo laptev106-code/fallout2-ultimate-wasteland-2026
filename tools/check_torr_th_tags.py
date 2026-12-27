@@ -3,7 +3,7 @@ import os
 
 patch_torr_msg = extract_file(os.path.join(base, "talking_heads_that_rpu_map_update_patch.dat"), "text/russian/dialog/kctorr.msg")
 th_torr_msg = extract_file(os.path.join(base, "talking_heads.dat"), "text/english/dialog/kctorr.msg")
-uncens_torr_msg = open(r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat\text\russian\dialog\kctorr.msg", "rb").read()
+uncens_torr_msg = open(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat\text\russian\dialog\kctorr.msg", "rb").read()
 
 print("Patch msg size:", len(patch_torr_msg) if patch_torr_msg else "None")
 print("TH msg size:", len(th_torr_msg) if th_torr_msg else "None")

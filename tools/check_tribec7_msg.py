@@ -16,8 +16,8 @@ def get_msg_from_dat(dat_path, target_rel):
                 return zlib.decompress(raw) if packed else raw
     return None
 
-rpu_dat = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu.dat"
-rpu_rus = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian.dat"
+rpu_dat = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu.dat"
+rpu_rus = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian.dat"
 
 eng_msg = get_msg_from_dat(rpu_dat, 'text/english/dialog/tribec7.msg')
 rus_msg = get_msg_from_dat(rpu_rus, 'text/russian/dialog/tribec7.msg')

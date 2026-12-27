@@ -1,4 +1,4 @@
-for p in [r'E:\Fallout2_Ultimate\Fallout2_Gameplay\ddraw.ini', r'E:\Fallout2_Ultimate\Fallout2_HD\ddraw.ini']:
+for p in [r'E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\ddraw.ini', r'E:\Games\Fallout2_Ultimate\Fallout2_HD\ddraw.ini']:
     with open(p, 'r', encoding='utf-8', errors='ignore') as f:
         c = f.read()
     if 'TempleTutorial=' not in c:

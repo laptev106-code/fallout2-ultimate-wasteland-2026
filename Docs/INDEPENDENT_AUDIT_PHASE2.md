@@ -2,7 +2,7 @@
 
 **Режим:** read-only. Файлы игры, лаунчера, инсталлятора и `.ssl` не изменялись; сборка инсталлятора не запускалась. Все проверочные скрипты лежали в `%TEMP%` (созданы и удалены в этой сессии).
 **Дата:** 02.12.2026.
-**Профили:** `E:\Fallout2_Ultimate\Fallout2_Gameplay` (Ultimate), `E:\Fallout2_Ultimate\Fallout2_HD` (Canon/Clean), мастер-репо `E:\FALLOUT Ult pjt`.
+**Профили:** `E:\Games\Fallout2_Ultimate\Fallout2_Gameplay` (Ultimate), `E:\Games\Fallout2_Ultimate\Fallout2_HD` (Canon/Clean), мастер-репо `E:\FALLOUT Ult pjt`.
 **Инструменты:** `tools/engine_full_audit.py` (`build_profile_vfs`, `read_dat2_directory`, `extract_dat2_file`) + собственный VFS-merged слой (base `master.dat`/`critter.dat` + `mods\mods_order.txt` + loose-каталоги): **51 061 путь**; `tools/hookscripts.md`, `tools/headers/sfall/*.h`, sha256-сверка `checksums.json`, сравнение `.int` по md5.
 
 ## Сводка
@@ -91,7 +91,7 @@
 
 ### P2-12. `mods_data.js` устарел: 39 карточек против «Exactly 36», активный модуль описан как установленный
 **Где:** `launcher_nextgen/ui/js/mods_data.js:2` («Exactly 36 verified modules»), `:357` (`resurrection_ui` — «ТЁМНЫЙ МЕТАЛЛИЧЕСКИЙ ИНТЕРФЕЙС (RESURRECTION)», «54 панели…»).
-**Доказательство:** в массиве 39 объектов `id:`; `resurrection_interface.dat` присутствует в `mods\` (731 512 Б), но в `mods\mods_order.txt:14` строка закомментирована (`; resurrection_interface.dat`) — мод не загружается. Файл в мастер-репо и в `E:\Fallout2_Ultimate\launcher_nextgen` идентичны (`2ddd0b40…`), т.е. правка нужна в обоих.
+**Доказательство:** в массиве 39 объектов `id:`; `resurrection_interface.dat` присутствует в `mods\` (731 512 Б), но в `mods\mods_order.txt:14` строка закомментирована (`; resurrection_interface.dat`) — мод не загружается. Файл в мастер-репо и в `E:\Games\Fallout2_Ultimate\launcher_nextgen` идентичны (`2ddd0b40…`), т.е. правка нужна в обоих.
 **Что происходит у игрока:** лаунчер рекламирует интерфейс Resurrection, которого в игре нет; счётчик модулей не совпадает с реальностью.
 **Минимальный фикс:** убрать карточку `resurrection_ui` (или пометить «отключён») и поправить комментарий на фактическое число.
 
@@ -135,7 +135,7 @@
 ## Проверено — чисто
 
 1. **`checksums.json` / Integrity Doctor:** 33 записи, 0 отсутствующих, 0 несовпадений sha256 и размеров на текущем состоянии диска (`Fallout2_Gameplay`, `Fallout2_HD`, `ecco_config\*.ini`, три `.int` слоя перевода, `mods_order.txt`). Лаунчер ищет манифест в `root_dir`, затем в `_MEIPASS`, затем рядом с `main.py` (`verify_integrity`) — порядок корректен.
-2. **Инсталлятор — источники синхронны:** `E:\Fallout2_Ultimate\Fallout2_NextGen_Launcher.exe`, `launcher_nextgen\main.py`, `ui\js\app.js`, `ui\js\mods_data.js`, `checksums.json` побайтово совпадают с мастер-репо (`2d14c0a6…`, `60e6cbe5…`, `37896ba3…`, `2ddd0b40…`); exe собран 03.12 01:46, т.е. после FIX-102. Все `Source:`-пути существуют.
+2. **Инсталлятор — источники синхронны:** `E:\Games\Fallout2_Ultimate\Fallout2_NextGen_Launcher.exe`, `launcher_nextgen\main.py`, `ui\js\app.js`, `ui\js\mods_data.js`, `checksums.json` побайтово совпадают с мастер-репо (`2d14c0a6…`, `60e6cbe5…`, `37896ba3…`, `2ddd0b40…`); exe собран 03.12 01:46, т.е. после FIX-102. Все `Source:`-пути существуют.
 3. **`data\ai.txt` (C-1):** верхний слой `ecco_top_compat.dat` 173 450 Б; `hurt_too_much` 164 записи, 131 с `crippled`, 142 с `blind`, 20 пустых — идентично `rpu_y_ecco.dat`. Блока «без `crippled`» больше нет.
 4. **Прототипы `.pro`:** в `ecco_top_compat.dat` 3 прототипа, в `foxx_rebuild_tribute.dat` 9 — у всех размер, PID, message ID и первые 0x40 байт совпадают с одноимёнными из `master.dat`; нулевых полей относительно ванили — 0. Отдельно проверено: 14 item-прототипов имеют внутренний PID ≠ номеру файла (напр. `00000007.pro` → PID 13) — **это ванильная особенность** (то же в `master.dat`), не дефект.
 5. **Квестовые `.ssl` (kcbob, kcdunton, kctorr, kcyellow, mccornel, mcfarrel, nctray, qcmartin, vccasidy, vcdrtroy, dcsmitty, dcjoey, eckaga1-5):** ни одного `set_sfall_return(-1)` (отмены обработчиков), ни одного `create_array` (утечек массивов нет), `while`-циклов нет; `party_member_obj` используется с проверкой (`vccasidy.ssl:233`); `destroy_object` — 9 вызовов в проверенных файлах (по 1 в `kcbob/kcyellow/mcfarrel`, 6 в `vcdrtroy`), все по объектам, полученным из инвентаря/карты.

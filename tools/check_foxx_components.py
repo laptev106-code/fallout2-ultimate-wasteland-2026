@@ -1,7 +1,7 @@
 import os
 import glob
 
-base = "E:/Fallout2_Ultimate/Fallout2_Gameplay"
+base = "E:/Games/Fallout2_Ultimate/Fallout2_Gameplay"
 
 def check_file(pattern):
     matches = glob.glob(os.path.join(base, "**", pattern), recursive=True)

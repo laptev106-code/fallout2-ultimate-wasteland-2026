@@ -1,0 +1,557 @@
+{
+  "contour5_economy": {
+    "barter_ssl_lines": [
+      "150: \tBuy_DifficultyCoef      := load_setting_float(INI_SECT_BUY, \"DifficultyCoef\");",
+      "151: \tBuy_MerchantSkillCoef   := load_setting_float(INI_SECT_BUY, \"MerchantSkillCoef\");",
+      "152: \tBuy_MerchantSkillOffset := load_setting_int  (INI_SECT_BUY, \"MerchantSkillOffset\");",
+      "153: \tBuy_PerkCoef            := load_setting_float(INI_SECT_BUY, \"PerkCoef\");",
+      "154: \tBuy_BarterModCoef       := load_setting_float(INI_SECT_BUY, \"BarterModCoef\");",
+      "155: \tBuy_PartySkillDiffCoef  := load_setting_float(INI_SECT_BUY, \"PartySkillDiffCoef\");",
+      "156: \tBuy_MinPriceCoef    := abs(load_setting_float(INI_SECT_BUY, \"MinPriceCoef\"));",
+      "157: \tBuy_ArctanCoef          := load_setting_float(INI_SECT_BUY, \"ArctanCoef\");",
+      "158: ",
+      "159: \tcall load_town_demand;",
+      "160: ",
+      "161: \titem_type_price_mult_list := create_array_list(item_type_count);",
+      "162: \tfor (variable t := item_type_armor; t <= item_type_key_item; t++) begin",
+      "163: \t\titem_type_price_mult_list[t] := get_ini_value_def(INI_FILE, \"PRICE_PER_TYPE\", \"\"+t, 1.0);",
+      "164: \tend",
+      "165: \t//debug_log(debug_array_str(item_type_price_mult_list));",
+      "166: ",
+      "167: \tmisc_item_charges_cost_fraction_map := array_fixed(array_transform_kv(",
+      "168: \t\tget_ini_section(INI_FILE, \"MISC_ITEM_CHARGES_COST_FRACTION\"),",
+      "169: \t\t@string_to_int, @string_to_fraction));",
+      "170: ",
+      "171: \tdebug_log_fmt(\"Pricing initialized. Sell bias: %.2f, buy bias: %.2f, town demands: %d, misc item charge fractions: %d\",",
+      "172: \t\tSell_Bias, Buy_Bias, len_array(town_demand_map), len_array(misc_item_charges_cost_fraction_map));",
+      "173: ",
+      "174: \tbarterprice_initialized := true;",
+      "175: end",
+      "176: ",
+      "177: /*",
+      "178: HOOK_BARTERPRICE",
+      "179: Runs whenever the value of goods being purchased is calculated.",
+      "180: ",
+      "181: NOTE: the hook is executed twice when entering the barter screen or after transaction: the first time is for the player and the second time is for NPC.",
+      "182: ",
+      "183: Critter arg0 - the critter doing the bartering (either dude_obj or inven_dude)",
+      "184: Critter arg1 - the critter being bartered with",
+      "185: int     arg2 - the default value of the goods",
+      "186: Critter arg3 - table of requested goods (being bought from NPC)",
+      "187: int     arg4 - the amount of actual caps in the barter stack (as opposed to goods)",
+      "188: int     arg5 - the value of all goods being traded before skill modifications",
+      "189: Critter arg6 - table of offered goods (being sold to NPC)",
+      "190: int     arg7 - the total cost of the goods offered by the player",
+      "191: int     arg8 - 1 if the \"offers\" button was pressed (not for a party member), 0 otherwise",
+      "192: int     arg9 - 1 if trading with a party member, 0 otherwise",
+      "193: ",
+      "194: int     ret0 - the modified value of all of the goods (pass -1 if you just want to modify offered goods)",
+      "195: int     ret1 - the modified value of all offered goods",
+      "196: */",
+      "197: procedure barterprice_handler begin",
+      "198: \tvariable\tmerchant := get_sfall_arg_at(1);",
+      "199: \tif party_member_obj(obj_pid(merchant)) then return;",
+      "200: ",
+      "201: \tcall barterprice_init;",
+      "202: ",
+      "203: \tvariable",
+      "204: \t\tvanillaPrice := get_sfall_arg_at(2),",
+      "205: \t\titemTable := get_sfall_arg_at(3),",
+      "206: \t\titemCaps := get_sfall_arg_at(4),",
+      "207: \t\tofferedTable := get_sfall_arg_at(6),",
+      "208: \t\tofferedPrice := get_sfall_arg_at(7),",
+      "209: \t\tbasePrice := get_sfall_arg_at(5),",
+      "210: \t\tdudeBarter := math_clamp(barter_skill(dude_obj), 0, 300),",
+      "211: \t\tdudeCharisma := get_critter_stat(dude_obj, STAT_ch),",
+      "212: \t\tmasterTrader := has_trait(TRAIT_PERK, dude_obj, PERK_master_trader),",
+      "213: \t\tmerchantBarter := math_clamp(barter_skill(merchant), 0, 300),",
+      "214: \t\tdialogBarterMod := gdialog_get_barter_mod,",
+      "215: \t\tstats;",
+      "216: \t",
+      "217: \t/*debug_log(\"dudeBarter: \" + dudeBarter + \"; merchantBarter: \" + merchantBarter + \"; perk: \" + masterTrader",
+      "218: \t\t+ \"; basePriceGoods: \" + basePriceGoods + \"; offeredPriceGoods: \" + offeredPriceGoods);*/",
+      "219: ",
+      "220: \t// modify buy prices",
+      "221: \tstats := \"\";",
+      "222: \tif (basePrice != 0) then begin",
+      "223: \t\tbasePrice := container_total_cost(itemTable);",
+      "224: \t\tvariable",
+      "225: \t\t\tskillContestMult,\tbuyPriceMult, partyBarter, dudeBarterWithParty,",
+      "226: \t\t\tbasePriceGoods := basePrice - itemCaps;",
+      "227: ",
+      "228: \t\tpartyBarter := get_highest_barter_in_party_except_dude;",
+      "229: \t\tdudeBarterWithParty := dudeBarter + round(math_max(partyBarter - dudeBarter, 0) * Buy_PartySkillDiffCoef);",
+      "230: ",
+      "231: \t\t// Formula only changes the skillContestMult",
+      "232: \t\tif (Buy_Formula == 0 or Buy_Formula == 1 or Buy_Formula == 2) then begin",
+      "233: \t\t\tskillContestMult := 1.0 * (Buy_MerchantSkillOffset + merchantBarter) / (Buy_DudeSkillOffset + dudeBarterWithParty);",
+      "234: \t\tend else begin",
+      "235: \t\t\tvariable dudeBarterMult := (1 + dudeBarterWithParty * Buy_DudeSkillCoef)",
+      "236: \t\t\t\tif (Buy_Formula == 3)",
+      "237: \t\t\t\telse (1 + arctan(Buy_ArctanCoef * dudeBarterWithParty, 1.0) * Buy_DudeSkillCoef);",
+      "238: ",
+      "239: \t\t\tskillContestMult := dudeBarterMult * (1 + merchantBarter * Buy_MerchantSkillCoef);",
+      "240: \t\tend",
+      "241: ",
+      "242: \t\t// calc multiplier",
+      "243: \t\tbuyPriceMult := Buy_Bias * skillContestMult",
+      "244: \t\t\t* (1 + dialogBarterMod * Buy_BarterModCoef)",
+      "245: \t\t\t* (1 + masterTrader * Buy_PerkCoef)",
+      "246: \t\t\t* (1 + Buy_DifficultyCoef * (difficulty_level - 1));",
+      "247: ",
+      "248: \t\t// cap mult against MinPriceCoef",
+      "249: \t\tif (buyPriceMult < Buy_MinPriceCoef) then begin",
+      "250: \t\t\tbuyPriceMult := Buy_MinPriceCoef;",
+      "251: \t\tend",
+      "252: \t\t// Final price",
+      "253: \t\tstats += string_format(\"buy mult: %.3f (party: %d [%s], dude+party: %d)\", buyPriceMult, partyBarter, obj_name(highest_barter_obj), dudeBarterWithParty);",
+      "254: \t\tset_sfall_return(round(basePriceGoods * buyPriceMult) + itemCaps); ",
+      "255: \tend else begin"
+    ],
+    "towndemand_arbitrage": [
+      {
+        "pid": 259,
+        "name": "Jet",
+        "stage": "Late_B100_MT",
+        "buy_town": "New Reno (*0.5)",
+        "sell_town": "Redding (*2.2)",
+        "buy_price": 40.6,
+        "sell_price": 165.0,
+        "profit": 124.4,
+        "roi_pct": 306.2
+      },
+      {
+        "pid": 259,
+        "name": "Jet",
+        "stage": "Mid_B80_noMT",
+        "buy_town": "New Reno (*0.5)",
+        "sell_town": "Redding (*2.2)",
+        "buy_price": 56.2,
+        "sell_price": 165.0,
+        "profit": 108.8,
+        "roi_pct": 193.3
+      },
+      {
+        "pid": 259,
+        "name": "Jet",
+        "stage": "Early_B40_noMT",
+        "buy_town": "New Reno (*0.5)",
+        "sell_town": "Redding (*2.2)",
+        "buy_price": 71.9,
+        "sell_price": 159.5,
+        "profit": 87.6,
+        "roi_pct": 121.9
+      },
+      {
+        "pid": 52,
+        "name": "Geiger Counter",
+        "stage": "Late_B100_MT",
+        "buy_town": "Gecko (*0.7)",
+        "sell_town": "San Francisco (*1.2)",
+        "buy_price": 295.8,
+        "sell_price": 468.0,
+        "profit": 172.2,
+        "roi_pct": 58.2
+      },
+      {
+        "pid": 81,
+        "name": "Iguana-on-a-stick",
+        "stage": "Late_B100_MT",
+        "buy_town": "NCR (*0.7)",
+        "sell_town": "Gecko (*1.15)",
+        "buy_price": 4.5,
+        "sell_price": 6.9,
+        "profit": 2.3,
+        "roi_pct": 51.6
+      },
+      {
+        "pid": 71,
+        "name": "Fruit",
+        "stage": "Late_B100_MT",
+        "buy_town": "Modoc (*0.75)",
+        "sell_town": "Gecko (*1.15)",
+        "buy_price": 4.9,
+        "sell_price": 6.9,
+        "profit": 2.0,
+        "roi_pct": 41.5
+      },
+      {
+        "pid": 49,
+        "name": "Antidote",
+        "stage": "Late_B100_MT",
+        "buy_town": "Vault City (*0.8)",
+        "sell_town": "Modoc (*1.2)",
+        "buy_price": 65.0,
+        "sell_price": 90.0,
+        "profit": 25.0,
+        "roi_pct": 38.5
+      },
+      {
+        "pid": 127,
+        "name": "Rope",
+        "stage": "Late_B100_MT",
+        "buy_town": "Klamath (*0.85)",
+        "sell_town": "Modoc (*1.2)",
+        "buy_price": 13.8,
+        "sell_price": 18.0,
+        "profit": 4.2,
+        "roi_pct": 30.3
+      },
+      {
+        "pid": 273,
+        "name": "Healing Powder",
+        "stage": "Late_B100_MT",
+        "buy_town": "Klamath (*0.85)",
+        "sell_town": "Broken Hills (*1.15)",
+        "buy_price": 41.4,
+        "sell_price": 51.7,
+        "profit": 10.3,
+        "roi_pct": 24.9
+      },
+      {
+        "pid": 52,
+        "name": "Geiger Counter",
+        "stage": "Mid_B80_noMT",
+        "buy_town": "Gecko (*0.7)",
+        "sell_town": "San Francisco (*1.2)",
+        "buy_price": 409.5,
+        "sell_price": 468.0,
+        "profit": 58.5,
+        "roi_pct": 14.3
+      },
+      {
+        "pid": 81,
+        "name": "Iguana-on-a-stick",
+        "stage": "Mid_B80_noMT",
+        "buy_town": "NCR (*0.7)",
+        "sell_town": "Gecko (*1.15)",
+        "buy_price": 6.3,
+        "sell_price": 6.9,
+        "profit": 0.6,
+        "roi_pct": 9.5
+      },
+      {
+        "pid": 533,
+        "name": "Fire Gecko Pelt",
+        "stage": "Late_B100_MT",
+        "buy_town": "Den (*1.1)",
+        "sell_town": "Vault City (*1.3)",
+        "buy_price": 286.0,
+        "sell_price": 312.0,
+        "profit": 26.0,
+        "roi_pct": 9.1
+      },
+      {
+        "pid": 625,
+        "name": "Wanamingo Hand",
+        "stage": "Late_B100_MT",
+        "buy_town": "Redding (*1.1)",
+        "sell_town": "San Francisco (*1.3)",
+        "buy_price": 536.2,
+        "sell_price": 585.0,
+        "profit": 48.8,
+        "roi_pct": 9.1
+      },
+      {
+        "pid": 623,
+        "name": "Mole Rat Hide",
+        "stage": "Late_B100_MT",
+        "buy_town": "Den (*1.1)",
+        "sell_town": "Modoc (*1.25)",
+        "buy_price": 85.8,
+        "sell_price": 90.0,
+        "profit": 4.2,
+        "roi_pct": 4.9
+      },
+      {
+        "pid": 71,
+        "name": "Fruit",
+        "stage": "Mid_B80_noMT",
+        "buy_town": "Modoc (*0.75)",
+        "sell_town": "Gecko (*1.15)",
+        "buy_price": 6.8,
+        "sell_price": 6.9,
+        "profit": 0.1,
+        "roi_pct": 2.2
+      },
+      {
+        "pid": 277,
+        "name": "Golden Gecko Pelt",
+        "stage": "Late_B100_MT",
+        "buy_town": "Den (*1.15)",
+        "sell_town": "Vault City (*1.25)",
+        "buy_price": 186.9,
+        "sell_price": 187.5,
+        "profit": 0.6,
+        "roi_pct": 0.3
+      }
+    ],
+    "craft_count": 0,
+    "craft_positive_arbitrage_late": [],
+    "craft_sample_all": [],
+    "theft_detection_grid": [
+      {
+        "scenario": "S1_NoSneak_Day_Front_d4",
+        "detection_val": 84,
+        "eff_sneak": 7,
+        "steal_bonus": 10
+      },
+      {
+        "scenario": "S1_Sneak40_Day_Front_d5",
+        "detection_val": 12,
+        "eff_sneak": 28,
+        "steal_bonus": 10
+      },
+      {
+        "scenario": "S1_Sneak40_Night_Back_d5",
+        "detection_val": -73,
+        "eff_sneak": 28,
+        "steal_bonus": 10
+      },
+      {
+        "scenario": "S2_Sneak80_Day_Front_d4_Metal",
+        "detection_val": 1,
+        "eff_sneak": 56,
+        "steal_bonus": 15
+      },
+      {
+        "scenario": "S2_Sneak80_Day_Side_d5_Leather",
+        "detection_val": -40,
+        "eff_sneak": 56,
+        "steal_bonus": 15
+      },
+      {
+        "scenario": "S3_Sneak120_Day_Front_d3_PA",
+        "detection_val": -15,
+        "eff_sneak": 84,
+        "steal_bonus": 15
+      },
+      {
+        "scenario": "S3_Sneak120_Night_Side_d4_Leather",
+        "detection_val": -98,
+        "eff_sneak": 84,
+        "steal_bonus": 15
+      }
+    ]
+  },
+  "contour6_rpg": {
+    "perk_overrides_count": 4,
+    "perk_overrides": [
+      {
+        "id": 3,
+        "Level": "3"
+      },
+      {
+        "id": 5,
+        "Level": "999"
+      },
+      {
+        "id": 23,
+        "Type": "1",
+        "Skill2": "4",
+        "Skill2Mag": "80"
+      },
+      {
+        "id": 101,
+        "Type": "1",
+        "Skill2": "5",
+        "Skill2Mag": "75"
+      }
+    ],
+    "gifted_vs_non_gifted": {
+      "A1_RIFLEMAN": {
+        "gifted_special_sum": 43,
+        "legal_gifted_sum": 48,
+        "special_under_spent": 5,
+        "sp_L18_gifted": 204,
+        "sp_L18_non_gifted": 289,
+        "sp_delta_non_gifted_advantage": 85,
+        "est_total_sp_advantage_incl_base10": 130,
+        "sp_needed_tag_to_160_from_45": 110,
+        "sp_needed_tag_to_180_from_45": 152
+      },
+      "A2_SNIPER": {
+        "gifted_special_sum": 47,
+        "legal_gifted_sum": 47,
+        "special_under_spent": 0,
+        "sp_L18_gifted": 204,
+        "sp_L18_non_gifted": 255,
+        "sp_delta_non_gifted_advantage": 51,
+        "est_total_sp_advantage_incl_base10": 96,
+        "sp_needed_tag_to_160_from_45": 110,
+        "sp_needed_tag_to_180_from_45": 152
+      },
+      "A3_MELEE_UNARMED": {
+        "gifted_special_sum": 45,
+        "legal_gifted_sum": 47,
+        "special_under_spent": 2,
+        "sp_L18_gifted": 170,
+        "sp_L18_non_gifted": 255,
+        "sp_delta_non_gifted_advantage": 85,
+        "est_total_sp_advantage_incl_base10": 130,
+        "sp_needed_tag_to_160_from_45": 110,
+        "sp_needed_tag_to_180_from_45": 152
+      },
+      "A4_MEDIC_ENGINEER": {
+        "gifted_special_sum": 45,
+        "legal_gifted_sum": 47,
+        "special_under_spent": 2,
+        "sp_L18_gifted": 306,
+        "sp_L18_non_gifted": 391,
+        "sp_delta_non_gifted_advantage": 85,
+        "est_total_sp_advantage_incl_base10": 130,
+        "sp_needed_tag_to_160_from_45": 110,
+        "sp_needed_tag_to_180_from_45": 152
+      },
+      "A5_THIEF": {
+        "gifted_special_sum": 45,
+        "legal_gifted_sum": 48,
+        "special_under_spent": 3,
+        "sp_L18_gifted": 238,
+        "sp_L18_non_gifted": 323,
+        "sp_delta_non_gifted_advantage": 85,
+        "est_total_sp_advantage_incl_base10": 130,
+        "sp_needed_tag_to_160_from_45": 110,
+        "sp_needed_tag_to_180_from_45": 152
+      },
+      "A6_DIPLOMAT_SCOUT": {
+        "gifted_special_sum": 45,
+        "legal_gifted_sum": 47,
+        "special_under_spent": 2,
+        "sp_L18_gifted": 272,
+        "sp_L18_non_gifted": 357,
+        "sp_delta_non_gifted_advantage": 85,
+        "est_total_sp_advantage_incl_base10": 130,
+        "sp_needed_tag_to_160_from_45": 110,
+        "sp_needed_tag_to_180_from_45": 152
+      }
+    }
+  },
+  "contour7_medicine": {
+    "medicine_table": [
+      {
+        "skill": 30,
+        "stimpak_avg_hp": 13.8,
+        "stimpak_caps_per_hp_at_300c": 21.7,
+        "super_stimpak_net_hp": 66.0,
+        "super_stimpak_caps_per_hp_at_550c": 8.3,
+        "fa_bare_avg_hp": 8.0,
+        "fa_bare_cap_pct": 50,
+        "doc_avg_hp": 4.0,
+        "fa_kit_caps_per_hp": 5.0
+      },
+      {
+        "skill": 75,
+        "stimpak_avg_hp": 16.5,
+        "stimpak_caps_per_hp_at_300c": 18.2,
+        "super_stimpak_net_hp": 66.0,
+        "super_stimpak_caps_per_hp_at_550c": 8.3,
+        "fa_bare_avg_hp": 18.0,
+        "fa_bare_cap_pct": 65,
+        "doc_avg_hp": 9.0,
+        "fa_kit_caps_per_hp": 2.22
+      },
+      {
+        "skill": 100,
+        "stimpak_avg_hp": 18.0,
+        "stimpak_caps_per_hp_at_300c": 16.7,
+        "super_stimpak_net_hp": 66.0,
+        "super_stimpak_caps_per_hp_at_550c": 8.3,
+        "fa_bare_avg_hp": 22.0,
+        "fa_bare_cap_pct": 75,
+        "doc_avg_hp": 11.0,
+        "fa_kit_caps_per_hp": 1.82
+      },
+      {
+        "skill": 125,
+        "stimpak_avg_hp": 19.5,
+        "stimpak_caps_per_hp_at_300c": 15.4,
+        "super_stimpak_net_hp": 66.0,
+        "super_stimpak_caps_per_hp_at_550c": 8.3,
+        "fa_bare_avg_hp": 27.0,
+        "fa_bare_cap_pct": 75,
+        "doc_avg_hp": 13.5,
+        "fa_kit_caps_per_hp": 1.48
+      }
+    ],
+    "combat_med_ap": {
+      "stimpak_1_2_3_ap_noQP": [
+        2,
+        4,
+        6
+      ],
+      "stimpak_total_ap_for_50hp_noQP": 12,
+      "stimpak_total_cost_for_50hp": 900,
+      "super_stimpak_1_2_3_ap_noQP": [
+        2,
+        2,
+        2
+      ],
+      "super_stimpak_total_ap_for_66hp_noQP": 2,
+      "super_stimpak_total_cost_for_66hp": 550,
+      "combat_bare_FA_ap": 2
+    },
+    "m5_poverty": {
+      "A1_RIFLEMAN": {
+        "base_FA_L1": 21,
+        "base_Doctor_L1": 19,
+        "eff_Doctor_bare_L1": 9,
+        "can_heal_crippled_limb_bare_L1": false,
+        "fa_bare_cap_pct_L1": 50,
+        "field_rest_from_25pct_gain": 0,
+        "travel_recovery_cap_pct": 50,
+        "hours_to_heal_25pct_to_50pct_on_60hp": 48
+      },
+      "A2_SNIPER": {
+        "base_FA_L1": 25,
+        "base_Doctor_L1": 21,
+        "eff_Doctor_bare_L1": 11,
+        "can_heal_crippled_limb_bare_L1": false,
+        "fa_bare_cap_pct_L1": 50,
+        "field_rest_from_25pct_gain": 0,
+        "travel_recovery_cap_pct": 50,
+        "hours_to_heal_25pct_to_50pct_on_60hp": 48
+      },
+      "A3_MELEE_UNARMED": {
+        "base_FA_L1": 35,
+        "base_Doctor_L1": 15,
+        "eff_Doctor_bare_L1": 5,
+        "can_heal_crippled_limb_bare_L1": false,
+        "fa_bare_cap_pct_L1": 50,
+        "field_rest_from_25pct_gain": 0,
+        "travel_recovery_cap_pct": 50,
+        "hours_to_heal_25pct_to_50pct_on_60hp": 48
+      },
+      "A4_MEDIC_ENGINEER": {
+        "base_FA_L1": 42,
+        "base_Doctor_L1": 60,
+        "eff_Doctor_bare_L1": 50,
+        "can_heal_crippled_limb_bare_L1": true,
+        "fa_bare_cap_pct_L1": 50,
+        "field_rest_from_25pct_gain": 0,
+        "travel_recovery_cap_pct": 50,
+        "hours_to_heal_25pct_to_50pct_on_60hp": 48
+      },
+      "A5_THIEF": {
+        "base_FA_L1": 23,
+        "base_Doctor_L1": 21,
+        "eff_Doctor_bare_L1": 11,
+        "can_heal_crippled_limb_bare_L1": false,
+        "fa_bare_cap_pct_L1": 50,
+        "field_rest_from_25pct_gain": 0,
+        "travel_recovery_cap_pct": 50,
+        "hours_to_heal_25pct_to_50pct_on_60hp": 48
+      },
+      "A6_DIPLOMAT_SCOUT": {
+        "base_FA_L1": 40,
+        "base_Doctor_L1": 38,
+        "eff_Doctor_bare_L1": 28,
+        "can_heal_crippled_limb_bare_L1": false,
+        "fa_bare_cap_pct_L1": 50,
+        "field_rest_from_25pct_gain": 0,
+        "travel_recovery_cap_pct": 50,
+        "hours_to_heal_25pct_to_50pct_on_60hp": 48
+      }
+    }
+  }
+}

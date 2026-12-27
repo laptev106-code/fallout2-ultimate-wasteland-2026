@@ -1,0 +1,866 @@
+# -*- coding: utf-8 -*-
+"""
+Fallout 2 Ultimate Wasteland Edition // GitHub Releases Auto-Updater
+Supports:
+- Background manifest check (non-blocking, safe offline)
+- HTTP Range resumable downloads with ETag validation
+- Streaming SHA-256 integrity checks
+- Protected paths whitelist (never overwrites savegame/, Backups/, launcher_config.json)
+- Self-update swapper for Fallout2_NextGen_Launcher.exe
+"""
+
+import os
+import re
+import traceback
+from pathlib import Path
+from urllib.parse import urlparse
+import sys
+import json
+import time
+import shutil
+import hashlib
+import zipfile
+import threading
+import subprocess
+import urllib.request
+import urllib.error
+from update_manifest_auth import MAX_MANIFEST, ManifestAuthError, authenticate
+import update_trust
+import update_scope as scope
+from update_scope import installed_profiles
+
+
+GITHUB_REPO = "laptev106-code/fallout2-ultimate-wasteland-2026"
+MANIFEST_URL = f"https://github.com/{GITHUB_REPO}/releases/latest/download/manifest.json"
+MANIFEST_URLS = [MANIFEST_URL]
+DEFAULT_VERSION = "1.0.0"
+
+PROTECTED_EXACT = {
+    "launcher_config.json",
+    "fallout2.cfg", "version.json",
+}
+
+PROTECTED_PREFIXES = (
+    "savegame/",
+    "backups/",
+    "_update_staging/",
+    "data/savegame/",
+    "fallout2_gameplay/data/savegame/",
+    "fallout2_hd/data/savegame/",
+)
+
+
+def managed_mod(rel):
+    parts = rel.replace(chr(92), "/").lower().split("/")
+    return (len(parts) >= 3 and parts[0] in ("fallout2_gameplay", "fallout2_hd")
+            and parts[1] == "mods" and parts[-1].endswith((".dat", ".int", ".msg", ".lip"))
+            and all(part and ":" not in part and not part.endswith((".", " "))
+                    and "backup" not in part and part != "savegame" for part in parts))
+
+
+def parse_semver(ver: str) -> tuple:
+    parts = []
+    for token in str(ver or "0").strip().lstrip("vV").split("."):
+        num = ""
+        for ch in token:
+            if ch.isdigit():
+                num += ch
+            else:
+                break
+        parts.append(int(num) if num else 0)
+    while len(parts) < 3:
+        parts.append(0)
+    return tuple(parts[:4])
+
+
+def is_protected_relpath(rel_path: str) -> bool:
+    norm = rel_path.replace("\\", "/").lstrip("/").lower()
+    if os.path.basename(norm) in PROTECTED_EXACT or "/backups/" in "/" + norm:
+        return True
+    if any(norm.startswith(p) for p in PROTECTED_PREFIXES):
+        return True
+    if "/savegame/" in f"/{norm}":
+        return True
+    return False
+
+
+def sha256_file(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        while True:
+            chunk = f.read(1024 * 1024)
+            if not chunk:
+                break
+            h.update(chunk)
+    return h.hexdigest().lower()
+
+
+def is_game_running() -> bool:
+    """Fail closed. No tasklist child process, locale assumptions or UI flash."""
+    try:
+        import ctypes as ct
+        from ctypes import wintypes as wt
+
+        class ProcessEntry(ct.Structure):
+            _fields_ = [
+                ("dwSize", wt.DWORD), ("cntUsage", wt.DWORD), ("th32ProcessID", wt.DWORD),
+                ("th32DefaultHeapID", ct.c_size_t), ("th32ModuleID", wt.DWORD),
+                ("cntThreads", wt.DWORD), ("th32ParentProcessID", wt.DWORD),
+                ("pcPriClassBase", wt.LONG), ("dwFlags", wt.DWORD), ("szExeFile", wt.WCHAR * 260),
+            ]
+
+        kernel = ct.WinDLL("kernel32", use_last_error=True)
+        snapshot = kernel.CreateToolhelp32Snapshot
+        snapshot.argtypes, snapshot.restype = (wt.DWORD, wt.DWORD), wt.HANDLE
+        for query in (kernel.Process32FirstW, kernel.Process32NextW):
+            query.argtypes, query.restype = (wt.HANDLE, ct.POINTER(ProcessEntry)), wt.BOOL
+        kernel.CloseHandle.argtypes, kernel.CloseHandle.restype = (wt.HANDLE,), wt.BOOL
+        handle = snapshot(0x00000002, 0)  # TH32CS_SNAPPROCESS
+        if not handle or handle == ct.c_void_p(-1).value:
+            return True
+        try:
+            entry = ProcessEntry()
+            entry.dwSize = ct.sizeof(entry)
+            if not kernel.Process32FirstW(handle, ct.byref(entry)):
+                return True
+            while True:
+                if entry.szExeFile.casefold() in {
+                        "fallout2.exe", "dustlight.exe", "fallout2_hd.exe", "fallout2-ce.exe"}:
+                    return True
+                if not kernel.Process32NextW(handle, ct.byref(entry)):
+                    return ct.get_last_error() != 18  # ERROR_NO_MORE_FILES
+        finally:
+            kernel.CloseHandle(handle)
+    except Exception:
+        return True
+
+
+class GameUpdater:
+    def __init__(self, root_dir: str):
+        self.root_dir = str(Path(root_dir).resolve())
+        self.version_file = os.path.join(self.root_dir, "version.json")
+        self.staging_dir = os.path.join(self.root_dir, "_update_staging")
+        self.gate = threading.RLock()
+        self._lock = threading.Lock()
+        self._pause_event = threading.Event()
+        self._worker = None
+        self._manifest = None
+        self._signed_raw = None
+        self._profile_snapshot = None
+        self.state = {
+            "phase": "idle",  # idle | checking | available | up_to_date | downloading | paused | verifying | installing | restarting | done | error
+            "current_version": self.get_local_version(),
+            "latest_version": "",
+            "changelog": "",
+            "downloaded_bytes": 0,
+            "total_bytes": 0,
+            "percent": 0.0,
+            "speed_mbps": 0.0,
+            "current_file": "",
+            "has_partial": False,
+            "error": "",
+            "offline": False,
+        }
+
+    def get_local_version(self) -> str:
+        if os.path.exists(self.version_file):
+            try:
+                with open(self.version_file, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                return str(data.get("game_version") or DEFAULT_VERSION)
+            except Exception:
+                pass
+        return DEFAULT_VERSION
+
+    def _save_local_version(self, game_ver: str, launcher_ver: str, pending=None):
+        data = read_json(Path(self.version_file))
+        data.update(game_version=game_ver, launcher_version=launcher_ver,
+                    updated_at=time.strftime("%Y-%m-%d %H:%M:%S"))
+        write_json(Path(pending or self.version_file), data)
+
+    def _set_state(self, **kwargs):
+        with self._lock:
+            self.state.update(kwargs)
+
+    def get_status(self) -> dict:
+        with self._lock:
+            return dict(self.state)
+
+    def _calc_partial_bytes(self, manifest: dict) -> int:
+        if not manifest or not os.path.exists(self.staging_dir):
+            return 0
+        total = 0
+        items = list(manifest.get("files", []))
+        if manifest.get("launcher_exe"):
+            items.append({"path": "Fallout2_NextGen_Launcher.new.exe"})
+        for item in items:
+            name = os.path.basename(item.get("path", ""))
+            if not name:
+                continue
+            part = os.path.join(self.staging_dir, f"{name}.part")
+            done = os.path.join(self.staging_dir, name)
+            if os.path.exists(done):
+                total += os.path.getsize(done)
+            elif os.path.exists(part):
+                total += os.path.getsize(part)
+        return total
+
+    def check_for_updates(self, timeout: float = 4.5) -> dict:
+        if not self.gate.acquire(False):
+            return self.get_status()
+        try:
+            if self.busy():
+                return self.get_status()
+            return self._check(timeout)
+        except Exception as exc:
+            self._set_state(phase="error", error=str(exc))
+            return self.get_status()
+        finally:
+            self.gate.release()
+
+    def busy(self):
+        return (self._worker and self._worker.is_alive()) or self.state["phase"] in ("installing", "restarting")
+
+    def _plan(self, raw):
+        manifest = authenticate(raw, update_trust.PINNED_KEYS)
+        validate(manifest)
+        profiles = installed_profiles(self.root_dir)
+        lanes = {"launcher", *(scope.PROFILES[name] for name in profiles)}
+        keep = []
+        matched = {}
+        for item in manifest["files"]:
+            if item.get("component", "launcher") not in lanes:
+                continue
+            if "target_path" in item:
+                rel = item["target_path"]
+                if not allowed(rel) or scope.lane(rel) not in lanes:
+                    continue
+                dest = target(self.root_dir, rel)
+                if dest not in matched:
+                    matched[dest] = sha256_file(dest) if dest.is_file() else None
+                if matched[dest] == item["target_sha256"]:
+                    continue
+            keep.append(item)
+        plan = dict(manifest, files=keep)
+        if "deleted" in manifest:
+            plan["deleted"] = [entry for entry in manifest["deleted"]
+                               if allowed(entry["path"]) and managed_mod(entry["path"])
+                               and scope.lane(entry["path"]) in lanes]
+        return plan
+
+    def _recheck(self):
+        if (not self._signed_raw or self._plan(self._signed_raw) != self._manifest
+                or installed_profiles(self.root_dir) != self._profile_snapshot):
+            raise ManifestAuthError("Signed update plan changed. Check for updates again.")
+
+    def _check(self, timeout):
+        local_ver = self.get_local_version()
+        self._manifest = None
+        self._signed_raw = None
+        self._set_state(phase="checking", current_version=local_ver, error="", offline=False,
+                        no_release=False, denied=False, has_partial=False, latest_version="", percent=0)
+        if not update_trust.PINNED_KEYS:
+            self._set_state(phase="error", offline=False,
+                            error="Ключ обновлений не настроен. Можно играть без сети.")
+            return self.get_status()
+        failures = []
+        auth_failure = None
+        mirrors = read_json(Path(self.root_dir)/"update_sources.json").get("manifest_urls", [])
+        for url in dict.fromkeys([*MANIFEST_URLS, *mirrors]):
+            try:
+                req = urllib.request.Request(channel(url), headers={"Cache-Control":"no-cache"})
+                with urllib.request.urlopen(req, timeout=timeout) as resp:
+                    raw = resp.read(MAX_MANIFEST + 1)
+                manifest = self._plan(raw)
+                break
+            except ManifestAuthError as e:
+                auth_failure = str(e)
+            except urllib.error.HTTPError as e:
+                failures.append(e.code)
+            except Exception as e:
+                failures.append(str(e))
+        else:
+            if auth_failure:
+                self._set_state(phase="error", offline=False, error=auth_failure)
+                return self.get_status()
+            denied = any(x in (401,403) for x in failures)
+            absent = all(x == 404 for x in failures)
+            self._set_state(phase="unavailable", denied=denied, no_release=absent,
+                            offline=not (denied or absent), error=", ".join(map(str, failures)))
+            return self.get_status()
+        if parse_semver(manifest["game_version"]) > parse_semver(local_ver):
+            self._signed_raw = raw
+            self._manifest = manifest
+            self._profile_snapshot = installed_profiles(self.root_dir)
+        latest_ver = str(manifest.get("game_version") or local_ver)
+        changelog = str(manifest.get("changelog") or "")
+        items = list(manifest.get("files", []))
+        total_bytes = sum(int(x.get("size", 0)) for x in items)
+        if manifest.get("launcher_exe"):
+            total_bytes += int(manifest["launcher_exe"].get("size", 0))
+
+        has_update = parse_semver(latest_ver) > parse_semver(local_ver)
+        partial_bytes = self._calc_partial_bytes(manifest) if has_update else 0
+        pct = round((partial_bytes / total_bytes) * 100, 1) if (has_update and total_bytes > 0) else 0.0
+
+        self._set_state(
+            phase="available" if has_update else "up_to_date",
+            current_version=local_ver,
+            latest_version=latest_ver,
+            changelog=changelog,
+            total_bytes=total_bytes,
+            downloaded_bytes=partial_bytes,
+            percent=pct,
+            has_partial=partial_bytes > 0,
+            offline=False,
+        )
+        return self.get_status()
+
+    def pause_update(self) -> dict:
+        if self.state.get("phase") == "downloading":
+            self._pause_event.set()
+        return self.get_status()
+
+    def start_update(self) -> dict:
+        if not self.gate.acquire(False):
+            return self.get_status()
+        try:
+            return self._start()
+        finally:
+            self.gate.release()
+
+    def _start(self):
+        with self._lock:
+            if self._worker and self._worker.is_alive():
+                return dict(self.state)
+            if not self._manifest:
+                return {"phase": "error", "error": "Сначала выполните проверку обновлений."}
+        try:
+            self._recheck()
+        except (ValueError, OSError) as exc:
+            self._manifest = self._signed_raw = None
+            self._set_state(phase="error", error=str(exc))
+            return self.get_status()
+        if is_game_running():
+            self._set_state(phase="error", error="Закройте игру (Fallout 2) перед установкой обновления.")
+            return self.get_status()
+
+        self._pause_event.clear()
+        self._set_state(phase="downloading", error="")
+        self._worker = threading.Thread(target=self._run_update_worker, daemon=True)
+        self._worker.start()
+        return self.get_status()
+
+    def _head_probe(self, url: str) -> tuple:
+        req = urllib.request.Request(
+            url,
+            method="HEAD",
+            headers={"User-Agent": "Fallout2-NextGen-Launcher/1.0"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                etag = (resp.headers.get("ETag") or "").strip()
+                cl = int(resp.headers.get("Content-Length") or 0)
+                accept_ranges = (resp.headers.get("Accept-Ranges") or "").lower() == "bytes"
+                return etag, cl, accept_ranges
+        except Exception:
+            return "", 0, True
+
+    def _download_with_resume(self, url: str, target_name: str, expected_size: int, expected_sha: str, base_offset: int, grand_total: int):
+        part_path = os.path.join(self.staging_dir, f"{target_name}.part")
+        etag_path = os.path.join(self.staging_dir, f"{target_name}.etag")
+        final_path = os.path.join(self.staging_dir, target_name)
+
+        if os.path.exists(final_path):
+            if not expected_sha or sha256_file(final_path) == expected_sha.lower():
+                return final_path
+            os.remove(final_path)
+
+        remote_etag, remote_len, supports_range = self._head_probe(url)
+        if expected_size <= 0 and remote_len > 0:
+            expected_size = remote_len
+
+        offset = 0
+        strong_etag = remote_etag if re.fullmatch(r'"[^"\r\n]*"', remote_etag) else ""
+        if os.path.exists(part_path):
+            saved_etag = ""
+            if os.path.exists(etag_path):
+                with open(etag_path, "r", encoding="utf-8") as ef:
+                    saved_etag = ef.read().strip()
+            cur = os.path.getsize(part_path)
+            if (expected_size > 0 and cur == expected_size and expected_sha
+                    and sha256_file(part_path) == expected_sha.lower()):
+                offset = cur
+            elif (supports_range and strong_etag and saved_etag == strong_etag
+                  and 0 < cur < expected_size):
+                offset = cur
+            else:
+                os.remove(part_path)
+
+        if strong_etag:
+            with open(etag_path, "w", encoding="utf-8") as ef:
+                ef.write(strong_etag)
+        elif os.path.exists(etag_path):
+            os.remove(etag_path)
+
+        if expected_size > 0 and offset == expected_size:
+            os.replace(part_path, final_path)
+            return final_path
+
+        headers = {"User-Agent": "Fallout2-NextGen-Launcher/1.0"}
+        mode = "wb"
+        if offset > 0:
+            headers["Range"] = f"bytes={offset}-"
+            headers["If-Range"] = strong_etag
+            mode = "ab"
+
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            if offset > 0 and resp.status == 200:
+                offset = 0
+                mode = "wb"
+            elif offset > 0 and resp.status == 206:
+                expected_range = f"bytes {offset}-{expected_size - 1}/{expected_size}"
+                if (resp.headers.get("Content-Range") != expected_range
+                        or resp.headers.get("ETag", strong_etag) != strong_etag):
+                    resp.close()
+                    os.remove(part_path)
+                    return self._download_with_resume(
+                        url, target_name, expected_size, expected_sha, base_offset, grand_total)
+            elif resp.status != 200:
+                raise ValueError(f"Unexpected download response: HTTP {resp.status}")
+            written = offset
+            t0 = time.monotonic()
+            bytes_since = 0
+            with open(part_path, mode) as out:
+                while True:
+                    if self._pause_event.is_set():
+                        return None
+                    chunk = resp.read(131072)
+                    if not chunk:
+                        break
+                    if expected_size > 0 and written + len(chunk) > expected_size:
+                        raise ValueError(f"Download exceeded expected size: {target_name}")
+                    out.write(chunk)
+                    written += len(chunk)
+                    bytes_since += len(chunk)
+                    now = time.monotonic()
+                    dt = now - t0
+                    if dt >= 0.25:
+                        speed = round((bytes_since / (1024 * 1024)) / dt, 2)
+                        t0 = now
+                        bytes_since = 0
+                        total_done = base_offset + written
+                        pct = round((total_done / grand_total) * 100, 1) if grand_total > 0 else 0.0
+                        self._set_state(
+                            downloaded_bytes=total_done,
+                            percent=min(pct, 99.9),
+                            speed_mbps=speed,
+                            current_file=target_name,
+                            has_partial=True,
+                        )
+
+        if expected_size > 0 and written != expected_size:
+            raise OSError(f"Incomplete download: {target_name} ({written}/{expected_size})")
+        os.replace(part_path, final_path)
+        if os.path.exists(etag_path):
+            os.remove(etag_path)
+        return final_path
+
+    def _run_update_worker(self):
+        try:
+            os.makedirs(self.staging_dir, exist_ok=True)
+            manifest = self._manifest
+            items = list(manifest.get("files", []))
+            launcher_info = manifest.get("launcher_exe")
+            grand_total = sum(int(x.get("size", 0)) for x in items)
+            if launcher_info:
+                grand_total += int(launcher_info.get("size", 0))
+
+            self._set_state(phase="downloading", total_bytes=grand_total, error="")
+
+            stage = Path(self.staging_dir)
+            root = Path(self.root_dir)
+            if stage.is_junction() or stage.is_symlink() or (stage/"transaction.json").exists():
+                raise RuntimeError("Незавершённая установка. Перезапустите лаунчер.")
+            if launcher_info:
+                if not getattr(sys, "frozen", False) or Path(sys.executable) != root/EXE:
+                    raise RuntimeError("Запустите EXE из папки игры.")
+                items.append(dict(launcher_info, path=NEW))
+            offset = 0
+            for item in items:
+                name, size, digest = item["path"], item["size"], item["sha256"]
+                sources = list(dict.fromkeys([item["url"], *item.get("urls", [])]))
+                for url in sources:
+                    try:
+                        result = self._download_with_resume(channel(url), name, size, digest, offset, grand_total)
+                        if not result:
+                            self._set_state(phase="paused", speed_mbps=0, has_partial=True)
+                            return
+                        self._set_state(phase="verifying", speed_mbps=0)
+                        if os.stat(result).st_size != size or sha256_file(result) != digest:
+                            os.remove(result)
+                            raise ValueError(f"SHA-256: {name}")
+                        break
+                    except Exception:
+                        if url == sources[-1]:
+                            raise
+                offset += size
+                self._set_state(downloaded_bytes=offset, phase="downloading", percent=100*offset/grand_total)
+            with self.gate:
+                self._set_state(phase="installing", percent=100)
+                if is_game_running():
+                    raise RuntimeError("Закройте игру перед установкой.")
+                self._recheck()
+                install(self, root, stage, manifest)
+            self._manifest = self._signed_raw = None
+            self._set_state(phase="done", current_version=self.get_local_version(), has_partial=False)
+        except Exception as exc:
+            self._set_state(phase="error", error=str(exc), speed_mbps=0)
+            log_error(Path(self.staging_dir))
+
+
+EXE = "Fallout2_NextGen_Launcher.exe"
+NEW = "Fallout2_NextGen_Launcher.new.exe"
+LIMIT = 1500_000_000
+
+
+def channel(url):
+    u = urlparse(url)
+    if u.scheme != "https" and not (u.scheme == "http" and u.hostname in ("127.0.0.1", "localhost")):
+        raise ValueError("Для зеркала нужен HTTPS")
+    return url
+
+
+def validate(m):
+    if not re.fullmatch(r"\d+\.\d+\.\d+", m["game_version"]):
+        raise ValueError("Неверная версия")
+    names = set()
+    for item in m["files"] + ([dict(m["launcher_exe"], path=NEW)] if m.get("launcher_exe") else []):
+        name = item["path"].lower()
+        if (name.endswith(".exe") and name != NEW.lower()) or name in names or not re.fullmatch(r"[\w-][\w.-]*\.(zip|bin|dat|exe)", name):
+            raise ValueError(name)
+        names.add(name)
+        if not 0 < item["size"] <= LIMIT or not re.fullmatch("[0-9a-f]{64}", item["sha256"]):
+            raise ValueError(name)
+        channel(item["url"])
+        if item.get("component", "launcher") not in ("gameplay", "hd", "launcher"):
+            raise ValueError("Invalid component")
+        if "target_path" in item and "component" in item and item["component"] != scope.lane(item["target_path"]):
+            raise ValueError("Mismatched target component")
+        if "target_path" in item and not re.fullmatch("[0-9a-f]{64}", item["target_sha256"]):
+            raise ValueError(name)
+
+
+def read_json(p):
+    return json.loads(p.read_text("utf-8-sig")) if p.exists() else {}
+
+
+def write_json(p, data):
+    tmp = p.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    os.replace(tmp, p)
+
+
+def target(root, rel):
+    root = Path(root).resolve()
+    parts = rel.replace("\\", "/").split("/")
+    if any(not x or x.endswith((" ", ".")) or os.path.isreserved(x) for x in parts):
+        raise ValueError(rel)
+    p = root.joinpath(*parts)
+    if p.resolve() != p or not p.resolve().is_relative_to(root):
+        raise ValueError(rel)
+    return p
+
+
+def allowed(rel):
+    return not is_protected_relpath(rel) and scope.delta(rel)
+
+
+def log_error(stage):
+    stage.mkdir(exist_ok=True)
+    with (stage/"update_error.log").open("a", encoding="utf-8") as f:
+        print(time.ctime(), traceback.format_exc(), file=f)
+
+
+def retry(action):
+    for attempt in range(40):
+        try:
+            return action()
+        except OSError:
+            if attempt == 39:
+                raise
+            time.sleep(.5)
+
+
+_CONFIG_FILES = (
+    "fallout2.cfg", "ddraw.ini", "f2_res.ini", "mods/mods_order.txt", "mods/fo2tweaks.ini",
+    "mods/gl_highlighting.ini", "mods/gl_qol_interface.ini", "mods/gl_map_blur_fx.ini",
+    "mods/wasteland_voices.ini", "mods/gl_laststand.ini", "mods/dynamic_theft.ini",
+    "mods/npc_variety.ini", "mods/smooth_arrow.ini", "mods/tactical_encounters.ini",
+    "mods/survival_rest.ini", "mods/companion_revive.ini",
+)
+
+
+def config_targets(root):
+    """Cover both current and next bundle; never create a missing profile."""
+    profiles = installed_profiles(root)
+    touched = {"launcher_config.json"}
+    for profile in profiles:
+        touched.update(profile + "/" + name for name in _CONFIG_FILES)
+    if "Fallout2_Gameplay" in profiles:
+        prefix = "Fallout2_Gameplay/"
+        touched.update(prefix + name for name in ("d3d9.dll", "d3d9.dll.off", "ReShade.ini",
+                       "ReShadePreset.ini", "reshade-shaders/Textures/lut.png"))
+        # Same priority as LauncherBridge._apply_config, also for a frozen app.
+        presets = Path(__file__).resolve().parent / "presets/reshade"
+        if not presets.is_dir():
+            presets = Path(root) / "launcher_nextgen/presets/reshade"
+        shaders = presets / "reshade-shaders"
+        if shaders.is_dir():
+            for src in shaders.rglob("*"):
+                if src.resolve() != src or src.is_junction() or src.is_symlink():
+                    raise ValueError(f"Redirected shader: {src.name}")
+                if src.is_file():
+                    touched.add(prefix + src.relative_to(presets).as_posix())
+    return touched
+
+
+def _snapshot(root, tx, paths, archive):
+    known = {name.casefold() for name in [*tx["old"], *tx["added"]]}
+    for rel in sorted(paths):
+        if rel.casefold() in known:
+            continue
+        known.add(rel.casefold())
+        dest = target(root, rel)
+        if dest.exists():
+            tx["old"][rel] = sha256_file(dest)
+            archive.write(dest, rel)
+            if sha256_file(dest) != tx["old"][rel]:
+                raise RuntimeError(f"Changed during backup: {rel}")
+        else:
+            tx["added"].append(rel)
+
+
+def enlist_config(root):
+    """Extend an older updater's rollback ZIP before the new launcher writes anything."""
+    root = Path(root).resolve()
+    journal = target(root, "_update_staging/transaction.json")
+    tx = read_json(journal)
+    if not tx or not re.fullmatch(r"Backups/pre_update_v\d+\.\d+\.\d+_to_v\d+\.\d+\.\d+(?:_cfg_[a-z0-9_]+)?\.zip", tx["backup"]):
+        raise RuntimeError("Missing or invalid updater transaction")
+    backup = target(root, tx["backup"])
+    if not backup.is_file():
+        raise RuntimeError("Missing updater rollback ZIP")
+    known = {name.casefold() for name in [*tx["old"], *tx["added"]]}
+    missing = {rel for rel in config_targets(root) if rel.casefold() not in known}
+    if not missing:
+        return
+    if not any(target(root, rel).exists() for rel in missing):
+        tx["added"].extend(sorted(missing))
+        write_json(journal, tx)
+        return
+    # One-time transition from a narrower snapshot. Build a complete sibling
+    # archive, then atomically switch the journal; both old/new states can roll back.
+    import tempfile
+    with tempfile.NamedTemporaryFile(dir=backup.parent, prefix=backup.stem + "_cfg_",
+                                     suffix=".zip", delete=False) as dst:
+        extended = Path(dst.name)
+    committed = False
+    try:
+        shutil.copyfile(backup, extended)
+        with zipfile.ZipFile(extended, "a", zipfile.ZIP_DEFLATED, compresslevel=1) as z:
+            _snapshot(root, tx, missing, z)
+        tx["backup"] = extended.relative_to(root).as_posix()
+        write_json(journal, tx)
+        committed = True
+    finally:
+        if not committed:
+            extended.unlink(missing_ok=True)
+    try:
+        backup.unlink(missing_ok=True)
+    except OSError:
+        pass  # The normal retention policy will expire the unreferenced archive.
+
+
+def rollback(root):
+    root = Path(root).resolve()
+    stage = root/"_update_staging"
+    journal = stage/"transaction.json"
+    tx = read_json(journal)
+    if not tx:
+        return
+    bak = stage/(EXE+".bak")
+    if bak.exists():
+        if (root/EXE).exists() and sha256_file(root/EXE) == sha256_file(bak):
+            bak.unlink()
+        else:
+            retry(lambda: os.replace(bak, root/EXE))
+    with zipfile.ZipFile(target(root, tx["backup"])) as z:
+        for rel in tx["added"]:
+            target(root, rel).unlink(missing_ok=True)
+        for rel in z.namelist():
+            dest = target(root, rel)
+            if dest.is_file() and sha256_file(dest) == tx["old"][rel]:
+                continue
+            with z.open(rel) as src, (stage/"restore.tmp").open("wb") as out:
+                shutil.copyfileobj(src, out)
+            if sha256_file(stage/"restore.tmp") != tx["old"][rel]:
+                raise RuntimeError(f"Rollback SHA-256: {rel}")
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            os.replace(stage/"restore.tmp", dest)
+    journal.unlink()
+
+
+def install(up, root, stage, m):
+    root = Path(root).resolve()
+    stage = Path(stage).resolve()
+    old, new = up.get_local_version(), m["game_version"]
+    if not re.fullmatch(r"\d+\.\d+\.\d+", old) or parse_semver(new) <= parse_semver(old):
+        raise ValueError(old)
+    extracted = stage/"extracted"
+    if extracted.exists():
+        shutil.rmtree(extracted)
+    extracted.mkdir()
+    profiles = installed_profiles(root)
+    lanes = {"launcher", *(scope.PROFILES[name] for name in profiles)}
+    files, groups = {}, {}
+    for item in m["files"]:
+        if item.get("component", "launcher") not in lanes:
+            continue
+        if "target_path" in item:
+            groups.setdefault(item["target_path"], []).append(item)
+            continue
+        with zipfile.ZipFile(stage/item["path"]) as z:
+            for info in z.infolist():
+                rel = info.filename.replace("\\", "/")
+                if info.is_dir() or not allowed(rel):
+                    continue
+                if "component" in item and scope.lane(rel) != item["component"]:
+                    raise ValueError(f"Mismatched archive component: {rel}")
+                if scope.lane(rel) not in lanes:
+                    continue
+                target(root, rel)
+                out = target(extracted, rel)
+                out.parent.mkdir(parents=True, exist_ok=True)
+                with z.open(info) as src, out.open("xb") as dst:
+                    shutil.copyfileobj(src, dst)
+                files[rel] = out
+    for rel, chunks in groups.items():
+        if not allowed(rel) or scope.lane(rel) not in lanes:
+            continue
+        target(root, rel)
+        out = target(extracted, rel)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        with out.open("xb") as dst:
+            for item in sorted(chunks, key=lambda x:x.get("part",0)):
+                if item.get("encoding") == "zip":
+                    with zipfile.ZipFile(stage/item["path"]) as z, z.open(rel) as src:
+                        shutil.copyfileobj(src, dst)
+                else:
+                    with (stage/item["path"]).open("rb") as src:
+                        shutil.copyfileobj(src, dst)
+        if sha256_file(out) != chunks[0]["target_sha256"]:
+            raise ValueError(rel)
+        files[rel] = out
+    for entry in m.get("deleted", []):
+        rel = entry["path"].replace("\\", "/")
+        if allowed(rel) and managed_mod(rel) and scope.lane(rel) in lanes:
+            dest = target(root, rel)
+            if dest.is_file() and sha256_file(dest) == entry["sha256"]:
+                files.setdefault(rel, None)
+    pending = stage/"version.pending.json"
+    up._save_local_version(new, m.get("launcher_version", new), pending)
+    if not m.get("launcher_exe"):
+        files["version.json"] = pending
+    backup = target(root, f"Backups/pre_update_v{old}_to_v{new}.zip")
+    backup.parent.mkdir(exist_ok=True)
+    tx = dict(backup=backup.relative_to(root).as_posix(), added=[], old={})
+    touched = set(files) | {"version.json"}
+    if m.get("launcher_exe"):
+        touched.update(config_targets(root))
+    with zipfile.ZipFile(stage/"backup.tmp", "w", zipfile.ZIP_DEFLATED, compresslevel=1) as z:
+        _snapshot(root, tx, touched, z)
+    os.replace(stage/"backup.tmp", backup)
+    journal = stage/"transaction.json"
+    if installed_profiles(root) != profiles or is_game_running():
+        raise RuntimeError("Профили изменились или игра запущена. Повторите проверку.")
+    write_json(journal, tx)
+    try:
+        for rel, src in files.items():
+            dest = target(root, rel)
+            if src:
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                os.replace(src, dest)
+            else:
+                dest.unlink()
+        if m.get("launcher_exe"):
+            up._set_state(phase="restarting")
+            (stage/"ready").unlink(missing_ok=True)
+            shutil.copyfile(sys.executable, stage/"finish.exe")
+            (stage/"apply_launcher_update.bat").write_text(
+                '@echo off\n"%~dp0finish.exe" --finish-update\n', encoding="ascii")
+            subprocess.Popen(["cmd.exe", "/d", "/c", "apply_launcher_update.bat"],
+                             cwd=stage, env=dict(os.environ, PYINSTALLER_RESET_ENVIRONMENT="1"),
+                             creationflags=0x08000000)
+            os._exit(0)
+        journal.unlink()
+    except Exception:
+        log_error(stage)
+        rollback(root)
+        raise
+    cleanup(root)
+
+
+def cleanup(root):
+    stage = root/"_update_staging"
+    for p in sorted((root/"Backups").glob("pre_update_v*_to_v*.zip"), key=lambda p:p.stat().st_mtime, reverse=True)[3:]:
+        p.unlink(missing_ok=True)
+    if stage.exists() and not (stage/"transaction.json").exists():
+        retry(lambda: shutil.rmtree(stage, ignore_errors=False) if stage.exists() else None)
+
+
+def recover(root):
+    # Restore a onefile executable from a separate process, never over the running image.
+    stage = root/"_update_staging"
+    if (stage/"finish.exe").is_file():
+        try:
+            os.replace(stage/"finish.exe",stage/"recovery.exe")
+        except PermissionError:
+            return
+    else:
+        shutil.copyfile(sys.executable,stage/"recovery.exe")
+    subprocess.Popen([stage/"recovery.exe","--finish-update","--rollback"],cwd=root,
+                     env=dict(os.environ,PYINSTALLER_RESET_ENVIRONMENT="1"))
+
+
+def finish():
+    stage = Path(sys.executable).parent
+    root = stage.parent
+    if stage.name != "_update_staging" or not (stage/"transaction.json").exists():
+        return
+    exe = root/EXE
+    env = dict(os.environ, PYINSTALLER_RESET_ENVIRONMENT="1")
+    try:
+        if "--rollback" in sys.argv:
+            raise RuntimeError("Установка была прервана")
+        retry(lambda: shutil.copyfile(exe, stage/"old.tmp"))
+        os.replace(stage/"old.tmp", stage/(EXE+".bak"))
+        retry(lambda: os.replace(stage/NEW, exe))
+        retry(lambda: os.replace(stage/"version.pending.json", root/"version.json"))
+        child = subprocess.Popen([exe, "--updated"], cwd=root, env=env)
+        for _ in range(450):
+            if (stage/"ready").exists():
+                (stage/"transaction.json").unlink()
+                return
+            if child.poll() is not None:
+                break
+            time.sleep(.2)
+        raise RuntimeError("Нет подтверждения запуска WebView2")
+    except Exception:
+        log_error(stage)
+        try:
+            rollback(root)
+            subprocess.Popen([exe,"--rolled-back"], cwd=root, env=env)
+        except Exception:
+            log_error(stage)

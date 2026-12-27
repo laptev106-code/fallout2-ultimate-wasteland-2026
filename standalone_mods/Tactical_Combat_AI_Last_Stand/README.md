@@ -1,4 +1,4 @@
-﻿# [ТЕСТИРУЕТСЯ] Tactical Combat AI: Desperation Last Stand & Cautious Retreat
+# [ТЕСТИРУЕТСЯ] Tactical Combat AI: Desperation Last Stand & Cautious Retreat
 **Version:** 1.0 Hardened [ТЕСТИРУЕТСЯ]  
 **Author:** Antigravity Engine Team  
 **Game:** Fallout 2 (Compatible with Vanilla, RPU, EcCo, Nevada, Sonora, Olympus 2207)  

@@ -119,7 +119,8 @@ procedure is_generic_ext_critter(variable cr) begin
    if (ai == AI_PEASANT or ai == AI_WIMPY_PEASANT or ai == AI_TOUGH_CITIZEN) then return true;
    if (ai == AI_LONER_CITIZEN or ai == AI_PEASANT_NO_MOVE) then return true;
    if (ai == AI_PRIMITIVE_COWARD or ai == AI_PRIMITIVE_KAMAKAZI) then return true;
-   if (ai == AI_SLAVE or ai == AI_ADDICT or ai == AI_CRAZY_ADDICT) then return true;
+   if (ai == AI_SLAVE or ai == AI_ADDICT or ai == AI_CRAZY_ADDICT or ai == AI_ADDICT_WIMPY or ai == AI_REDDING_ADDICT) then return true;
+   if (ai == AI_GHOUL_PEASANT or ai == AI_PROSTITUTE or ai == AI_PEASANT_KAMAKAZI) then return true;
    if (ai == AI_NCR_RANGERS or ai == AI_SLAVER) then return true;
 
    return false;

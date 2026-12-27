@@ -16,7 +16,7 @@ def get_msg_from_dat(dat_path, target_rel):
                 return zlib.decompress(raw) if packed else raw
     return None
 
-rpu_dat = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu.dat"
+rpu_dat = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu.dat"
 eng_dunton = get_msg_from_dat(rpu_dat, 'text/english/dialog/kcdunton.msg')
 
 if eng_dunton:

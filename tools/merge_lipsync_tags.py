@@ -7,7 +7,7 @@ def parse_msg_lines(text):
     pattern = r'\{(\d+)\}\s*\{([^}]*)\}\s*\{(.*?)\}'
     return list(re.finditer(pattern, text, re.DOTALL))
 
-gp = r'E:\Fallout2_Ultimate\Fallout2_Gameplay'
+gp = r'E:\Games\Fallout2_Ultimate\Fallout2_Gameplay'
 patch_dat = os.path.join(gp, 'mods', 'talking_heads_that_rpu_map_update_patch.dat')
 entries = read_dat2_directory(patch_dat)
 
@@ -25,7 +25,7 @@ for fname, tag_prefix in [('vcdrtroy.msg', 'TROY'), ('mcmiria.msg', 'MIRIA')]:
     print(f'{fname}: extracted {len(tags_map)} tags from patch DAT.')
     
     # Check against both Gameplay and HD
-    for base in [r'E:\Fallout2_Ultimate\Fallout2_Gameplay', r'E:\Fallout2_Ultimate\Fallout2_HD']:
+    for base in [r'E:\Games\Fallout2_Ultimate\Fallout2_Gameplay', r'E:\Games\Fallout2_Ultimate\Fallout2_HD']:
         target_path = os.path.join(base, 'mods', 'rpu_russian_uncensored.dat', p_rel)
         if not os.path.exists(target_path):
             print(f'Missing: {target_path}')

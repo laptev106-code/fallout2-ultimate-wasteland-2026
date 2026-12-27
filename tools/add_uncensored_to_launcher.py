@@ -32,8 +32,8 @@ if 'id: "uncensored"' not in text:
 else:
     print("uncensored already in app.js")
 
-# Also copy to E:\Fallout2_Ultimate\launcher\ui\js\app.js
-p_runtime_app = r"E:\Fallout2_Ultimate\launcher\ui\js\app.js"
+# Also copy to E:\Games\Fallout2_Ultimate\launcher\ui\js\app.js
+p_runtime_app = r"E:\Games\Fallout2_Ultimate\launcher\ui\js\app.js"
 if os.path.exists(p_runtime_app):
     with open(p_runtime_app, "w", encoding="utf-8") as f:
         f.write(text)
@@ -53,7 +53,7 @@ with open(p_html, "w", encoding="utf-8") as f:
     f.write(html)
 print("Updated index.html counters to 26")
 
-p_runtime_html = r"E:\Fallout2_Ultimate\launcher\ui\index.html"
+p_runtime_html = r"E:\Games\Fallout2_Ultimate\launcher\ui\index.html"
 if os.path.exists(p_runtime_html):
     with open(p_runtime_html, "w", encoding="utf-8") as f:
         f.write(html)

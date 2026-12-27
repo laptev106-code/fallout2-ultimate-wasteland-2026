@@ -1,0 +1,145 @@
+/*
+	Copyright 1998-2003 Interplay Entertainment Corp.  All rights reserved.
+*/
+
+/*
+        Name: Arroyo Villager
+        Location: Arroyo
+        Description: Generic villager in Arroyo. No weapons, flees if confronted.
+
+        Log:
+           Please note any changes that have been made to the file in Updated. Then comment
+           the code which you have changed/altered/commented out. Please, do not delete any
+           code which was written.
+
+           Created: December 01, 1997
+
+           Updated:
+*/
+
+/* Include Files */
+
+/* Note, the Following Lines need to be in this order so that
+   the script will be compilable. The define Name is referenced
+   in a module from define.h and used in command.h. Please do
+   not change the ordering.
+        -rwh2   11/13/97
+*/
+#define SCRIPT_REALNAME "acdog"
+#include "../headers/define.h"
+
+#define NAME                    SCRIPT_GENERIC
+
+#include "../headers/command.h"
+#include "../headers/argarden.h"
+
+
+procedure start;
+procedure critter_p_proc;
+procedure destroy_p_proc;
+procedure map_enter_p_proc;
+
+#define LVAR_Joined_Player              (0)
+
+import variable Nagor_Tile;
+variable Dog_Tile;
+
+procedure start begin
+   if ((local_var(LVAR_Joined_Player) != 1) or (cur_map_index == MAP_ARROYO_VILLAGE)) then begin
+       set_self_team(TEAM_ARROYO);
+       set_self_ai(AI_GENERIC_DOG);
+   end
+end
+
+procedure come_home begin
+   if (cur_map_index != MAP_ARROYO_VILLAGE) then return;
+   if (is_in_array(self_obj,party_member_list(false))) then party_remove(self_obj);
+   set_self_visible;
+   set_self_team(TEAM_ARROYO);
+   set_self_ai(AI_GENERIC_DOG);
+   set_local_var(LVAR_Joined_Player,2);
+   critter_attempt_placement(self_obj,15488,0);
+end
+procedure map_enter_p_proc begin
+    // If PC saved Smoke, by TL4 Morlis cooks it
+    if reached_tl_4 then begin
+        if (global_var(GVAR_ARROYO_DOG) != DOG_FINISHED_GOOD) then begin
+            // Cross off the quest
+            set_global_var(GVAR_ARROYO_DOG, DOG_FINISHED_BAD);
+        end
+        destroy_self;
+        return;
+    end
+
+   if (cur_map_index == MAP_ARROYO_VILLAGE and (global_var(GVAR_ARROYO_DOG) == DOG_RETURNED or global_var(GVAR_ARROYO_DOG) == DOG_FINISHED_GOOD)) then begin
+      if (local_var(LVAR_Joined_Player) != 2) then call come_home;
+      return;
+   end
+   if (global_var(GVAR_ARROYO_DOG) == QUEST_NONE or (global_var(GVAR_ARROYO_DOG) == DOG_RUN_OFF and (not get_sfall_global_int("NAG_CHAS") or get_sfall_global_int("NAG_DEAD")))) then begin
+      set_self_invisible;
+   end else begin
+      if (global_var(GVAR_ARROYO_DOG) == DOG_RUN_OFF and cur_map_index == MAP_ARROYO_WILDERNESS) then
+         critter_attempt_placement(self_obj,23895,0);
+      set_self_visible;
+   end
+end
+
+procedure critter_p_proc begin
+   if (global_var(GVAR_ARROYO_DOG) == DOG_RUN_OFF) then begin
+      if (not get_sfall_global_int("NAG_CHAS") and self_visible) then begin
+         if (cur_map_index == MAP_ARROYO_WILDERNESS and map_var(MVAR_Kill_Runaway) and not get_sfall_global_int("NAG_DEAD")) then begin
+            set_sfall_global("NAG_MISS",1);
+            kill_critter(self_obj,ANIM_fall_front_sf);
+         end
+         else set_self_invisible;
+      end
+      return;
+   end
+   if (global_var(GVAR_ARROYO_DOG) == DOG_FINISHED_GOOD and cur_map_index != MAP_ARROYO_VILLAGE) then return;
+   if ((cur_map_index == MAP_ARROYO_WILDERNESS) and (self_visible)) then begin
+       if (global_var(GVAR_ARROYO_DOG) == DOG_ACCEPTED and (tile_distance_objs(self_obj,dude_obj) < 6) and (local_var(LVAR_Joined_Player) == 0)) then begin
+           party_add(self_obj);
+           if (not is_in_array(self_obj,party_member_list(false))) then return;
+           set_local_var(LVAR_Joined_Player,1);
+           floater(905);
+           set_self_team(TEAM_PLAYER);
+           set_global_var(GVAR_ARROYO_DOG,DOG_RETURNED);
+       end
+       if (local_var(LVAR_Joined_Player) == 1) then begin
+           Dog_Tile:=tile_num_in_direction(dude_tile,random(0,5),random(1,3));
+           if (tile_distance(self_tile,Dog_Tile) > 5) then begin
+               self_run_to_tile(Dog_Tile);
+           end
+           else begin
+               self_walk_to_tile(Dog_Tile);
+           end
+       end
+   end
+   else if (self_visible) then begin
+       if (local_var(LVAR_Joined_Player) == 1) then begin
+           party_remove(self_obj);
+           set_self_team(TEAM_ARROYO);
+           set_local_var(LVAR_Joined_Player,2);
+       end
+       if (random(0,49) == 1) then begin
+           Dog_Tile:=tile_num_in_direction(Nagor_Tile,random(0,5),random(1,3));
+           if (tile_distance(self_tile,Dog_Tile) > 5) then begin
+               self_run_to_tile(Dog_Tile);
+           end
+           else begin
+               self_walk_to_tile(Dog_Tile);
+           end
+       end
+   end
+end
+
+procedure destroy_p_proc begin
+   if (is_in_array(self_obj,party_member_list(true))) then party_remove(self_obj);
+   set_sfall_global("NAG_DEAD",1);
+   set_sfall_global("NAG_CHAS",0);
+   if (get_sfall_global_int("NAG_ALLY")) then set_sfall_global("NAG_STOP",1);
+   if (global_var(GVAR_ARROYO_DOG) != DOG_FINISHED_GOOD and not get_sfall_global_int("NAG_MISS")) then
+      set_global_var(GVAR_ARROYO_DOG,DOG_DEAD);
+   if (cur_map_index == MAP_ARROYO_WILDERNESS) then
+       set_map_var(MVAR_Dog_Already_Dead,1);
+end

@@ -1,0 +1,343 @@
+{
+  "snapshot_version": "stage0-rc195-v1.0",
+  "generated_utc": "2026-12-25T17:34:04Z",
+  "inputs_verified_unchanged": true,
+  "manifest_sha256": "169ae6d0d16ad5967bf245dfad29853d99c26b9226b27ec2454460e96e68a7a9",
+  "files_iss_sha256": "8bd0a30b20491dde3aa1f1bcbc19c96bd0de64fdfe49aea5993754ab5ef2e91d",
+  "d_exe_sha256": "b3b100fd6fe447bd187604ebb516edfbde767340c3695d22327227d33cac80ae",
+  "d_ddraw_dll_sha256": "6961040d672712f0df07ac52ae74f1bdea00c6e1eca952c8031a480e01f0bc22",
+  "d_mods_order_sha256": "8cd9fb3c93f976a5c0a3fd437326186c5936e067135327dcd6f3d8c874dc3203",
+  "rc195_mods_order_sha256": "2d0cea6a81633ba98973430cca36d4ed6bfaa61980c40b43f0cb73d7cffdf40f",
+  "e_mods_order_sha256": "21ee824fcf999cd1fe492606a5d3ea1bb71c65256740fa90fc0bca496a597d64",
+  "combat_ballistics_rc195_sha256": "5b3062fd8d4656203bc31824890aad0e2bfb25b335ec1e0d06bc87232fe78429",
+  "combat_ballistics_d_sha256": "5b3062fd8d4656203bc31824890aad0e2bfb25b335ec1e0d06bc87232fe78429",
+  "combat_ballistics_e_sha256": "b71c17aabf0b676d0f616029b121cb498125e0625387b3f3a1dea6174732ed0a",
+  "rc195_layers": [
+    {
+      "label": "master.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\master.dat",
+      "sha256": "0906a1d639fd90e896cc3bb2acf6fbf144df4657cd271df2390fcc45bc8d8b22",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "critter.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\CRITTER.DAT",
+      "sha256": "da83d615967c0bac41fbc50e6b86b3088401ff69ed9d8b2e5be1d6ac0c125bcd",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "rpu.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu.dat",
+      "sha256": "27db830e0fb67d02b60e166e2acb772a92292f5f4dd88f733b740b406a0864ee",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "rpu_alternative_explosions.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_alternative_explosions.dat",
+      "sha256": "3b47c71b2897d520f224a941c7c985d9bfb47a94e1e7981e6d548dd705d4e2cd",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "rpu_enhanced_worldmap.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_enhanced_worldmap.dat",
+      "sha256": "d82ab131e89e850bb9648b97093d27d60f2c7ae923533c9ac071ba21a97aa21b",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "rpu_extended_flamer.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_extended_flamer.dat",
+      "sha256": "bdcee0e3ab6682ca623607c5b2a9c3e159e602ec39b5d1292f5bc390999e0a70",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "rpu_improved_mysterious_stranger.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_improved_mysterious_stranger.dat",
+      "sha256": "be51aa9e42e5b77650290175c0b973b866e4ad9e39184ccd828b0f7df0e939db",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "rpu_rifle_animations.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_rifle_animations.dat",
+      "sha256": "a42cd48287bd5dbcfaa0366db13e00ad640ba40f86293d9a40f618836a88aa65",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "rpu_wakizashi_animations.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_wakizashi_animations.dat",
+      "sha256": "43e1acb519c62cb80a5039a09ad5a27b26d5e42ebc5fba287566717d1c1fb696",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "fo2_interface_upscaled.dat",
+      "path": "<rc195_dir:mods/fo2_interface_upscaled.dat>",
+      "sha256": null,
+      "hash_ok": true,
+      "kind": "dir_dat",
+      "files": 88
+    },
+    {
+      "label": "fo2_pip_timers.dat",
+      "path": "<rc195_dir:mods/fo2_pip_timers.dat>",
+      "sha256": null,
+      "hash_ok": true,
+      "kind": "dir_dat",
+      "files": 9
+    },
+    {
+      "label": "DB_MapBlurFX.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\DB_MapBlurFX.dat",
+      "sha256": "2e963b7365a4a394007bc304205b99e0be23147e2d8ef941e04712c81e1fcbb0",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "cassidy_head.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\cassidy_head.dat",
+      "sha256": "d07dd14cac76cfa177a193af1ec60d6fefc274e1f6c9a5c5ca6cc1a1e63f68fc",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "cassidy_voice_joey_bracken_hq.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\cassidy_voice_joey_bracken_hq.dat",
+      "sha256": "ff605f3c114ec06fb18713936b260b225f7cecd658b4e0cfd713c0d427d485e1",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "talking_heads.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\talking_heads.dat",
+      "sha256": "c90bab908f44c31e0344c74125bbab829c45eaa05fc041bdf32df9d2771401e2",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "armored_talking_heads_speech.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\armored_talking_heads_speech.dat",
+      "sha256": "5d43cf100ddad0b16d8a59cb120a9f49932d1e57c6ffe821cbc474c52e6ed7e8",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "npc_armor.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\npc_armor.dat",
+      "sha256": "18357ac34e53d7718ae4cb7b99f9a097666fd8ea1fefd8e36d9a300b63f53877",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "DB_Enchanced_Miria.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\DB_Enchanced_Miria.dat",
+      "sha256": "c049c9c9b2fdf8c3f63fd9f5e2f2f938c5c5a7010e2e50f2b373800e9028373c",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "party_orders.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\party_orders.dat",
+      "sha256": "0d10b115e3f6c3492afdf74a73c3d78c3eeaecec60be6a9da98493382ceb2913",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "fo2tweaks.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\fo2tweaks.dat",
+      "sha256": "2d2c6892aacac02c9e68f0816e31f634e8b182f73d761ae0d741b503baa25037",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "InventoryFilter.dat",
+      "path": "<rc195_dir:mods/inventoryfilter.dat>",
+      "sha256": null,
+      "hash_ok": true,
+      "kind": "dir_dat",
+      "files": 36
+    },
+    {
+      "label": "rpu_y_ecco.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_y_ecco.dat",
+      "sha256": "881ab66428ad48a1226b40726d6e7913774d03d0ae7012a00493aeedd3160019",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "rpu_russian.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian.dat",
+      "sha256": "f32d9d0b2696a5066a05a13e431c8dfc9d0772c058932121209049c374d8a8c7",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "upu_russian_sound.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\upu_russian_sound.dat",
+      "sha256": "11b008f4f4eb511fa0b9337881364333622b7073ed488b4486a3fff418bc8ea1",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "talking_heads_that_rpu_map_update_patch.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\talking_heads_that_rpu_map_update_patch.dat",
+      "sha256": "19173dad3f5ff214d07ad3be310f0f6ba9bf9ec4316f658e42db7d93ea09b219",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "foxx_rebuild_tribute.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\foxx_rebuild_tribute.dat",
+      "sha256": "7cc63d2d5b0bc771dc3985109653909032f9e8202bbab3adfb3ff6f11767ab86",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "rpu_russian_uncensored.dat",
+      "path": "<rc195_dir:mods/rpu_russian_uncensored.dat>",
+      "sha256": null,
+      "hash_ok": true,
+      "kind": "dir_dat",
+      "files": 1062
+    },
+    {
+      "label": "ecco_top_compat.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\ecco_top_compat.dat",
+      "sha256": "3d1f37b88171983cf1b3ab0052619e0979588ddf0f191f493d0d633946384ab4",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "KeysHelp.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\KeysHelp.dat",
+      "sha256": "f31595f025da48621312dca79efad5e219aa3d3ee365deaddc987d4ded915e54",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "wasteland_voices.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\wasteland_voices.dat",
+      "sha256": "65d613a724dfabe5fd3d8241726da045ec0a58616d2ef9d2e45bd42956dd4baf",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "dynamic_theft.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\dynamic_theft.dat",
+      "sha256": "d9fa7f5a16be7d065bd655630b14f22d043801cb92d17403ea3a61430cb4b8e3",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "npc_variety.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\npc_variety.dat",
+      "sha256": "5987795f121ae1171c7087734eac7214baca7f01c2f9d255532468974ac4ea6c",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "smooth_arrow.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\smooth_arrow.dat",
+      "sha256": "c2d1588eb88826e8a0711a64d86033e4559f6e97ce5e77971b075589a8472317",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "tactical_encounters.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\tactical_encounters.dat",
+      "sha256": "501cd73c3826ca124cf546fd1dcc1b40c5959be3bfb471ba1f9a47d72b82bfa6",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "english_female_dialog_fix.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\english_female_dialog_fix.dat",
+      "sha256": "ed249da9f02f3c8ebf9f7f80843d364ba95e47f9660a7c1266b84c2e15b2847e",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "english_intro_captions_fix.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\english_intro_captions_fix.dat",
+      "sha256": "1092e5d3d44b107c464842b0db8618dd10077578e04a339f0b1f4ce0924586eb",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "qa_ecCo_apcost_fix.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\qa_ecCo_apcost_fix.dat",
+      "sha256": "2248796110f9ea68e3ae1ecc98d75661a8dcf40f67a6f47dace7c26eedcd3421",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "qa_balance_phase3.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\qa_balance_phase3.dat",
+      "sha256": "ac85f0e1ffdb0894d8bf334214cd70af2cc6a4e44dfc921b624675ef3a06a8c0",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "tray_head_fix.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\tray_head_fix.dat",
+      "sha256": "f279b3f0496b505a08cb55ee46cd1b1710a48fc0378e5e8bf55e73eaee79b2db",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "qa_phase4_input.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\qa_phase4_input.dat",
+      "sha256": "f7645709d72beea7904700bb8a57c70a72fe090832273777fb31bbbb56b7a060",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "qa_phase4_fidgets.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\qa_phase4_fidgets.dat",
+      "sha256": "76fc3bfbc2da7f6dc7b593a56a4b913b7a232064a829396931597e9b5d562fe3",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "qa_medicine_nagor_revive.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\qa_medicine_nagor_revive.dat",
+      "sha256": "2d45959e70267da0efcd9d75010b9ad352f127c957f5477f0333f86a186c7644",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "turn07_gameplay_fixes.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\turn07_gameplay_fixes.dat",
+      "sha256": "18f50a064286008e41d0e05a2d3425cb1c9d063f03f45a98cfdcedf8400f2cda",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "party_equip.dat",
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\party_equip.dat",
+      "sha256": "daba93fbb0c32a29d46e7e6fb1355649eec10c527987d718a3b4ec94851d5492",
+      "hash_ok": true,
+      "kind": "dat2"
+    },
+    {
+      "label": "combat_ballistics.dat",
+      "path": "E:\\FALLOUT Ult pjt\\mods\\combat_ballistics.dat",
+      "sha256": "5b3062fd8d4656203bc31824890aad0e2bfb25b335ec1e0d06bc87232fe78429",
+      "hash_ok": true,
+      "kind": "dat2"
+    }
+  ],
+  "stage0_outputs": {
+    "00_LIVE_BALANCE_SNAPSHOT.json": "07fce233863ce5eb472da30900c9d745240f0cf2d98b6919db77fcfe7d4345e9",
+    "00_LIVE_BALANCE_SNAPSHOT.md": "a968fd9fbe799f6bcfb50e418e913454dcab095394d6eedf4ccbf18938975e01",
+    "00_RELEASE_DIFF.md": "092e627930ccd5ad418a23ecb7c0d257c22ca3bc2409fc45283bd6285ed7a165",
+    "00_SCENARIOS.json": "f00f64b73efbfed8ed4a0b581cf5792a5497353e4d0c07b2bac823aa0d45e899",
+    "ANTIGRAVITY/build_stage0_snapshot.py": "cbe82c76527afc31a960b1078153cd078c7a7061dfcbc617be8321033d99618f"
+  }
+}

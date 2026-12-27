@@ -1,0 +1,1423 @@
+{
+  "contour2_m1": {
+    "ranged": {
+      "AssaultRifle_23_d12": {
+        "base_Y00": 95,
+        "cls": 4,
+        "singles": {
+          "night": {
+            "final": 85,
+            "delta": -10,
+            "cap": 95
+          },
+          "cover_med": {
+            "final": 87,
+            "delta": -8,
+            "cap": 95
+          },
+          "arm": {
+            "final": 75,
+            "delta": -20,
+            "cap": 75
+          },
+          "head": {
+            "final": 67,
+            "delta": -28,
+            "cap": 84
+          },
+          "eyes": {
+            "final": 0,
+            "delta": -95,
+            "cap": 0
+          }
+        },
+        "pairs": {
+          "night+cover_med": {
+            "final": 77,
+            "interaction": 0
+          },
+          "night+arm": {
+            "final": 65,
+            "interaction": 0
+          },
+          "night+head": {
+            "final": 47,
+            "interaction": -10
+          },
+          "cover_med+arm": {
+            "final": 67,
+            "interaction": 0
+          },
+          "cover_med+head": {
+            "final": 55,
+            "interaction": -4
+          },
+          "arm+head": {
+            "final": 47,
+            "interaction": 0
+          }
+        },
+        "full_stack_player_head": 18,
+        "full_stack_npc_head": 17,
+        "counterplay_torso": 57,
+        "counterplay_flank_torso": 65
+      },
+      "SniperRifle_143_d12": {
+        "base_Y00": 95,
+        "cls": 5,
+        "singles": {
+          "night": {
+            "final": 85,
+            "delta": -10,
+            "cap": 95
+          },
+          "cover_med": {
+            "final": 87,
+            "delta": -8,
+            "cap": 95
+          },
+          "arm": {
+            "final": 75,
+            "delta": -20,
+            "cap": 75
+          },
+          "head": {
+            "final": 67,
+            "delta": -28,
+            "cap": 88
+          },
+          "eyes": {
+            "final": 0,
+            "delta": -95,
+            "cap": 0
+          }
+        },
+        "pairs": {
+          "night+cover_med": {
+            "final": 77,
+            "interaction": 0
+          },
+          "night+arm": {
+            "final": 65,
+            "interaction": 0
+          },
+          "night+head": {
+            "final": 47,
+            "interaction": -10
+          },
+          "cover_med+arm": {
+            "final": 67,
+            "interaction": 0
+          },
+          "cover_med+head": {
+            "final": 55,
+            "interaction": -4
+          },
+          "arm+head": {
+            "final": 47,
+            "interaction": 0
+          }
+        },
+        "full_stack_player_head": 18,
+        "full_stack_npc_head": 17,
+        "counterplay_torso": 57,
+        "counterplay_flank_torso": 65
+      },
+      "Pistol10mm_8_d12": {
+        "base_Y00": 95,
+        "cls": 2,
+        "singles": {
+          "night": {
+            "final": 77,
+            "delta": -18,
+            "cap": 95
+          },
+          "cover_med": {
+            "final": 87,
+            "delta": -8,
+            "cap": 95
+          },
+          "arm": {
+            "final": 75,
+            "delta": -20,
+            "cap": 75
+          },
+          "head": {
+            "final": 51,
+            "delta": -44,
+            "cap": 80
+          },
+          "eyes": {
+            "final": 0,
+            "delta": -95,
+            "cap": 0
+          }
+        },
+        "pairs": {
+          "night+cover_med": {
+            "final": 69,
+            "interaction": 0
+          },
+          "night+arm": {
+            "final": 57,
+            "interaction": 0
+          },
+          "night+head": {
+            "final": 31,
+            "interaction": -2
+          },
+          "cover_med+arm": {
+            "final": 67,
+            "interaction": 0
+          },
+          "cover_med+head": {
+            "final": 39,
+            "interaction": -4
+          },
+          "arm+head": {
+            "final": 31,
+            "interaction": 0
+          }
+        },
+        "full_stack_player_head": 11,
+        "full_stack_npc_head": 15,
+        "counterplay_torso": 49,
+        "counterplay_flank_torso": 57
+      },
+      "Bozar_350_d12": {
+        "base_Y00": 95,
+        "cls": 6,
+        "singles": {
+          "night": {
+            "final": 85,
+            "delta": -10,
+            "cap": 95
+          },
+          "cover_med": {
+            "final": 87,
+            "delta": -8,
+            "cap": 95
+          },
+          "arm": {
+            "final": 75,
+            "delta": -20,
+            "cap": 75
+          },
+          "head": {
+            "final": 67,
+            "delta": -28,
+            "cap": 82
+          },
+          "eyes": {
+            "final": 0,
+            "delta": -95,
+            "cap": 0
+          }
+        },
+        "pairs": {
+          "night+cover_med": {
+            "final": 77,
+            "interaction": 0
+          },
+          "night+arm": {
+            "final": 65,
+            "interaction": 0
+          },
+          "night+head": {
+            "final": 47,
+            "interaction": -10
+          },
+          "cover_med+arm": {
+            "final": 67,
+            "interaction": 0
+          },
+          "cover_med+head": {
+            "final": 55,
+            "interaction": -4
+          },
+          "arm+head": {
+            "final": 47,
+            "interaction": 0
+          }
+        },
+        "full_stack_player_head": 18,
+        "full_stack_npc_head": 17,
+        "counterplay_torso": 57,
+        "counterplay_flank_torso": 65
+      }
+    },
+    "cqb": {
+      "AssaultRifle_23": {
+        "d1": {
+          "cls": 4,
+          "raw": 85,
+          "near_mod": -30,
+          "player": 69,
+          "npc": 74,
+          "party_CH5": 77,
+          "party_CH8": 71,
+          "bailout_CH8": true
+        },
+        "d2": {
+          "cls": 4,
+          "raw": 85,
+          "near_mod": 0,
+          "player": 81,
+          "npc": 82,
+          "party_CH5": 83,
+          "party_CH8": 89,
+          "bailout_CH8": false
+        }
+      },
+      "SniperRifle_143": {
+        "d1": {
+          "cls": 5,
+          "raw": 85,
+          "near_mod": -30,
+          "player": 69,
+          "npc": 74,
+          "party_CH5": 77,
+          "party_CH8": 71,
+          "bailout_CH8": true
+        },
+        "d2": {
+          "cls": 5,
+          "raw": 85,
+          "near_mod": 0,
+          "player": 81,
+          "npc": 82,
+          "party_CH5": 83,
+          "party_CH8": 89,
+          "bailout_CH8": false
+        }
+      },
+      "Bozar_350": {
+        "d1": {
+          "cls": 6,
+          "raw": 85,
+          "near_mod": -30,
+          "player": 55,
+          "npc": 65,
+          "party_CH5": 70,
+          "party_CH8": 71,
+          "bailout_CH8": true
+        },
+        "d2": {
+          "cls": 6,
+          "raw": 85,
+          "near_mod": 0,
+          "player": 71,
+          "npc": 76,
+          "party_CH5": 78,
+          "party_CH8": 84,
+          "bailout_CH8": false
+        }
+      },
+      "Pistol10mm_8": {
+        "d1": {
+          "cls": 2,
+          "raw": 85,
+          "near_mod": 0,
+          "player": 85,
+          "npc": 85,
+          "party_CH5": 85,
+          "party_CH8": 91,
+          "bailout_CH8": false
+        },
+        "d2": {
+          "cls": 2,
+          "raw": 85,
+          "near_mod": 0,
+          "player": 85,
+          "npc": 85,
+          "party_CH5": 85,
+          "party_CH8": 91,
+          "bailout_CH8": false
+        }
+      }
+    },
+    "crit_inversion": {
+      "Sniper143_762FMJ_Slaver_DT2_DR25_BC0": {
+        "torso_live_dmg": 57.0,
+        "torso_live_ik_pct": 0.0,
+        "head_modelA_live_dmg": 50.0,
+        "head_vanilla_dmg": 62.2,
+        "ratio_headA_to_torso": 0.88
+      },
+      "Sniper143_762FMJ_Slaver_DT2_DR25_BC20": {
+        "torso_live_dmg": 67.9,
+        "torso_live_ik_pct": 20.6,
+        "head_modelA_live_dmg": 55.2,
+        "head_vanilla_dmg": 72.9,
+        "ratio_headA_to_torso": 0.81
+      },
+      "Sniper143_762FMJ_EnclaveAPA_DT15_DR55_BC0": {
+        "torso_live_dmg": 47.5,
+        "torso_live_ik_pct": 0.0,
+        "head_modelA_live_dmg": 25.5,
+        "head_vanilla_dmg": 46.5,
+        "ratio_headA_to_torso": 0.54
+      },
+      "Sniper143_762FMJ_EnclaveAPA_DT15_DR55_BC20": {
+        "torso_live_dmg": 60.9,
+        "torso_live_ik_pct": 20.2,
+        "head_modelA_live_dmg": 29.2,
+        "head_vanilla_dmg": 61.2,
+        "ratio_headA_to_torso": 0.48
+      },
+      "Gauss392_2mmEC_Slaver_DT2_DR25_BC0": {
+        "torso_live_dmg": 71.3,
+        "torso_live_ik_pct": 0.0,
+        "head_modelA_live_dmg": 72.7,
+        "head_vanilla_dmg": 81.4,
+        "ratio_headA_to_torso": 1.02
+      },
+      "Gauss392_2mmEC_Slaver_DT2_DR25_BC20": {
+        "torso_live_dmg": 82.2,
+        "torso_live_ik_pct": 21.1,
+        "head_modelA_live_dmg": 80.9,
+        "head_vanilla_dmg": 92.1,
+        "ratio_headA_to_torso": 0.98
+      },
+      "Gauss392_2mmEC_EnclaveAPA_DT15_DR55_BC0": {
+        "torso_live_dmg": 63.7,
+        "torso_live_ik_pct": 0.0,
+        "head_modelA_live_dmg": 64.2,
+        "head_vanilla_dmg": 72.5,
+        "ratio_headA_to_torso": 1.01
+      },
+      "Gauss392_2mmEC_EnclaveAPA_DT15_DR55_BC20": {
+        "torso_live_dmg": 74.1,
+        "torso_live_ik_pct": 19.8,
+        "head_modelA_live_dmg": 71.6,
+        "head_vanilla_dmg": 83.0,
+        "ratio_headA_to_torso": 0.97
+      },
+      "Pistol241_223FMJ_Slaver_DT2_DR25_BC0": {
+        "torso_live_dmg": 51.4,
+        "torso_live_ik_pct": 0.0,
+        "head_modelA_live_dmg": 51.1,
+        "head_vanilla_dmg": 58.2,
+        "ratio_headA_to_torso": 0.99
+      },
+      "Pistol241_223FMJ_Slaver_DT2_DR25_BC20": {
+        "torso_live_dmg": 59.8,
+        "torso_live_ik_pct": 20.2,
+        "head_modelA_live_dmg": 56.9,
+        "head_vanilla_dmg": 66.6,
+        "ratio_headA_to_torso": 0.95
+      },
+      "Pistol241_223FMJ_EnclaveAPA_DT15_DR55_BC0": {
+        "torso_live_dmg": 46.5,
+        "torso_live_ik_pct": 0.0,
+        "head_modelA_live_dmg": 36.5,
+        "head_vanilla_dmg": 49.6,
+        "ratio_headA_to_torso": 0.79
+      },
+      "Pistol241_223FMJ_EnclaveAPA_DT15_DR55_BC20": {
+        "torso_live_dmg": 56.0,
+        "torso_live_ik_pct": 20.9,
+        "head_modelA_live_dmg": 40.8,
+        "head_vanilla_dmg": 59.3,
+        "ratio_headA_to_torso": 0.73
+      }
+    }
+  },
+  "contour3_m2_shotguns": {
+    "Buckshot_95": [
+      {
+        "d": 1,
+        "pct": 100,
+        "avg_leather": 12.1,
+        "avg_combat": 7.7
+      },
+      {
+        "d": 4,
+        "pct": 100,
+        "avg_leather": 12.0,
+        "avg_combat": 7.8
+      },
+      {
+        "d": 5,
+        "pct": 75,
+        "avg_leather": 9.2,
+        "avg_combat": 6.0
+      },
+      {
+        "d": 6,
+        "pct": 75,
+        "avg_leather": 9.4,
+        "avg_combat": 6.0
+      },
+      {
+        "d": 8,
+        "pct": 75,
+        "avg_leather": 9.2,
+        "avg_combat": 6.1
+      },
+      {
+        "d": 9,
+        "pct": 45,
+        "avg_leather": 5.5,
+        "avg_combat": 3.6
+      },
+      {
+        "d": 10,
+        "pct": 45,
+        "avg_leather": 5.4,
+        "avg_combat": 3.5
+      },
+      {
+        "d": 11,
+        "pct": 45,
+        "avg_leather": 5.5,
+        "avg_combat": 3.6
+      },
+      {
+        "d": 12,
+        "pct": 45,
+        "avg_leather": 5.5,
+        "avg_combat": 3.6
+      },
+      {
+        "d": 13,
+        "pct": 20,
+        "avg_leather": 2.4,
+        "avg_combat": 1.5
+      },
+      {
+        "d": 16,
+        "pct": 20,
+        "avg_leather": 2.5,
+        "avg_combat": 1.5
+      },
+      {
+        "d": 17,
+        "pct": 10,
+        "avg_leather": 1.2,
+        "avg_combat": 1.0
+      },
+      {
+        "d": 22,
+        "pct": 10,
+        "avg_leather": 1.2,
+        "avg_combat": 1.0
+      },
+      {
+        "d": 23,
+        "pct": 10,
+        "avg_leather": 1.2,
+        "avg_combat": 1.0
+      }
+    ],
+    "Slug_614": [
+      {
+        "d": 1,
+        "pct": 100,
+        "avg_leather": 17.4,
+        "avg_combat": 13.0
+      },
+      {
+        "d": 4,
+        "pct": 100,
+        "avg_leather": 17.5,
+        "avg_combat": 13.0
+      },
+      {
+        "d": 5,
+        "pct": 100,
+        "avg_leather": 17.8,
+        "avg_combat": 13.2
+      },
+      {
+        "d": 6,
+        "pct": 100,
+        "avg_leather": 17.3,
+        "avg_combat": 13.3
+      },
+      {
+        "d": 8,
+        "pct": 100,
+        "avg_leather": 17.8,
+        "avg_combat": 13.1
+      },
+      {
+        "d": 9,
+        "pct": 100,
+        "avg_leather": 17.7,
+        "avg_combat": 13.0
+      },
+      {
+        "d": 10,
+        "pct": 100,
+        "avg_leather": 17.7,
+        "avg_combat": 13.4
+      },
+      {
+        "d": 11,
+        "pct": 75,
+        "avg_leather": 13.3,
+        "avg_combat": 10.0
+      },
+      {
+        "d": 12,
+        "pct": 75,
+        "avg_leather": 13.4,
+        "avg_combat": 10.0
+      },
+      {
+        "d": 13,
+        "pct": 75,
+        "avg_leather": 13.0,
+        "avg_combat": 9.9
+      },
+      {
+        "d": 16,
+        "pct": 75,
+        "avg_leather": 13.3,
+        "avg_combat": 9.9
+      },
+      {
+        "d": 17,
+        "pct": 50,
+        "avg_leather": 9.2,
+        "avg_combat": 6.8
+      },
+      {
+        "d": 22,
+        "pct": 50,
+        "avg_leather": 9.0,
+        "avg_combat": 6.8
+      },
+      {
+        "d": 23,
+        "pct": 25,
+        "avg_leather": 4.5,
+        "avg_combat": 3.4
+      }
+    ],
+    "DragonsBreath_641": [
+      {
+        "d": 1,
+        "pct": 100,
+        "avg_leather": 20.3,
+        "avg_combat": 14.2
+      },
+      {
+        "d": 4,
+        "pct": 100,
+        "avg_leather": 20.0,
+        "avg_combat": 14.3
+      },
+      {
+        "d": 5,
+        "pct": 100,
+        "avg_leather": 19.9,
+        "avg_combat": 14.6
+      },
+      {
+        "d": 6,
+        "pct": 50,
+        "avg_leather": 10.4,
+        "avg_combat": 7.3
+      },
+      {
+        "d": 8,
+        "pct": 50,
+        "avg_leather": 10.4,
+        "avg_combat": 7.3
+      },
+      {
+        "d": 9,
+        "pct": 50,
+        "avg_leather": 10.3,
+        "avg_combat": 7.3
+      },
+      {
+        "d": 10,
+        "pct": 50,
+        "avg_leather": 10.1,
+        "avg_combat": 7.4
+      },
+      {
+        "d": 11,
+        "pct": 15,
+        "avg_leather": 3.0,
+        "avg_combat": 2.2
+      },
+      {
+        "d": 12,
+        "pct": 15,
+        "avg_leather": 3.0,
+        "avg_combat": 2.2
+      },
+      {
+        "d": 13,
+        "pct": 15,
+        "avg_leather": 3.0,
+        "avg_combat": 2.2
+      },
+      {
+        "d": 16,
+        "pct": 15,
+        "avg_leather": 3.0,
+        "avg_combat": 2.2
+      },
+      {
+        "d": 17,
+        "pct": 15,
+        "avg_leather": 3.0,
+        "avg_combat": 2.2
+      },
+      {
+        "d": 22,
+        "pct": 15,
+        "avg_leather": 3.0,
+        "avg_combat": 2.2
+      },
+      {
+        "d": 23,
+        "pct": 15,
+        "avg_leather": 3.0,
+        "avg_combat": 2.2
+      }
+    ]
+  },
+  "contour3_duels": {
+    "S1_10mmPistol_JHP": {
+      "weapon": "10mm Pistol",
+      "ammo": "10mm JHP",
+      "tohit": 67,
+      "ap_cost": 4,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 0.0,
+      "w2": 0.2,
+      "w3": 1.7,
+      "ci95_3t": [
+        1.2,
+        2.4
+      ],
+      "med_t": 7,
+      "p90_t": 10,
+      "unfin_pct": 4.7,
+      "avg_ammo": 14.0,
+      "avg_caps": 43.9,
+      "avg_inc_dmg": 31.7
+    },
+    "S1_10mmPistol_AP": {
+      "weapon": "10mm Pistol",
+      "ammo": "10mm AP",
+      "tohit": 67,
+      "ap_cost": 4,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 0.0,
+      "w2": 0.0,
+      "w3": 0.0,
+      "ci95_3t": [
+        0.0,
+        0.2
+      ],
+      "med_t": 9,
+      "p90_t": 13,
+      "unfin_pct": 16.2,
+      "avg_ammo": 16.6,
+      "avg_caps": 104.0,
+      "avg_inc_dmg": 38.4
+    },
+    "S1_HuntingRifle_223": {
+      "weapon": "Hunting Rifle",
+      "ammo": ".223 FMJ",
+      "tohit": 67,
+      "ap_cost": 5,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 0.1,
+      "w2": 2.1,
+      "w3": 24.9,
+      "ci95_3t": [
+        23.1,
+        26.9
+      ],
+      "med_t": 5,
+      "p90_t": 6,
+      "unfin_pct": 0.0,
+      "avg_ammo": 7.0,
+      "avg_caps": 34.8,
+      "avg_inc_dmg": 17.6
+    },
+    "S1_Shotgun_Buck_d4": {
+      "weapon": "Shotgun",
+      "ammo": "12 ga. Buckshot",
+      "tohit": 87,
+      "ap_cost": 5,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 1.6,
+      "w2": 5.0,
+      "w3": 24.1,
+      "ci95_3t": [
+        22.3,
+        26.0
+      ],
+      "med_t": 13,
+      "p90_t": 13,
+      "unfin_pct": 75.9,
+      "avg_ammo": 3.8,
+      "avg_caps": 44.0,
+      "avg_inc_dmg": 13.1
+    },
+    "S1_Shotgun_Buck_d10": {
+      "weapon": "Shotgun",
+      "ammo": "12 ga. Buckshot",
+      "tohit": 87,
+      "ap_cost": 5,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 0.0,
+      "w2": 0.0,
+      "w3": 0.4,
+      "ci95_3t": [
+        0.2,
+        0.9
+      ],
+      "med_t": 13,
+      "p90_t": 13,
+      "unfin_pct": 99.6,
+      "avg_ammo": 4.0,
+      "avg_caps": 46.0,
+      "avg_inc_dmg": 14.9
+    },
+    "S1_Melee_SharpSpear": {
+      "weapon": "Sharpened Spear",
+      "ammo": "-",
+      "tohit": 67,
+      "ap_cost": 4,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 0.0,
+      "w2": 0.1,
+      "w3": 0.8,
+      "ci95_3t": [
+        0.5,
+        1.2
+      ],
+      "med_t": 6,
+      "p90_t": 8,
+      "unfin_pct": 0.1,
+      "avg_ammo": 0.0,
+      "avg_caps": 0.0,
+      "avg_inc_dmg": 27.0
+    },
+    "S1_Unarmed_SpikedKnuck": {
+      "weapon": "Spiked Knuckles",
+      "ammo": "-",
+      "tohit": 67,
+      "ap_cost": 3,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 0.0,
+      "w2": 0.1,
+      "w3": 0.4,
+      "ci95_3t": [
+        0.2,
+        0.7
+      ],
+      "med_t": 7,
+      "p90_t": 8,
+      "unfin_pct": 0.0,
+      "avg_ammo": 0.0,
+      "avg_caps": 0.0,
+      "avg_inc_dmg": 27.7
+    },
+    "S1_Throw_Knife": {
+      "weapon": "Throwing Knife",
+      "ammo": "-",
+      "tohit": 67,
+      "ap_cost": 5,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 0.0,
+      "w2": 1.3,
+      "w3": 10.4,
+      "ci95_3t": [
+        9.2,
+        11.9
+      ],
+      "med_t": 6,
+      "p90_t": 8,
+      "unfin_pct": 0.2,
+      "avg_ammo": 0.0,
+      "avg_caps": 0.0,
+      "avg_inc_dmg": 24.3
+    },
+    "S2_AssaultRifle_Single": {
+      "weapon": "Assault Rifle",
+      "ammo": "5mm JHP",
+      "tohit": 95,
+      "ap_cost": 5,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 1.8,
+      "w2": 5.1,
+      "w3": 7.7,
+      "ci95_3t": [
+        6.6,
+        9.0
+      ],
+      "med_t": 9,
+      "p90_t": 11,
+      "unfin_pct": 0.5,
+      "avg_ammo": 13.1,
+      "avg_caps": 39.4,
+      "avg_inc_dmg": 72.2
+    },
+    "S2_AssaultRifle_Burst": {
+      "weapon": "Assault Rifle",
+      "ammo": "5mm JHP",
+      "tohit": 95,
+      "ap_cost": 6,
+      "mode": "burst",
+      "zone": "UNCALLED",
+      "w1": 7.2,
+      "w2": 28.9,
+      "w3": 100.0,
+      "ci95_3t": [
+        99.8,
+        100.0
+      ],
+      "med_t": 3,
+      "p90_t": 3,
+      "unfin_pct": 0.0,
+      "avg_ammo": 21.1,
+      "avg_caps": 63.3,
+      "avg_inc_dmg": 16.3
+    },
+    "S2_CombatSG_Buck_d6": {
+      "weapon": "Combat Shotgun",
+      "ammo": "12 ga. Buckshot",
+      "tohit": 95,
+      "ap_cost": 5,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 0.0,
+      "w2": 0.3,
+      "w3": 1.8,
+      "ci95_3t": [
+        1.3,
+        2.5
+      ],
+      "med_t": 9,
+      "p90_t": 13,
+      "unfin_pct": 10.8,
+      "avg_ammo": 13.7,
+      "avg_caps": 157.4,
+      "avg_inc_dmg": 78.1
+    },
+    "S2_CombatSG_Slug_d10": {
+      "weapon": "Combat Shotgun",
+      "ammo": "12 ga. Slugs",
+      "tohit": 95,
+      "ap_cost": 5,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 1.1,
+      "w2": 3.8,
+      "w3": 11.2,
+      "ci95_3t": [
+        9.9,
+        12.7
+      ],
+      "med_t": 5,
+      "p90_t": 6,
+      "unfin_pct": 0.0,
+      "avg_ammo": 7.6,
+      "avg_caps": 102.4,
+      "avg_inc_dmg": 40.0
+    },
+    "S2_223Pistol_Head": {
+      "weapon": ".223 Pistol",
+      "ammo": ".223 FMJ",
+      "tohit": 57,
+      "ap_cost": 6,
+      "mode": "single",
+      "zone": "HEAD",
+      "w1": 5.2,
+      "w2": 16.8,
+      "w3": 32.6,
+      "ci95_3t": [
+        30.6,
+        34.7
+      ],
+      "med_t": 4,
+      "p90_t": 8,
+      "unfin_pct": 3.2,
+      "avg_ammo": 4.8,
+      "avg_caps": 24.2,
+      "avg_inc_dmg": 28.4
+    },
+    "S2_LaserRifle_MFC": {
+      "weapon": "Laser Rifle",
+      "ammo": "Micro Fusion Cell",
+      "tohit": 95,
+      "ap_cost": 5,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 1.8,
+      "w2": 16.8,
+      "w3": 92.2,
+      "ci95_3t": [
+        90.9,
+        93.2
+      ],
+      "med_t": 3,
+      "p90_t": 3,
+      "unfin_pct": 0.0,
+      "avg_ammo": 4.2,
+      "avg_caps": 67.6,
+      "avg_inc_dmg": 19.0
+    },
+    "S2_Minigun_5mmJHP": {
+      "weapon": "Minigun",
+      "ammo": "5mm JHP",
+      "tohit": 95,
+      "ap_cost": 6,
+      "mode": "burst",
+      "zone": "UNCALLED",
+      "w1": 100.0,
+      "w2": 100.0,
+      "w3": 100.0,
+      "ci95_3t": [
+        99.8,
+        100.0
+      ],
+      "med_t": 1,
+      "p90_t": 1,
+      "unfin_pct": 0.0,
+      "avg_ammo": 30.0,
+      "avg_caps": 90.0,
+      "avg_inc_dmg": 0.0
+    },
+    "S2_Minigun_5mmAP": {
+      "weapon": "Minigun",
+      "ammo": "5mm AP",
+      "tohit": 95,
+      "ap_cost": 6,
+      "mode": "burst",
+      "zone": "UNCALLED",
+      "w1": 100.0,
+      "w2": 100.0,
+      "w3": 100.0,
+      "ci95_3t": [
+        99.8,
+        100.0
+      ],
+      "med_t": 1,
+      "p90_t": 1,
+      "unfin_pct": 0.0,
+      "avg_ammo": 30.0,
+      "avg_caps": 112.5,
+      "avg_inc_dmg": 0.0
+    },
+    "S2_SuperSledge": {
+      "weapon": "Super Sledge",
+      "ammo": "-",
+      "tohit": 95,
+      "ap_cost": 4,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 0.0,
+      "w2": 7.3,
+      "w3": 73.2,
+      "ci95_3t": [
+        71.2,
+        75.0
+      ],
+      "med_t": 3,
+      "p90_t": 4,
+      "unfin_pct": 0.0,
+      "avg_ammo": 0.0,
+      "avg_caps": 0.0,
+      "avg_inc_dmg": 22.1
+    },
+    "S2_PowerFist": {
+      "weapon": "Power Fist",
+      "ammo": "Small Energy Cell",
+      "tohit": 95,
+      "ap_cost": 3,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 0.0,
+      "w2": 5.1,
+      "w3": 66.5,
+      "ci95_3t": [
+        64.5,
+        68.6
+      ],
+      "med_t": 3,
+      "p90_t": 4,
+      "unfin_pct": 0.0,
+      "avg_ammo": 6.0,
+      "avg_caps": 47.9,
+      "avg_inc_dmg": 22.6
+    },
+    "S3_GaussRifle_Torso": {
+      "weapon": "M72 Gauss Rifle",
+      "ammo": "2mm EC",
+      "tohit": 95,
+      "ap_cost": 4,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 43.9,
+      "w2": 99.8,
+      "w3": 100.0,
+      "ci95_3t": [
+        99.8,
+        100.0
+      ],
+      "med_t": 2,
+      "p90_t": 2,
+      "unfin_pct": 0.0,
+      "avg_ammo": 2.5,
+      "avg_caps": 63.6,
+      "avg_inc_dmg": 10.3
+    },
+    "S3_GaussRifle_Head_ModA": {
+      "weapon": "M72 Gauss Rifle",
+      "ammo": "2mm EC",
+      "tohit": 84,
+      "ap_cost": 5,
+      "mode": "single",
+      "zone": "HEAD",
+      "w1": 26.1,
+      "w2": 91.5,
+      "w3": 99.6,
+      "ci95_3t": [
+        99.2,
+        99.8
+      ],
+      "med_t": 2,
+      "p90_t": 2,
+      "unfin_pct": 0.0,
+      "avg_ammo": 3.1,
+      "avg_caps": 78.7,
+      "avg_inc_dmg": 7.0
+    },
+    "S3_GaussRifle_Eyes_CAP0": {
+      "weapon": "M72 Gauss Rifle",
+      "ammo": "2mm EC",
+      "tohit": 0,
+      "ap_cost": 5,
+      "mode": "single",
+      "zone": "EYES",
+      "w1": 0.0,
+      "w2": 0.0,
+      "w3": 0.0,
+      "ci95_3t": [
+        0.0,
+        0.2
+      ],
+      "med_t": 13,
+      "p90_t": 13,
+      "unfin_pct": 100.0,
+      "avg_ammo": 20.0,
+      "avg_caps": 500.0,
+      "avg_inc_dmg": 200.5
+    },
+    "S3_GaussRifle_NonGifted": {
+      "weapon": "M72 Gauss Rifle",
+      "ammo": "2mm EC",
+      "tohit": 95,
+      "ap_cost": 4,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 37.5,
+      "w2": 96.5,
+      "w3": 100.0,
+      "ci95_3t": [
+        99.8,
+        100.0
+      ],
+      "med_t": 2,
+      "p90_t": 2,
+      "unfin_pct": 0.0,
+      "avg_ammo": 2.7,
+      "avg_caps": 68.2,
+      "avg_inc_dmg": 11.6
+    },
+    "S3_Sniper143_762FMJ_T": {
+      "weapon": "Sniper Rifle",
+      "ammo": "7.62mm FMJ",
+      "tohit": 95,
+      "ap_cost": 5,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 35.8,
+      "w2": 90.9,
+      "w3": 99.5,
+      "ci95_3t": [
+        99.1,
+        99.7
+      ],
+      "med_t": 2,
+      "p90_t": 2,
+      "unfin_pct": 0.0,
+      "avg_ammo": 2.9,
+      "avg_caps": 28.9,
+      "avg_inc_dmg": 12.9
+    },
+    "S3_Sniper143_762AP_T": {
+      "weapon": "Sniper Rifle",
+      "ammo": "7.62mm AP",
+      "tohit": 95,
+      "ap_cost": 5,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 31.8,
+      "w2": 78.2,
+      "w3": 99.1,
+      "ci95_3t": [
+        98.5,
+        99.4
+      ],
+      "med_t": 2,
+      "p90_t": 3,
+      "unfin_pct": 0.0,
+      "avg_ammo": 3.3,
+      "avg_caps": 65.8,
+      "avg_inc_dmg": 16.7
+    },
+    "S3_Sniper143_762FMJ_Head": {
+      "weapon": "Sniper Rifle",
+      "ammo": "7.62mm FMJ",
+      "tohit": 88,
+      "ap_cost": 6,
+      "mode": "single",
+      "zone": "HEAD",
+      "w1": 0.0,
+      "w2": 0.0,
+      "w3": 0.8,
+      "ci95_3t": [
+        0.5,
+        1.2
+      ],
+      "med_t": 4,
+      "p90_t": 6,
+      "unfin_pct": 0.0,
+      "avg_ammo": 6.6,
+      "avg_caps": 66.1,
+      "avg_inc_dmg": 21.6
+    },
+    "S3_Bozar350_50BMG_T": {
+      "weapon": "Bozar",
+      "ammo": ".50 BMG",
+      "tohit": 95,
+      "ap_cost": 5,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 90.8,
+      "w2": 100.0,
+      "w3": 100.0,
+      "ci95_3t": [
+        99.8,
+        100.0
+      ],
+      "med_t": 1,
+      "p90_t": 1,
+      "unfin_pct": 0.0,
+      "avg_ammo": 1.8,
+      "avg_caps": 89.5,
+      "avg_inc_dmg": 1.6
+    },
+    "S3_Bozar350_50BMG_Head": {
+      "weapon": "Bozar",
+      "ammo": ".50 BMG",
+      "tohit": 82,
+      "ap_cost": 6,
+      "mode": "single",
+      "zone": "HEAD",
+      "w1": 23.8,
+      "w2": 93.0,
+      "w3": 98.4,
+      "ci95_3t": [
+        97.7,
+        98.8
+      ],
+      "med_t": 2,
+      "p90_t": 2,
+      "unfin_pct": 0.0,
+      "avg_ammo": 2.1,
+      "avg_caps": 105.5,
+      "avg_inc_dmg": 11.6
+    },
+    "S3_CAWS_Slug_d10": {
+      "weapon": "H&K CAWS",
+      "ammo": "12 ga. Slugs",
+      "tohit": 95,
+      "ap_cost": 4,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 2.7,
+      "w2": 7.8,
+      "w3": 12.2,
+      "ci95_3t": [
+        10.9,
+        13.8
+      ],
+      "med_t": 6,
+      "p90_t": 8,
+      "unfin_pct": 2.4,
+      "avg_ammo": 12.4,
+      "avg_caps": 167.6,
+      "avg_inc_dmg": 86.8
+    },
+    "S3_AvengerMinigun_5mmAP": {
+      "weapon": "Avenger Minigun",
+      "ammo": "5mm AP",
+      "tohit": 95,
+      "ap_cost": 5,
+      "mode": "burst",
+      "zone": "UNCALLED",
+      "w1": 100.0,
+      "w2": 100.0,
+      "w3": 100.0,
+      "ci95_3t": [
+        99.8,
+        100.0
+      ],
+      "med_t": 1,
+      "p90_t": 1,
+      "unfin_pct": 0.0,
+      "avg_ammo": 57.2,
+      "avg_caps": 214.4,
+      "avg_inc_dmg": 0.0
+    },
+    "S3_LSW355_223AP_Burst": {
+      "weapon": "Light Support Weapon",
+      "ammo": ".223 AP",
+      "tohit": 95,
+      "ap_cost": 5,
+      "mode": "burst",
+      "zone": "UNCALLED",
+      "w1": 90.0,
+      "w2": 100.0,
+      "w3": 100.0,
+      "ci95_3t": [
+        99.8,
+        100.0
+      ],
+      "med_t": 1,
+      "p90_t": 2,
+      "unfin_pct": 0.0,
+      "avg_ammo": 20.6,
+      "avg_caps": 171.3,
+      "avg_inc_dmg": 2.0
+    },
+    "S3_TurboPlasma_Torso": {
+      "weapon": "Turbo Plasma Rifle",
+      "ammo": "Micro Fusion Cell",
+      "tohit": 95,
+      "ap_cost": 3,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 7.8,
+      "w2": 33.3,
+      "w3": 95.1,
+      "ci95_3t": [
+        94.1,
+        96.0
+      ],
+      "med_t": 3,
+      "p90_t": 3,
+      "unfin_pct": 0.0,
+      "avg_ammo": 14.7,
+      "avg_caps": 235.5,
+      "avg_inc_dmg": 29.8
+    },
+    "S3_PulseRifle397_Torso": {
+      "weapon": "YK42B Pulse Rifle",
+      "ammo": "Micro Fusion Cell",
+      "tohit": 95,
+      "ap_cost": 4,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 11.1,
+      "w2": 98.2,
+      "w3": 100.0,
+      "ci95_3t": [
+        99.8,
+        100.0
+      ],
+      "med_t": 2,
+      "p90_t": 2,
+      "unfin_pct": 0.0,
+      "avg_ammo": 10.8,
+      "avg_caps": 173.0,
+      "avg_inc_dmg": 16.6
+    },
+    "S3_SuperSledge_Slayer": {
+      "weapon": "Super Sledge",
+      "ammo": "-",
+      "tohit": 95,
+      "ap_cost": 3,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 0.0,
+      "w2": 96.5,
+      "w3": 100.0,
+      "ci95_3t": [
+        99.8,
+        100.0
+      ],
+      "med_t": 2,
+      "p90_t": 2,
+      "unfin_pct": 0.0,
+      "avg_ammo": 0.0,
+      "avg_caps": 0.0,
+      "avg_inc_dmg": 18.5
+    },
+    "S3_MegaPowerFist_Slayer": {
+      "weapon": "Mega Power Fist",
+      "ammo": "Small Energy Cell",
+      "tohit": 95,
+      "ap_cost": 2,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 0.0,
+      "w2": 99.4,
+      "w3": 100.0,
+      "ci95_3t": [
+        99.8,
+        100.0
+      ],
+      "med_t": 2,
+      "p90_t": 2,
+      "unfin_pct": 0.0,
+      "avg_ammo": 2.3,
+      "avg_caps": 18.5,
+      "avg_inc_dmg": 18.3
+    },
+    "S3_PlasmaGrenade": {
+      "weapon": "Grenade (Plasma)",
+      "ammo": "-",
+      "tohit": 95,
+      "ap_cost": 4,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 0.0,
+      "w2": 1.5,
+      "w3": 86.0,
+      "ci95_3t": [
+        84.4,
+        87.5
+      ],
+      "med_t": 3,
+      "p90_t": 4,
+      "unfin_pct": 0.0,
+      "avg_ammo": 6.7,
+      "avg_caps": 2341.3,
+      "avg_inc_dmg": 39.0
+    }
+  }
+}

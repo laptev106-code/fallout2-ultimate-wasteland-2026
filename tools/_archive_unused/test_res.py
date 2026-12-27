@@ -1,9 +1,9 @@
 import pefile
 
-with open(r'E:\Fallout2_Ultimate\Fallout2_Gameplay\f2_res.dll', 'rb') as f:
+with open(r'E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\f2_res.dll', 'rb') as f:
     data = f.read()
 
-pe = pefile.PE(r'E:\Fallout2_Ultimate\Fallout2_Gameplay\f2_res.dll')
+pe = pefile.PE(r'E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\f2_res.dll')
 def va_to_str(va):
     rva = va - pe.OPTIONAL_HEADER.ImageBase
     for s in pe.sections:

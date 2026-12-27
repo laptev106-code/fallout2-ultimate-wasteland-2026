@@ -27,14 +27,14 @@ def extract_from_dat(dat_path, target_file):
                 return data
     return None
 
-data_fo2 = extract_from_dat(r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\fo2tweaks.dat", "scripts/gl_g_highlighting.int")
+data_fo2 = extract_from_dat(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\fo2tweaks.dat", "scripts/gl_g_highlighting.int")
 if data_fo2:
     print("Found scripts/gl_g_highlighting.int in fo2tweaks.dat!")
     for s in extract_strings(data_fo2):
         if any(w in s.lower() for w in ["toggle", "hold", "mode", "key", "press", "release", "hook", "action"]):
             print("  fo2tweaks:", s)
 
-data_sfall = extract_from_dat(r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\sfall.dat", "scripts/gl_highlighting.int")
+data_sfall = extract_from_dat(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\sfall.dat", "scripts/gl_highlighting.int")
 if data_sfall:
     print("\nFound scripts/gl_highlighting.int in sfall.dat!")
     for s in extract_strings(data_sfall):

@@ -17,12 +17,12 @@ def get_file(dat_path, target_rel):
                 return zlib.decompress(raw) if packed else raw
     return None
 
-ru_msg = get_file(r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian.dat", "text/russian/dialog/kcyellow.msg")
+ru_msg = get_file(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian.dat", "text/russian/dialog/kcyellow.msg")
 if ru_msg:
     print("=== RU KCYELLOW.MSG ===")
     print(ru_msg.decode('cp1251'))
 
-en_msg = get_file(r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu.dat", "text/english/dialog/kcyellow.msg")
+en_msg = get_file(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu.dat", "text/english/dialog/kcyellow.msg")
 if en_msg:
     print("=== EN KCYELLOW.MSG ===")
     print(en_msg.decode('latin1'))

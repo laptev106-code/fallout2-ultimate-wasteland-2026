@@ -2,7 +2,7 @@
 ## Fallout 2: Ultimate Wasteland Edition (2026)
 
 > **Execution Profile:** Maximum Reasoning / Heavy Thinking Mode (`Extended Thinking / CoT`).
-> **Target Environment:** `E:\FALLOUT Ult pjt` (Source) & `E:\Fallout2_Ultimate` (Live Deployment).
+> **Target Environment:** `E:\FALLOUT Ult pjt` (Source) & `E:\Games\Fallout2_Ultimate` (Live Deployment).
 > **Role:** Lead Gameplay Systems Designer, Combat Mathematician & Canon Director (Black Isle 1998 Standard).
 
 ---

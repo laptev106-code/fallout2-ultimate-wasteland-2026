@@ -22,8 +22,8 @@ COMPILER = os.path.join(TOOLS_DIR, "compile.exe")
 
 PROFILES = [
     r"E:\FALLOUT Ult pjt",
-    r"E:\Fallout2_Ultimate\Fallout2_Gameplay",
-    r"E:\Fallout2_Ultimate\Fallout2_HD"
+    r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay",
+    r"E:\Games\Fallout2_Ultimate\Fallout2_HD"
 ]
 
 def get_short_path(long_path):

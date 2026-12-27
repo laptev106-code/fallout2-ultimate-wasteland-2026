@@ -3,14 +3,14 @@
 
 > 🧭 **ГЕНЕРАЛЬНАЯ НАВИГАЦИЯ ПО ПРОЕКТУ FALLOUT 2 ULTIMATE:**  
 > [🗺️ PROJECT_MAP.md](file:///E:/FALLOUT%20Ult%20pjt/PROJECT_MAP.md) — Генеральная карта проекта, архитектура и статус модулей  
-> [📋 PATCHES_REGISTRY.md](file:///E:/FALLOUT%20Ult%20pjt/PATCHES_REGISTRY.md) — Реестр всех выполненных фиксов (FIX-01..FIX-67)  
+> [📋 PATCHES_REGISTRY.md](file:///E:/FALLOUT%20Ult%20pjt/PATCHES_REGISTRY.md) — Реестр всех выполненных фиксов (FIX-01..FIX-147)  
 > [📜 MASTER_CHANGELOG.md](file:///E:/FALLOUT%20Ult%20pjt/MASTER_CHANGELOG.md) — Подробный ченджлог нововведений и исправлений  
 > [📘 Fallout.md](file:///E:/FALLOUT%20Ult%20pjt/Fallout.md) — Мастер-план, дорожная карта и журнал синхронизации чатов (Live Sync Log)  
 > [⚖️ FALLOUT_LORE_CANON.md](file:///E:/FALLOUT%20Ult%20pjt/FALLOUT_LORE_CANON.md) — Кодекс лора и канона 2241 года (Black Isle / Avellone)  
 > [🔬 FOXX_MATRIX.md](file:///E:/FALLOUT%20Ult%20pjt/Docs/FOXX_PORTING_AND_EXPANSION_MATRIX.md) — Матрица интеграции наследия Foxx ReBuild  
 
 > 🛡️ **ЗОЛОТОЙ РЕГЛАМЕНТ ДЛЯ ЛЮБОГО АГЕНТА И ЧАТА (ПРОВЕРКА ПЕРЕД РАБОТОЙ):**  
-> 1. **ПРОВЕРКА ВЫПОЛНЕННЫХ РАБОТ:** Перед тем как предлагать пользователю задачу или писать код, ОТКРОЙ [PATCHES_REGISTRY.md](file:///E:/FALLOUT%20Ult%20pjt/PATCHES_REGISTRY.md). Если задача уже есть в списке (FIX-01..FIX-67), ОНА УЖЕ ВНЕДРЕНА И ПРОТЕСТИРОВАНА. Категорически запрещено предлагать её повторно!  
+> 1. **ПРОВЕРКА ВЫПОЛНЕННЫХ РАБОТ:** Перед тем как предлагать пользователю задачу или писать код, ОТКРОЙ [PATCHES_REGISTRY.md](file:///E:/FALLOUT%20Ult%20pjt/PATCHES_REGISTRY.md). Если задача уже есть в списке (FIX-01..FIX-147), ОНА УЖЕ ВНЕДРЕНА И ПРОТЕСТИРОВАНА. Категорически запрещено предлагать её повторно!  
 > 2. **ПРОВЕРКА АКТИВНОГО ФРОНТА:** Сверься с разделом «Активный фронт разработки» в [PROJECT_MAP.md](file:///E:/FALLOUT%20Ult%20pjt/PROJECT_MAP.md) и [Fallout.md](file:///E:/FALLOUT%20Ult%20pjt/Fallout.md). Бери в работу ТОЛЬКО те задачи, которые имеют статус [В ОЧЕРЕДИ] или [В РАЗРАБОТКЕ].  
 > 3. **ФИКСАЦИЯ ИТОГОВ РАБОТЫ (CLOSED-LOOP):** Добавить строку FIX-XX в [PATCHES_REGISTRY.md](file:///E:/FALLOUT%20Ult%20pjt/PATCHES_REGISTRY.md), подробное описание в [MASTER_CHANGELOG.md](file:///E:/FALLOUT%20Ult%20pjt/MASTER_CHANGELOG.md), закрыть чекбокс [ГОТОВО] в [Fallout.md](file:///E:/FALLOUT%20Ult%20pjt/Fallout.md) и подтвердить тестом py tools/engine_full_audit.py (34/34 GREEN).  
 
@@ -33,6 +33,12 @@
   * **Профиль «Gameplay Ultimate» (DirectX 9 / sfall v4.4.8):** Классический расширенный движок со всем комплексом из 28 модулей, глубокой тактикой, крафтом, переработанной баллистикой, 8-слотовым вертикальным инвентарем и расширенными спутниками.
   * **Профиль «Rework HD» (C++ SDL2 Community Edition + Dustlight):** Независимый открытый движок с динамическим лучевым освещением от факелов, костров и ламп, субпиксельной плавностью камеры и нативными текстурами albedo 2x/4x для экранов 2K/4K.
 * **Мастер-лаунчер Pip-Boy Next-Gen (`Fallout2_NextGen_Launcher.exe`):**
+* **`[ТЕСТИРУЕТСЯ]` Плавная стрелка и бег по клику вне боя (`smooth_arrow.dat`, `FIX-136`, исправлено в `FIX-137`):** в профиле `Fallout2_Gameplay` добавлен автономный QoL-модуль `gl_smooth_arrow.ssl` — вне боя курсор остаётся плавной стрелкой (`CURSOR_COMMAND`), клик по пустой земле запускает штатную ходьбу/бег (`AlwaysRun` и `Shift` сохранены), клик по объектам работает как обычно, а при входе в бой автоматически включается классический гекс с ценой ОД. Настраивается через `mods/smooth_arrow.ini`. В `FIX-137` устранена гонка `MainGameLoopHook` (`restore_cursor := 2`) и расширены пулы/шанс `gl_npc_variety` для малых карт вроде `vctyctyd`.
+* **`[ТЕСТИРУЕТСЯ]` Тактические случайные встречи (`tactical_encounters.dat`, `FIX-138`):** связка `Скиталец` (`Outdoorsman`), `Скрытность` (`Sneak`) и перков `Scout`/`Ranger`/`Pathfinder`/`Ghost` — при успехе разведки или срыве засады Скрытностью отряд переносится на край карты (`14–18` гексов) без спавна в кольце врагов, при провале обоих выводится `«Вы попали в засаду!»`.
+* **Подсветка прострела врагов в бою (`CombatLofHighlight`, `FIX-138`):** в `gl_highlighting.ssl` добавлена автоматическая красная подсветка врагов на линии огня (`BLOCKING_TYPE_SHOOT`) в пределах дальности активного оружия ещё до переключения на прицел (с тумблером в `gl_highlighting.ini` и лаунчере).
+* **Автообновление через GitHub Releases с докачкой (`updater.py`, `FIX-139`, доработка `FIX-148`):** в лаунчер встроены фоновая проверка обновлений, кнопка ручной проверки в карточке целостности (`FIX-148`), плашка «Обновить игру» на экране запуска, докачка при обрыве связи, проверка целостности `SHA-256`, защита сохранений/настроек и автоматическое самообновление `Fallout2_NextGen_Launcher.exe`, а также утилита `ВЫПУСТИТЬ_ОБНОВЛЕНИЕ.bat` для быстрой сборки патчей (включая `CHANGELOG_2026.txt`).
+* **Актуализация каталога и документации лаунчера (`FIX-148`):** `CHANGELOG_2026.txt`, карточки `mods_data.js` (`40` активных из `52`), описания профилей в `index.html`/`i18n.js` и постеры `smooth_arrow.png`, `tactical_encounters.png` синхронизированы по состоянию `FIX-01..FIX-147`.
+* **`[ТЕСТИРУЕТСЯ]` Диалог при поимке на воровстве, тюрьма и подворотня (`dynamic_theft.dat`, `FIX-140`):** при поимке на краже на фазе 3 вместо мгновенной стрельбы запускается диалог со свидетелем/охраной — можно откупиться, выкрутиться `[Красноречием]`, подраться или сдаться (в Реддинге, Брокен Хиллс и Городе Убежища — камера/выдворение, в городах без тюрьмы — избиение в подворотне с потерей части крышек).
   * Полноценный стилизованный интерфейс персонального компьютера RobCo Pip-Boy.
   * Интерактивный тумблер кинескопа: мгновенное переключение аутентичных CRT-сканлайнов и кривизны монитора 90-х.
   * Каталог всех модулей с сюжетными описаниями и авторскими постерами.
@@ -601,7 +607,7 @@ oxx_rebuild_tribute.dat расширен до 757 файлов (2,601,648 бай
 - **Размытие (`DB_MapBlurFX.dat`)**: Удалён перекрывавший loose `data\shaders\MapBlur.fx`, восстановлен оригинальный `DB_MapBlurFX.dat` Фокса. Аудит Level 0–8: **100% GREEN**.
 
 
-### [FIX-74] Доработка NextGen Launcher: натуральный ЭЛТ-кинескоп, синхронизация настроек и редактура описаний модов (Fallout + Фаргус)
+### [FIX-146] Доработка NextGen Launcher: натуральный ЭЛТ-кинескоп, синхронизация настроек и редактура описаний модов (Fallout + Фаргус)
 - **Синхронизация настроек с игрой (`main.py`, `app.js`, `index.html`)**:
   - Подключены к `read_config()` / `save_config()` реальные INI-переключатели модов: `AutoQuickSave` (`ddraw.ini`), `autodoors` (`fo2tweaks.ini`), `MapBlurFX` (`gl_map_blur_fx.ini`), `Wasteland Voices` (`wasteland_voices.ini`) и сдача раненых в `Last Stand` (`gl_laststand.ini`).
   - Вкладка настроек дополнена полным блоком тактической подсветки (`gl_highlighting.ini` + `target_highlight`).
@@ -614,7 +620,7 @@ oxx_rebuild_tribute.dat расширен до 757 файлов (2,601,648 бай
 - **Натуральный эффект кинескопа (`crt.css`, `crt_legacy_backup.css`) и озвучка (`audio.js`)**:
   - Создан мягкий ЭЛТ-рендер (синусоидальные сканлайны, апертурная решетка, блик изогнутого стекла и медленный дрейф развертки) с сохранением резервной копии `crt_legacy_backup.css` и 3-режимным переключателем в шапке (`CRT: NEW / CLASSIC / OFF`).
   - В `audio.js` устранен риск щелчков при остановке CRT-гула (`cancelScheduledValues`) и добавлено запоминание состояния звука (`nextgen_sound_enabled`).
-- **Сборка и проверка**: Зеркалирование в `E:\Fallout2_Ultimate\launcher_nextgen\`, чистая пересборка `Fallout2_NextGen_Launcher.exe`, smoke-тест процесса и `engine_full_audit.py` (34/34 GREEN в обоих профилях).
+- **Сборка и проверка**: Зеркалирование в `E:\Games\Fallout2_Ultimate\launcher_nextgen\`, чистая пересборка `Fallout2_NextGen_Launcher.exe`, smoke-тест процесса и `engine_full_audit.py` (34/34 GREEN в обоих профилях).
 
 ### [FIX-77] Аудит и закрытие багов баланса/логики (`nimrbsf`, `gl_glasses`, `gl_laststand` [ТЕСТИРУЕТСЯ], `vccasidy`, `dynamic_theft.dat`)
 - **Сейф мистера Бишопа (`tools/bishop_safes/nimrbsf.ssl`)**: закрыт бесконечный фарм XP (`+250/+350 XP`) и взрывчатки в `Node001`/`NodeDisarmTrap`/`NodeRewireTrap` (`get_boomw(boomw_none)`), а также добавлен однократный флаг `unlock_xp_bit` на XP открытия сейфа и `found_trap_bit` на осмотр.
@@ -630,7 +636,7 @@ oxx_rebuild_tribute.dat расширен до 757 файлов (2,601,648 бай
   - В `gl_laststand.ssl` добавлен мастер-тумблер `[Settings] Enabled` (скомпилирован через `compile.exe` и развернут во все профили).
   - В `LauncherBridge` внедрена автоматическая изоляция `enforce_canon_isolation()`: в `Canon / Clean` (`Fallout2_HD`) отключены `rpu_y_ecco.dat`, `wasteland_voices.dat`, `dynamic_theft.dat` и `gl_laststand`, а авторские тумблеры настроек (включая новый переключатель `Dynamic Theft [ТЕСТИРУЕТСЯ]`) действуют только на `Ultimate / Expanded`.
 - **Универсальный аудит для GitHub (`tools/engine_full_audit.py`)**:
-  - Доработаны флаги `--profile <путь>` (можно передавать несколько раз) и `--root <путь>`, добавлено автоопределение профилей от текущей директории/репозитория до `E:\Fallout2_Ultimate`, безопасный UTF-8 вывод, отображение режима (`Ultimate / Expanded` vs `Canon / Clean`), предупреждение о недостающих `.dat` и корректная обработка чистого RPU без EcCo.
+  - Доработаны флаги `--profile <путь>` (можно передавать несколько раз) и `--root <путь>`, добавлено автоопределение профилей от текущей директории/репозитория до `E:\Games\Fallout2_Ultimate`, безопасный UTF-8 вывод, отображение режима (`Ultimate / Expanded` vs `Canon / Clean`), предупреждение о недостающих `.dat` и корректная обработка чистого RPU без EcCo.
 - **Паспорт прохождения в баг-репорте (`main.py`, `index.html`, `app.js`, `components.css`)**:
   - Добавлен `get_mod_passport()` и виджет предпросмотра активных `.dat` из `mods_order.txt` и статусов INI-переключателей прямо в форме баг-репорта перед отправкой в `@fallout2_ult_support_bot`.
   - В `generate_diagnostic_report()` добавлен учёт флага расширенной телеметрии и сбор `sfall-log.txt` наряду с `ddraw.log`/`debug.log`/`f2_res.log`.
@@ -703,7 +709,7 @@ oxx_rebuild_tribute.dat расширен до 757 файлов (2,601,648 бай
 - **Верификация**: `verify_integrity` **28/28 PASS**, `engine_full_audit.py` (дефолт, `--profile Gameplay`, `--profile HD`) **GREEN**, `deep_balance_audit.py` **100% PASS**, `verify_engine_launch.py` OK.
 
 ### [FIX-86] [ТЕСТИРУЕТСЯ] Ребаланс 2026 — Прогон 1 из 3 (Ролевой фундамент: SPECIAL, Навыки, Книги)
-- **Система бэкапа и переключателя пресетов (`balance_presets/baseline_verified` <-> `rework_2026`)**: создан полный архив `balance_backup_full_verified_20261129_200407.zip` (481 файл) и скрипт `tools/switch_balance_preset.py` с ярлыками `.bat` в `E:\Fallout2_Ultimate\` для мгновенного переключения между старым проверенным и новым балансом.
+- **Система бэкапа и переключателя пресетов (`balance_presets/baseline_verified` <-> `rework_2026`)**: создан полный архив `balance_backup_full_verified_20261129_200407.zip` (481 файл) и скрипт `tools/switch_balance_preset.py` с ярлыками `.bat` в `E:\Games\Fallout2_Ultimate\` для мгновенного переключения между старым проверенным и новым балансом.
 - **`sfall/stats.ini` (ликвидация проходных статов)**: включён `HPDependOnBonusStats=1`, явно закреплены `[7]` Max HP (`15 + ST + 2*EN`) и `[8]` Max AP (`5 + AG/2`), перенастроен `[14]` Heal Rate (`shift2=-1, multi2=0.5`, поощряя нечётную Выносливость 5/7/9), усилены `[31]` Rad Resist (`3*EN`) и `[32]` Poison Resist (`(EN-1)*6%`).
 - **`sfall/skills.ini` и `skill.msg` RU/EN**: перекалиброваны формулы `Throwing` (`15+4*AG+PE`), `First Aid` (`5+2*(PE+IN)`), `Doctor` (`10+PE+2*IN`), `Traps` (`15+2*PE+AG`), `Speech` (`6*CH`), `Barter` (`5*CH+IN`), `Outdoorsman` (`5+3*EN+2*IN`); честные описания формул `{305..317}` синхронизированы в `ecco_top_compat.dat`.
 - **Скриптовый модуль `[ТЕСТИРУЕТСЯ] tools/gl_rpg26.ssl` (`mods/rpg_balance_2026.ini`, `rpg26.msg`)**:
@@ -744,7 +750,7 @@ oxx_rebuild_tribute.dat расширен до 757 файлов (2,601,648 бай
 - **`DB_MapBlurFX.dat` и `checksums.json`**: внутрь архива `mods/DB_MapBlurFX.dat` (`1241` Б) запакован перекомпилированный `gl_map_blur_fx.int` (`1642` Б) и оптимизированный `MapBlur.fx` (`1662` Б); архив обновлён в `Fallout2_Gameplay`, `Fallout2_HD`, `mods/` и зеркале AG; пересчитаны 4 копии `checksums.json` и пересобран `Fallout2_NextGen_Launcher.exe`. Пройдены `verify_integrity` (`28/28`), `engine_full_audit.py` (`46/46`), `deep_balance_audit.py` (`100%`) и `verify_engine_launch.py`.
 
 ### [FIX-92] Релизная приёмка и дистрибутив v1.0 (Release Freeze)
-- **Очистка путей и переносимость (`launcher_nextgen/main.py`, `tools/verify_engine_launch.py`)**: удалена принудительная запись конфигов в `E:\Fallout2_Ultimate` из `save_config()`, dev-поиск корня ограничен режимом `not frozen`, добавлены `--profile` и `--exe` в `verify_engine_launch.py`; из профилей вычищены 29 остаточных логов и `.bak`/`.bak448`, обновлены `Docs/engine_full_audit.py`, `balance_presets/` и пересобран `Fallout2_NextGen_Launcher.exe`.
+- **Очистка путей и переносимость (`launcher_nextgen/main.py`, `tools/verify_engine_launch.py`)**: удалена принудительная запись конфигов в `E:\Games\Fallout2_Ultimate` из `save_config()`, dev-поиск корня ограничен режимом `not frozen`, добавлены `--profile` и `--exe` в `verify_engine_launch.py`; из профилей вычищены 29 остаточных логов и `.bak`/`.bak448`, обновлены `Docs/engine_full_audit.py`, `balance_presets/` и пересобран `Fallout2_NextGen_Launcher.exe`.
 - **Инсталлятор и Clean-Install Smoke Test (`installer/setup_script.iss`, `Setup_Fallout2_Ultimate_2026.exe`)**: исправлен синтаксис `[Types]`, в дистрибутив включены `balance_presets/`, `README.md` и `CREDITS.md` с исключением логов, бэкапов и дев-скриптов. Дистрибутив собран (`ISCC.exe rc=0`), протестирован установкой в `E:\Fallout2_CleanTest`: **Integrity 28/28 PASS**, `engine_full_audit.py --profile` **46/46 GREEN** (оба профиля), `verify_engine_launch.py` OK для `Gameplay\fallout2.exe`, `HD\fallout2.exe` и `HD\dustlight.exe`, `0` ошибок в логах.
 - **Документация и бот**: `README.md` и `CHANGELOG_2026.txt` актуализированы под v1.0 (`46/46 GREEN`, `FIX-91`, `KeysHelp` на `K`), созданы `CREDITS.md` и `Start_Bug_Bot.bat`. Синхронизированы оба профиля, зеркало AG и локальный репозиторий.
 
@@ -834,17 +840,17 @@ oxx_rebuild_tribute.dat расширен до 757 файлов (2,601,648 бай
 ### [FIX-109] Двуязычный лаунчер RU/EN, 41 карточка и постеры модов, статусы тестирования и чистка ссылок
 - **Выбор языка (`RU` / `EN`)**: добавлена кнопка `LANG: RU/EN` в шапке лаунчера и пункт выбора языка в Настройках (`main.py`, `index.html`, `i18n.js`, `app.js`). Переключение сразу меняет язык интерфейса лаунчера, всех 41 карточек каталога и записывает `language=russian|english` в `fallout2.cfg` обоих профилей; в `setup_script.iss` добавлен `English` и убран `Director's Cut`, в `engine_full_audit.py` разрешены оба языка.
 - **Каталог модов и постеры**: добавлена карточка `rpu_explosions_stranger` («Новые взрывы и Таинственный Незнакомец») с новым постером `rpu_explosions_stranger.png`, все 41 карточек получили грамотные RU и EN тексты, а экспериментальные модули разделены на `[✓] ТЕСТИРУЮТСЯ (ВКЛЮЧЕНЫ)` (7 активных модулей) и `[◷] В ПЛАНАХ (НЕ ВКЛЮЧЕНЫ)` (4 модуля v1.1 + `dustlight` в HD).
-- **Связь и сборка**: из раздела связи убраны неработающие ссылки на Telegram-канал и Patreon (оставлены живые Telegram Support Bot и Boosty); пересобран `Fallout2_NextGen_Launcher.exe` и синхронизирован с `E:\Fallout2_Ultimate\` и зеркалом `D:\`.
+- **Связь и сборка**: из раздела связи убраны неработающие ссылки на Telegram-канал и Patreon (оставлены живые Telegram Support Bot и Boosty); пересобран `Fallout2_NextGen_Launcher.exe` и синхронизирован с `E:\Games\Fallout2_Ultimate\` и зеркалом `D:\`.
 
 
 ### [FIX-110] Полное покрытие будущих модулей `v1.1+` в каталоге лаунчера (48 карточек)
 - **Синхронизация каталога с дорожной картой (`ui/js/mods_data.js`, `ui/index.html`)**: добавлены 7 недостающих перспективных модулей из `Fallout.md` (секции 4, 7, 8 и Трек В), `PRODUCT.md`, `Docs/PERKS_SKILLS_SPECIAL_REVIVAL_MAP.md` и `Docs/CANDIDATE_MODS_REGISTER.md` под честной плашкой `[В ПЛАНАХ · НЕ ВКЛЮЧЁН]` (`perks_special_revival`, `companion_roles_expansion`, `town_law_nonlethal`, `tactical_hud_qol`, `world_replayability_v11`, `dlc_locations_craft`, `track_b_vaultvox`). Все 11 плановых карточек имеют полные RU и EN поля; активные профили игры `Beta 1.0` не изменены.
-- **Постеры (`ui/assets/posters/`)**: для всех **7** новых модулей (`perks_special_revival`, `tactical_hud_qol`, `companion_roles_expansion`, `town_law_nonlethal`, `world_replayability_v11`, `dlc_locations_craft`, `track_b_vaultvox`) сгенерированы полноцветные арты `1376x768` в стиле Fallout 2 (1998), итог **48/48**; файлы синхронизированы в `E:\Fallout2_Ultimate\` и `AG_MIRROR`, все подсистемы лаунчера проверены.
+- **Постеры (`ui/assets/posters/`)**: для всех **7** новых модулей (`perks_special_revival`, `tactical_hud_qol`, `companion_roles_expansion`, `town_law_nonlethal`, `world_replayability_v11`, `dlc_locations_craft`, `track_b_vaultvox`) сгенерированы полноцветные арты `1376x768` в стиле Fallout 2 (1998), итог **48/48**; файлы синхронизированы в `E:\Games\Fallout2_Ultimate\` и `AG_MIRROR`, все подсистемы лаунчера проверены.
 
 
 ### [FIX-111] Вычитка и сверка текстов лаунчера на достоверность, грамотность и лорность
 - **Фактология по живым конфигам и VFS (`mods_data.js`, `index.html`, `i18n.js`)**: исправлено число 3D-голов в `talking_heads` (`247` / `14+233` -> `248` / `15+233` по `heads.lst`), число городов с торговым спросом в `honest_loot_barter` (`14` -> `10` по `[TOWNDEMAND]` в `barter.ini`), описание тумблера `#toggle-mapblur` в `index.html` (теперь точно указаны Пауза, Персонаж и Pip-Boy без мыла в диалогах/инвентаре по `FIX-106`), пометка `(по умолчанию)` перенесена на `175%`, уточнён лимит FPS в `master_patch` (`60–144 FPS`), убраны неподтверждённые точные числа в `weapons` и `marcus` и обновлены статические счётчики (`48` / `36`).
-- **Грамотность и канон**: исправлена английская опечатка в `party_orders` (`holsters` -> `holster`), унифицирован топоним `Кламат` (`pip_timers`), исправлены мелкие орфографические/стилистические шероховатости (`Колёсико`, `ОТЧЁТ`, снят игровой жаргон и дубль нокаута в `tactical_combat_ai`). Файлы синхронизированы с `E:\Fallout2_Ultimate\` и `AG_MIRROR`.
+- **Грамотность и канон**: исправлена английская опечатка в `party_orders` (`holsters` -> `holster`), унифицирован топоним `Кламат` (`pip_timers`), исправлены мелкие орфографические/стилистические шероховатости (`Колёсико`, `ОТЧЁТ`, снят игровой жаргон и дубль нокаута в `tactical_combat_ai`). Файлы синхронизированы с `E:\Games\Fallout2_Ultimate\` и `AG_MIRROR`.
 
 
 ### [FIX-112] Актуализация релизной документации и исключений установщика (без сборки Setup)
@@ -854,7 +860,7 @@ oxx_rebuild_tribute.dat расширен до 757 файлов (2,601,648 бай
 
 ### [FIX-114] Глубокий аудит `Fallout2_Gameplay`: EN `vcmclure`, откат `MapBlurFX`, `game_loaded` и инсталлятор
 - **Тексты (`vcmclure.msg`)**: финальный VFS терял 8 английских строк `{371}`-`{378}` (крысы/Старк) — верхний слой патча голов (279 ID) перекрывал EcCo-слой (287 ID). Создан `text\english\dialog\vcmclure.msg` в `rpu_russian_uncensored.dat` = победитель + 8 строк дословно; повторный прогон — **2 931 путь, 0 потерь**. RU/EN `dialog` — 1 039/1 039, `dialog_female` — 374/359 (15 RU-only с EN-fallback).
-- **Графика (`MapBlurFX`)**: `ddraw.dll` — официальный sFall 5.1.5.1 без `set_shader_type(shader, 4)`, поэтому шейдер мылит весь кадр вместе с интерфейсом. `Enable=0` возвращён в обоих профилях (правка `FIX-113` отменена), `mapBlurFx=false` во всех трёх `launcher_config.json`, дефолт `main.py` → `False`, с чекбокса `#toggle-mapblur` снят `checked`, `.exe` пересобран (18 910 206 Б) и разложен в `E:\Fallout2_Ultimate` и зеркало AG.
+- **Графика (`MapBlurFX`)**: `ddraw.dll` — официальный sFall 5.1.5.1 без `set_shader_type(shader, 4)`, поэтому шейдер мылит весь кадр вместе с интерфейсом. `Enable=0` возвращён в обоих профилях (правка `FIX-113` отменена), `mapBlurFx=false` во всех трёх `launcher_config.json`, дефолт `main.py` → `False`, с чекбокса `#toggle-mapblur` снят `checked`, `.exe` пересобран (18 910 206 Б) и разложен в `E:\Games\Fallout2_Ultimate` и зеркало AG.
 - **Скрипты**: все активные `gl_*` регистрируют хуки внутри `if game_loaded` — официальный шаблон sfall (`game_loaded` = 1 при первом вызове после новой игры и после загрузки); пропусков при `New Game` и дублей при `Load Game` нет. Пять `.int` без `.ssl` не конфликтуют с EcCo и не ссылаются на `msg`/`pro`.
 - **Чистота и установщик**: удалены 3 корневых `.bak`, 7 `mods/*.bak`, `rpu-install.*`, `DATA/scripts_disabled`. `setup_script.iss` копирует профили рекурсивно (правки попадают), `launcher_config.json` исключён — дефолт задаёт `.exe`; `checksums.json` 33/33 SHA-256; `tools/` в дистрибутив не входит.
 - **Проверки**: VFS 29 слоёв / 21 015 путей / 2 476 перекрытий; `engine_full_audit.py` **46/46 GREEN** (оба профиля); `deep_balance_audit.py` **100% PASS**. Замечание (косметика, не исправлялось): в `ecco_top_compat` `ai.txt` у `[Berserker]`/`[Tough Citizen]` нет строк `called_freq`.
@@ -873,11 +879,11 @@ oxx_rebuild_tribute.dat расширен до 757 файлов (2,601,648 бай
   - Убраны дубли уже работающих в `v1.0` функций: красная подсветка врагов в бою (`fallout2.cfg target_highlight=2`, `FIX-16`), ротация быстрых сохранений (`ddraw.ini AutoQuickSave=7`, `#select-quicksave`), автозакрытие пустых контейнеров (`gl_qol_interface.ini AutoCloseEmptyContainers=1`), штраф длинностволу в клинче (`melee_range_mod=-30/-20`), бесплатные шаги манёвра (`gl_pbs_bonus_move`), умный выбор оружия и прицельных у ИИ (`called_tweaks`/`bestweapon_tweaks`), гранаты без штрафа КБ (`improved_grenades=1`), бесстрашные мутанты/роботы (`FearlessBrutes=1`) и показ точных HP через ванильный `Awareness` (`perk.msg {101}/{1101}` + `critter_info=2` в `misc.ini`) вместо выдуманной «Анатомии».
   - Вырезаны невозможные без костылей в `sFall 5.1.5.1` механики: подавление очередью при промахе (`HOOK_COMBATDAMAGE` не срабатывает на промахах), позиционные укрытия `Cover`/поиск укрытий ИИ, спам логов из `HOOK_TOHIT`, алкогольный шейдер без `set_shader_type(..., 4)`, ночная смена маршрутов патрулей в `HOOK_STDPROCEDURE` (`critter_p_proc` не ловится), отвлекающий бросок камня, глобальный взлом турелей `Science` и сплошная озвучка немых NPC в `VaultVox`.
   - Зафиксированы реальный реализуемый объём `v1.1` и пограничные ограничения (`tactical_lootable_armor` — таблица `.pro` -> PID брони; `town_law_nonlethal` — `HOOK_STEAL` + ручные правки стражи НКР/ГУ/Реддинга; отсутствие исходников `RP-CE`/`Scrapheap`/`Bunker 21`/`Mades Redo` на диске; `pbs_craft.ini` уже содержит 44 рецепта).
-- **Лаунчер (`launcher_nextgen/ui/js/{mods_data,i18n,app}.js`, `index.html`, `README.md`)**: все **11** плановых карточек `[В ПЛАНАХ]` обновлены на честные RU/EN формулировки без дублей и фантазий, добавлена недостающая карточка `keys_help` (`KeysHelp.dat`, постер `keys_help.png`) — всего **49** карточек (**37** активных + `1` HD/CE + `11` в планах); обновлены счётчики на экране запуска и в каталоге, синхронизированы `REPO`, `E:\Fallout2_Ultimate\` и `AG_MIRROR`, пересняты скриншоты и подготовлена улучшенная обложка New Reno с Избранным для Boosty.
+- **Лаунчер (`launcher_nextgen/ui/js/{mods_data,i18n,app}.js`, `index.html`, `README.md`)**: все **11** плановых карточек `[В ПЛАНАХ]` обновлены на честные RU/EN формулировки без дублей и фантазий, добавлена недостающая карточка `keys_help` (`KeysHelp.dat`, постер `keys_help.png`) — всего **49** карточек (**37** активных + `1` HD/CE + `11` в планах); обновлены счётчики на экране запуска и в каталоге, синхронизированы `REPO`, `E:\Games\Fallout2_Ultimate\` и `AG_MIRROR`, пересняты скриншоты и подготовлена улучшенная обложка New Reno с Избранным для Boosty.
 
-### [FIX-116] Автопоиск `E:\Fallout2_Ultimate` из репозитория и починка ярлыка рабочего стола
-- **`launcher_nextgen/main.py` & `Fallout2_NextGen_Launcher.exe`**: снято ограничение `not frozen` на резервный поиск `..\Fallout2_Ultimate` и `..\..\Fallout2_Ultimate` в `possible_roots`, чтобы запуск лаунчера из `E:\FALLOUT Ult pjt\` или `dist\` корректно открывал игровые профили из `E:\Fallout2_Ultimate\`.
-- **Ярлык рабочего стола**: `Desktop\Fallout 2 Ultimate 2026.lnk` переведён со старой тестовой папки `E:\Fallout2_CleanTest\` на рабочий корень `E:\Fallout2_Ultimate\Fallout2_NextGen_Launcher.exe`.
+### [FIX-116] Автопоиск `E:\Games\Fallout2_Ultimate` из репозитория и починка ярлыка рабочего стола
+- **`launcher_nextgen/main.py` & `Fallout2_NextGen_Launcher.exe`**: снято ограничение `not frozen` на резервный поиск `..\Fallout2_Ultimate` и `..\..\Fallout2_Ultimate` в `possible_roots`, чтобы запуск лаунчера из `E:\FALLOUT Ult pjt\` или `dist\` корректно открывал игровые профили из `E:\Games\Fallout2_Ultimate\`.
+- **Ярлык рабочего стола**: `Desktop\Fallout 2 Ultimate 2026.lnk` переведён со старой тестовой папки `E:\Fallout2_CleanTest\` на рабочий корень `E:\Games\Fallout2_Ultimate\Fallout2_NextGen_Launcher.exe`.
 
 ### [FIX-117] Видимость врагов за стенами (`FOG_OF_WAR=1`), зависание на End Combat (`gl_g_auto_reload`) и регрессия `ai.txt`
 - **Туман войны (`f2_res.ini`)**: выставлено `FOG_OF_WAR=1` (`Fallout2_Gameplay`, `Fallout2_HD`, `REPO`, `AG_MIRROR`), чтобы криттеры за закрытыми стенами и дверями не отображались и не получали боевые контуры (`target_highlight=2`) при старте боя (`CheckLOS=1`, `Critters=0` в `gl_highlighting.ini`).
@@ -947,3 +953,250 @@ oxx_rebuild_tribute.dat расширен до 757 файлов (2,601,648 бай
 - **Восстановление кодировки (`tools/aibkdor.ssl`, `tools/gl_laststand.ssl`)**:
   - Из коммитов `1f88213` (`aibkdor.ssl`, `9` строк) и `033375c` (`gl_laststand.ssl`, `17` строк) восстановлены русские строки в `CP1251`, повреждённые в `d8098b6` до `U+FFFD` (`\xef\xbf\xbd`), с сохранением всех фиксов кода. Перекомпилированы `AIBKDOR.INT` (`2982` Б) и `gl_laststand.int` (`12756` Б), разложены в `REPO`, `Fallout2_Gameplay`, `Fallout2_HD` и `AG_MIRROR`, обновлены 4 копии `checksums.json`.
 - **Проверки**: `compile.exe` exit `0`, `verify_integrity` **33/33**, `engine_full_audit.py` **46/46 GREEN** (оба профиля), `deep_balance_audit.py` **PASS**, `verify_engine_launch.py` OK (`PID 3012`).
+
+### [FIX-130] Полноэкранная широкая карта мира (`ExpandWorldMap=1`, `WideWorldMap=1`)
+- **`ddraw.ini`, `launcher_nextgen/main.py`, `mods/rpu_russian_uncensored.dat`**: включены `ExpandWorldMap=1`, `WideWorldMap=1`, `WorldMapTravelMarkers=1`, `WorldMapBlackTranslucency=1` и `WorldMapFontPatch=1` в обоих профилях и лаунчере; недостававшие в `Fallout2_HD` `worldmap_wide.frm` и `worldmap_ws.frm` развёрнуты в `rpu_russian_uncensored.dat`; пересобран `Fallout2_NextGen_Launcher.exe`. Проверено: `engine_full_audit.py` **46/46 GREEN**, `verify_engine_launch.py` OK.
+
+### [FIX-131] Закрытие расхождений по аудиту Foxx ReBuild (`HD/mods/sfall.dat`, `AllowUnsafeScripting=2`, QoL-ключи `ddraw.ini`, `golden_configs`)
+- **`Fallout2_HD`**: заменён устаревший `mods/sfall.dat` на эталонный из `Gameplay` (вернул `wmaphv.frm`/`invbox2.frm`/`loot2.frm`/`apbar.frm`/`egg.frm` и убрал лишний `gl_partycontrol.int`); удалён случайно попавший `gl_laststand.int`; включён `AllowUnsafeScripting=2` в `HD/ddraw.ini` и `launcher_nextgen/main.py` для работы `InventoryFilter.dat`.
+- **VFS и озвучка**: подтверждено сохранение 3D-головы Каги в `eckaga5.int` (`talking_heads_that_rpu_map_update_patch.dat`, т.к. `FIX-56` для 5-й встречи не вводился); `5` аудиореплик Кэссиди у Фокса (`cas0257`, `cas10103`, `cas10104`, `cas10124`, `cas10132`) не привязаны к тегам наших диалогов.
+- **QoL-ключи и шаблоны**: добавлены `ActionPointsBar=1`, `StackEmptyWeapons=1`, `DisplayKarmaChanges=1`, `DisplayCityReputation=1`, `DisplayBonusDamage=1`, `DisplayElectricalResist=1`, `DisplaySwiftLearnerExp=1`, `PartyMemberExtraInfo=1`, `PartyMemberTakeOffItem=1`, `NPCAutoLevel=1`, `NPCPoisonDamage=1`, `FastShotFix=1`, `SmallFrameFix=1`, `PathfinderFix=1`, `GhostPerkTweak=1`, `EncounterCombatSetupFix=1`, `StartGDialogFix=1`, `Interface.WorldMapSlots=21` в `ddraw.ini` обоих профилей, `templates/golden_configs/ddraw.ini` и `launcher_nextgen/main.py`; `golden_configs/ddraw.ini` синхронизирован с `FIX-127`/`FIX-130`. Пересобран `Fallout2_NextGen_Launcher.exe` в 3 корня. Проверено: `engine_full_audit.py` **46/46 GREEN**, `deep_balance_audit.py` **PASS**, `verify_engine_launch.py` OK (`PID 29488`).
+
+### [FIX-132] `[ТЕСТИРУЕТСЯ]` Модуль разнообразия внешности безымянной массовки `gl_npc_variety` (`Fallout2_Gameplay`)
+- **`standalone_mods/npc_variety/` (`scripts/gl_npc_variety.ssl`, `npc_variety.ini`, `build.py`)**:
+  - Создан и скомпилирован глобальный скрипт `gl_npc_variety.int` (`14 242` Б -> `mods/npc_variety.dat` `3 345` Б), подключённый строго в `Fallout2_Gameplay/mods/mods_order.txt` (`Fallout2_HD` полностью изолирован).
+  - Реализованы: whitelist из 56 шаблонных скриптов (`OBJ_DATA_SCRIPT_INDEX`), фильтр `KILL_TYPE_men_kills`/`women_kills` + `head_fid <= 0` + защита напарников и уникальных/фракционных FID, Tier Lock (защита кожаной брони от раздевания, запрет апгрейда в металл), проверка оружейных анимаций через `art_exists` по всему инвентарю, локационные пулы под города, Keep-Classic ~50% + Per-Model Cap `2` (`3` при `>=30` целях), персистентность в `sFall` `NV_MAPS` (`load_array`/`save_array`, без правки `VAULT13.GAM`) и защита случайных встреч по `is_loading_game`.
+- **Лаунчер (`launcher_nextgen/`)**: добавлен тумблер `#toggle-npc-variety` (`npcVariety`), карточка `npc_variety` (`[ВКЛЮЧЁН · ТЕСТИРУЕТСЯ]`, счётчики `38/50`) и постер `npc_variety.png`; пересобран `Fallout2_NextGen_Launcher.exe` в 3 корня и обновлены 4 копии `checksums.json` (`34/34`).
+- **Проверки**: `compile.exe` exit `0`, `tools/test_npc_variety_pools.py` **PASS** (`37/37` FID), `engine_full_audit.py` **46/46 GREEN** (оба профиля), `deep_balance_audit.py` **PASS**, `verify_engine_launch.py` OK (`Gameplay` + `HD`).
+
+### [FIX-134] `[ТЕСТИРУЕТСЯ]` Расширение собственности ящиков и открытых вещей (`dynamic_theft v1.1`)
+- **`standalone_mods/dynamic_theft/` (`scripts/gl_dynamic_theft.ssl`, `dynamic_theft.ini`, `text/*/game/dynamic_theft.msg`, `README.md`)**:
+  - Подключены `HOOK_REMOVEINVENOBJ` (`RMOBJ_ITEM_MOVE` при `arg4 == dude_obj`, анти-спам сеанса `INTFACELOOT` через `HOOK_GAMEMODECHANGE` против прокрутки фаз от «Взять всё»), `HOOK_INVENTORYMOVE` (`slot == 7` с блокировкой подбора `set_sfall_return(0)`).
+  - Реализованы фильтр 46 мирных городских карт (`is_peaceful_town_map`), исключение `PID_CAR_TRUNK`/сумок/костей/могил, защита `BARTER`/`DIALOG`, жёсткий штраф без Стелса (`NoSneakPenalty=45`, `NoSneakSkillPct=25`), синергия `Steal`/`Pickpocket`/`Ghost`/`Empathy`, фильтр `FLAG_HIDDEN`/`TEAM_PLAYER`, учёт своих сброшенных вещей (`own_drop_map`, `own_cont_map`) и read-only осмотр биноклем (`7043..7045`).
+  - Собрано `gl_dynamic_theft.int` (`26 484` Б) -> `dist/dynamic_theft.dat` (`15 036` Б) под статусом `[ТЕСТИРУЕТСЯ]`. Сборка `v1.0` и `tools/gl_highlighting.ssl` не затронуты; `engine_full_audit.py` **46/46 GREEN**.
+
+### [FIX-135] Оптимизация производительности в 2K/4K (`fpsLock=0`, `SCALE_2X=0`, `Mode=6`, `gl_highlighting.ssl`)
+- **Графика и NVIDIA DRS (`launcher_nextgen/main.py`, `launcher_config.json`, `ddraw.ini`, `f2_res.ini`, `fallout2.cfg`)**:
+  - Снят унаследованный `"fpsLock": "60"` в `E:\Games\Fallout2_Ultimate\launcher_config.json` -> `"0"`, синхронизирован профиль NVIDIA DRS `Fallout 2 Ultimate Wasteland` (`FRL=0`, `REFRESH_RATE=0`), переведено в `borderless` (`Mode=6`, `WINDOWED=1`, `WINDOWED_FULLSCREEN=1`).
+  - В `launcher_nextgen/main.py` (`save_config` и `enforce_hardware_thermal_guards`) зафиксирован `SCALE_2X=0` при половинных `SCR_WIDTH`/`SCR_HEIGHT` для аппаратного GPU-апскейла на RTX 2060 Super без 4x софтверного буфера.
+  - В `Fallout2_Gameplay/fallout2.cfg` и `Fallout2_HD/fallout2.cfg` синхронизированы `art_cache_size=256`, `free_space=0`.
+- **Скрипты (`tools/gl_highlighting.ssl`)**:
+  - Добавлен троттлинг шагов (`>= 2` гексов + `pending_refresh` при остановке), фильтрация `GameModeChangeHandler` по `prev_mode` и пропуск отключённых списков в `ClearAllOutlines`.
+  - Скомпилировано `gl_highlighting.int` (`10 166` Б, `compile.exe` exit `0`), развёрнуто в `mods/rpu_russian_uncensored.dat/scripts/`.
+- **Сборка и проверки**: пересобран `Fallout2_NextGen_Launcher.exe` (`17 169 009` Б) в 3 корня; `engine_full_audit.py` **45/45 GREEN** (оба профиля, 0 FAIL).
+
+### [FIX-145] `[ТЕСТИРУЕТСЯ]` Полная система ареста, вызова охраны, тюрем и анти-абуза (`dynamic_theft v1.2`)
+- **`standalone_mods/dynamic_theft/` (`scripts/gl_dynamic_theft.ssl`, `dynamic_theft.ini`, `text/*/game/dynamic_theft.msg`, `docs/PROJECT_BLUEPRINT_V1_2.md`, `README.md`)**:
+  - **Фиксы `FIX-140`:** сброс `last_arrest_track_key` после мирного исхода/отсидки, `set_sfall_return(2)` в `HOOK_STEAL` на Фазе 3, защита от `Esc` (`arrest_outcome := 1` до `start_gdialog`) и `reg_anim_clear`.
+  - **Анти-абуз и защита квестов:** возврат/конфискация через `rm_mult_objs_from_inven` + `add_mult_objs_to_inven` без `destroy_object` (с защитой слотов `INVEN_TYPE_WORN/LEFT_HAND/RIGHT_HAND`), возврат в контейнер на Фазах 1–2 в `INTFACELOOT`, очистка при чистой краже в Стелсе, защита квестовых PID с `cost=0..50` и `item_type_key_item` (всегда `major = 1`, запрет откупа), учёт рецидивов по `cur_town` (`dyn_dt_rc`/`dyn_dt_rt`, затухание `7` дней).
+  - **Охрана, города и баланс:** вызов ближайшего вооружённого охранника в радиусе `12` гексов (`not critter_can_barter`, `STAT_iq >= 4`, приоритет `PROTO_CR_HEAD_FID <= 0`, `obj_blocking_tile`, возврат на пост, подключение `OBJECT_TEAM_NUM` при бое; `[Запугать]` без охраны), исключение будущих спутников (`scripts.h`) и `MAP_RANGER_SAFE_HOUSE1..3`, камера НКР (`17889 -> 16291`), анти-софтлок камер Брокен Хиллс/Реддинга (`obj_is_locked`), Гражданин ГУ (`4/5`), Арройо без крышек, калибровка `Sneak`/`Steal`/`Lockpick` и 12 перков без двойного учёта сверх `sfall/perks.ini`.
+  - **Сборка и проверки:** `gl_dynamic_theft.int` (`50 912` Б) -> `dynamic_theft.dat` (`22 980` Б) в `Fallout2_Gameplay/mods/` (`Fallout2_HD` изолирован); `engine_full_audit.py` **45/45 GREEN**, `verify_engine_launch.py` OK (`PID 13540`, `sfall-log.txt` `> mods\dynamic_theft.dat : Done.`, `crash.dmp` отсутствует).
+
+### [FIX-142] Фикс ложной ошибки `Требуется WebView2` в `Fallout2_NextGen_Launcher.exe`
+- **`launcher_nextgen/Fallout2_NextGen_Launcher.spec`, `Fallout2_NextGen_Launcher.spec`, `launcher_nextgen/main.py`**:
+  - **Причина падения:** в прошлой сборке `.exe` (`10.12.2026 03:05:11`) в `PYZ.pyz` попал пустой namespace-пакет `System` (`(3, 17, 0)`), из-за чего `pythonnet` (`clr`) не мог импортировать `.NET`-пространство имён `System` внутри `pywebview`. При `console=False` исключение перехватывалось общим `except Exception` и показывало ложное сообщение `Требуется WebView2`, хотя WebView2 Runtime `158.0.4370.61` был установлен.
+  - **Исправления:** добавлено `excludes=['System']` в оба `.spec`; в `launcher_nextgen/main.py` добавлены запись полного traceback в `%LOCALAPPDATA%\f2_launcher_error.log` и проверка ключей реестра WebView2 Runtime перед показом диалога.
+  - **Сборка и проверки:** пересобран `Fallout2_NextGen_Launcher.exe` (`116 041 507` Б, `System in PYZ: False`), разложен в `E:\FALLOUT Ult pjt\`, `E:\Games\Fallout2_Ultimate\` и `AG_MIRROR`; прямой запуск из `E:\Games\Fallout2_Ultimate\` открывает окно `Fallout 2 Ultimate Wasteland Edition 2026 // Pip-Boy 2000 Plus`; `engine_full_audit.py` **45/45 GREEN**, `verify_engine_launch.py` OK (`PID 7276`).
+
+
+### [FIX-147] Итоги трёх волн
+
+- **2026-12-13 · FIX-147 · P0–P2.** Обновлены контракты sFall, списки NPC и обработчики краж. Исправлены курсор, подсветка, разведка, учёт опыта за побег и остатка боеприпасов. Восстановлены теги диалогов и голова Коннара в HD.
+- **P2.** Выкрики спутников проверяют критический флаг атакующего. Подсказка Храма срабатывает на старте хода игрока. Пробел вне боя перехватывается, закрытие мышью и клавишей A настраивается отдельно. Shift в инвентаре и окне добычи оставлен для переноса вещей. DAT2 сортируется до упаковки.
+- **Доставка.** Обновлены публикация и установка патчей, 75 контрольных сумм и три корневые копии лаунчера. Исключения HD перечислены в profile_overrides/Fallout2_HD/allowed_scripts.json.
+- **Проверки.** По 46 проверок профилей, баланс и 44 FID прошли. Статус игровых изменений — [ТЕСТИРУЕТСЯ]. В консольной сессии проверен старт Dustlight. Оба классических запуска останавливаются на инициализации D3D9. Интерактивная проверка P2 ещё требуется.
+- **История.** Система арестов перенумерована из второго FIX-141 в FIX-145. Доработка ЭЛТ и каталога лаунчера перенумерована из второго FIX-74 в FIX-146.
+
+### [FIX-151] `[ТЕСТИРУЕТСЯ]` Устранение тупиков квеста Модока / Фермы Призраков и выделение Джонни
+- **`tools/mcjo.ssl`, `tools/mcvegeir.ssl`, `tools/mcjonny.ssl`, `tools/mcbaltha.ssl`, `tools/mcchild.ssl`**:
+  - **`mcjo.ssl` / `mcjo.msg`**: сохранён `start_gdialog(..., 27, 7)` (`HEAD_JOMOD`), добавлен приём послания ушельцев (`{171}/{172}`) в `Node000`, `Node001` и `Node003` (при `ghost_farm_seed_unknown` открывается карта и квест), добавлен мирный вариант диалога про Джонни (`{5000}` -> `Node070b`/`Node070p`) вместо единственного враждебного `{289}`, а также прямой вопрос о пропавшем фермере (`{5003}` -> `Node089`) и возврат в `Node003` (`{5004}`).
+  - **`mcvegeir.ssl` / `mcvegeir.msg`**: сохранён `HEAD (28, 14)` и условная сборка награды (`#ifdef ECCO_BUILD`: `PID_HUNTING_RIFLE` + `PID_223_FMJ` в Gameplay, `PID_ASSAULT_RIFLE` + `PID_5MM_JHP` в HD); при недоставленном послании открывается диалог `Node036` вместо заглушки-флоатера; добавлен вопрос «Напомни, что случилось с тем фермером...» (`{5001}` -> `Node037`, без явных спойлеров); добавлен вопрос про мальчика (`{5007}` -> `Node038` строго после встречи с ним в пещере по `jonny_known`, с лорным ответом `{5008}`/`{5011}`/`{5009}` и обновлением Пип-Боя только при активном квесте); в `Node033` Вегейр чётко называет условие возврата Джонни (`{5005}`/`{5006}` с корректным возвратом в `Node002`/`Node036`/`Node001`), а в `Node003` убрано требование `jonny_seed_active` при наличии `jonny_known`/`jonny_request_home`/`jonny_seed_active`.
+  - **`mcjonny.ssl` / `mcjonny.msg`**: восстановлена 3D-голова Джонни `(170, 7)` дома и `(170, 14)` в пещере, в `talk_p_proc` добавлен `set_jonny_known`, в `Node002`, `Node013` и `Node020` разрешён разговор об уходе домой даже без стартового квеста Бальтаза (`{5000}` -> `Node014`); уточнено описание `{100}` («Светловолосый мальчик с поверхности.» / «You see a blond boy from the surface.»).
+  - **`mcbaltha.ssl` / `mcbaltha.msg`**: снята блокировка диалога `floater(240)` после `node_25` в `talk_p_proc`; добавлены `Node028`/`Node029` (сохраняется доступ к торговле и крафту/квестам EcCo в ветке `#ifdef ECCO_BUILD` и открывается старт квеста по факту встречи с Джонни без проверки `PE >= 6`); сохранены все `23` `{BAL*}` LipTag и `1001..1112`.
+  - **`mcchild.ssl`**: в `map_enter_p_proc` на `MAP_GHOST_LAKE` и `MAP_GHOST_CAVERN` мальчики ушельцев переключаются на `nmchld` (`0x010000A1`, при `art_exists`), выделяя Джонни (`nachld`, индекс `27`) среди массовки пещеры в `Fallout2_Gameplay`.
+- **Сборка и проверки**: 5 скриптов скомпилированы `compile.exe` (`exit 0`, раздельно `-mECCO_BUILD` для `ecco_top_compat.dat` и без флага для `HD`); 14 `.msg` (`RU`/`EN`, `dialog`/`dialog_female`) проверены на строгий `CP1251`/`Latin-1` и отсутствие пропущенных ID (`missing=[]`); пересобран `ecco_top_compat.dat` (`41` файл) и развёрнуты оба пакета (`REPO`, `Gameplay`, `HD`, `balance_presets`, `AG_MIRROR`); `engine_full_audit.py` **46/46 PASS** на обоих профилях, `deep_balance_audit.py` **PASS**.
+
+### FIX-152–157: обновление, настройки и каталог лаунчера
+
+Проверены докачка и локальный выпуск, совместимость старого EXE, фокус в каталоге, отсутствие ложных сохранений при неполном наборе файлов, раздельные архивы профилей. Контрольные журналы: [отчёт QA](Docs/LAUNCHER_QA_REPORT.md).
+
+### [FIX-169] `[ТЕСТИРУЕТСЯ]` Переработка медицины, отдыха, еды, квеста Нагора и нокаута напарников (`qa_medicine_nagor_revive.dat`)
+- **Отдых, дорога, гостиницы и еда (`tools/gl_survival_rest.ssl`, `mods/survival_rest.ini`, `ecco_config/misc.ini`, `rclou.ssl`, `kcardin/kcsajag/kctorr`):**
+  - Включён `RESTMODE_NO_HEALING` + `heal_time_travel=-1`: ожидание и дорога по карте мира дают `0 HP`.
+  - Полевой привал (`>= 6 ч` через `HOOK_RESTTIMER`) восстанавливает отряд максимум до `25% max HP` (роботы и нокаутированные напарники исключены).
+  - В Кламате (`kcardin`, `kcsajag`, `kctorr`, с сохранением всех 3D-голов и фонов) и Реддинге (`rclou`, оба 8-часовых пути) платный ночлег за 1 ночь лечит до `100% max HP`.
+  - Через `HOOK_DRUGSEFFECT` установлен общий потолок лечения едой `70% max HP` с очередью отложенного лечения (`627/628`), без блокировки нелечебных предметов.
+- **`First Aid`, `Doctor` и стимпаки (`tools/_pbs_fork/gl_pbs_healing_skills.ssl`, `gl_pbs_barter.int`, `ecco_config/loot.ini`):**
+  - `First Aid` (`8–16 HP`, без аптечки потолок `65%`, суточный лимит от `EN` `3/4/5` + лимит попыток `+2`), `Doctor` (`6–12 HP`, отдельный лимит `2/3/4` от `EN`, детерминированные пороги травм `60/50/30` и глаз `75/65/45`, проверка до траты заряда и плоская история на `save_array` за 24 ч).
+  - Стимпаки (`40/144`): цена покупки увеличена до `300/550` при сохранении прежней базы продажи `150/350` в `gl_pbs_barter` и `reduce_drugs_percent=65` в `loot.ini`.
+- **Квест Нагора и Дымка (`tools/_rpu_fork/{acnagor,acdog,argarden}.ssl`, `dialog`/`dialog_female` RU/EN):**
+  - Убран баг `0x64 -> 0x44`, разделены оригинал и временный раненый Нагор в угодьях, закрыты перезапись стадии собакой, окно спасения уравнено до `100 XP`, добавлены женские реплики `{500}..{507}` (CP1251/ASCII) и временное сопровождение в Арройо по `CH >= 6` / `Speech >= 45`.
+- **Нокаут и спасение напарников (`tools/gl_companion_revive.ssl`, `mods/companion_revive.ini`):**
+  - При обычном смертельном уроне (без плазмы/огня/взрыва/оверкилла) спутник падает на `1 HP` (`DAM_KNOCKED_OUT`), AI не добивает лежащего (`HOOK_FINDTARGET`), счётчик ходов `2 + EN/2` идёт по полным ходам героя (`HOOK_COMBATTURN`), поднятие разрешено строго после боя (`First Aid`/`Doctor`/Стимпак, роботам `Repair`) с учётом `Medic` и `Living Anatomy`.
+- **Лаунчер и статус:** добавлен модуль `survival_medicine_revive` `[ТЕСТИРУЕТСЯ]` в `Fallout2_NextGen_Launcher` (`mods_data.js`, `main.py`, `i18n.js`, `index.html`, постер `survival_medicine_revive.png`). Собрано в закрытом QA (`46/46 engine_full_audit`, `44/44 npc_variety`, `17/17 VFS`, живая сборка не тронута до ручной проверки).
+
+### [FIX-170] `[ТЕСТИРУЕТСЯ]` Медицина V2, фикс автообновлений, перевод QA в основную сборку (v1.1.0) и инсталлятор
+- **Медицина V2 (`tools/gl_companion_revive.ssl`, `tools/gl_survival_rest.ssl`, `tools/_pbs_fork/gl_pbs_healing_skills.ssl`, `tools/_pbs_fork/gl_pbs_apcost.ssl`, `qa_medicine_nagor_revive.dat`, `qa_ecCo_apcost_fix.dat`, `mods/companion_revive.ini`):**
+  - Разделены роли навыков: суточный лимит оставлен только для опыта (`25/50 XP`), ступени лечения привязаны к эффективному навыку (`First Aid 6–32 HP`, `Doctor 3–16 HP`), добавлены модификатор Удачи `(LU-5)*3`, мирный пол `15%`, потолки голых рук `50/65/75%` и кровотечение `1–3 HP` при критпровале без аптечки.
+  - Разрешена боевая Первая помощь через Skilldex за фиксированные `2 ОД` (крит `x1.5`, запрет на сбитых напарников; наборы `47/408/91/409` запрещены в бою).
+  - Резерв Доктора (`2/3/4` по `EN` самого врача) списывается только при реальном приросте HP и сбрасывается строго одним непрерывным привалом `>= 6 ч` или в 4 платных ветках гостиниц (`kcardin`, `kcsajag`, 2 тарифа `rclou`). Добавлена инициализация 47 исходных наборов с `0` зарядов на картах.
+  - Закрыты дыры нокаута напарников: пропуск хода в бою (`HOOK_COMBATTURN`), удержание позы и флагов без стирания переломов/слепоты, блокировка `talk_proc`, реальный таймер `get_uptime()` (`45 + 5*EN` сек на локальной карте), гибридный порог смерти (`max(50, 50% HP)` и `max(25, 25% HP)` для плазмы/огня/взрыва), разделение лёгкого (`0..15`) и тяжёлого (`16+`: только `Doctor >= 25` или суперстимпак) подъёма.
+  - В едином владельце ОД `gl_pbs_apcost.int` реализован штраф `+0/+2/+4 ОД` за повторный обычный стимпак в бою (`PID 40`, суперстимпак и мирное время без штрафа) по всем маршрутам (рука, инвентарь, портрет, `INTFACEUSE`).
+- **Автообновления и лаунчер (`launcher_nextgen/updater.py`, `launcher_nextgen/main.py`, `launcher_nextgen/update_trust.py`):**
+  - Устранено падение `Path.relative_to()` на коротких `8.3`/кириллических путях Windows (`test_update_signatures.py` `20/20 PASS`, `test_updater_resume.py` `8/8 PASS`), добавлен бэкап `survival_rest.ini`/`companion_revive.ini`, расширен `canon_excluded` для классического `HD`-профиля, встроен публичный ключ `Ed25519` для подписанных патчей и пересобран `Fallout2_NextGen_Launcher.exe`.
+- **Продвижение и релиз (`E:\Games\Fallout2_Ultimate`, `installer/setup_script.iss`):**
+  - Проверенная сборка переведена в основную `E:\Games\Fallout2_Ultimate` (прежняя сохранена в `Fallout2_Ultimate_Legacy_20261216`), синхронизированы `rework_2026`, `checksums.json`, документация и `release_baseline.json` (`v1.1.0`); пройдены `engine_full_audit` (`46/46 GREEN` оба профиля), `test_npc_variety_pools` (`PASS`), живой тест подписанного обновления и сборка дистрибутива `Setup_Fallout2_Ultimate_2026.exe`.
+
+### [FIX-171] Перенос чистых квестовых и диалоговых фиксов в `Fallout2_HD` (`Canon / Clean`)
+- **Квест Нагора и Дымка (`Fallout2_HD/mods/rpu_russian_uncensored.dat`, `Fallout2_HD/mods/arroyo_nagor_fix.dat`, `Fallout2_HD/mods/mods_order.txt`):**
+  - Из `qa_medicine_nagor_revive.dat` выделен и перенесён в `Fallout2_HD` чистый фикс клонирования/спасения Нагора и Дымка в Арройо (`acdog.int`, `acnagor.int`, `argarden.int`, `acnagor.msg` RU/EN `dialog` и `dialog_female`) без перенесения механик медицины, отдыха и нокаута напарников.
+  - Для английской женской ветки `acnagor.msg` собран отдельный архив `arroyo_nagor_fix.dat` (`1 822` Б) поверх `english_female_dialog_fix.dat`.
+- **Чистые диалоги, 3D-головы и Модок:**
+  - Проверено, что `FIX-151` (`mcjo`, `mcvegeir`, `mcjonny`, `mcbaltha`, `mcchild`) и `FIX-147` (`vcconnar.int`) уже активны в `Fallout2_HD/mods/rpu_russian_uncensored.dat`.
+  - Досинхронизированы 6 чистых `.msg` для паритета `dialog_female`/LipTag (`vcmclure`, `acmynoc`, `dcmom`, `vcstark`, `dcvic`, `ncalgern`); 4 проблемных файла с `{{` из GP в HD не переносились.
+- **Верификация и синхронизация:** `engine_full_audit` **46/46 GREEN** на обоих профилях (`L8_CANON_ISOLATION` PASS), старт `Fallout2_HD` `[PASS]` с загрузкой `arroyo_nagor_fix.dat` и `rpu_russian_uncensored.dat`, документация и `release_baseline.json` (`v1.1.0`) обновлены.
+
+### [FIX-172] Выбор движка `Dustlight CE` / `sFall 5.1.5.1` для `Canon / Clean` на главном экране лаунчера
+- **Главный экран лаунчера (`launcher_nextgen/ui/index.html`, `ui/css/components.css`, `ui/js/app.js`, `ui/js/i18n.js`):**
+  - Прямо в карточку `CANON / CLEAN (КЛАССИКА)` добавлен переключатель движка `Dustlight CE` (DX11 свет, тени и тёмные ночи `Ctrl+F7` + поддержка HD-паков `hd/` `Ctrl+F8`, включён по умолчанию) / `Classic sFall` (`5.1.5.1`, все QoL-скрипты и полные ветки Нагора) с живым описанием особенностей выбранного режима на RU и EN и поддержкой клавиатуры.
+- **Логика запуска и сборка (`launcher_nextgen/main.py`, `launcher_config.json`, `Fallout2_NextGen_Launcher.exe`):**
+  - В `LauncherBridge` (`read_config`, `_apply_config`, `launch_profile`) добавлено хранение и обработка `hdEngine` (`"dustlight"` / `"sfall"`). Пересобран `Fallout2_NextGen_Launcher.exe` (`122 517 541` Б), синхронизирован в `E:\FALLOUT Ult pjt` и `E:\Games\Fallout2_Ultimate`.
+- **Верификация:** `node -c`, маршрутизация `launch_profile('hd')`, холодный старт EXE (4 сек), `engine_full_audit` (`46/46 GREEN` оба профиля), `verify_engine_launch` (`Fallout2_HD` на `dustlight.exe` и `fallout2.exe`, `Fallout2_Gameplay` на `fallout2.exe`), `test_update_signatures` (`20/20`), `test_updater_resume` (`8/8`), `test_npc_variety_pools` (`40/40`), обновлён `release_baseline.json` (`v1.1.0`).
+
+### [FIX-173] Предрелизный фикс `v1.1.0`: синхронизация `checksums.json` (`127/127 OK`) и текстов инсталлятора
+- **Целостность (`checksums.json`, `Fallout2_NextGen_Launcher.exe`):**
+  - Обновлена SHA-256 сумма `Fallout2_HD/mods/mods_order.txt` после `FIX-171` и добавлен `Fallout2_HD/mods/arroyo_nagor_fix.dat` (`127` записей); тройная синхронизация `E:\Games\Fallout2_Ultimate\checksums.json`, `launcher_nextgen\checksums.json` и встроенного ресурса в пересобранном `Fallout2_NextGen_Launcher.exe` (`122 517 653` Б) подтверждена.
+- **Инсталлятор (`installer/setup_script.iss`, `info_before_*.txt`, `info_after_*.txt`):**
+  - Обновлена версия до `v1.1.0 (FIX-173)` (`1.1.0.173`), убраны устаревшие упоминания `Open Beta v1.0 / FIX-135` и «33 контрольных сумм» (заменено на `127`), актуализировано описание выбора движка `Dustlight CE` / `sFall` и список ближайших планов.
+- **Верификация:** `CHECKSUMS_TRIPLE_PARITY=OK`, `verify_integrity` **127/127** (`overall: ok`), `check_smart_health` (`can_launch=True`), холодный старт EXE (4 сек), `engine_full_audit` (`46/46 GREEN` оба профиля) и свежий `release_baseline.json` (`v1.1.0`).
+
+### [FIX-174] Исправление дистанции лечения для `FLAG_MULTIHEX` существ (брамин Босс в Модоке)
+- **Скрипты медицины и реанимации (`gl_pbs_healing_skills.ssl`, `gl_companion_revive.ssl`, `qa_medicine_nagor_revive.dat`):**
+  - В `qa_near()` и `before_actual_rescue()` учтён флаг `FLAG_MULTIHEX` (`0x800`) у врача и цели: максимальный допустимый `tile_distance_objs` теперь `1 + multihex(user) + multihex(target)` (`2` для человека рядом с брамином, по формуле `objectGetDistanceBetween` движка). Устранён ложный отказ «Подойдите ближе: цель должна быть рядом и на том же уровне» при применении Доктора к брамину Бесс/Боссу в Модоке и любым крупным существам.
+  - Пересобран `qa_medicine_nagor_revive.dat` (`50 084` Б), обновлены `checksums.json` (`127/127`), `Fallout2_NextGen_Launcher.exe` (`122 516 416` Б) и `release_baseline.json` (`v1.1.0`); `engine_full_audit` `46/46 GREEN`.
+
+### [FIX-175] Аудит квестов RPU и починка ЭЛТ / 6 каналов мини-ТВ лаунчера
+- **Аудит квестов RPU:**
+  - Проверены 1500+ `.ssl` скриптов (`DAM_CRIP_*`, `SKILL_DOCTOR`, `SKILL_FIRST_AID`, `SKILL_REPAIR`, `use_obj_on_p_proc` с медикаментами): конфликтные места без `script_overrides` ограничиваются квестами браминов (`mcbess.ssl` и `ncangbra.ssl`), уже закрытыми `FLAG_MULTIHEX` в `FIX-174`.
+- **ЭЛТ и мини-ТВ лаунчера (`launcher_nextgen/main.py`, `ui/index.html`, `ui/css/*`, `ui/js/app.js`, `ui/assets/*`):**
+  - Исправлена блокировка ЭЛТ-полосы, помех и смены каналов из-за системной настройки Windows (`MinAnimate=0` -> `prefers-reduced-motion: reduce`) и одноразового `localStorage` в `pywebview`: `crtMode` и `pipboyMotion` (`on` по умолчанию) сохраняются в `launcher_config.json`.
+  - Убрано двойное наложение `pip-tv-*.svg` + `tuner-actor` в мини-ТВ, добавлены `vault_boy_saves.png` и `vault_boy_changelog.png` (`256x256` RGBA), возвращено фосфорное свечение, зерно помех и `crt-channel-zap` при переключении вкладок, исправлен ярлык `Запуск Лаунчера.lnk`.
+  - Пересобран `Fallout2_NextGen_Launcher.exe` (`122 667 816` Б), пройдена визуальная проверка 6 вкладок в Edge headless, `EXE_ASSETS_PARITY=OK`, `127/127` целостность, `engine_full_audit` (`46/46` x2) и `release_baseline.json` (`v1.1.0`).
+
+### [FIX-176] Устранение сильных лагов в DX9 (`NVIDIA DRS FRL=60`, `f2_res.ini REFRESH_RATE=60` и чтение `fpsLock`)
+- **Диагностика (`sfall-FAQ.txt`, NVAPI, конфиги, процессы Windows):**
+  - В `E:\Games\Fallout2_Ultimate\launcher_config.json` (`fpsLock="60"`), обоих `f2_res.ini` (`REFRESH_RATE=60`) и активном профиле NVIDIA DRS (`0x10835002 = 60`) оказался включён драйверный ограничитель кадров 60 FPS — по `sfall-FAQ.txt` (`Fallout is noticeably lagging in DX9 graphics modes`) и `Graphics.cpp` это тормозит каждый вызов `Present()` в DX9; причиной регрессии была строка в `LauncherBridge.read_config()`, подтягивавшая `f2_res.ini REFRESH_RATE=60` в `fpsLock`. Во время ручной проверки также работала `StardewModdingAPI` (`335–336` модов, `208–233% CPU`), конкурируя за процессор и D3D9.
+- **Исправления (`launcher_nextgen/main.py`, `ui/index.html`, `ui/js/i18n.js`, `E:\Games\Fallout2_Ultimate\`):**
+  - Убрана перезапись `cfg["fpsLock"]` из `f2_res.ini` `REFRESH_RATE`, зафиксирован `REFRESH_RATE=0` в `enforce_hardware_thermal_guards()` и `_apply_config()`, уточнены подписи `#select-fps` в UI.
+  - Сброшены `launcher_config.json` (`fpsLock="0"`), `f2_res.ini` (`REFRESH_RATE=0` в `Gameplay` и `HD`) и профиль NVIDIA DRS (`0x10835002 = 0`); пересобран `Fallout2_NextGen_Launcher.exe` (`122 667 083` Б), обновлены теги установщика (`FIX-176` / `1.1.0.176`) и `release_baseline.json`.
+
+### [FIX-177] Фикс ветки ружья Джонни у Балтаза и спокойный возврат находки (`Gameplay` + `HD`)
+- **Скрипт и диалоги (`tools/mcbaltha.ssl`, `mcbaltha.msg` RU/EN, `ecco_top_compat.dat`, `rpu_russian_uncensored.dat`):**
+  - В `Node002` возвращено взаимное исключение `else if` перед `{172}` (фраза о гибели Джонни в колодце больше не появляется, если игрок уже знает, что Джонни жив, или сообщил об этом Балтазу через `node_25`). В `talk_p_proc` и `Node996` добавлена защита `gave_jonny_gun and (node_25 == false)` от ложного входа в траур `Node004`.
+  - Добавлены `Node030` (при активном `node_25`) и `Node031` (дома в `Node027`) для спокойного возврата ружья Джонни с одноразовой наградой (`+2` кармы, `+2` репутации Модока, `+50 XP`, `25` монет) и строками `{5003..5006}` в RU (`CP1251`) и EN (`Latin-1`).
+  - В `GEMINI.md` и `fallout2-modder/SKILL.md` добавлен `State-Chain & Mutual-Exclusion Gate`; пересобран `ecco_top_compat.dat` (`265 103` Б), обновлены `checksums.json` (`127/127 OK`), `Fallout2_NextGen_Launcher.exe` и `release_baseline.json`.
+
+
+### [FIX-178] Разделение пользовательского ченджлога в лаунчере и внутренней хронологии (`CHANGELOG_2026.txt`, `ui/js/*`, `ui/index.html`)
+- **Пользовательский журнал (`CHANGELOG_2026.txt`, `17 746` Б):**
+  - Удалены внутренние номера `FIX-XX`, техраздел правок самого лаунчера/установщика/автотестов, устаревшие данные (`120 FPS` DRS, `46/46`, `75/75`) и дублирующая история промежуточных переделок.
+  - Оставлены только реальные игровые исправления (включая ветки Нагора/Дымка, Модока/Вегейра/Бальтаза/Джонни и возврат ружья, починку лечения `FLAG_MULTIHEX` существ) и финальное состояние добавленных механик (`EcCo 0.9.9 + Ролевой баланс`, `Медицина, отдых и нокаут напарников V2`, `Тактика и случайные встречи`, `Воровство и охрана`, `Wasteland Voices`, `NPC Variety`, `QoL / Подсветка`) + различия профилей `Fallout2_Gameplay` и `Fallout2_HD`.
+- **UI лаунчера и правила (`mods_data.js`, `index.html`, `i18n.js`, `GEMINI.md`):**
+  - Убраны внутренние ссылки `FIX-151` / `FIX-170` / `FIX-63` / `FIX-104` из карточек и подсказки поиска; в карточке медицины поправлен таймер нокаута напарников (`3+EN/2` согласно `companion_revive.ini`); в `GEMINI.md` закреплено правило разделения пользовательского и инженерного ченджлогов.
+  - Файлы синхронизированы в `E:\Games\Fallout2_Ultimate\` и зеркало, пересобран `Fallout2_NextGen_Launcher.exe` (`122 667 583` Б), пройдены `publish_update.preflight()` и `verify_integrity` (`127/127`, `release_baseline.json` не перезаписывался).
+
+### [FIX-179] Синхронизация бинарных входов мастера
+- Синхронизация 8 бинарных копий мастер-проекта с фактическим Gameplay без изменения профилей. Три DAT: dynamic_theft, npc_variety, tactical_encounters. Пять INT-копий: gl_pbs_steal (DYN_BLK1), gl_highlighting и gl_qol_interface (победители qa_phase4_input), gl_laststand в tools и в каталоге мода. ecco_top_compat уже идентичен в мастере, Gameplay и rework_2026; версия Бальтаза FIX-177 сохранена. Заметки FIX-178 сохранены без переписывания. Сейвы не читались и не менялись. Миррор INT не доказывает актуальность SSL; SHA и откат: Agent_Bridge/Turn07/Integration/MasterSync/sync-rollback.
+
+
+### [FIX-181] Накат пакета Turn 07 + широкое окно сообщений (`IFACE_BAR_WIDTH=800`), починка запертых сундуков в подсветке и отключение `MapBlurFX`
+- **Применён пакет Turn 07 (`apply_turn07_final.json`, 96 файлов):** закрыты `H1` (`kctorr.int` для Торра в `qa_medicine_nagor_revive.dat`), `H3` (`USEOBJON` non-critter guard в `gl_pbs_healing_skills.ssl`), Алджернон (`ncalgern` + `scripts.lst`), `Jotisz` / `nibasdor` / `animfrvr` / `EPASL` / теги `TROY1`/`WEST1` / `heads.lst`, `npc_variety` (`ncband`) / `npcarmor` / `InventoryFilter` (`D` в `COUNTERWIN`) / `KeysHelp` (RU/EN `.msg`) / `SFX #60`, безопасный `switch_balance_preset.py` (`H4`), `AutoQuickSavePage` (`H2`), честный переключатель `H5`, ограничения `res x scale`, транзакционный откат апдейтера, чистый staging `setup_script.iss` (`B1`) и усиленные аудиты `engine_full_audit.py` / `deep_balance_audit.py` — при сохранении `FIX-178` и `FIX-180`.
+- **Широкий лог в нижнем баре (`IFACE_BAR_WIDTH=800`):** в `launcher_nextgen/main.py`, обоих живых `f2_res.ini`, `templates/golden_configs/f2_res.ini` и `installer/release_defaults/*/f2_res.ini` ширина панели увеличена с `640` до `800` (окно сообщений `167 -> 327 px`, ровно в 2 раза шире, на родной рамке `hr_iface_800.frm`); строка добавлена в `CHANGELOG_2026.txt`.
+- **Подсветка и размытие (`tools/gl_highlighting.ssl`, `qa_phase4_input.dat`, живые INI):** при выключении `Doors=0` запертые сундуки больше не скрываются, а подсвечиваются зелёным/серым как контейнеры; выставлены `EmptyContainers=1`, `Scenery=0`, `Doors=0` и `mapBlurFx=False`; обновлены `checksums.json` и `Fallout2_NextGen_Launcher.exe` (`122 687 837` Б).
+
+### 2026-12-17 · FIX-182 · Подсветка, доступные реплики и чистая упаковка v1.1.0
+
+- Возвращена защита Shift/Caps и модальных экранов в Gameplay без отката цветов запертых контейнеров. В диалоговых оверлеях восполнены только строки с подтверждённым вызовом и исходным текстом.
+- В чистом HD-шаблоне восстановлен `[ui] anim_speed=1.500000`; сохранены `cycle_speed_factor=1.550000`, 1280×720 и HUD 800 px. Синхронизированы SHA-256, staging и локальный baseline. Рабочие настройки и сохранения не менялись. Публикация не выполнялась.
+
+
+### 2026-12-17 · FIX-183 · [ТЕСТИРУЕТСЯ] Ручной выбор оружия и брони напарников + фиксация в бою (`party_equip.dat`, `Fallout2_Gameplay`)
+- Добавлен автономный модуль `gl_party_equip` (`party_equip.dat` + `party_equip.ini`, только `Fallout2_Gameplay`): по клавише `E` (`Hotkey=18`) вне боя открывает нативное меню выбора конкретного оружия и брони напарника (при наведении — сразу для него, иначе — список отряда).
+- Закрепляет выбранное оружие в бою через `register_hook_proc_spec(HOOK_BESTWEAPON)` и `HOOK_CANUSEWEAPON` (состояние в sFall-массиве `PEQ_WPN`, без изменения `VAULT13.GAM`), с безопасным возвратом к запасному оружию при полном расходе патронов; броня снимается/надевается через `unwield_slot` + `wield_obj_critter` (совместимо с `gl_npcarmor`).
+- Прогнаны `compile.exe` (exit 0) и `engine_full_audit.py` (`44 PASS, 0 FAIL` на обоих профилях), обновлены `checksums.json` (`130` записей). Живой интерактивный тест в бою ждёт ручной проверки в игре.
+
+
+### 2026-12-17 · FIX-184 · [ТЕСТИРУЕТСЯ] Ребаланс дробовиков 12 калибра (градация урона по дальности) и инициатива в 1-м раунде (`combat_ballistics.dat`, `Fallout2_Gameplay`)
+- Снижен перекачанный множитель картечи `PID 95` (`×1.6 -> ×1.25`), поджата база Боевого дробовика (`15–30 -> 14–26`), расширена максимальная дальность всех 5 дробовиков (можно стрелять вдаль без искусственного «Цель вне досягаемости») и внедрено плавное падение урона по дистанции (`HOOK_COMBATDAMAGE` после `gl_pbs_damage_mod`: картечь `100/75/45/20/10%`, жекан `100/75/50/25%`, Дыхание Дракона `100/50/15%`).
+- Внедрена честная проверка инициативы в 1-м раунде (`HOOK_COMBATTURN`): при нападении врага игрок с более высокой `Sequence + 2×AG` (с учётом оружия в руках и Стелса) может перехватить первый ход вместо гарантированного бесплатного выстрела врага.
+- Развёрнуто в `Fallout2_Gameplay` (`combat_ballistics.dat` + `combat_ballistics.ini`, `checksums.json` `131` запись), прогнаны `deep_balance_audit.py` (`RC=0`) и `engine_full_audit.py` (`RC=0`, `44 PASS, 0 FAIL` оба профиля).
+
+
+### 2026-12-17 · FIX-185 · [ТЕСТИРУЕТСЯ] Фикс самоподъёма напарников в бою + укрытия (+AC) и отход напарников с линии огня (`Fallout2_Gameplay`)
+- В `gl_companion_revive.ssl` (`qa_medicine_nagor_revive.dat`) закрыта причина самоподъёма лежачих напарников с 1 HP через 2–3 раунда боя (`EVENT_TYPE_KNOCKOUT`): `hold_pose` теперь работает и во время боя (`tick_window` + `combatturn_hook`) и сразу гасит `ANIM_back_to_standing`.
+- В `gl_combat_ballistics.ssl` (`combat_ballistics.dat` + `combat_ballistics.ini`) добавлены динамический бонус укрытия (`HOOK_TOHIT`: `+15 AC` у стены/укрытия со стороны стрелка, `+12 AC` за низким препятствием на линии огня, видно в `%` прицела) и автоматический шаг напарника на 1 гекс вбок за `1 ОД`, если он перекрывает линию огня игрока.
+- Обновлены `checksums.json`, прогнаны `deep_balance_audit.py` (`RC=0`) и `engine_full_audit.py` (`RC=0`, `44 PASS, 0 FAIL` оба профиля).
+
+
+### 2026-12-17 · FIX-186 · [ТЕСТИРУЕТСЯ] Gameplay: прицельные атаки и Волна A
+- Бозар 50→40; метательный нож 8–12; пневмокопьё 16–26. ОД сохранены. Min ST исправлен в обеих локалях; `klatoxcv.map` не редактировался.
+- Штатный возврат sFall #55 согласует выбранную ИИ зону с повторным расчётом попадания. Модель А, новый штраф одной руки, Heave Ho! и альтернативное требование Slayer. BRoF закрыт; MicroEyes и контузия выключены.
+- `combat_ballistics.dat`: 75800 Б, SHA-256 `10d1b1478aaae352541c0ee5dc5cc612035533907970c90783e9348ef6afda83`. Четыре лишних CR в порядке загрузки удалены без перестановки строк; проверен фактический монтаж архивов. HD, сейвы, `ddraw.ini` и Medicine V2 не изменены.
+- Итоговые `engine_full_audit.py`, `deep_balance_audit.py` и 50-секундный запуск: RC 0. `L8_CANON_ISOLATION` PASS; 44/44 архивов в журнале. Изображение меню и живой бой не подтверждались.
+- Отчёт и 7 проверок для живого боя: `Agent_Bridge/turn_08_gpt_aimed_balance_report.md`. Откат: `Backups/FIX-186_aimed_weapon_balance/ROLLBACK.md`.
+
+
+### 2026-12-17 · FIX-187 · [ТЕСТИРУЕТСЯ] Укрытия V2
+
+- Только Gameplay: проверенная простреливаемая преграда в первом кольце цели; мягкая поправка торса, защита слабых шансов и точный прежний режим `Algorithm=1`. Эксперименты выключены. 15 записей архива FIX-186 неизменны, заменён его общий баллистический INT.
+
+### 2026-12-17 · FIX-188 · [ТЕСТИРУЕТСЯ] Динамическое воровство v1.3
+
+- Только Gameplay: LOS без повторной обрезки Стелса, реальный свет, штраф толпы без удвоения, имя свидетеля, передача поимки лежачей цели, выход из окна на аресте. `qa_dyn_blk.dat` снят с загрузки, исправленные владельцы — `dynamic_theft.dat` и `ecco_top_compat.dat`. Контрольные суммы, ручные проверки и откат: `Agent_Bridge/turn_09_gpt_cover_v2_and_theft_v1_3_report.md`.
+
+### 2026-12-17 · FIX-189 · [ТЕСТИРУЕТСЯ] · Guarded Critical Scatter
+
+- Только Gameplay: редкий перелом от подтверждённого входящего одиночного критического попадания. 8% до проверки EN, не больше одного нового перелома на сторону игрока за бой. Без добавления DROP, KD, KO, LOSE_TURN, BLIND и без изменения урона/ОД.
+- HD и Medicine V2 не изменены. Отчёт и точечный откат: `Agent_Bridge/turn_10_gpt_incoming_limbs_report.md`.
+
+### FIX-190 [ТЕСТИРУЕТСЯ] — Медицина V3 и линия огня V3 (2026-12-17)
+- Gameplay: новые сроки нокаута, повторный бой без пополнения окна, запрет лечения down в бою, осмотр по Doctor 40/80 и First Aid 65. Защищённые профили и сейвы не изменены.
+- Предупреждение о первом союзнике на линии, новый план отхода в тени. SingleMissDuckApply=0, MoveNative=0, FollowupApply=0, TravelCharge=0. Цены, патроны, лут, ночной штраф и FIX-183…189 сохранены.
+- Отчёт и четыре проверки: Agent_Bridge/turn_11_gpt_medicine_v3_and_lof_report.md. Бэкап: Backups/FIX-190_medicine_v3_and_lof_v3.
+
+### FIX-191 [ТЕСТИРУЕТСЯ] — повторные попадания и ИИ напарников (2026-12-17)
+- Только Gameplay. FollowupApply=1, учёт основного и дополнительных попаданий в #5, подтверждение в #55, ограничение остатка времени и ходов. Штатные фатальные исходы сохранены.
+- Вик 54 держит дистанцию. Сулик 74 осторожнее с очередями. Проверка анимации для E, условный переход на одиночный выстрел и шаг с резервом ОД. Ночную сцену ещё нужно проверить в бою.
+- Три SSL скомпилированы, обновлены четыре DAT, INI и контрольные суммы. Статика 44 проверки, 7 предупреждений, deep_balance_audit прошёл. В логе 43/43 DAT и Init Done, без ошибок скриптов. Игрок закрыл окно до конца проверки.
+- Отчёт и чек-лист в Agent_Bridge/turn_12_followup_and_companion_ai_report.md. Откат в Backups/FIX-191_followup_and_companion_ai/.
+
+### FIX-192 [ТЕСТИРУЕТСЯ] — прицельные криты и анатомия русской локали (2026-12-17)
+- Для исходящего крита ГГ: голова получает ступенчатый KD/LOSE_TURN/KO; руки получают гарантированный перелом с severity 3, множители конечностей уточнены; шесть русских названий у людей исправлены, лапы животных сохранены.
+- Gameplay, поверх FIX-191; ПК #38, роботы, Хорриган, HD и сейвы не менялись. Аудиты статические, живой бой не проводился. Отчёт: Agent_Bridge/turn_13_dot_aimed_crit_localization_report.md.
+
+
+## 2026-12-17 — FIX-193 [ТЕСТИРУЕТСЯ] (Fallout2_Gameplay)
+- **ДОБАВЛЕНО (`[AimedNormalBonus]`):** бонус урона после брони для некритических прицельных попаданий ГГ по живым враждебным людям — голова `+30%` (макс `+12 HP`) и глаза в упор `+45%` (макс `+15 HP`, ножи в 1 гексе / разрешённые одиночные выстрелы в упор), без обхода брони и без сложения с критами.
+- **ДОБАВЛЕНО (`[CqbPenalty]` V1):** замена старого штрафа EcCo в упор внутри `HOOK_TOHIT` — с дробовиков снят штраф (`0%`), для длинных винтовок (`-16/-4/0` ГГ, `-11/-3/0` ИИ, `-8/-2/0` напарники) и тяжёлых прямых стволов (`-30/-14/0` ГГ, `-20/-9/0` ИИ, `-15/-7/0` напарники) введён честный штраф на 1–2 гексах с учётом `multihex`. Очереди, огнемёты, гранатомёты и клинч V2 пока отключены.
+- **ПРОВЕРКА:** 6 636 офлайн-тестов INT, `engine_full_audit.py` (44/44), `deep_balance_audit.py` (PASS). Бэкап в `backups\pre_FIX193_20261217\`.
+
+
+### FIX-194 [ТЕСТИРУЕТСЯ] — спасение напарников и заживление в пути (2026-12-17)
+- Только Fallout2_Gameplay. Окно спасения в бою увеличено на 50%, без ослабления мгновенно смертельных попаданий. При выборе цели преимущество получает стоящая видимая угроза в дальности оружия.
+- В движении на глобальной карте ГГ восстанавливает 2 HP за 6 игровых часов, до 50% максимума. Стоянка и ожидание не засчитываются; еда до 70% и полноценное лечение сохранены. Урон и меткость без изменений.
+- Компиляция и статические аудиты пройдены; живой бой и поход не запускались. Точечный откат: Backups/FIX-194_travel_and_rescue/rollback.py.
+
+### 2026-12-26 · FIX-195 `[ТЕСТИРУЕТСЯ]` — Кандидат баланса `UWE 1.1.2` (только `E:\...\Fallout2_Gameplay`)
+- **`G03` (`party_equip.dat`):** закреплённое оружие напарника теперь проверяется по совместимому калибру (на пустом магазине), запрету смешивания в непустом, `AMMOCOST` и `mag_size`.
+- **`AG-16` + откат `AG-02` (`combat_ballistics.dat`):** перед необязательным шагом с линии огня проверяются оба хода (`STAT_max_move_points`, перенос до `2 ОД`, перезарядка, `AMMOCOST`, `PROTO_WP_BURST`); временная эвристика `AG-02` на `E:` откачена к чистому `RC195`.
+- **`B4` кандидат (`gl_pbs_critical_table.int`):** `DAM_BYPASS` добавлен только к голове на тяжести `4–5` для `dude_obj` (не затрагивает KO, глаза, множители и врагов; до живой приёмки в релизе базой остаётся `A`).
+- **`AG-01` (`ecco_top_compat.dat`):** разделены `arg7 = raw_chance + delta` и `arg0` с поправкой EcCo для устойчивости ауры Харизмы при любом порядке хуков.
+- **`G01`, `AG-12`:** выровнен тестовый лист `builds_v1_2.csv`; уточнено описание снятия оружия с лежащей цели в `standalone_mods\dynamic_theft\README.md`.
+- **Верификация:** `compile.exe` `4/4` `rc=0`, `G03 13/13`, `AG-16 10/10`, `AG-01 7/7`, `engine_full_audit.py` `RC=0` (`44/44`, `7` старых WARN оба профиля), `deep_balance_audit.py` `RC=0` (оба профиля). `D:`, `RC195`, `HD` и сейвы не изменены; игра не запускалась; публикация не выполнялась. Бэкап: `Backups\pre_UWE_1_1_2_20261226\`.
+- **Проход 2 по §5 GPT (2026-12-26):** исправлены `AG-16` (`05c28f976c37`, по-PID остаток и `Fast Reload` для `299/300/398` -> `combat_ballistics.dat 239980cc42e8`), `AG-01` (`789a9c09854a`, точный контракт `EcCo` на `115/117/24/94/95/96` -> `ecco_top_compat.dat 2dca12d36892`), `G01` (`validate_builds_v1_2.py`, `24/24 PASS`), синхронизированы `.int`/зеркала (`dist/combat_ballistics.dat` заморожен как эталон `A` `5b3062fd8d46`, `qa_medicine_nagor_revive.dat` на `E:` не тронут `9ed82557a259`), переведён сборщик `build_1_1_2.py` на атомарную замену с round-trip проверкой и откатом (`--self-test-rollback PASS`). Все статические проверки (`verify_1_1_2.py`, `validate_builds_v1_2.py`, `engine_full_audit.py`, `deep_balance_audit.py`) — `RC=0`, `0` новых предупреждений. Бэкап прохода 2: `Backups\pre_UWE_1_1_2_pass2_20261226\`.
+- **Проход 3 по §6 GPT (2026-12-26):** в `AG-01` (`gl_rpg26.int f1415f2fa6c1` -> `ecco_top_compat.dat 2f0440523b2e`) условие входа переведено на `raw_chance > 0` (`raw=9/19/20` в обоих порядках, `2620/2620` пар с `0` расхождений) и согласован защитный минимум `5` при `near_mod == 0` (`raw=6, CH=2 -> (5,5)`, верхний предел `95` не затронут); в `build_1_1_2.py` (`0510f0d8e292`) все `16` выходов переведены в единую транзакцию `deploy_transaction()` с сохранением бэкапов при сбое восстановления (`--self-test-rollback: 7/7 PASS`). Прочие 3 `.int`, `combat_ballistics.dat`, `party_equip.dat`, `qa_medicine_nagor_revive.dat`, эталон `A`, `D:`, `RC195` и `HD` без изменений. Все 5 проверок — `RC=0`, `0` новых WARN (прежние `7` L3/L4 на профиль); статус: `На независимой проверке GPT перед игровым тестированием`. Бэкап прохода 3: `Backups\pre_UWE_1_1_2_pass3_20261226\`.
+
+### 2026-12-26 · FIX-196 `[ТЕСТИРУЕТСЯ]` — Минимум шанса в глаза и бонус по сбитой с ног цели (только `E:\...\Fallout2_Gameplay`, поверх `FIX-195`)
+- **Шанс в глаза:** для органики у игрока убран `0%` даже в темноте и на дистанции (`5%` вблизи `d<=3`/рукопашке, `2%` на `d>=4`).
+- **Лежачая/неподвижная цель (`CRITTER_IS_PRONE`):** для отряда добавлены бонус точности и поднятые потолки по голове/глазам (ближний бой/нож `d=1`: `+35%`, глаза до `90%`, пол `25%`; огнестрел `d<=3`: `+25%`, глаза до `75/65/50%`; `4..10`: `+15%`, голова до `90%`, глаза до `25/15%`; `>10`: `+10%`; метательное `+20/+10%`). Враги получают умеренный бонус (`+15%` ближний `d=1`, `+10%` огнестрел `d<=3`, без повышения потолка глаз). Все параметры вынесены в секцию `[ProneEyes]` (`combat_ballistics.ini` `2aa7f4f64ff4`).
+- **Верификация:** `gl_combat_ballistics.int cb2e57227369` -> `combat_ballistics.dat e6e948beca34` (`17/17` записей), `17/17` сценариев `FIX-196`, `verify_1_1_2.py`, `engine_full_audit.py` (`44/44`, `7×2` старых WARN), `deep_balance_audit.py` — все `RC=0`. Бэкап: `Backups\pre_FIX196_20261226\`. Игра не запускалась.

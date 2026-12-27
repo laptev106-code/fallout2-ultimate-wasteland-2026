@@ -19,8 +19,8 @@ HEADERS_DIR = os.path.join(TOOLS_DIR, "headers")
 COMPILER = os.path.join(TOOLS_DIR, "compile.exe")
 
 MASTER_MOD_DIR = r"E:\FALLOUT Ult pjt\mods\rpu_russian_uncensored.dat"
-GAMEPLAY_MOD_DIR = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat"
-HD_MOD_DIR = r"E:\Fallout2_Ultimate\Fallout2_HD\mods\rpu_russian_uncensored.dat"
+GAMEPLAY_MOD_DIR = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat"
+HD_MOD_DIR = r"E:\Games\Fallout2_Ultimate\Fallout2_HD\mods\rpu_russian_uncensored.dat"
 
 def get_short_path(path):
     buf = ctypes.create_unicode_buffer(500)

@@ -2,7 +2,7 @@ import sys, os, re
 sys.path.insert(0, '.')
 import tools.engine_full_audit as efa
 
-vfs, collisions, order, stats = efa.build_profile_vfs(r'E:\Fallout2_Ultimate\Fallout2_Gameplay')
+vfs, collisions, order, stats = efa.build_profile_vfs(r'E:\Games\Fallout2_Ultimate\Fallout2_Gameplay')
 ru_dialogs = [k for k in vfs if k.startswith('text\\russian\\dialog\\') and k.endswith('.msg')]
 
 print(f"Auditing ALL {len(ru_dialogs)} Russian dialog files in VFS...")

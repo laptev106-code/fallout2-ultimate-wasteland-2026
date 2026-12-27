@@ -1,0 +1,383 @@
+/*
+   [TESTIRUETSYA] Tactical Random Encounters (gl_tactical_encounters)
+   Fallout 2: Ultimate Wasteland Edition (2026)
+   Outdoorsman + Sneak + Scout/Ranger/Pathfinder/Ghost integration on random encounters.
+*/
+
+#pragma sce
+#define SCRIPT_REALNAME "gl_tactical_encounters"
+
+#include "headers/define.h"
+#include "headers/command.h"
+#include "headers/sfall/sfall.h"
+#include "headers/sfall/define_extra.h"
+#include "headers/maps.h"
+
+#define INI_FILE        "mods\\tactical_encounters.ini"
+#define MSG_FILE        "tactical_encounters.msg"
+
+variable cfg_enabled := 1;
+variable cfg_min_dist := 14;
+variable cfg_max_dist := 18;
+variable cfg_sneak_min := 40;
+
+
+variable pending_enc_map := -1;
+
+variable msg_handle := 0;
+
+procedure is_ordinary_rnd_map(variable m) begin
+   if (m >= MAP_RND_DESERT_1 and m <= MAP_RND_DESERT_3) then return 1;
+   if (m >= MAP_RND_CITY1 and m <= MAP_RND_COAST2) then return 1;
+   if (m >= MAP_RND_CAVERN5 and m <= MAP_RND_COAST9) then return 1;
+   if (m == MAP_BH_RND_DESERT or m == MAP_BH_RND_MOUNTAIN) then return 1;
+   if (m >= MAP_RND_COAST_10 and m <= MAP_RND_CITY_2) then return 1;
+   if (m >= MAP_RND_CITY_3 and m <= MAP_RND_CITY_8) then return 1;
+   if (m == MAP_GECKO_ENCLAVE_PATROL or m == MAP_MERCHANT or m == MAP_VILMERCH) then return 1;
+   return 0;
+end
+
+procedure show_enc_msg(variable msg_id) begin
+   variable txt;
+   if (msg_handle == 0) then begin
+      msg_handle := add_extra_msg_file(MSG_FILE);
+   end
+   if (msg_handle > 0) then begin
+      txt := message_str_game(msg_handle, msg_id);
+      if (txt != 0 and txt != "") then begin
+         display_msg(txt);
+      end
+   end
+end
+
+procedure targets_party(variable obj, variable p_list) begin
+    variable target;
+   if (obj == 0 or obj == dude_obj) then return 0;
+   if (is_critter_dead(obj)) then return 0;
+   if (has_trait(TRAIT_OBJECT, obj, OBJECT_TEAM_NUM) == TEAM_PLAYER) then return 0;
+   if (p_list != 0 and is_in_array(obj, p_list)) then return 0;
+    target := get_object_data(obj, OBJ_DATA_WHO_HIT_ME);
+    if (target == dude_obj) then return 1;
+    if (target != 0 andAlso p_list != 0 andAlso is_in_array(target, p_list)) then return 1;
+    return 0;
+end
+
+procedure min_enemy_dist(variable test_tile, variable elev, variable p_list) begin
+   variable cr, d, min_d;
+   min_d := 999;
+   foreach cr in list_as_array(LIST_CRITTERS) begin
+      if (targets_party(cr, p_list) and elevation(cr) == elev) then begin
+         d := tile_distance(test_tile, tile_num(cr));
+         if (d < min_d) then min_d := d;
+      end
+   end
+   return min_d;
+end
+
+// QA: simultaneous planning; no party member is moved until every slot is safe.
+procedure qa_hex_open(variable pos, variable elev) begin
+   if (pos <= 0 or pos >= 40000) then return 0;
+   if (obj_blocking_tile(pos, elev, BLOCKING_TYPE_BLOCK) != 0) then return 0;
+   return 1;
+end
+
+procedure qa_slot_open(variable pos, variable elev, variable roster, variable slots, variable idx) begin
+   variable q, j, gap, wide, other;
+   if (not qa_hex_open(pos, elev)) then return 0;
+   wide := get_flags(get_array(roster, idx)) bwand FLAG_MULTIHEX;
+   if (wide) then begin
+      j := 0;
+      while (j < 6) do begin
+         q := tile_num_in_direction(pos, j, 1);
+         if (not qa_hex_open(q, elev)) then return 0;
+         if (tile_distance(q, pos) != 1) then return 0;
+         j += 1;
+      end
+   end
+   j := 0;
+   while (j < idx) do begin
+      gap := 1;
+      if (wide) then gap += 1;
+      other := get_array(roster, j);
+      if (get_flags(other) bwand FLAG_MULTIHEX) then gap += 1;
+      if (tile_distance(pos, get_array(slots, j)) < gap) then return 0;
+      j += 1;
+   end
+   return 1;
+end
+
+procedure qa_stage_party(variable anchor, variable elev, variable facing, variable roster) begin
+   variable slots, idx, count, ray, r, pos, found, step, mid, valid, route;
+   count := len_array(roster);
+   slots := temp_array_list(count);
+   if (not qa_slot_open(anchor, elev, roster, slots, 0)) then return 0;
+   // Do not jump the player across a wall into a disconnected map pocket.
+   route := path_find_to(dude_obj, anchor, BLOCKING_TYPE_BLOCK);
+   if (route <= 0) then return 0;
+   if (len_array(route) <= 0) then return 0;
+   set_array(slots, 0, anchor);
+   idx := 1;
+   while (idx < count) do begin
+      found := 0;
+      r := 1;
+      while (r <= 3 and not found) do begin
+         ray := 2;
+         while (ray <= 4 and not found) do begin
+            pos := tile_num_in_direction(anchor, (facing + ray) % 6, r);
+            if (qa_slot_open(pos, elev, roster, slots, idx)) then begin
+               valid := (tile_distance(anchor, pos) == r);
+               step := 1;
+               while (step < r and valid) do begin
+                  mid := tile_num_in_direction(anchor, (facing + ray) % 6, step);
+                  if (not qa_hex_open(mid, elev)) then valid := 0;
+                  step += 1;
+               end
+               if (valid andAlso min_enemy_dist(pos, elev, roster) >= cfg_min_dist) then begin
+                  set_array(slots, idx, pos);
+                  found := 1;
+               end
+            end
+            ray += 1;
+         end
+         r += 1;
+      end
+      if (not found) then return 0;
+      idx += 1;
+   end
+   return slots;
+end
+
+procedure qa_place_party(variable roster, variable slots, variable elev, variable facing) begin
+   variable count, original, idx, obj, pos, ok;
+   count := len_array(roster);
+   original := temp_array_list(count);
+   idx := 0;
+   while (idx < count) do begin
+      obj := get_array(roster, idx);
+      if (elevation(obj) != elev) then return 0;
+      if (tile_num(obj) <= 0 or tile_num(obj) >= 40000) then return 0;
+      if (not qa_slot_open(get_array(slots, idx), elev, roster, slots, idx)) then return 0;
+      set_array(original, idx, tile_num(obj));
+      idx += 1;
+   end
+   // Exact moves to preflighted tiles; never accept fallback placement.
+   // Commit companions first and hero last. Roll back on any postcondition failure.
+   ok := 1;
+   idx := count - 1;
+   while (idx >= 0 and ok) do begin
+      obj := get_array(roster, idx);
+      pos := get_array(slots, idx);
+      if (not qa_hex_open(pos, elev)) then ok := 0;
+      else begin
+         move_to(obj, pos, elev);
+         if (elevation(obj) != elev or tile_num(obj) != pos) then ok := 0;
+      end
+      idx -= 1;
+   end
+   idx := 0;
+   while (idx < count) do begin
+      obj := get_array(roster, idx);
+      if (elevation(obj) != elev or tile_num(obj) != get_array(slots, idx)) then ok := 0;
+      idx += 1;
+   end
+   if (not ok) then begin
+      idx := 0;
+      while (idx < count) do begin
+         obj := get_array(roster, idx);
+         pos := get_array(original, idx);
+         if (elevation(obj) != elev or tile_num(obj) != pos) then move_to(obj, pos, elev);
+         if (elevation(obj) != elev or tile_num(obj) != pos) then debug_msg("Tactical encounters: rollback failed");
+         idx += 1;
+      end
+      return 0;
+   end
+   foreach obj in roster begin
+      // op_anim 1000 updates rotation. ANIM_stand's third argument is not direction.
+      anim(obj, 1000, facing);
+   end
+   return 1;
+end
+
+procedure relocate_party_to_edge(variable p_list) begin
+   variable elev, dude_t, cr, sum_x, sum_y, cnt, ct, cx, cy, center_tile;
+   variable dir, dist, cand, best_dist, min_d, obj, facing, plan, best_plan, best_facing;
+
+   if (p_list <= 0) then return 0;
+   if (len_array(p_list) < 1 or len_array(p_list) > 10) then return 0;
+   if (get_array(p_list, 0) != dude_obj) then return 0;
+   elev := elevation(dude_obj);
+   dude_t := tile_num(dude_obj);
+   foreach obj in p_list begin
+      if (obj == 0) then return 0;
+      if (elevation(obj) != elev or is_critter_dead(obj) or is_critter_prone(obj)) then return 0;
+   end
+   sum_x := 0;
+   sum_y := 0;
+   cnt := 0;
+   foreach cr in list_as_array(LIST_CRITTERS) begin
+      if (targets_party(cr, p_list) and elevation(cr) == elev) then begin
+         ct := tile_num(cr);
+         sum_x += (ct % 200);
+         sum_y += (ct / 200);
+         cnt += 1;
+      end
+   end
+   if (cnt <= 0) then return 0;
+
+   cx := sum_x / cnt;
+   cy := sum_y / cnt;
+   center_tile := cy * 200 + cx;
+   best_plan := 0;
+   best_dist := -1;
+   dir := 0;
+   while (dir < 6) do begin
+      dist := cfg_max_dist;
+      while (dist >= cfg_min_dist) do begin
+         cand := tile_num_in_direction(center_tile, dir, dist);
+         if (cand != dude_t andAlso qa_hex_open(cand, elev)) then begin
+            min_d := min_enemy_dist(cand, elev, p_list);
+            if (min_d != 999 and min_d >= cfg_min_dist and min_d > best_dist) then begin
+               facing := rotation_to_tile(cand, center_tile);
+               plan := qa_stage_party(cand, elev, facing, p_list);
+               if (plan > 0) then begin
+                  best_plan := plan;
+                  best_dist := min_d;
+                  best_facing := facing;
+               end
+            end
+         end
+         dist -= 1;
+      end
+      dir += 1;
+   end
+   if (best_plan <= 0) then return 0;
+   return qa_place_party(p_list, best_plan, elev, best_facing);
+end
+
+procedure encounter_hook begin
+    variable event_type, map_id, is_special;
+   if (not cfg_enabled) then return;
+
+   event_type := get_sfall_arg;
+   map_id := get_sfall_arg;
+   is_special := get_sfall_arg;
+
+    pending_enc_map := -1;
+   if (event_type == 0 and is_special == 0 and is_ordinary_rnd_map(map_id)) then begin
+        pending_enc_map := map_id;
+    end
+end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+procedure map_enter_p_proc begin
+   variable m, p_list, p_cnt, snk, chance, scout_score, has_scout_perk;
+   if (not cfg_enabled) then return;
+   if (is_loading_game) then begin
+      pending_enc_map := -1;
+      return;
+   end
+
+   m := cur_map_index;
+   if (pending_enc_map != m or not is_ordinary_rnd_map(m)) then begin
+      pending_enc_map := -1;
+      return;
+   end
+   pending_enc_map := -1;
+
+   p_list := party_member_list_critters;
+   p_cnt := 0;
+   if (p_list != 0) then p_cnt := len_array(p_list);
+
+    if (min_enemy_dist(tile_num(dude_obj), elevation(dude_obj), p_list) == 999) then return;
+    // One roll for both approaches, including all bonuses.
+    has_scout_perk := (has_trait(TRAIT_PERK, dude_obj, PERK_scout) or has_trait(TRAIT_PERK, dude_obj, PERK_ranger) or has_trait(TRAIT_PERK, dude_obj, PERK_pathfinder));
+    scout_score := has_skill(dude_obj, SKILL_OUTDOORSMAN);
+    if (has_scout_perk) then scout_score += 10;
+    chance := 0;
+
+
+
+
+
+
+
+
+
+
+   snk := has_skill(dude_obj, SKILL_SNEAK);
+   if (snk >= cfg_sneak_min) then begin
+      chance := snk - 20;
+      if (has_trait(TRAIT_PERK, dude_obj, PERK_ghost) and (game_time_hour >= 1800 or game_time_hour <= 600)) then chance += 15;
+      if (has_trait(TRAIT_PERK, dude_obj, PERK_scout) or has_trait(TRAIT_PERK, dude_obj, PERK_pathfinder)) then chance += 10;
+      if (p_cnt >= 4) then chance -= 10;
+    end
+    if (scout_score >= chance) then chance := scout_score;
+    if (chance > 80) then chance := 80;
+    if (random(1, 100) <= chance) then begin
+        if (relocate_party_to_edge(p_list)) then begin
+            if (snk >= 50 or has_scout_perk or scout_score < chance) then begin
+                if (not is_iface_tag_active(0)) then show_iface_tag(0);
+            end
+            if (scout_score >= chance) then call show_enc_msg(100); else call show_enc_msg(101);
+        end
+        return;
+    end
+
+
+
+
+
+
+
+
+
+
+   call show_enc_msg(102);
+end
+
+procedure start begin
+   variable val;
+   if (game_loaded) then begin
+      val := get_ini_setting(INI_FILE + "|General|Enabled");
+      if (val >= 0) then cfg_enabled := val;
+      val := get_ini_setting(INI_FILE + "|General|EdgeMinDist");
+      if (val >= 8 and val <= 25) then cfg_min_dist := val;
+      val := get_ini_setting(INI_FILE + "|General|EdgeMaxDist");
+      if (val >= cfg_min_dist and val <= 30) then cfg_max_dist := val;
+      val := get_ini_setting(INI_FILE + "|General|SneakAvoidMin");
+      if (val >= 10 and val <= 100) then cfg_sneak_min := val;
+
+      if (cfg_enabled != 0) then begin
+         set_global_script_type(3);
+
+         register_hook_proc(HOOK_ENCOUNTER, encounter_hook);
+
+      end
+      set_global_script_repeat(0);
+      return;
+   end
+
+
+
+
+end

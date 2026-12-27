@@ -15,7 +15,7 @@ def check_lst(dat_path):
             if "critters.lst" in fname.lower():
                 print(f"Found critters.lst in: {dat_path}")
 
-base = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods"
+base = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods"
 for file in os.listdir(base):
     if file.endswith(".dat") and os.path.isfile(os.path.join(base, file)):
         check_lst(os.path.join(base, file))

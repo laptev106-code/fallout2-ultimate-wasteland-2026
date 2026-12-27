@@ -1,0 +1,18 @@
+/* Turn07. This file is compiled to prove only the substituted opcode sequences.
+ * Never deploy the probe. Real INTs keep their donor tables and every other opcode.
+ */
+#define SCRIPT_REALNAME "ncalgern"
+#include "../headers/define.h"
+procedure start;
+procedure start begin
+  if (get_sfall_global_int("ncalgern") > game_time) then begin
+     set_sfall_global("ncalgern", game_time + (random(12,24) * 36000));
+  end
+  if (local_var(3) == 1) then begin
+     set_local_var(3, 2);
+     give_exp_points(25);
+  end
+  if (local_var(8) == 0) then begin
+     set_local_var(8, 1);
+  end
+end

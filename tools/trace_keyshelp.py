@@ -1,7 +1,7 @@
 import os
 import struct
 
-p = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\KeysHelp.dat\scripts\gl_keyshelp.int"
+p = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\KeysHelp.dat\scripts\gl_keyshelp.int"
 with open(p, "rb") as f:
     data = f.read()
 

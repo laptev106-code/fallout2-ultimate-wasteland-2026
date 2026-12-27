@@ -19,7 +19,7 @@ def read_dat(dat_path):
     except Exception as e:
         return []
 
-base_dir = r"E:\Fallout2_Ultimate\Fallout2_Gameplay"
+base_dir = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay"
 mods_dir = os.path.join(base_dir, "mods")
 
 print("=== AUDITING TEXT DIRECTORIES IN MODS & BASE ===")

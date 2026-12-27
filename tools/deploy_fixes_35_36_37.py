@@ -12,8 +12,8 @@ import re
 sys.path.insert(0, '.')
 import tools.engine_full_audit as efa
 
-GAMEPLAY_DIR = r"E:\Fallout2_Ultimate\Fallout2_Gameplay"
-HD_DIR = r"E:\Fallout2_Ultimate\Fallout2_HD"
+GAMEPLAY_DIR = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay"
+HD_DIR = r"E:\Games\Fallout2_Ultimate\Fallout2_HD"
 WORKSPACE_DIR = r"E:\FALLOUT Ult pjt"
 
 ECCO_DAT = os.path.join(GAMEPLAY_DIR, "mods", "rpu_y_ecco.dat")

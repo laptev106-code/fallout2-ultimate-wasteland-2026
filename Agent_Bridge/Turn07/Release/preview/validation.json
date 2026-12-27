@@ -1,0 +1,131 @@
+{
+  "allowlist_sha256": "c14c8b05a4bb74518436b2a720e9c29e6863bfd98fd245de5bf4699fd597969f",
+  "baseline_sha256": "19463cab6adf8a9b119bece57297ac83d87776ee8bf22c1affa37fee07e49632",
+  "bytes": 6268140581,
+  "changes": {
+    "Fallout2_Gameplay/CHANGELOG_2026.txt": {
+      "previous": "839abc4a35d9bd8b72a4699a84498bdc2acf42510e83068811dc7073eb34fa85",
+      "sha256": "0c7686f5240ae9a95107d9c7f4711786a215b245f9c186c13e78f6a2d7eb8e19"
+    },
+    "Fallout2_Gameplay/mods/mods_order.txt": {
+      "previous": "a5e41f32305737aea94e28a2d43bdb628b7d5cf6162715aa6d56b2b048bba9a6",
+      "sha256": "068837f73cdad6434d707618f2ac9a2d0bfdcdf0d6c8129283ab77b91819f974"
+    },
+    "Fallout2_Gameplay/mods/qa_medicine_nagor_revive.dat": {
+      "previous": "355c9e437de04f2902ad766e0cd452236e644397ee270c0dd866e24c62fad1b0",
+      "sha256": "74d2250f4d361b13c4807cd39ab3a0d7adfcf6f667d333892f95d42892b10a18"
+    },
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/art/heads/kcbobbf1.frm": {
+      "previous": "31b0f42730f6654dcea3850e1f5f5271fe7c4ea3dcc9bb9edb5bc3ab9f50ef45",
+      "sha256": "ecaa6b47fdb17d616eaa401d0cbeac231567b3b0e6ff2531d85b2bbce4c353db"
+    },
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/art/heads/kcbobbp.frm": {
+      "previous": "f26a51fb1e13d3d6e1d6edb43dd96a91db71b7bf8fa0a86cc6103aa5090378c5",
+      "sha256": "ae33da6c553ab6825982272a6599a0f93f3f73f7bfd891e8432fe6e6cd30920c"
+    },
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/art/heads/kcbobgf1.frm": {
+      "previous": "31b0f42730f6654dcea3850e1f5f5271fe7c4ea3dcc9bb9edb5bc3ab9f50ef45",
+      "sha256": "ecaa6b47fdb17d616eaa401d0cbeac231567b3b0e6ff2531d85b2bbce4c353db"
+    },
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/art/heads/kcbobgp.frm": {
+      "previous": "f26a51fb1e13d3d6e1d6edb43dd96a91db71b7bf8fa0a86cc6103aa5090378c5",
+      "sha256": "ae33da6c553ab6825982272a6599a0f93f3f73f7bfd891e8432fe6e6cd30920c"
+    },
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/art/heads/kcbobnf1.frm": {
+      "previous": "31b0f42730f6654dcea3850e1f5f5271fe7c4ea3dcc9bb9edb5bc3ab9f50ef45",
+      "sha256": "ecaa6b47fdb17d616eaa401d0cbeac231567b3b0e6ff2531d85b2bbce4c353db"
+    },
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/art/heads/kcbobnp.frm": {
+      "previous": "f26a51fb1e13d3d6e1d6edb43dd96a91db71b7bf8fa0a86cc6103aa5090378c5",
+      "sha256": "ae33da6c553ab6825982272a6599a0f93f3f73f7bfd891e8432fe6e6cd30920c"
+    },
+    "Fallout2_Gameplay/mods/turn07_gameplay_fixes.dat": {
+      "previous": null,
+      "sha256": "e1fb83081109bec26b55a4644bbe75f05026b7c2e62517e6b7fe0060a3944c78"
+    },
+    "Fallout2_HD/CHANGELOG_2026.txt": {
+      "previous": "839abc4a35d9bd8b72a4699a84498bdc2acf42510e83068811dc7073eb34fa85",
+      "sha256": "0c7686f5240ae9a95107d9c7f4711786a215b245f9c186c13e78f6a2d7eb8e19"
+    },
+    "Fallout2_HD/mods/mods_order.txt": {
+      "previous": "c9844bf571a7039d7e4b0395960c31509b36f4919343f1ed222cb3e45c18215a",
+      "sha256": "cf5c2ca66040dd2d61d8506b7a3bd6ae4d0d7607285ac8324c825e216ac008ec"
+    },
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/art/heads/kcbobbf1.frm": {
+      "previous": "31b0f42730f6654dcea3850e1f5f5271fe7c4ea3dcc9bb9edb5bc3ab9f50ef45",
+      "sha256": "ecaa6b47fdb17d616eaa401d0cbeac231567b3b0e6ff2531d85b2bbce4c353db"
+    },
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/art/heads/kcbobbp.frm": {
+      "previous": "f26a51fb1e13d3d6e1d6edb43dd96a91db71b7bf8fa0a86cc6103aa5090378c5",
+      "sha256": "ae33da6c553ab6825982272a6599a0f93f3f73f7bfd891e8432fe6e6cd30920c"
+    },
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/art/heads/kcbobgf1.frm": {
+      "previous": "31b0f42730f6654dcea3850e1f5f5271fe7c4ea3dcc9bb9edb5bc3ab9f50ef45",
+      "sha256": "ecaa6b47fdb17d616eaa401d0cbeac231567b3b0e6ff2531d85b2bbce4c353db"
+    },
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/art/heads/kcbobgp.frm": {
+      "previous": "f26a51fb1e13d3d6e1d6edb43dd96a91db71b7bf8fa0a86cc6103aa5090378c5",
+      "sha256": "ae33da6c553ab6825982272a6599a0f93f3f73f7bfd891e8432fe6e6cd30920c"
+    },
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/art/heads/kcbobnf1.frm": {
+      "previous": "31b0f42730f6654dcea3850e1f5f5271fe7c4ea3dcc9bb9edb5bc3ab9f50ef45",
+      "sha256": "ecaa6b47fdb17d616eaa401d0cbeac231567b3b0e6ff2531d85b2bbce4c353db"
+    },
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/art/heads/kcbobnp.frm": {
+      "previous": "f26a51fb1e13d3d6e1d6edb43dd96a91db71b7bf8fa0a86cc6103aa5090378c5",
+      "sha256": "ae33da6c553ab6825982272a6599a0f93f3f73f7bfd891e8432fe6e6cd30920c"
+    },
+    "Fallout2_HD/mods/turn07_hd_common_fixes.dat": {
+      "previous": null,
+      "sha256": "624b8e09215ad066fd6798c324c8acd7432dff751b92c099dec7e5b36b90ac02"
+    },
+    "Fallout2_NextGen_Launcher.exe": {
+      "previous": "ce0b4aaa9732123e0a00847860f43d224689d7d303c92367efc7ec4f6ad6f436",
+      "sha256": "68e8d356dd6c1c777c48fd74af34143f08e588ae05a0108c75d9589d494c9518"
+    },
+    "checksums.json": {
+      "previous": "a13caf848ec523c8e216ba40f252411f233cd0285d5a5bb325eee5b3eedd51b0",
+      "sha256": "de2edbf8af21d00f5f94ff1395ffc649df7de415a81830f40274bd000c6507bd"
+    },
+    "launcher_nextgen/ui/index.html": {
+      "previous": "2e0bc39354158f643eab2bb0a950d42c77051a4c203b4f14dca68950a5309df1",
+      "sha256": "e985df3386ad9d707d1dc1b472b7e9cbb35a4a20ade1b59cefe4765090519ca7"
+    },
+    "launcher_nextgen/ui/js/app.js": {
+      "previous": "c0653cf0b0debba6891670c052a6aab41857c1c3b64c25bdce6c10b08a234d4f",
+      "sha256": "4713098be8c03f9854aaeb3ed637225b68fa9ac3349168040eb51cd6e7d0244e"
+    },
+    "launcher_nextgen/ui/js/i18n.js": {
+      "previous": "b82280e0ad737e84459df593592fe41b515258c3fc909e1f1caf5fcd21e35a34",
+      "sha256": "6ecdf3decde8057cc921d9c353091de685bab7a57b19b15f9fc4f207bc4c21ee"
+    }
+  },
+  "components": {
+    "gameplay": 1408,
+    "hd": 1336,
+    "launcher": 150
+  },
+  "defaults": 42,
+  "delta": 2670,
+  "exe_sha256": "68e8d356dd6c1c777c48fd74af34143f08e588ae05a0108c75d9589d494c9518",
+  "external_kcbob_rechecked": [
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/art/heads/kcbobbf1.frm",
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/art/heads/kcbobbp.frm",
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/art/heads/kcbobgf1.frm",
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/art/heads/kcbobgp.frm",
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/art/heads/kcbobnf1.frm",
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/art/heads/kcbobnp.frm",
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/art/heads/kcbobbf1.frm",
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/art/heads/kcbobbp.frm",
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/art/heads/kcbobgf1.frm",
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/art/heads/kcbobgp.frm",
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/art/heads/kcbobnf1.frm",
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/art/heads/kcbobnp.frm"
+  ],
+  "files": 2894,
+  "inno_sha256": "b153ee7ac488fe478f105384561ca59a40037b184d62d1a6f336cff0e320d05b",
+  "integrity": 129,
+  "preliminary": false,
+  "preset_rate_only": 2,
+  "scope": "unpublished Turn07 preview"
+}

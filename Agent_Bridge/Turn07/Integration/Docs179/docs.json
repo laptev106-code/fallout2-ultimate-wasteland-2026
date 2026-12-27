@@ -1,0 +1,32 @@
+{
+  "entries": [
+    {
+      "root": "project",
+      "path": "PATCHES_REGISTRY.md",
+      "source": "Integration/Docs179/PATCHES_REGISTRY.md",
+      "source_sha256": "feaf331a61404736333dc0c47122cebc7098db591c2be94dbf4c0efcc36280be",
+      "target_sha256": "50bbf15192f534d0731932d2622cf04f352b31aebc64ab99e560e7148e0ee3f9"
+    },
+    {
+      "root": "project",
+      "path": "MASTER_CHANGELOG.md",
+      "source": "Integration/Docs179/MASTER_CHANGELOG.md",
+      "source_sha256": "4adeb84a65ba8328b27b0c3d952e7eb961c8c151fe75622edb938b1b05bf7ef6",
+      "target_sha256": "bd81bc9f33270a924c99a9b93816b54718e7ffbcbec973ea80d9fe40906e2c1e"
+    },
+    {
+      "root": "project",
+      "path": "Fallout.md",
+      "source": "Integration/Docs179/Fallout.md",
+      "source_sha256": "370088abbafd4534612cdf8c6d04497d7093755890436605753e6ed52c71c7c8",
+      "target_sha256": "0abbc3391a3f105f908a8e9231141322d485ea944b38b392babb7217b7ae3c80"
+    },
+    {
+      "root": "project",
+      "path": "PRODUCT.md",
+      "source": "Integration/Docs179/PRODUCT.md",
+      "source_sha256": "90a1587fd274e05ebcffd268dc2c6ab7d839ef6de651e464d59bda155a854cee",
+      "target_sha256": "3ac97746682636ed8484a7be5a9578bc3f3363762c198c6928c962e8cd09342a"
+    }
+  ]
+}

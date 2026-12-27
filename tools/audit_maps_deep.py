@@ -3,7 +3,7 @@ sys.path.insert(0, '.')
 import tools.engine_full_audit as efa
 import os, re
 
-vfs, collisions, order, stats = efa.build_profile_vfs(r'E:\Fallout2_Ultimate\Fallout2_Gameplay')
+vfs, collisions, order, stats = efa.build_profile_vfs(r'E:\Games\Fallout2_Ultimate\Fallout2_Gameplay')
 maps_info = vfs.get('data\\maps.txt')
 scripts_info = vfs.get('scripts\\scripts.lst')
 

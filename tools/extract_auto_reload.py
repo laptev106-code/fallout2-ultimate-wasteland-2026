@@ -22,4 +22,4 @@ def extract_file(dat_path, target_file, out_path):
                 return
     print(f"File {target_file} not found")
 
-extract_file("E:/Fallout2_Ultimate/Fallout2_Gameplay/mods/fo2tweaks.dat", "scripts\\gl_g_auto_reload.int", "D:/AG games mods/fallout2-ultimate-wasteland-2026/tools/gl_g_auto_reload.int")
+extract_file("E:/Games/Fallout2_Ultimate/Fallout2_Gameplay/mods/fo2tweaks.dat", "scripts\\gl_g_auto_reload.int", "D:/AG games mods/fallout2-ultimate-wasteland-2026/tools/gl_g_auto_reload.int")

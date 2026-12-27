@@ -65,5 +65,5 @@ def check_references(pname, pdir):
     if corrupt_maps:
         print('  Corrupt maps:', corrupt_maps)
 
-check_references('Gameplay', r'E:\Fallout2_Ultimate\Fallout2_Gameplay')
-check_references('HD', r'E:\Fallout2_Ultimate\Fallout2_HD')
+check_references('Gameplay', r'E:\Games\Fallout2_Ultimate\Fallout2_Gameplay')
+check_references('HD', r'E:\Games\Fallout2_Ultimate\Fallout2_HD')

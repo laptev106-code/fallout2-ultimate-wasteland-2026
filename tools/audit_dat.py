@@ -29,7 +29,7 @@ def read_dat2_directory(dat_path):
         return files
 
 if __name__ == '__main__':
-    dat_file = sys.argv[1] if len(sys.argv) > 1 else r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\talking_heads.dat"
+    dat_file = sys.argv[1] if len(sys.argv) > 1 else r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\talking_heads.dat"
     files = read_dat2_directory(dat_file)
     
     # Categorize files

@@ -21,7 +21,7 @@ def scan_dat_for_pattern(dat_path, pattern):
         pass
     return matches
 
-base = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods"
+base = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods"
 for file in os.listdir(base):
     full = os.path.join(base, file)
     if os.path.isfile(full) and file.lower().endswith(".dat"):

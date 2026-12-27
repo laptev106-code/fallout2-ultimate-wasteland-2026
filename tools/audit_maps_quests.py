@@ -19,7 +19,7 @@ def extract_file(dat_path, inner_name):
                 return zlib.decompress(data) if is_compressed else data
     return None
 
-base = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods"
+base = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods"
 
 files_to_check = ["data/maps.txt", "data/quests.txt", "data/worldmap.txt"]
 dats_to_check = ["rpu.dat", "rpu_enhanced_worldmap.dat", "rpu_y_ecco.dat", "rpu_russian.dat"]

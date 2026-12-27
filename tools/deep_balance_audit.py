@@ -1,28 +1,62 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+"""Static checks for selected PRO/PID, INI, preset and active script invariants.
+Not a proof of balance, playability, or complete engine behavior.
 """
-DEEP GAMEPLAY, COMBAT & ECONOMY BALANCE AUDIT (2026)
-Verifies:
-1. EcCo Combat & Ballistics (Big-Endian .pro offsets, Ammo, Damage, Armor AC, Car Trunk)
-2. sfall INI Activation (DerivedStats, SkillsFile, PerksFile, BooksFile, DrugsFile) in Gameplay, isolated in HD
-3. Profile Isolation (Zero EcCo scripts/quests/weapons leaked into Canon/Clean HD)
-4. Exploit & Script Regression Guards (vcdrtroy LVAR 512, vcharry EcCo, vcconnar EcCo, upu repeatable_brahmin_drive=0)
-5. fo2tweaks & ddraw.ini Compatibility (DamageFormula=0, no_drop_items_on_death=0, no_scope_penalty=0, ammo PID 642)
-6. Roleplay Skill Checks & XP Progression Matrix
-"""
-
+import argparse
+import configparser
+import hashlib
 import os
-import sys
+from pathlib import Path
 import re
+import struct
+import sys
 
-TOOLS_DIR = r"E:\FALLOUT Ult pjt\tools"
-sys.path.insert(0, r"E:\FALLOUT Ult pjt")
-from tools.engine_full_audit import read_dat2_directory, extract_dat2_file, build_profile_vfs
+if __package__:
+    from .engine_full_audit import extract_dat2_file, build_profile_vfs, _values
+    from . import switch_balance_preset as presets
+else:
+    from engine_full_audit import extract_dat2_file, build_profile_vfs, _values
+    import switch_balance_preset as presets
 
-PROFILES = {
-    "Gameplay": r"E:\Fallout2_Ultimate\Fallout2_Gameplay",
-    "HD": r"E:\Fallout2_Ultimate\Fallout2_HD"
-}
+PROFILES = {'Gameplay':str(presets.LIVE), 'HD':str(presets.LIVE.parent/'Fallout2_HD')}
+
+
+def _procedures(raw):
+    """Use procedure records and body offsets; a matching text literal is insufficient."""
+    if not raw or len(raw)<50:
+        raise ValueError('Missing/truncated INT')
+    count, = struct.unpack_from('>I',raw,42)
+    names = 46 + count*24
+    if not count or names+4 > len(raw):
+        raise ValueError('Invalid INT procedure table')
+    end = names+4+struct.unpack_from('>I',raw,names)[0]
+    if end > len(raw):
+        raise ValueError('Truncated INT identifier pool')
+    result = {}
+    for i in range(count):
+        ref,flags,_,_,body,_ = struct.unpack_from('>6I',raw,46+i*24)
+        if ref < 6 or names+ref >= end:
+            raise ValueError(f'Invalid INT name #{i}')
+        stop = raw.index(b'\x00',names+ref,end)
+        name = raw[names+ref:stop].decode('ascii')
+        if end <= body < len(raw):
+            result[name] = body
+    return result
+
+
+def _check_drugs(drugs, failures):
+    if (not drugs or drugs.get('main','Count',fallback=None) != '8'
+            or drugs.get('main','JetWithdrawal',fallback=None) != '0'):
+        failures.append('Protected sfall/drugs.ini [main] invariant failed')
+        return
+    # Queued effects, not number of doses. These safety caps do not roll back.
+    for sec,(pid,limit) in enumerate(((627,4),(628,4),(612,1),(620,2),(53,2),
+                                      (87,2),(110,1),(259,2)),1):
+        actual = (drugs.get(str(sec),'PID',fallback=None), drugs.get(str(sec),'NumEffects',fallback=None))
+        if actual != (str(pid),str(limit)):
+            failures.append(f'drugs.ini [{sec}] PID/NumEffects={actual}, expected {pid}/{limit}')
+
 
 def get_raw_bytes(info):
     if not info:
@@ -31,30 +65,56 @@ def get_raw_bytes(info):
         try:
             with open(info['disk_path'], 'rb') as f:
                 return f.read()
-        except Exception:
-            return None
+        except OSError as exc:
+            raise OSError(f"Cannot read active VFS file {info['disk_path']}") from exc
     return extract_dat2_file(info)
 
-def audit_profile_balance(profile_name, profile_path):
+def audit_profile_balance(profile_name, profile_path, *, preset=None, presets_dir=None, overlay=None):
     print(f"\n=======================================================")
     print(f"  PROFILE: {profile_name} (Path: {profile_path})")
     print(f"=======================================================")
 
     failures = []
-    vfs, collisions, order, source_stats = build_profile_vfs(profile_path)
+    if profile_name not in PROFILES:
+        raise ValueError(f'Unsupported mode: {profile_name}')
+    if overlay:
+        print(f'[PROJECTED] Using mods/ replacements and order from {overlay}; other files remain original.')
+    vfs, collisions, order, source_stats = build_profile_vfs(profile_path,overlay=overlay)
     is_ecco = any(x.lower() == 'rpu_y_ecco.dat' for x in order)
     print(f"[*] Total VFS indexed files: {len(vfs)} | Mode: {'EcCo (Gameplay)' if is_ecco else 'Canon/Clean (Vanilla RPU)'}")
 
-    master_path = os.path.join(profile_path, "master.dat")
-    master_vfs = read_dat2_directory(master_path) if os.path.exists(master_path) else {}
+    if is_ecco != (profile_name == 'Gameplay'):
+        return [f'{profile_name}: incorrect active mode (EcCo={is_ecco})']
+    if not is_ecco and (any('ecco' in x.lower() for x in order)
+                        or any((Path(profile_path)/'mods').glob('*ecco*.dat'))):
+        failures.append('Unexpected EcCo layer or stray archive in HD')
+    if is_ecco:
+        anchors = {
+            'mcvegeir': ('Node036','Node037','Node038'),
+            'mcbaltha': ('Node028','Node029','Node030','Node031'),
+            'dcsmitty': ('qa_units','qa_finish','qa_note','qa_take','smitty_charge_parts'),
+        }
+        for name,methods in anchors.items():
+            entry = vfs.get('scripts\\'+name+'.int')
+            data = get_raw_bytes(entry)
+            if not data:
+                failures.append(f'Absent protected quest INT: {name}')
+                continue
+            procs = _procedures(data)
+            missing = sorted(set(methods)-procs.keys())
+            if missing:
+                failures.append(f'{name} missing protected procedures: {missing}')
+            print(f"  [INT] {name} via {entry['source']} valid bodies={len(procs)} SHA256={hashlib.sha256(data).hexdigest()}")
 
     # 1. Resolve items.lst mapping (PID -> pro filename)
     items_map = {}
     items_lst_key = r"proto\items\items.lst"
-    raw_lst = get_raw_bytes(vfs.get(items_lst_key)) or (extract_dat2_file(master_vfs[items_lst_key]) if items_lst_key in master_vfs else None)
+    raw_lst = get_raw_bytes(vfs.get(items_lst_key))
+    if not raw_lst:
+        failures.append('Active proto/items/items.lst is missing or unreadable')
     if raw_lst:
-        for idx, line in enumerate(raw_lst.decode('latin-1', errors='replace').splitlines()):
-            line_str = line.strip().lower()
+        for idx, line in enumerate(raw_lst.decode('latin-1').split('\n')):
+            line_str = line.partition(';')[0].strip().lower()
             if line_str:
                 items_map[idx + 1] = line_str
     print(f"[*] Indexed {len(items_map)} item prototypes from items.lst")
@@ -65,7 +125,7 @@ def audit_profile_balance(profile_name, profile_path):
             (8, "10mm Pistol", 5, 10, 18, 4),
             (10, "Hunting Rifle", 12, 20, 40, 5),
             (23, "Assault Rifle", 10, 16, 40, 5),
-            (242, "Combat Shotgun", 15, 30, 16, 5),
+            (242, "Combat Shotgun", 14, 26, 26, 5), # FIX-184: combat_ballistics.dat (extended range + falloff)
             (16, "Laser Rifle", 16, 26, 30, 4),
             (115, "Super Sledge", 22, 54, 2, 4),
             (299, "Pistol/Weapon 299", 7, 15, 25, 5),
@@ -86,18 +146,17 @@ def audit_profile_balance(profile_name, profile_path):
     print(f"\n--- 1. WEAPON BALLISTICS ({target_mode.upper()}) ---")
     weapon_passed = 0
     for pid, name, exp_min, exp_max, exp_rng, exp_ap in weapon_checks:
-        fname = items_map.get(pid, f"{pid:08d}.pro")
+        if pid not in items_map:
+            failures.append(f'Missing items.lst mapping for PID {pid}')
+            continue
+        fname = items_map[pid]
         pro_key = f"proto\\items\\{fname}"
         raw = None
         src_base = "unknown"
         if pro_key in vfs:
             raw = get_raw_bytes(vfs[pro_key])
             src_base = vfs[pro_key].get('source', 'vfs')
-        elif pro_key in master_vfs:
-            raw = extract_dat2_file(master_vfs[pro_key])
-            src_base = "master.dat"
-
-        if not raw or len(raw) < 0x60:
+        if not raw or len(raw) < 0x60 or int.from_bytes(raw[:4],'big') != pid:
             failures.append(f"{name} ({pro_key}) missing or invalid!")
             continue
 
@@ -124,11 +183,17 @@ def audit_profile_balance(profile_name, profile_path):
         (3, "Power Armor", 10 if is_ecco else 25),
     ]
     for pid, name, exp_ac in armor_checks:
-        fname = items_map.get(pid, f"{pid:08d}.pro")
+        if pid not in items_map:
+            failures.append(f'Missing items.lst mapping for PID {pid}')
+            continue
+        fname = items_map[pid]
         pro_key = f"proto\\items\\{fname}"
-        raw = get_raw_bytes(vfs[pro_key]) if pro_key in vfs else (extract_dat2_file(master_vfs[pro_key]) if pro_key in master_vfs else None)
+        raw = get_raw_bytes(vfs.get(pro_key))
         src_base = vfs[pro_key].get('source', 'vfs') if pro_key in vfs else "master.dat"
-        if raw and len(raw) >= 0x3d:
+        if not raw or len(raw) < 0x3d or int.from_bytes(raw[:4],'big') != pid:
+            failures.append(f'{name} ({pro_key}): absent/short/mismatched armor PRO')
+            continue
+        else:
             ac = int.from_bytes(raw[0x39:0x3d], 'big')
             status = "PASS" if ac == exp_ac else "FAIL"
             if ac != exp_ac:
@@ -136,7 +201,9 @@ def audit_profile_balance(profile_name, profile_path):
             print(f"  [{status}] {name:<18} (PID {pid:03d}): AC={ac} (exp {exp_ac}) | Source: {src_base}")
 
     trunk_key = r"proto\items\00000455.pro"
-    trunk_raw = get_raw_bytes(vfs[trunk_key]) if trunk_key in vfs else (extract_dat2_file(master_vfs[trunk_key]) if trunk_key in master_vfs else None)
+    trunk_raw = get_raw_bytes(vfs.get(trunk_key))
+    if not trunk_raw or int.from_bytes(trunk_raw[:4],'big') != 455 or items_map.get(455) != '00000455.pro':
+        failures.append('Missing/mismatched trunk or items.lst PID 455')
     trunk_src = vfs[trunk_key].get('source', 'vfs') if trunk_key in vfs else "master.dat"
     exp_trunk = 300 if is_ecco else 250
     trunk_cap = int.from_bytes(trunk_raw[0x39:0x3d], 'big') if trunk_raw and len(trunk_raw) >= 0x3d else -1
@@ -148,28 +215,23 @@ def audit_profile_balance(profile_name, profile_path):
     # 4. System Balance, sFall INIs & Profile Isolation Audit
     print(f"\n--- 3. SYSTEM BALANCE, SFALL INIs & ISOLATION ---")
     ddraw_path = os.path.join(profile_path, "ddraw.ini")
-    dd_txt = open(ddraw_path, 'r', encoding='cp1251', errors='replace').read() if os.path.exists(ddraw_path) else ""
-    m_df = re.search(r'^\s*DamageFormula\s*=\s*(-?\d+)', dd_txt, re.M)
-    df_val = int(m_df.group(1)) if m_df else None
-    if is_ecco and df_val != 0:
-        failures.append(f"EcCo requires DamageFormula=0, got {df_val}")
-    print(f"  [{'PASS' if (not is_ecco or df_val == 0) else 'FAIL'}] ddraw.ini DamageFormula={df_val}")
+    dd = _values(Path(ddraw_path))
+    df_val = dd.get(('misc','damageformula'))
+    if df_val != '0':
+        failures.append(f'Unexpected [Misc] DamageFormula={df_val}, expected 0')
+    print(f"  [INFO] ddraw.ini [Misc] DamageFormula={df_val}")
 
     ecco_sfall_keys = ['DerivedStats', 'SkillsFile', 'PerksFile', 'BooksFile', 'DrugsFile']
-    active_sfall_keys = [k for k in ecco_sfall_keys if re.search(rf'^\s*{k}\s*=', dd_txt, re.M | re.I)]
+    active_sfall_keys = {k:dd.get(('misc',k.lower())) for k in ecco_sfall_keys}
     if is_ecco:
-        if len(active_sfall_keys) == len(ecco_sfall_keys):
-            print(f"  [PASS] EcCo sfall INIs active in ddraw.ini: {active_sfall_keys}")
-        else:
-            missing_k = sorted(set(ecco_sfall_keys) - set(active_sfall_keys))
-            failures.append(f"EcCo sfall INIs commented/missing in ddraw.ini: {missing_k}")
-            print(f"  [FAIL] EcCo sfall INIs missing in ddraw.ini: {missing_k}")
-    else:
-        if not active_sfall_keys:
-            print(f"  [PASS] Canon ddraw.ini keeps EcCo sfall INIs disabled.")
-        else:
-            failures.append(f"Canon ddraw.ini should not enable EcCo sfall INIs: {active_sfall_keys}")
-            print(f"  [FAIL] Canon ddraw.ini leaked EcCo sfall INIs: {active_sfall_keys}")
+        for key in ecco_sfall_keys:
+            expected = 'sfall\\'+('stats' if key == 'DerivedStats' else key[:-4].lower())+'.ini'
+            path = active_sfall_keys[key]
+            if not path or path.lower() != expected or not (Path(profile_path)/expected).is_file():
+                failures.append(f'Wrong or missing active {key}: {path}, expected {expected}')
+    elif any(active_sfall_keys.values()):
+        failures.append(f'Canon profile enables EcCo sFall INIs: {active_sfall_keys}')
+    print(f'  [INFO] Active sFall options: {active_sfall_keys}')
 
     # Check dead leftovers removed
     for bad_rel in ['gl_ammomod.int', os.path.join('mods', 'Perks.ini'), os.path.join('mods', 'Drugs.ini')]:
@@ -180,26 +242,28 @@ def audit_profile_balance(profile_name, profile_path):
     # Check fo2tweaks.ini & upu.ini
     fo2tweaks_path = os.path.join(profile_path, "mods", "fo2tweaks.ini")
     if os.path.exists(fo2tweaks_path):
-        f2_txt = open(fo2tweaks_path, 'r', encoding='utf-8', errors='replace').read()
-        has_642 = "642" in f2_txt
-        if not has_642:
+        fo2_ini = _values(Path(fo2tweaks_path))
+        has_642 = '642' in {x.strip() for x in fo2_ini.get(('damage_mod','ammo_pids'),'').split(',')}
+        if is_ecco and not has_642:
             failures.append("fo2tweaks.ini missing ammo PID 642")
         if is_ecco:
             for k, exp in [('damage_mod', '0'), ('healing_revision', '0'), ('molotov_fire', '0'), ('ap_rollover', '0'), ('max_knockback', '-1'), ('no_drop_items_on_death', '0'), ('no_scope_penalty', '0')]:
-                mk = re.search(rf'^\s*{k}\s*=\s*(-?\d+)', f2_txt, re.M)
-                val = mk.group(1) if mk else None
+                val = fo2_ini.get(('main',k))
                 if val != exp:
                     failures.append(f"fo2tweaks.ini {k}={val} (EcCo requires {exp})")
-            print(f"  [PASS] fo2tweaks.ini EcCo compatibility verified (ammo 642={has_642}, no_drop=0, no_scope=0)")
+            print(f"  [INFO] fo2tweaks.ini [damage_mod] ammo_pids has 642={has_642}")
+    else:
+        failures.append("Missing fo2tweaks.ini")
 
     upu_path = os.path.join(profile_path, "mods", "upu.ini")
     if os.path.exists(upu_path):
-        u_txt = open(upu_path, 'r', encoding='utf-8', errors='replace').read()
-        mr = re.search(r'^\s*repeatable_brahmin_drive\s*=\s*(\d+)', u_txt, re.M)
-        if not mr or mr.group(1) != '0':
-            failures.append(f"upu.ini repeatable_brahmin_drive={mr.group(1) if mr else None} (exploit, expected 0)")
+        drive = _values(Path(upu_path)).get(('ncr','repeatable_brahmin_drive'))
+        if drive != '0':
+            failures.append(f'upu.ini [ncr] repeatable_brahmin_drive={drive} (expected 0)')
         else:
-            print("  [PASS] upu.ini repeatable_brahmin_drive=0 (NCR XP/money grind disabled)")
+            print("  [PASS] upu.ini repeatable_brahmin_drive=0")
+    else:
+        failures.append("Missing upu.ini")
 
     # Check EcCo scripts vs Canon Isolation
     gl_pbs = sorted([k for k in vfs if k.startswith('scripts\\gl_pbs_') or k == 'scripts\\gl_expforkill_mod.int'])
@@ -212,7 +276,7 @@ def audit_profile_balance(profile_name, profile_path):
             failures.append("vcconnar.int lost EcCo Node026a gun negotiation logic!")
         if not gl_pbs:
             failures.append("EcCo gl_pbs_* global scripts missing from VFS!")
-        print(f"  [PASS] EcCo scripts active ({len(gl_pbs)} gl_pbs_*), vcharry & vcconnar retain EcCo logic.")
+        print(f"  [INFO] Active gl_pbs_* / XP scripts: {len(gl_pbs)}")
     else:
         if gl_pbs:
             failures.append(f"Canon profile leaked EcCo scripts: {gl_pbs[:5]}")
@@ -221,14 +285,20 @@ def audit_profile_balance(profile_name, profile_path):
             failures.append("Canon profile leaked rework_2026 ecco_config or rpg_balance_2026.ini!")
             print("  [FAIL] Canon profile leaked rework_2026 configs!")
         else:
-            print("  [PASS] Canon profile cleanly isolated (0 gl_pbs_* EcCo scripts and 0 rework INIs in VFS).")
+            print("  [INFO] No gl_pbs_* / gl_expforkill_mod.int or installed rework config detected in HD")
 
     # 5. Rebalance 2026 Trilogy (Runs 1-3) Invariants vs Baseline Preset
     if is_ecco:
-        import configparser
-        tag_file = os.path.join(profile_path, "current_balance_preset.txt")
-        cur_preset = open(tag_file, "r", encoding="utf-8").read().strip() if os.path.isfile(tag_file) else "rework_2026"
-        print(f"\n--- 4. BALANCE TRILOGY INVARIANTS (Active Preset: {cur_preset}) ---")
+        refs = Path(presets_dir) if presets_dir is not None else presets.default_presets(profile_path)
+        cur_preset = preset or presets.detect(profile_path,refs)
+        print(f"\n--- 4. ACTIVE INI PROJECTION: {cur_preset} ---")
+        if cur_preset not in (presets.BASE, presets.REWORK):
+            failures.append('Custom INI state: no exact preset match; specify a valid reference')
+        else:
+            try:
+                presets.verify(profile_path,refs,cur_preset)
+            except ValueError as exc:
+                failures.append(str(exc))
 
         def load_ini(rel_path):
             full = os.path.join(profile_path, rel_path)
@@ -239,18 +309,18 @@ def audit_profile_balance(profile_name, profile_path):
                 text = raw.decode("utf-8-sig")
             except UnicodeDecodeError:
                 text = raw.decode("cp1251", errors="replace")
-            cp = configparser.ConfigParser(inline_comment_prefixes=(";", "#"), strict=False)
+            cp = configparser.ConfigParser(inline_comment_prefixes=(";", "#"), interpolation=None, strict=True)
             cp.read_string(text)
             return cp
 
-        if cur_preset == "baseline_verified":
-            for extra_rel in [os.path.join("ecco_config", "combat.ini"), os.path.join("ecco_config", "barter.ini"), os.path.join("ecco_config", "loot.ini")]:
-                if os.path.isfile(os.path.join(profile_path, extra_rel)):
-                    failures.append(f"baseline_verified must not contain {extra_rel}")
-            if r"scripts\gl_rpg26.int" in vfs or (r"scripts\gl_pbs_steal.int" in vfs and vfs[r"scripts\gl_pbs_steal.int"].get("source") == "ecco_top_compat.dat"):
-                failures.append("baseline_verified ecco_top_compat.dat leaked rework scripts!")
-            print("  [PASS] baseline_verified cleanly lacks rework_2026 ecco_config overrides and scripts.")
-        else:
+        _check_drugs(load_ini(os.path.join('sfall','drugs.ini')),failures)
+        for script in ('gl_pbs_steal','gl_dynamic_theft'):
+            data = get_raw_bytes(vfs.get('scripts\\'+script+'.int'))
+            if not data or b'DYN_BLK1' not in data:
+                failures.append(f'Protected {script}.int DYN_BLK1 marker missing')
+        if cur_preset == presets.BASE:
+            print('  [INFO] Baseline INI rules only. Shared scripts, quest patches and QA drug caps remain installed.')
+        elif cur_preset == presets.REWORK:
             # Run 1 assertions
             st_ini = load_ini(os.path.join("sfall", "stats.ini"))
             sk_ini = load_ini(os.path.join("sfall", "skills.ini"))
@@ -275,7 +345,6 @@ def audit_profile_balance(profile_name, profile_path):
             bt_ini = load_ini(os.path.join("ecco_config", "barter.ini"))
             lt_ini = load_ini(os.path.join("ecco_config", "loot.ini"))
             pk_ini = load_ini(os.path.join("sfall", "perks.ini"))
-            dr_ini = load_ini(os.path.join("sfall", "drugs.ini"))
             if not bt_ini or bt_ini.get("GENERAL", "Enabled", fallback=None) != "1":
                 failures.append("Run 3 ecco_config/barter.ini missing or disabled!")
             else:
@@ -295,47 +364,45 @@ def audit_profile_balance(profile_name, profile_path):
                 failures.append("Run 3 ecco_config/loot.ini honest loot invariants failed!")
             if not pk_ini or pk_ini.get("PerksTweak", "MasterThiefBonus", fallback=None) != "25" or pk_ini.get("PerksTweak", "NegotiatorBonus", fallback=None) != "15" or pk_ini.get("5", "Level", fallback=None) != "999":
                 failures.append("Run 3 sfall/perks.ini invariants failed!")
-            if not dr_ini or dr_ini.get("main", "Count", fallback=None) != "8" or dr_ini.get("main", "JetWithdrawal", fallback=None) != "0":
-                failures.append("Run 3 sfall/drugs.ini [main] invariants failed!")
-            else:
-                for sec in ("3", "4", "5", "6", "7", "8"):
-                    if dr_ini.get(sec, "NumEffects", fallback=None) != "2":
-                        failures.append(f"Run 3 drugs.ini [{sec}] NumEffects must be 2 to stop stacking!")
-            steal_raw = get_raw_bytes(vfs.get(r"scripts\gl_pbs_steal.int"))
-            dt_raw = get_raw_bytes(vfs.get(r"scripts\gl_dynamic_theft.int"))
-            if not steal_raw or b"DYN_BLK" not in steal_raw or not dt_raw or b"DYN_BLK" not in dt_raw:
-                failures.append("Run 3 HOOK_STEAL DYN_BLK coordination missing between gl_pbs_steal & gl_dynamic_theft!")
             if vfs.get(r"text\russian\game\perk.msg", {}).get("source") != "ecco_top_compat.dat":
                 failures.append("Run 3 Russian perk.msg not active from ecco_top_compat.dat!")
-            print("  [PASS] Runs 1-3 (Stats/Skills/RPG26 + Combat/AI + Barter/Loot/Perks/Drugs/Steal-Sync) verified.")
+    if not failures:
+        print(f"  [PASS] {profile_name}: checked static invariants only")
 
     return failures
 
 def main():
-    print("=" * 70)
-    print("  FALLOUT 2: ULTIMATE WASTELAND EDITION - FULL BALANCE AUDIT")
-    print("=" * 70)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--profile',type=Path,action='append',help='Fallout2_Gameplay or Fallout2_HD; repeatable')
+    parser.add_argument('--presets',type=Path,help='Directory containing baseline_verified and rework_2026')
+    parser.add_argument('--preset',choices=[presets.BASE,presets.REWORK],help='Require this specific Gameplay reference')
+    parser.add_argument('--overlay',type=Path,help='Read-only simulation of mods/ layers and mods_order.txt')
+    args=parser.parse_args()
+    if args.overlay and (not args.profile or len(args.profile)!=1):
+        parser.error('--overlay requires one --profile')
+    paths = args.profile or [Path(p) for p in PROFILES.values()]
+    if args.preset and not any(p.name.lower()=='fallout2_gameplay' for p in paths):
+        parser.error('--preset requires a Gameplay profile')
+    errors = []
+    for path in paths:
+        name = {'fallout2_gameplay':'Gameplay','fallout2_hd':'HD'}.get(path.name.lower())
+        if not name or not path.is_dir():
+            errors.append((path,'Profile directory missing or unsupported'))
+            continue
+        try:
+            issues = audit_profile_balance(name,str(path),preset=args.preset if name=='Gameplay' else None,
+                                           presets_dir=args.presets,overlay=args.overlay)
+            errors.extend((path,msg) for msg in issues)
+        except Exception as exc:
+            errors.append((path,f'Incomplete audit: {type(exc).__name__}: {exc}'))
+    for profile,message in errors:
+        print(f'[FAIL] {profile}: {message}')
+    if errors:
+        print(f'FINAL STATIC BALANCE VERDICT: FAILED ({len(errors)} issues)')
+        return 1
+    print(f'FINAL STATIC BALANCE VERDICT: checked invariants passed on {len(paths)} profile(s). No gameplay test.')
+    return 0
 
-    all_failures = {}
-    for name, path in PROFILES.items():
-        if os.path.isdir(path):
-            f = audit_profile_balance(name, path)
-            if f:
-                all_failures[name] = f
 
-    print("\n" + "=" * 70)
-    if not all_failures:
-        print("  FINAL BALANCE AUDIT VERDICT: 100% IN TACT & BALANCED")
-        print("  Zero EcCo config/VFS gaps, zero broken curves, 100% profile isolation.")
-        print("=" * 70)
-        sys.exit(0)
-    else:
-        print("  FINAL BALANCE AUDIT VERDICT: ISSUES DETECTED")
-        for pname, errs in all_failures.items():
-            for e in errs:
-                print(f"   [FAIL][{pname}] {e}")
-        print("=" * 70)
-        sys.exit(1)
-
-if __name__ == "__main__":
-    main()
+if __name__ == '__main__':
+    sys.exit(main())

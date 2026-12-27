@@ -7,8 +7,8 @@ PROJECT_ROOT = os.path.dirname(TOOLS_DIR)
 
 TARGET_DIRS = [
     PROJECT_ROOT,
-    r"E:\Fallout2_Ultimate\Fallout2_Gameplay",
-    r"E:\Fallout2_Ultimate\Fallout2_HD"
+    r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay",
+    r"E:\Games\Fallout2_Ultimate\Fallout2_HD"
 ]
 
 def update_ini_value(filepath, section, key, new_val):
@@ -69,7 +69,7 @@ def apply_fixes():
         # Ensure mods\upu.ini exists
         upu_ini = os.path.join(base_dir, "mods", "upu.ini")
         if not os.path.exists(upu_ini):
-            src_upu = os.path.join(r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\upu.ini")
+            src_upu = os.path.join(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\upu.ini")
             if os.path.exists(src_upu):
                 shutil.copy2(src_upu, upu_ini)
                 print(f"  [OK] Copied upu.ini -> {upu_ini}")
@@ -107,7 +107,7 @@ def apply_fixes():
     for base_dir in TARGET_DIRS:
         f2_res_ini = os.path.join(base_dir, "f2_res.ini")
         if not os.path.exists(f2_res_ini) and base_dir == PROJECT_ROOT:
-            src_f2 = os.path.join(r"E:\Fallout2_Ultimate\Fallout2_Gameplay\f2_res.ini")
+            src_f2 = os.path.join(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\f2_res.ini")
             if os.path.exists(src_f2):
                 shutil.copy2(src_f2, f2_res_ini)
                 print(f"  [OK] Synchronized f2_res.ini to workspace root")
@@ -124,7 +124,7 @@ def apply_fixes():
     for base_dir in TARGET_DIRS:
         fallout_cfg = os.path.join(base_dir, "fallout2.cfg")
         if not os.path.exists(fallout_cfg) and base_dir == PROJECT_ROOT:
-            src_cfg = os.path.join(r"E:\Fallout2_Ultimate\Fallout2_Gameplay\fallout2.cfg")
+            src_cfg = os.path.join(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\fallout2.cfg")
             if os.path.exists(src_cfg):
                 shutil.copy2(src_cfg, fallout_cfg)
                 print(f"  [OK] Synchronized fallout2.cfg to workspace root")

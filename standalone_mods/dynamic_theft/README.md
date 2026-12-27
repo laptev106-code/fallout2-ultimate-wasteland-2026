@@ -1,7 +1,7 @@
-# 🛡️ Dynamic Theft & Witness System (CRPG 2026)
-### Модуль: `Dynamic Theft & Witness System` // Версия: `1.1.0` (Standalone)
-**Движок:** sFall 4.5.1 / Fallout 2 (Ultimate Wasteland Edition 2026)  
-**Статус:** Полностью скомпилирован и упакован как изолированный модуль (`standalone_mods/dynamic_theft/`). В основную игру **не внедрен**.
+# [ТЕСТИРУЕТСЯ] Dynamic Theft & Witness System (CRPG 2026)
+### Модуль: `Dynamic Theft & Witness System` // Версия: `1.2` (`[ТЕСТИРУЕТСЯ]`, `FIX-141`)
+**Движок:** sFall 5.1.5.1 / Fallout 2 (Ultimate Wasteland Edition 2026)  
+**Статус:** `[ТЕСТИРУЕТСЯ]` — скомпилирован и подключён в `Fallout2_Gameplay` (`Fallout2_HD` полностью изолирован). Детальная спецификация: [PROJECT_BLUEPRINT_V1_2.md](file:///e:/FALLOUT%20Ult%20pjt/standalone_mods/dynamic_theft/docs/PROJECT_BLUEPRINT_V1_2.md).
 
 ---
 
@@ -43,7 +43,7 @@
 1. **`HOOK_STDPROCEDURE`:** Перехват стандартных процедур объектов:
    * `proc_num == 6` (`use_proc`) — клик мышью по контейнеру.
    * `proc_num == 8` (`use_skill_on_proc`) — применение скриптовых действий.
-2. **`HOOK_STEAL`:** Перехват меню карманной кражи у живых NPC.
+2. **`HOOK_STEAL`:** Перехват меню карманной кражи у живых NPC. *(Примечание `AG-12` по `tools/gl_pbs_steal.ssl:283-295`: снять оружие из рук можно только у лежащей цели вне боя. Для спутников этот способ недоступен.)*
 3. **`HOOK_USESKILLON`:** Перехват иконки навыков (Взлом `SKILL_LOCKPICK` / Воровство `SKILL_STEAL`), примененной из меню действий на сундук или шкаф.
 4. **`HOOK_USEOBJON`:** Перехват применения физических предметов (отмычек всех типов) из инвентаря на контейнер.
 

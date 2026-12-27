@@ -1,0 +1,19 @@
+﻿build,level,sum,budget_if_effective,AP_base,SP_ce_gross,main_assumed,start_tag,goal,min_SP_for_main_alone,perk_gate_failures_without_boosts,weapon_below_ST
+A1_RIFLEMAN,4,43,48,9,36,Small Guns,42,85,22,,
+A1_RIFLEMAN,10,43,48,9,108,Small Guns,42,125,54,,
+A1_RIFLEMAN,18,43,48,9,204,Small Guns,42,160,109,Bonus Rate of Fire Lv999,350
+A2_SNIPER,4,47,47,9,36,Small Guns,46,90,22,,
+A2_SNIPER,10,47,47,9,108,Small Guns,46,135,67,,
+A2_SNIPER,18,47,47,9,204,Small Guns,46,175,139,Sniper Lv24,392
+A3_MELEE_UNARMED,4,45,47,9,30,Melee Weapons,64,90,13,,
+A3_MELEE_UNARMED,10,45,47,9,90,Melee Weapons,64,130,49,Bonus HtH Attacks Lv15,
+A3_MELEE_UNARMED,18,45,47,9,170,Melee Weapons,64,170,118,"Better Criticals PE6, Slayer Lv24",
+A4_MEDIC_ENGINEER,4,45,47,8,54,Doctor,60,85,13,,
+A4_MEDIC_ENGINEER,10,45,47,8,162,Doctor,60,120,39,,
+A4_MEDIC_ENGINEER,18,45,47,8,306,Doctor,60,150,81,,15
+A5_THIEF,4,45,48,9,42,Steal,37,90,27,,
+A5_THIEF,10,45,48,9,126,Steal,37,125,56,Pickpocket Lv15,
+A5_THIEF,18,45,48,9,238,Steal,37,160,114,Silent Death AG10,392
+A6_DIPLOMAT_SCOUT,4,45,47,8,48,Speech,73,90,9,Magnetic Personality Lv6,
+A6_DIPLOMAT_SCOUT,10,45,47,8,144,Speech,73,130,46,Master Trader Lv12,
+A6_DIPLOMAT_SCOUT,18,45,47,8,272,Speech,73,160,96,Better Criticals LK6,"392,15"

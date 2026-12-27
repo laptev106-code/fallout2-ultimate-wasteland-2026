@@ -1,0 +1,1796 @@
+{
+  "barter_curve": [
+    {
+      "dude_barter": 20,
+      "buy_noMT": 1.257,
+      "buy_MT": 0.943,
+      "sell_noMT": 0.443,
+      "sell_MT": 0.593
+    },
+    {
+      "dude_barter": 40,
+      "buy_noMT": 1.1,
+      "buy_MT": 0.825,
+      "sell_noMT": 0.6,
+      "sell_MT": 0.6
+    },
+    {
+      "dude_barter": 60,
+      "buy_noMT": 0.978,
+      "buy_MT": 0.733,
+      "sell_noMT": 0.6,
+      "sell_MT": 0.6
+    },
+    {
+      "dude_barter": 80,
+      "buy_noMT": 0.88,
+      "buy_MT": 0.66,
+      "sell_noMT": 0.6,
+      "sell_MT": 0.6
+    },
+    {
+      "dude_barter": 100,
+      "buy_noMT": 0.8,
+      "buy_MT": 0.65,
+      "sell_noMT": 0.6,
+      "sell_MT": 0.6
+    },
+    {
+      "dude_barter": 125,
+      "buy_noMT": 0.718,
+      "buy_MT": 0.65,
+      "sell_noMT": 0.6,
+      "sell_MT": 0.6
+    },
+    {
+      "dude_barter": 150,
+      "buy_noMT": 0.652,
+      "buy_MT": 0.65,
+      "sell_noMT": 0.6,
+      "sell_MT": 0.6
+    }
+  ],
+  "craft_recipes_count": 44,
+  "craft_all": [
+    {
+      "recipe": "Recipe FISH_SOUP",
+      "skill": "6+17:90",
+      "undo": 0,
+      "inputs": [
+        [
+          535,
+          "Scaly Fish",
+          1
+        ],
+        [
+          106,
+          "Nuka-Cola",
+          1
+        ],
+        [
+          71,
+          "Fruit",
+          1
+        ]
+      ],
+      "output": [
+        627,
+        "Fish Soup",
+        1
+      ],
+      "in_buy_mid": 61.6,
+      "in_buy_late": 41.0,
+      "out_sell_mid": 45.0,
+      "out_sell_late": 45.0,
+      "out_buy_mid": 73.3,
+      "arb_mid": -16.6,
+      "arb_late": 4.0,
+      "self_use_saving_mid": 11.7,
+      "loot_upgrade_mid": 7.2
+    },
+    {
+      "recipe": "Recipe MEAT_STEW",
+      "skill": "6+17:80",
+      "undo": 0,
+      "inputs": [
+        [
+          284,
+          "Meat Jerky",
+          2
+        ],
+        [
+          124,
+          "Beer",
+          1
+        ],
+        [
+          71,
+          "Fruit",
+          1
+        ]
+      ],
+      "output": [
+        628,
+        "Meat Stew",
+        1
+      ],
+      "in_buy_mid": 24.4,
+      "in_buy_late": 16.2,
+      "out_sell_mid": 45.0,
+      "out_sell_late": 45.0,
+      "out_buy_mid": 73.3,
+      "arb_mid": 20.6,
+      "arb_late": 28.8,
+      "self_use_saving_mid": 48.9,
+      "loot_upgrade_mid": 30.0
+    },
+    {
+      "recipe": "Recipe HEALING_POWDER",
+      "skill": "7+17:60",
+      "undo": 0,
+      "inputs": [
+        [
+          271,
+          "Broc Flower",
+          1
+        ],
+        [
+          272,
+          "Xander Root",
+          1
+        ]
+      ],
+      "output": [
+        273,
+        "Healing Powder",
+        1
+      ],
+      "in_buy_mid": 2.9,
+      "in_buy_late": 2.0,
+      "out_sell_mid": 45.0,
+      "out_sell_late": 45.0,
+      "out_buy_mid": 73.3,
+      "arb_mid": 42.1,
+      "arb_late": 43.0,
+      "self_use_saving_mid": 70.4,
+      "loot_upgrade_mid": 43.2
+    },
+    {
+      "recipe": "Recipe ANTIDOTE",
+      "skill": "7+17:50",
+      "undo": 0,
+      "inputs": [
+        [
+          591,
+          "Small Scorpion Tail",
+          2
+        ],
+        [
+          469,
+          "Rot Gut",
+          1
+        ]
+      ],
+      "output": [
+        49,
+        "Antidote",
+        1
+      ],
+      "in_buy_mid": 34.2,
+      "in_buy_late": 22.8,
+      "out_sell_mid": 75.0,
+      "out_sell_late": 75.0,
+      "out_buy_mid": 122.2,
+      "arb_mid": 40.8,
+      "arb_late": 52.2,
+      "self_use_saving_mid": 88.0,
+      "loot_upgrade_mid": 54.0
+    },
+    {
+      "recipe": "Recipe STIMPAK",
+      "skill": "7+12:130",
+      "undo": 0,
+      "inputs": [
+        [
+          271,
+          "Broc Flower",
+          1
+        ],
+        [
+          272,
+          "Xander Root",
+          1
+        ],
+        [
+          318,
+          "Empty Hypodermic",
+          1
+        ]
+      ],
+      "output": [
+        40,
+        "Stimpak",
+        1
+      ],
+      "in_buy_mid": 4.9,
+      "in_buy_late": 3.2,
+      "out_sell_mid": 90.0,
+      "out_sell_late": 90.0,
+      "out_buy_mid": 293.3,
+      "arb_mid": 85.1,
+      "arb_late": 86.8,
+      "self_use_saving_mid": 288.4,
+      "loot_upgrade_mid": 87.0
+    },
+    {
+      "recipe": "Recipe SUPER_STIMPAK",
+      "skill": "7+12:180",
+      "undo": 0,
+      "inputs": [
+        [
+          71,
+          "Fruit",
+          1
+        ],
+        [
+          106,
+          "Nuka-Cola",
+          1
+        ],
+        [
+          40,
+          "Stimpak",
+          2
+        ]
+      ],
+      "output": [
+        144,
+        "Super Stimpak",
+        1
+      ],
+      "in_buy_mid": 599.4,
+      "in_buy_late": 398.4,
+      "out_sell_mid": 210.0,
+      "out_sell_late": 210.0,
+      "out_buy_mid": 537.8,
+      "arb_mid": -389.4,
+      "arb_late": -188.4,
+      "self_use_saving_mid": -61.6,
+      "loot_upgrade_mid": 22.2
+    },
+    {
+      "recipe": "Recipe PSYCHO",
+      "skill": "7+12:170",
+      "undo": 0,
+      "inputs": [
+        [
+          87,
+          "Buffout",
+          1
+        ],
+        [
+          71,
+          "Fruit",
+          3
+        ],
+        [
+          311,
+          "Roentgen Rum",
+          1
+        ],
+        [
+          40,
+          "Stimpak",
+          1
+        ]
+      ],
+      "output": [
+        110,
+        "Psycho",
+        1
+      ],
+      "in_buy_mid": 528.0,
+      "in_buy_late": 351.0,
+      "out_sell_mid": 240.0,
+      "out_sell_late": 240.0,
+      "out_buy_mid": 391.1,
+      "arb_mid": -288.0,
+      "arb_late": -111.0,
+      "self_use_saving_mid": -136.9,
+      "loot_upgrade_mid": 6.0
+    },
+    {
+      "recipe": "Recipe POISON",
+      "skill": "7+12:80",
+      "undo": 0,
+      "inputs": [
+        [
+          318,
+          "Empty Hypodermic",
+          1
+        ],
+        [
+          106,
+          "Nuka-Cola",
+          1
+        ],
+        [
+          591,
+          "Small Scorpion Tail",
+          1
+        ]
+      ],
+      "output": [
+        334,
+        "Poison",
+        1
+      ],
+      "in_buy_mid": 19.6,
+      "in_buy_late": 13.0,
+      "out_sell_mid": 120.0,
+      "out_sell_late": 120.0,
+      "out_buy_mid": 195.6,
+      "arb_mid": 100.4,
+      "arb_late": 107.0,
+      "self_use_saving_mid": 176.0,
+      "loot_upgrade_mid": 108.0
+    },
+    {
+      "recipe": "Recipe DRAGON_SKIN",
+      "skill": "7+12:150",
+      "undo": 0,
+      "inputs": [
+        [
+          144,
+          "Super Stimpak",
+          1
+        ],
+        [
+          334,
+          "Poison",
+          1
+        ]
+      ],
+      "output": [
+        612,
+        "Dragon Skin",
+        1
+      ],
+      "in_buy_mid": 733.3,
+      "in_buy_late": 487.5,
+      "out_sell_mid": 240.0,
+      "out_sell_late": 240.0,
+      "out_buy_mid": 391.1,
+      "arb_mid": -493.3,
+      "arb_late": -247.5,
+      "self_use_saving_mid": -342.2,
+      "loot_upgrade_mid": -90.0
+    },
+    {
+      "recipe": "Recipe HERCULES",
+      "skill": "7+12:110",
+      "undo": 0,
+      "inputs": [
+        [
+          49,
+          "Antidote",
+          1
+        ],
+        [
+          71,
+          "Fruit",
+          2
+        ],
+        [
+          124,
+          "Beer",
+          2
+        ]
+      ],
+      "output": [
+        620,
+        "Hercules",
+        1
+      ],
+      "in_buy_mid": 151.6,
+      "in_buy_late": 100.8,
+      "out_sell_mid": 90.0,
+      "out_sell_late": 90.0,
+      "out_buy_mid": 146.7,
+      "arb_mid": -61.6,
+      "arb_late": -10.8,
+      "self_use_saving_mid": -4.9,
+      "loot_upgrade_mid": -3.0
+    },
+    {
+      "recipe": "Recipe MOLOTOV_COCKTAIL",
+      "skill": "5:40",
+      "undo": 0,
+      "inputs": [
+        [
+          79,
+          "Flare",
+          1
+        ],
+        [
+          469,
+          "Rot Gut",
+          1
+        ]
+      ],
+      "output": [
+        159,
+        "Molotov Cocktail",
+        1
+      ],
+      "in_buy_mid": 39.1,
+      "in_buy_late": 26.0,
+      "out_sell_mid": 30.0,
+      "out_sell_late": 30.0,
+      "out_buy_mid": 48.9,
+      "arb_mid": -9.1,
+      "arb_late": 4.0,
+      "self_use_saving_mid": 9.8,
+      "loot_upgrade_mid": 6.0
+    },
+    {
+      "recipe": "Recipe GRENADES",
+      "skill": "11+5:100",
+      "undo": 0,
+      "inputs": [
+        [
+          98,
+          "Junk",
+          1
+        ],
+        [
+          51,
+          "Dynamite",
+          1
+        ]
+      ],
+      "output": [
+        613,
+        "Home-made grenade",
+        4
+      ],
+      "in_buy_mid": 332.4,
+      "in_buy_late": 221.0,
+      "out_sell_mid": 180.0,
+      "out_sell_late": 180.0,
+      "out_buy_mid": 293.3,
+      "arb_mid": -152.4,
+      "arb_late": -41.0,
+      "self_use_saving_mid": -39.1,
+      "loot_upgrade_mid": -24.0
+    },
+    {
+      "recipe": "Recipe 40MM_HE",
+      "skill": "1:70",
+      "undo": 0,
+      "inputs": [
+        [
+          98,
+          "Junk",
+          1
+        ],
+        [
+          613,
+          "Home-made grenade",
+          4
+        ]
+      ],
+      "output": [
+        631,
+        "40mm HE Grenades",
+        2
+      ],
+      "in_buy_mid": 332.4,
+      "in_buy_late": 221.0,
+      "out_sell_mid": 162.0,
+      "out_sell_late": 162.0,
+      "out_buy_mid": 293.3,
+      "arb_mid": -170.4,
+      "arb_late": -59.0,
+      "self_use_saving_mid": -39.1,
+      "loot_upgrade_mid": -42.0
+    },
+    {
+      "recipe": "Recipe 40MM_IC",
+      "skill": "1:80",
+      "undo": 0,
+      "inputs": [
+        [
+          631,
+          "40mm HE Grenades",
+          2
+        ],
+        [
+          32,
+          "Flamethrower Fuel",
+          1
+        ]
+      ],
+      "output": [
+        632,
+        "40mm IC Grenades",
+        2
+      ],
+      "in_buy_mid": 391.1,
+      "in_buy_late": 260.0,
+      "out_sell_mid": 243.0,
+      "out_sell_late": 243.0,
+      "out_buy_mid": 440.0,
+      "arb_mid": -148.1,
+      "arb_late": -17.0,
+      "self_use_saving_mid": 48.9,
+      "loot_upgrade_mid": 27.0
+    },
+    {
+      "recipe": "Recipe PLASTIC_EXPLOSIVES",
+      "skill": "11+12:120",
+      "undo": 0,
+      "inputs": [
+        [
+          51,
+          "Dynamite",
+          1
+        ],
+        [
+          106,
+          "Nuka-Cola",
+          4
+        ]
+      ],
+      "output": [
+        85,
+        "Plastic Explosives",
+        1
+      ],
+      "in_buy_mid": 305.1,
+      "in_buy_late": 202.8,
+      "out_sell_mid": 270.0,
+      "out_sell_late": 270.0,
+      "out_buy_mid": 440.0,
+      "arb_mid": -35.1,
+      "arb_late": 67.2,
+      "self_use_saving_mid": 134.9,
+      "loot_upgrade_mid": 82.8
+    },
+    {
+      "recipe": "Recipe SHOTGUN_SLUGS",
+      "skill": "0:60",
+      "undo": 0,
+      "inputs": [
+        [
+          95,
+          "12 ga. Buckshot",
+          1
+        ],
+        [
+          19,
+          "Rock",
+          1
+        ]
+      ],
+      "output": [
+        614,
+        "12 ga. Slugs",
+        1
+      ],
+      "in_buy_mid": 112.4,
+      "in_buy_late": 74.8,
+      "out_sell_mid": 72.9,
+      "out_sell_late": 72.9,
+      "out_buy_mid": 132.0,
+      "arb_mid": -39.5,
+      "arb_late": -1.9,
+      "self_use_saving_mid": 19.6,
+      "loot_upgrade_mid": 10.8
+    },
+    {
+      "recipe": "Recipe DRAGON_BREATH",
+      "skill": "0:100",
+      "undo": 0,
+      "inputs": [
+        [
+          95,
+          "12 ga. Buckshot",
+          1
+        ],
+        [
+          32,
+          "Flamethrower Fuel",
+          1
+        ]
+      ],
+      "output": [
+        641,
+        "12 ga. Dragon Breath",
+        1
+      ],
+      "in_buy_mid": 210.2,
+      "in_buy_late": 139.8,
+      "out_sell_mid": 135.0,
+      "out_sell_late": 135.0,
+      "out_buy_mid": 244.4,
+      "arb_mid": -75.2,
+      "arb_late": -4.8,
+      "self_use_saving_mid": 34.2,
+      "loot_upgrade_mid": 18.9
+    },
+    {
+      "recipe": "Recipe 223_AP",
+      "skill": "0:80",
+      "undo": 0,
+      "inputs": [
+        [
+          34,
+          ".223 FMJ",
+          4
+        ],
+        [
+          36,
+          "5mm AP",
+          3
+        ]
+      ],
+      "output": [
+        615,
+        ".223 AP",
+        4
+      ],
+      "in_buy_mid": 1026.7,
+      "in_buy_late": 682.5,
+      "out_sell_mid": 540.0,
+      "out_sell_late": 540.0,
+      "out_buy_mid": 977.8,
+      "arb_mid": -486.7,
+      "arb_late": -142.5,
+      "self_use_saving_mid": -48.9,
+      "loot_upgrade_mid": -27.0
+    },
+    {
+      "recipe": "Recipe 762_AP",
+      "skill": "0:100",
+      "undo": 0,
+      "inputs": [
+        [
+          363,
+          "7.62mm FMJ",
+          1
+        ],
+        [
+          30,
+          "10mm AP",
+          1
+        ]
+      ],
+      "output": [
+        642,
+        "7.62mm AP",
+        1
+      ],
+      "in_buy_mid": 342.2,
+      "in_buy_late": 227.5,
+      "out_sell_mid": 216.0,
+      "out_sell_late": 216.0,
+      "out_buy_mid": 391.1,
+      "arb_mid": -126.2,
+      "arb_late": -11.5,
+      "self_use_saving_mid": 48.9,
+      "loot_upgrade_mid": 27.0
+    },
+    {
+      "recipe": "Recipe 14MM_JHP",
+      "skill": "0:80",
+      "undo": 0,
+      "inputs": [
+        [
+          33,
+          "14mm AP",
+          1
+        ]
+      ],
+      "output": [
+        633,
+        "14mm JHP",
+        1
+      ],
+      "in_buy_mid": 146.7,
+      "in_buy_late": 97.5,
+      "out_sell_mid": 81.0,
+      "out_sell_late": 81.0,
+      "out_buy_mid": 146.7,
+      "arb_mid": -65.7,
+      "arb_late": -16.5,
+      "self_use_saving_mid": 0.0,
+      "loot_upgrade_mid": 0.0
+    },
+    {
+      "recipe": "Recipe 50_BMG",
+      "skill": "1:120",
+      "undo": 0,
+      "inputs": [
+        [
+          33,
+          "14mm AP",
+          2
+        ],
+        [
+          614,
+          "12 ga. Slugs",
+          2
+        ],
+        [
+          29,
+          "10mm JHP",
+          3
+        ]
+      ],
+      "output": [
+        610,
+        ".50 BMG",
+        4
+      ],
+      "in_buy_mid": 777.3,
+      "in_buy_late": 516.8,
+      "out_sell_mid": 540.0,
+      "out_sell_late": 540.0,
+      "out_buy_mid": 977.8,
+      "arb_mid": -237.3,
+      "arb_late": 23.2,
+      "self_use_saving_mid": 200.4,
+      "loot_upgrade_mid": 110.7
+    },
+    {
+      "recipe": "Recipe FLAMETHROWER_FUEL_MK2",
+      "skill": "1:100",
+      "undo": 0,
+      "inputs": [
+        [
+          32,
+          "Flamethrower Fuel",
+          2
+        ],
+        [
+          38,
+          "Small Energy Cell",
+          1
+        ]
+      ],
+      "output": [
+        382,
+        "Flamethrower Fuel MKII",
+        2
+      ],
+      "in_buy_mid": 352.0,
+      "in_buy_late": 234.0,
+      "out_sell_mid": 216.0,
+      "out_sell_late": 216.0,
+      "out_buy_mid": 391.1,
+      "arb_mid": -136.0,
+      "arb_late": -18.0,
+      "self_use_saving_mid": 39.1,
+      "loot_upgrade_mid": 21.6
+    },
+    {
+      "recipe": "Recipe TRAP_KIT_SPIKE",
+      "skill": "13+11:50",
+      "undo": 0,
+      "inputs": [
+        [
+          127,
+          "Rope",
+          1
+        ],
+        [
+          365,
+          "Plant Spike",
+          8
+        ]
+      ],
+      "output": [
+        618,
+        "Spike Trap",
+        4
+      ],
+      "in_buy_mid": 24.4,
+      "in_buy_late": 16.2,
+      "out_sell_mid": 120.0,
+      "out_sell_late": 120.0,
+      "out_buy_mid": 195.6,
+      "arb_mid": 95.6,
+      "arb_late": 103.8,
+      "self_use_saving_mid": 171.1,
+      "loot_upgrade_mid": 105.0
+    },
+    {
+      "recipe": "Recipe TRAP_KIT_SPIKE_MK2",
+      "skill": "13+11:100",
+      "undo": 0,
+      "inputs": [
+        [
+          127,
+          "Rope",
+          1
+        ],
+        [
+          583,
+          "Plant Spike",
+          6
+        ]
+      ],
+      "output": [
+        653,
+        "Special Spike Trap",
+        3
+      ],
+      "in_buy_mid": 24.4,
+      "in_buy_late": 16.2,
+      "out_sell_mid": 540.0,
+      "out_sell_late": 540.0,
+      "out_buy_mid": 880.0,
+      "arb_mid": 515.6,
+      "arb_late": 523.8,
+      "self_use_saving_mid": 855.6,
+      "loot_upgrade_mid": 525.0
+    },
+    {
+      "recipe": "Recipe BEAR_TRAP",
+      "skill": "13+11:140",
+      "undo": 0,
+      "inputs": [
+        [
+          98,
+          "Junk",
+          1
+        ],
+        [
+          45,
+          "Throwing Knife",
+          3
+        ]
+      ],
+      "output": [
+        645,
+        "Bear Trap",
+        1
+      ],
+      "in_buy_mid": 259.1,
+      "in_buy_late": 172.2,
+      "out_sell_mid": 180.0,
+      "out_sell_late": 180.0,
+      "out_buy_mid": 293.3,
+      "arb_mid": -79.1,
+      "arb_late": 7.8,
+      "self_use_saving_mid": 34.2,
+      "loot_upgrade_mid": 21.0
+    },
+    {
+      "recipe": "Recipe TRAP_KIT_MINE",
+      "skill": "13+11:80",
+      "undo": 1,
+      "inputs": [
+        [
+          127,
+          "Rope",
+          1
+        ],
+        [
+          98,
+          "Junk",
+          1
+        ]
+      ],
+      "output": [
+        616,
+        "Mine-Trap Kit",
+        4
+      ],
+      "in_buy_mid": 63.6,
+      "in_buy_late": 42.2,
+      "out_sell_mid": 240.0,
+      "out_sell_late": 240.0,
+      "out_buy_mid": 391.1,
+      "arb_mid": 176.4,
+      "arb_late": 197.8,
+      "self_use_saving_mid": 327.6,
+      "loot_upgrade_mid": 201.0
+    },
+    {
+      "recipe": "Recipe TRAP_KIT_PROXIMITY",
+      "skill": "13+11:120",
+      "undo": 0,
+      "inputs": [
+        [
+          38,
+          "Small Energy Cell",
+          1
+        ],
+        [
+          98,
+          "Junk",
+          1
+        ]
+      ],
+      "output": [
+        619,
+        "Proximity Mine Kit",
+        3
+      ],
+      "in_buy_mid": 195.6,
+      "in_buy_late": 130.0,
+      "out_sell_mid": 270.0,
+      "out_sell_late": 270.0,
+      "out_buy_mid": 440.0,
+      "arb_mid": 74.4,
+      "arb_late": 140.0,
+      "self_use_saving_mid": 244.4,
+      "loot_upgrade_mid": 159.6
+    },
+    {
+      "recipe": "Recipe LEATHER_JACKET",
+      "skill": "13:35",
+      "undo": 0,
+      "inputs": [
+        [
+          127,
+          "Rope",
+          1
+        ],
+        [
+          276,
+          "Gecko Pelt",
+          2
+        ]
+      ],
+      "output": [
+        74,
+        "Leather Jacket",
+        1
+      ],
+      "in_buy_mid": 122.2,
+      "in_buy_late": 81.2,
+      "out_sell_mid": 75.0,
+      "out_sell_late": 75.0,
+      "out_buy_mid": 244.4,
+      "arb_mid": -47.2,
+      "arb_late": -6.2,
+      "self_use_saving_mid": 122.2,
+      "loot_upgrade_mid": 0.0
+    },
+    {
+      "recipe": "Recipe LEATHER_ARMOR",
+      "skill": "13:50",
+      "undo": 0,
+      "inputs": [
+        [
+          127,
+          "Rope",
+          1
+        ],
+        [
+          276,
+          "Gecko Pelt",
+          6
+        ]
+      ],
+      "output": [
+        1,
+        "Leather Armor",
+        1
+      ],
+      "in_buy_mid": 317.8,
+      "in_buy_late": 211.2,
+      "out_sell_mid": 210.0,
+      "out_sell_late": 210.0,
+      "out_buy_mid": 684.4,
+      "arb_mid": -107.8,
+      "arb_late": -1.2,
+      "self_use_saving_mid": 366.7,
+      "loot_upgrade_mid": 15.0
+    },
+    {
+      "recipe": "Recipe LEATHER_ARMOR_MK_II",
+      "skill": "13:70",
+      "undo": 0,
+      "inputs": [
+        [
+          1,
+          "Leather Armor",
+          1
+        ],
+        [
+          277,
+          "Golden Gecko Pelt",
+          2
+        ]
+      ],
+      "output": [
+        379,
+        "Leather Armor Mark II",
+        1
+      ],
+      "in_buy_mid": 1173.3,
+      "in_buy_late": 780.0,
+      "out_sell_mid": 300.0,
+      "out_sell_late": 300.0,
+      "out_buy_mid": 977.8,
+      "arb_mid": -873.3,
+      "arb_late": -480.0,
+      "self_use_saving_mid": -195.6,
+      "loot_upgrade_mid": -210.0
+    },
+    {
+      "recipe": "Recipe FIRE_GECKO_ARMOR",
+      "skill": "13:100",
+      "undo": 0,
+      "inputs": [
+        [
+          1,
+          "Leather Armor",
+          1
+        ],
+        [
+          533,
+          "Fire Gecko Pelt",
+          4
+        ]
+      ],
+      "output": [
+        652,
+        "Fire Gecko Armor",
+        1
+      ],
+      "in_buy_mid": 2248.9,
+      "in_buy_late": 1495.0,
+      "out_sell_mid": 1050.0,
+      "out_sell_late": 1050.0,
+      "out_buy_mid": 3422.2,
+      "arb_mid": -1198.9,
+      "arb_late": -445.0,
+      "self_use_saving_mid": 1173.3,
+      "loot_upgrade_mid": -120.0
+    },
+    {
+      "recipe": "Recipe METAL_ARMOR",
+      "skill": "13:70",
+      "undo": 0,
+      "inputs": [
+        [
+          1,
+          "Leather Armor",
+          1
+        ],
+        [
+          98,
+          "Junk",
+          5
+        ]
+      ],
+      "output": [
+        2,
+        "Metal Armor",
+        1
+      ],
+      "in_buy_mid": 880.0,
+      "in_buy_late": 585.0,
+      "out_sell_mid": 540.0,
+      "out_sell_late": 540.0,
+      "out_buy_mid": 1760.0,
+      "arb_mid": -340.0,
+      "arb_late": -45.0,
+      "self_use_saving_mid": 880.0,
+      "loot_upgrade_mid": 210.0
+    },
+    {
+      "recipe": "Recipe METAL_ARMOR_MK2",
+      "skill": "13:90",
+      "undo": 0,
+      "inputs": [
+        [
+          2,
+          "Metal Armor",
+          1
+        ],
+        [
+          32,
+          "Flamethrower Fuel",
+          4
+        ]
+      ],
+      "output": [
+        380,
+        "Metal Armor Mark II",
+        1
+      ],
+      "in_buy_mid": 2151.1,
+      "in_buy_late": 1430.0,
+      "out_sell_mid": 900.0,
+      "out_sell_late": 900.0,
+      "out_buy_mid": 2933.3,
+      "arb_mid": -1251.1,
+      "arb_late": -530.0,
+      "self_use_saving_mid": 782.2,
+      "loot_upgrade_mid": 144.0
+    },
+    {
+      "recipe": "Recipe ELECTRONIC_LOCKPICKS",
+      "skill": "13+9:100",
+      "undo": 0,
+      "inputs": [
+        [
+          59,
+          "Motion Sensor",
+          1
+        ],
+        [
+          52,
+          "Geiger Counter",
+          1
+        ]
+      ],
+      "output": [
+        77,
+        "Electronic Lockpick",
+        1
+      ],
+      "in_buy_mid": 1417.8,
+      "in_buy_late": 942.5,
+      "out_sell_mid": 225.0,
+      "out_sell_late": 225.0,
+      "out_buy_mid": 366.7,
+      "arb_mid": -1192.8,
+      "arb_late": -717.5,
+      "self_use_saving_mid": -1051.1,
+      "loot_upgrade_mid": -645.0
+    },
+    {
+      "recipe": "Recipe ELEC_LOCKPICK_MKII",
+      "skill": "13+9:120",
+      "undo": 0,
+      "inputs": [
+        [
+          77,
+          "Electronic Lockpick",
+          1
+        ]
+      ],
+      "output": [
+        411,
+        "Electronic Lockpick MKII",
+        1
+      ],
+      "in_buy_mid": 366.7,
+      "in_buy_late": 243.8,
+      "out_sell_mid": 420.0,
+      "out_sell_late": 420.0,
+      "out_buy_mid": 684.4,
+      "arb_mid": 53.3,
+      "arb_late": 176.2,
+      "self_use_saving_mid": 317.8,
+      "loot_upgrade_mid": 195.0
+    },
+    {
+      "recipe": "Recipe SPEAR",
+      "skill": "13+4:60",
+      "undo": 0,
+      "inputs": [
+        [
+          4,
+          "Knife",
+          1
+        ],
+        [
+          320,
+          "Sharpened Pole",
+          1
+        ]
+      ],
+      "output": [
+        7,
+        "Spear",
+        1
+      ],
+      "in_buy_mid": 102.7,
+      "in_buy_late": 68.2,
+      "out_sell_mid": 105.0,
+      "out_sell_late": 105.0,
+      "out_buy_mid": 171.1,
+      "arb_mid": 2.3,
+      "arb_late": 36.8,
+      "self_use_saving_mid": 68.4,
+      "loot_upgrade_mid": 42.0
+    },
+    {
+      "recipe": "Recipe SHARP_SPEAR",
+      "skill": "4+5:60",
+      "undo": 0,
+      "inputs": [
+        [
+          7,
+          "Spear",
+          1
+        ]
+      ],
+      "output": [
+        280,
+        "Sharpened Spear",
+        1
+      ],
+      "in_buy_mid": 171.1,
+      "in_buy_late": 113.8,
+      "out_sell_mid": 150.0,
+      "out_sell_late": 150.0,
+      "out_buy_mid": 244.4,
+      "arb_mid": -21.1,
+      "arb_late": 36.2,
+      "self_use_saving_mid": 73.3,
+      "loot_upgrade_mid": 45.0
+    },
+    {
+      "recipe": "Recipe THROWING_KNIFE",
+      "skill": "13+5:80",
+      "undo": 0,
+      "inputs": [
+        [
+          4,
+          "Knife",
+          1
+        ]
+      ],
+      "output": [
+        45,
+        "Throwing Knife",
+        1
+      ],
+      "in_buy_mid": 97.8,
+      "in_buy_late": 65.0,
+      "out_sell_mid": 45.0,
+      "out_sell_late": 45.0,
+      "out_buy_mid": 73.3,
+      "arb_mid": -52.8,
+      "arb_late": -20.0,
+      "self_use_saving_mid": -24.4,
+      "loot_upgrade_mid": -15.0
+    },
+    {
+      "recipe": "Recipe BOOMERANG",
+      "skill": "13:60",
+      "undo": 0,
+      "inputs": [
+        [
+          98,
+          "Junk",
+          1
+        ]
+      ],
+      "output": [
+        637,
+        "Boomerang",
+        2
+      ],
+      "in_buy_mid": 39.1,
+      "in_buy_late": 26.0,
+      "out_sell_mid": 180.0,
+      "out_sell_late": 180.0,
+      "out_buy_mid": 293.3,
+      "arb_mid": 140.9,
+      "arb_late": 154.0,
+      "self_use_saving_mid": 254.2,
+      "loot_upgrade_mid": 156.0
+    },
+    {
+      "recipe": "Recipe ZIP_GUN",
+      "skill": "13+0:60",
+      "undo": 0,
+      "inputs": [
+        [
+          7,
+          "Spear",
+          1
+        ]
+      ],
+      "output": [
+        300,
+        "Zip Gun",
+        1
+      ],
+      "in_buy_mid": 171.1,
+      "in_buy_late": 113.8,
+      "out_sell_mid": 90.0,
+      "out_sell_late": 90.0,
+      "out_buy_mid": 146.7,
+      "arb_mid": -81.1,
+      "arb_late": -23.8,
+      "self_use_saving_mid": -24.4,
+      "loot_upgrade_mid": -15.0
+    },
+    {
+      "recipe": "Recipe LASER_PISTOL_LT",
+      "skill": "13+2:100",
+      "undo": 0,
+      "inputs": [
+        [
+          8,
+          "10mm Pistol",
+          1
+        ],
+        [
+          38,
+          "Small Energy Cell",
+          1
+        ],
+        [
+          98,
+          "Junk",
+          1
+        ]
+      ],
+      "output": [
+        647,
+        "Makeshift Laser Pistol",
+        1
+      ],
+      "in_buy_mid": 440.0,
+      "in_buy_late": 292.5,
+      "out_sell_mid": 450.0,
+      "out_sell_late": 450.0,
+      "out_buy_mid": 733.3,
+      "arb_mid": 10.0,
+      "arb_late": 157.5,
+      "self_use_saving_mid": 293.3,
+      "loot_upgrade_mid": 189.6
+    },
+    {
+      "recipe": "Recipe IMPROVED_FLAMETHROWER",
+      "skill": "13:100",
+      "undo": 0,
+      "inputs": [
+        [
+          11,
+          "Flamer",
+          1
+        ],
+        [
+          98,
+          "Junk",
+          2
+        ]
+      ],
+      "output": [
+        400,
+        "Improved Flamer",
+        1
+      ],
+      "in_buy_mid": 2522.7,
+      "in_buy_late": 1677.0,
+      "out_sell_mid": 1800.0,
+      "out_sell_late": 1800.0,
+      "out_buy_mid": 2933.3,
+      "arb_mid": -722.7,
+      "arb_late": 123.0,
+      "self_use_saving_mid": 410.7,
+      "loot_upgrade_mid": 252.0
+    },
+    {
+      "recipe": "Recipe DEATHCLAW_GAUNTLET",
+      "skill": "13:80",
+      "undo": 0,
+      "inputs": [
+        [
+          622,
+          "Death Claw",
+          3
+        ],
+        [
+          235,
+          "Power Fist",
+          1
+        ]
+      ],
+      "output": [
+        640,
+        "Deathclaw Gauntlet",
+        1
+      ],
+      "in_buy_mid": 5084.4,
+      "in_buy_late": 3380.0,
+      "out_sell_mid": 1920.0,
+      "out_sell_late": 1920.0,
+      "out_buy_mid": 3128.9,
+      "arb_mid": -3164.4,
+      "arb_late": -1460.0,
+      "self_use_saving_mid": -1955.6,
+      "loot_upgrade_mid": -1200.0
+    },
+    {
+      "recipe": "Recipe SUPER_TOOL_KIT",
+      "skill": "13:70",
+      "undo": 1,
+      "inputs": [
+        [
+          75,
+          "Tool",
+          1
+        ],
+        [
+          384,
+          "Wrench",
+          1
+        ],
+        [
+          98,
+          "Junk",
+          1
+        ]
+      ],
+      "output": [
+        308,
+        "Super Tool Kit",
+        1
+      ],
+      "in_buy_mid": 298.2,
+      "in_buy_late": 198.2,
+      "out_sell_mid": 600.0,
+      "out_sell_late": 600.0,
+      "out_buy_mid": 977.8,
+      "arb_mid": 301.8,
+      "arb_late": 401.8,
+      "self_use_saving_mid": 679.6,
+      "loot_upgrade_mid": 417.0
+    }
+  ],
+  "s3_legal_no_brof": {
+    "Gauss_10AP_Torso": {
+      "weapon": "M72 Gauss Rifle",
+      "ammo": "2mm EC",
+      "tohit": 95,
+      "ap_cost": 5,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 46.0,
+      "w2": 97.9,
+      "w3": 100.0,
+      "ci95_3t": [
+        99.7,
+        100.0
+      ],
+      "med_t": 2,
+      "p90_t": 2,
+      "unfin_pct": 0.0,
+      "avg_ammo": 2.5,
+      "avg_caps": 62.5,
+      "avg_inc_dmg": 10.3
+    },
+    "Gauss_10AP_Head_ModA": {
+      "weapon": "M72 Gauss Rifle",
+      "ammo": "2mm EC",
+      "tohit": 84,
+      "ap_cost": 6,
+      "mode": "single",
+      "zone": "HEAD",
+      "w1": 0.0,
+      "w2": 72.8,
+      "w3": 92.0,
+      "ci95_3t": [
+        90.7,
+        93.1
+      ],
+      "med_t": 2,
+      "p90_t": 3,
+      "unfin_pct": 0.0,
+      "avg_ammo": 3.1,
+      "avg_caps": 78.4,
+      "avg_inc_dmg": 14.3
+    },
+    "Gauss_12AP_AB2_Head": {
+      "weapon": "M72 Gauss Rifle",
+      "ammo": "2mm EC",
+      "tohit": 84,
+      "ap_cost": 6,
+      "mode": "single",
+      "zone": "HEAD",
+      "w1": 23.9,
+      "w2": 90.0,
+      "w3": 99.2,
+      "ci95_3t": [
+        98.6,
+        99.5
+      ],
+      "med_t": 2,
+      "p90_t": 3,
+      "unfin_pct": 0.0,
+      "avg_ammo": 3.2,
+      "avg_caps": 80.2,
+      "avg_inc_dmg": 7.3
+    },
+    "Sniper143_10AP_Torso": {
+      "weapon": "Sniper Rifle",
+      "ammo": "7.62mm FMJ",
+      "tohit": 95,
+      "ap_cost": 6,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 19.3,
+      "w2": 70.2,
+      "w3": 91.3,
+      "ci95_3t": [
+        90.0,
+        92.5
+      ],
+      "med_t": 2,
+      "p90_t": 3,
+      "unfin_pct": 0.0,
+      "avg_ammo": 2.9,
+      "avg_caps": 28.6,
+      "avg_inc_dmg": 21.5
+    },
+    "Sniper143_12AP_AB2_Torso": {
+      "weapon": "Sniper Rifle",
+      "ammo": "7.62mm FMJ",
+      "tohit": 95,
+      "ap_cost": 6,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 33.0,
+      "w2": 90.8,
+      "w3": 99.7,
+      "ci95_3t": [
+        99.3,
+        99.9
+      ],
+      "med_t": 2,
+      "p90_t": 2,
+      "unfin_pct": 0.0,
+      "avg_ammo": 2.9,
+      "avg_caps": 29.1,
+      "avg_inc_dmg": 13.9
+    },
+    "Sniper143_10AP_Head_ModA": {
+      "weapon": "Sniper Rifle",
+      "ammo": "7.62mm FMJ",
+      "tohit": 88,
+      "ap_cost": 7,
+      "mode": "single",
+      "zone": "HEAD",
+      "w1": 0.0,
+      "w2": 0.0,
+      "w3": 0.0,
+      "ci95_3t": [
+        0.0,
+        0.2
+      ],
+      "med_t": 6,
+      "p90_t": 8,
+      "unfin_pct": 0.0,
+      "avg_ammo": 6.6,
+      "avg_caps": 66.4,
+      "avg_inc_dmg": 42.4
+    },
+    "Bozar350_10AP_Torso": {
+      "weapon": "Bozar",
+      "ammo": ".50 BMG",
+      "tohit": 95,
+      "ap_cost": 6,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 32.7,
+      "w2": 99.2,
+      "w3": 99.9,
+      "ci95_3t": [
+        99.6,
+        100.0
+      ],
+      "med_t": 2,
+      "p90_t": 2,
+      "unfin_pct": 0.0,
+      "avg_ammo": 1.8,
+      "avg_caps": 88.8,
+      "avg_inc_dmg": 12.3
+    },
+    "Bozar350_12AP_AB2_Torso": {
+      "weapon": "Bozar",
+      "ammo": ".50 BMG",
+      "tohit": 95,
+      "ap_cost": 6,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 91.5,
+      "w2": 99.9,
+      "w3": 100.0,
+      "ci95_3t": [
+        99.8,
+        100.0
+      ],
+      "med_t": 1,
+      "p90_t": 1,
+      "unfin_pct": 0.0,
+      "avg_ammo": 1.8,
+      "avg_caps": 88.5,
+      "avg_inc_dmg": 1.5
+    },
+    "Avenger_10AP_Burst": {
+      "weapon": "Avenger Minigun",
+      "ammo": "5mm AP",
+      "tohit": 95,
+      "ap_cost": 6,
+      "mode": "burst",
+      "zone": "UNCALLED",
+      "w1": 10.2,
+      "w2": 100.0,
+      "w3": 100.0,
+      "ci95_3t": [
+        99.8,
+        100.0
+      ],
+      "med_t": 2,
+      "p90_t": 2,
+      "unfin_pct": 0.0,
+      "avg_ammo": 57.0,
+      "avg_caps": 213.6,
+      "avg_inc_dmg": 16.4
+    },
+    "Avenger_12AP_AB2_Burst": {
+      "weapon": "Avenger Minigun",
+      "ammo": "5mm AP",
+      "tohit": 95,
+      "ap_cost": 6,
+      "mode": "burst",
+      "zone": "UNCALLED",
+      "w1": 100.0,
+      "w2": 100.0,
+      "w3": 100.0,
+      "ci95_3t": [
+        99.8,
+        100.0
+      ],
+      "med_t": 1,
+      "p90_t": 1,
+      "unfin_pct": 0.0,
+      "avg_ammo": 56.3,
+      "avg_caps": 211.3,
+      "avg_inc_dmg": 0.0
+    },
+    "TurboPlasma_10AP_Torso": {
+      "weapon": "Turbo Plasma Rifle",
+      "ammo": "Micro Fusion Cell",
+      "tohit": 95,
+      "ap_cost": 4,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 3.3,
+      "w2": 20.2,
+      "w3": 42.2,
+      "ci95_3t": [
+        40.1,
+        44.4
+      ],
+      "med_t": 4,
+      "p90_t": 4,
+      "unfin_pct": 0.0,
+      "avg_ammo": 15.0,
+      "avg_caps": 239.4,
+      "avg_inc_dmg": 43.5
+    },
+    "PulseRifle397_10AP_Torso": {
+      "weapon": "YK42B Pulse Rifle",
+      "ammo": "Micro Fusion Cell",
+      "tohit": 95,
+      "ap_cost": 5,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 10.2,
+      "w2": 88.2,
+      "w3": 99.8,
+      "ci95_3t": [
+        99.4,
+        99.9
+      ],
+      "med_t": 2,
+      "p90_t": 3,
+      "unfin_pct": 0.0,
+      "avg_ammo": 10.9,
+      "avg_caps": 174.5,
+      "avg_inc_dmg": 17.9
+    },
+    "SuperSledge_10AP_BHtH": {
+      "weapon": "Super Sledge",
+      "ammo": "-",
+      "tohit": 95,
+      "ap_cost": 3,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 0.0,
+      "w2": 97.5,
+      "w3": 100.0,
+      "ci95_3t": [
+        99.8,
+        100.0
+      ],
+      "med_t": 2,
+      "p90_t": 2,
+      "unfin_pct": 0.0,
+      "avg_ammo": 0.0,
+      "avg_caps": 0.0,
+      "avg_inc_dmg": 18.7
+    },
+    "MegaPowerFist_10AP_BHtH": {
+      "weapon": "Mega Power Fist",
+      "ammo": "Small Energy Cell",
+      "tohit": 95,
+      "ap_cost": 2,
+      "mode": "single",
+      "zone": "UNCALLED",
+      "w1": 0.0,
+      "w2": 99.5,
+      "w3": 100.0,
+      "ci95_3t": [
+        99.8,
+        100.0
+      ],
+      "med_t": 2,
+      "p90_t": 2,
+      "unfin_pct": 0.0,
+      "avg_ammo": 2.3,
+      "avg_caps": 18.5,
+      "avg_inc_dmg": 18.5
+    }
+  },
+  "party_scaling": {
+    "Solo_A1_AssaultRifle": {
+      "median_turns": 4,
+      "p90_turns": 7,
+      "avg_dude_dmg": 118.5,
+      "player_death_pct": 97.0,
+      "avg_companion_ko_per_fight": 0.0
+    },
+    "Duo_Player_Sulik": {
+      "median_turns": 7,
+      "p90_turns": 9,
+      "avg_dude_dmg": 70.2,
+      "player_death_pct": 16.0,
+      "avg_companion_ko_per_fight": 0.24
+    },
+    "Squad4_Sulik_Vic_Cassidy": {
+      "median_turns": 5,
+      "p90_turns": 6,
+      "avg_dude_dmg": 19.2,
+      "player_death_pct": 0.1,
+      "avg_companion_ko_per_fight": 0.02
+    }
+  },
+  "combat_economy_loop": [
+    {
+      "stage": "S1_EARLY_3x_Slavers",
+      "sell_mult": 0.562,
+      "buy_mult": 1.135,
+      "loot_sell_revenue": 579.3,
+      "cost_with_stimpaks": 493.9,
+      "net_with_stimpaks": 85.4,
+      "cost_with_FA_kits": 221.4,
+      "net_with_FA_kits": 357.9
+    },
+    {
+      "stage": "S2_MID_3x_Raiders_Mobsters",
+      "sell_mult": 0.6,
+      "buy_mult": 1.016,
+      "loot_sell_revenue": 1257.8,
+      "cost_with_stimpaks": 833.3,
+      "net_with_stimpaks": 424.5,
+      "cost_with_FA_kits": 325.2,
+      "net_with_FA_kits": 932.6
+    },
+    {
+      "stage": "S3_LATE_3x_Enclave_Patrol",
+      "sell_mult": 0.6,
+      "buy_mult": 0.952,
+      "loot_sell_revenue": 4036.7,
+      "cost_with_stimpaks": 1409.5,
+      "net_with_stimpaks": 2627.2,
+      "cost_with_FA_kits": 533.3,
+      "net_with_FA_kits": 3503.4
+    }
+  ]
+}

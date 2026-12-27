@@ -1,0 +1,7943 @@
+
+PROCEDURE 1:
+begin
+STATEMENT:
+	symbol 0
+	:=
+	EXPRESSION:
+		temp_array
+		EXPRESSION:
+			0
+			END EXPRESSION
+		EXPRESSION:
+			0
+			END EXPRESSION
+		arrayexpr
+		EXPRESSION:
+			0
+			END EXPRESSION
+		EXPRESSION:
+			28
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			1
+			END EXPRESSION
+		EXPRESSION:
+			40
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			2
+			END EXPRESSION
+		EXPRESSION:
+			52
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			3
+			END EXPRESSION
+		EXPRESSION:
+			64
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			4
+			END EXPRESSION
+		EXPRESSION:
+			76
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			5
+			END EXPRESSION
+		EXPRESSION:
+			86
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			6
+			END EXPRESSION
+		EXPRESSION:
+			96
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			7
+			END EXPRESSION
+		EXPRESSION:
+			108
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			8
+			END EXPRESSION
+		EXPRESSION:
+			120
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			9
+			END EXPRESSION
+		EXPRESSION:
+			132
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			10
+			END EXPRESSION
+		EXPRESSION:
+			144
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			11
+			END EXPRESSION
+		EXPRESSION:
+			154
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			12
+			END EXPRESSION
+		EXPRESSION:
+			166
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			13
+			END EXPRESSION
+		EXPRESSION:
+			178
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			14
+			END EXPRESSION
+		EXPRESSION:
+			188
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			15
+			END EXPRESSION
+		EXPRESSION:
+			196
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			16
+			END EXPRESSION
+		EXPRESSION:
+			204
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			17
+			END EXPRESSION
+		EXPRESSION:
+			216
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			18
+			END EXPRESSION
+		EXPRESSION:
+			228
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			19
+			END EXPRESSION
+		EXPRESSION:
+			240
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			20
+			END EXPRESSION
+		EXPRESSION:
+			252
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			21
+			END EXPRESSION
+		EXPRESSION:
+			264
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			22
+			END EXPRESSION
+		EXPRESSION:
+			274
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			23
+			END EXPRESSION
+		EXPRESSION:
+			284
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			24
+			END EXPRESSION
+		EXPRESSION:
+			294
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			25
+			END EXPRESSION
+		EXPRESSION:
+			306
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			26
+			END EXPRESSION
+		EXPRESSION:
+			316
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			27
+			END EXPRESSION
+		EXPRESSION:
+			326
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			28
+			END EXPRESSION
+		EXPRESSION:
+			336
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			29
+			END EXPRESSION
+		EXPRESSION:
+			348
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			30
+			END EXPRESSION
+		EXPRESSION:
+			360
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			31
+			END EXPRESSION
+		EXPRESSION:
+			372
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			32
+			END EXPRESSION
+		EXPRESSION:
+			384
+			END EXPRESSION
+		'+'
+		arrayexpr
+		EXPRESSION:
+			33
+			END EXPRESSION
+		EXPRESSION:
+			396
+			END EXPRESSION
+		'+'
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		scan_array
+		EXPRESSION:
+			symbol 0
+			END EXPRESSION
+		EXPRESSION:
+			6
+			END EXPRESSION
+		-1
+		!=
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			return
+			EXPRESSION:
+				1
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 2:
+begin
+STATEMENT:
+	symbol 0
+	:=
+	EXPRESSION:
+		global_var
+		EXPRESSION:
+			0
+			END EXPRESSION
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		has_trait
+		EXPRESSION:
+			0
+			END EXPRESSION
+		EXPRESSION:
+			dude_obj
+			END EXPRESSION
+		EXPRESSION:
+			95
+			END EXPRESSION
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			symbol 0
+			:=
+			EXPRESSION:
+				symbol 0
+				2
+				'*'
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		symbol 0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 3:
+begin
+STATEMENT:
+	symbol 0
+	:=
+	EXPRESSION:
+		273
+		symbol 2
+		303
+		304
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		273
+		symbol 1
+		303
+		304
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			symbol 0
+			:=
+			EXPRESSION:
+				symbol 0
+				333
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		has_trait
+		EXPRESSION:
+			0
+			END EXPRESSION
+		EXPRESSION:
+			dude_obj
+			END EXPRESSION
+		EXPRESSION:
+			39
+			END EXPRESSION
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			symbol 0
+			:=
+			EXPRESSION:
+				abs
+				EXPRESSION:
+					symbol 0
+					END EXPRESSION
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		symbol 0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 4:
+begin
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 5:
+begin
+STATEMENT:
+	if
+	EXPRESSION:
+		cur_map_index
+		24
+		==
+		and
+		EXPRESSION:
+			local_var
+			EXPRESSION:
+				4
+				END EXPRESSION
+			2
+			bwand
+			0
+			!=
+			0
+			==
+			END EXPRESSION
+		and
+		EXPRESSION:
+			global_var
+			EXPRESSION:
+				52
+				END EXPRESSION
+			-1000
+			<=
+			0
+			==
+			END EXPRESSION
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			if
+			EXPRESSION:
+				has_trait
+				EXPRESSION:
+					1
+					END EXPRESSION
+				EXPRESSION:
+					self_obj
+					END EXPRESSION
+				EXPRESSION:
+					666
+					END EXPRESSION
+				END EXPRESSION
+			then
+			STATEMENT:
+				begin
+				STATEMENT:
+					if
+					EXPRESSION:
+						obj_can_see_obj
+						EXPRESSION:
+							self_obj
+							END EXPRESSION
+						EXPRESSION:
+							symbol 1
+							END EXPRESSION
+						END EXPRESSION
+					then
+					STATEMENT:
+						begin
+						STATEMENT:
+							attack_complex
+							EXPRESSION:
+								symbol 1
+								END EXPRESSION
+							EXPRESSION:
+								0
+								END EXPRESSION
+							EXPRESSION:
+								1
+								END EXPRESSION
+							EXPRESSION:
+								0
+								END EXPRESSION
+							EXPRESSION:
+								0
+								END EXPRESSION
+							EXPRESSION:
+								30000
+								END EXPRESSION
+							EXPRESSION:
+								0
+								END EXPRESSION
+							EXPRESSION:
+								0
+								END EXPRESSION
+							END STATEMENT
+						end
+						END STATEMENT
+					else
+					STATEMENT:
+						begin
+						STATEMENT:
+							if
+							EXPRESSION:
+								tile_distance_objs
+								EXPRESSION:
+									self_obj
+									END EXPRESSION
+								EXPRESSION:
+									dude_obj
+									END EXPRESSION
+								10
+								'>'
+								END EXPRESSION
+							then
+							STATEMENT:
+								begin
+								STATEMENT:
+									if
+									EXPRESSION:
+										tile_distance_objs
+										EXPRESSION:
+											self_obj
+											END EXPRESSION
+										EXPRESSION:
+											dude_obj
+											END EXPRESSION
+										20
+										'>'
+										END EXPRESSION
+									then
+									STATEMENT:
+										begin
+										STATEMENT:
+											animate_move_obj_to_tile
+											EXPRESSION:
+												self_obj
+												END EXPRESSION
+											EXPRESSION:
+												tile_num_in_direction
+												EXPRESSION:
+													tile_num
+													EXPRESSION:
+														dude_obj
+														END EXPRESSION
+													END EXPRESSION
+												EXPRESSION:
+													has_trait
+													EXPRESSION:
+														1
+														END EXPRESSION
+													EXPRESSION:
+														dude_obj
+														END EXPRESSION
+													EXPRESSION:
+														10
+														END EXPRESSION
+													3
+													'+'
+													6
+													'%'
+													END EXPRESSION
+												EXPRESSION:
+													7
+													END EXPRESSION
+												END EXPRESSION
+											EXPRESSION:
+												1
+												END EXPRESSION
+											END STATEMENT
+										end
+										END STATEMENT
+									else
+									STATEMENT:
+										begin
+										STATEMENT:
+											animate_move_obj_to_tile
+											EXPRESSION:
+												self_obj
+												END EXPRESSION
+											EXPRESSION:
+												tile_num_in_direction
+												EXPRESSION:
+													tile_num
+													EXPRESSION:
+														dude_obj
+														END EXPRESSION
+													END EXPRESSION
+												EXPRESSION:
+													has_trait
+													EXPRESSION:
+														1
+														END EXPRESSION
+													EXPRESSION:
+														dude_obj
+														END EXPRESSION
+													EXPRESSION:
+														10
+														END EXPRESSION
+													3
+													'+'
+													6
+													'%'
+													END EXPRESSION
+												EXPRESSION:
+													7
+													END EXPRESSION
+												END EXPRESSION
+											EXPRESSION:
+												0
+												END EXPRESSION
+											END STATEMENT
+										end
+										END STATEMENT
+									END STATEMENT
+								end
+								END STATEMENT
+							END STATEMENT
+						end
+						END STATEMENT
+					END STATEMENT
+				end
+				END STATEMENT
+			END STATEMENT
+		end
+		END STATEMENT
+	else
+	STATEMENT:
+		begin
+		STATEMENT:
+			if
+			EXPRESSION:
+				obj_can_see_obj
+				EXPRESSION:
+					self_obj
+					END EXPRESSION
+				EXPRESSION:
+					dude_obj
+					END EXPRESSION
+				END EXPRESSION
+			then
+			STATEMENT:
+				begin
+				STATEMENT:
+					if
+					EXPRESSION:
+						local_var
+						EXPRESSION:
+							4
+							END EXPRESSION
+						2
+						bwand
+						0
+						!=
+						or
+						EXPRESSION:
+							global_var
+							EXPRESSION:
+								52
+								END EXPRESSION
+							-1000
+							<=
+							END EXPRESSION
+						END EXPRESSION
+					then
+					STATEMENT:
+						begin
+						STATEMENT:
+							if
+							EXPRESSION:
+								critter_is_fleeing
+								EXPRESSION:
+									self_obj
+									END EXPRESSION
+								END EXPRESSION
+							then
+							STATEMENT:
+								begin
+								STATEMENT:
+									if
+									EXPRESSION:
+										anim_busy
+										EXPRESSION:
+											self_obj
+											END EXPRESSION
+										0
+										==
+										END EXPRESSION
+									then
+									STATEMENT:
+										begin
+										STATEMENT:
+											if
+											EXPRESSION:
+												tile_distance_objs
+												EXPRESSION:
+													self_obj
+													END EXPRESSION
+												EXPRESSION:
+													dude_obj
+													END EXPRESSION
+												8
+												'<'
+												or
+												EXPRESSION:
+													obj_can_see_obj
+													EXPRESSION:
+														self_obj
+														END EXPRESSION
+													EXPRESSION:
+														dude_obj
+														END EXPRESSION
+													END EXPRESSION
+												END EXPRESSION
+											then
+											STATEMENT:
+												begin
+												STATEMENT:
+													if
+													EXPRESSION:
+														anim_busy
+														EXPRESSION:
+															self_obj
+															END EXPRESSION
+														0
+														==
+														END EXPRESSION
+													then
+													STATEMENT:
+														begin
+														STATEMENT:
+															symbol 1
+															:=
+															EXPRESSION:
+																rotation_to_tile
+																EXPRESSION:
+																	tile_num
+																	EXPRESSION:
+																		dude_obj
+																		END EXPRESSION
+																	END EXPRESSION
+																EXPRESSION:
+																	tile_num
+																	EXPRESSION:
+																		self_obj
+																		END EXPRESSION
+																	END EXPRESSION
+																END EXPRESSION
+															END STATEMENT
+														STATEMENT:
+															animate_move_obj_to_tile
+															EXPRESSION:
+																self_obj
+																END EXPRESSION
+															EXPRESSION:
+																tile_num_in_direction
+																EXPRESSION:
+																	tile_num
+																	EXPRESSION:
+																		self_obj
+																		END EXPRESSION
+																	END EXPRESSION
+																EXPRESSION:
+																	symbol 1
+																	END EXPRESSION
+																EXPRESSION:
+																	random
+																	EXPRESSION:
+																		3
+																		END EXPRESSION
+																	EXPRESSION:
+																		10
+																		END EXPRESSION
+																	END EXPRESSION
+																END EXPRESSION
+															EXPRESSION:
+																1
+																END EXPRESSION
+															END STATEMENT
+														STATEMENT:
+															symbol 1
+															:=
+															EXPRESSION:
+																symbol 1
+																1
+																'+'
+																6
+																'%'
+																END EXPRESSION
+															END STATEMENT
+														STATEMENT:
+															while
+															EXPRESSION:
+																anim_busy
+																EXPRESSION:
+																	self_obj
+																	END EXPRESSION
+																0
+																==
+																and
+																EXPRESSION:
+																	symbol 1
+																	rotation_to_tile
+																	EXPRESSION:
+																		tile_num
+																		EXPRESSION:
+																			dude_obj
+																			END EXPRESSION
+																		END EXPRESSION
+																	EXPRESSION:
+																		tile_num
+																		EXPRESSION:
+																			self_obj
+																			END EXPRESSION
+																		END EXPRESSION
+																	!=
+																	END EXPRESSION
+																END EXPRESSION
+															do
+															STATEMENT:
+																begin
+																STATEMENT:
+																	debug_msg
+																	EXPRESSION:
+																		6
+																		18
+																		'+'
+																		508
+																		'+'
+																		symbol 1
+																		'+'
+																		24
+																		'+'
+																		END EXPRESSION
+																	END STATEMENT
+																STATEMENT:
+																	animate_move_obj_to_tile
+																	EXPRESSION:
+																		self_obj
+																		END EXPRESSION
+																	EXPRESSION:
+																		tile_num_in_direction
+																		EXPRESSION:
+																			tile_num
+																			EXPRESSION:
+																				self_obj
+																				END EXPRESSION
+																			END EXPRESSION
+																		EXPRESSION:
+																			symbol 1
+																			END EXPRESSION
+																		EXPRESSION:
+																			random
+																			EXPRESSION:
+																				3
+																				END EXPRESSION
+																			EXPRESSION:
+																				10
+																				END EXPRESSION
+																			END EXPRESSION
+																		END EXPRESSION
+																	EXPRESSION:
+																		1
+																		END EXPRESSION
+																	END STATEMENT
+																STATEMENT:
+																	symbol 1
+																	:=
+																	EXPRESSION:
+																		symbol 1
+																		1
+																		'+'
+																		6
+																		'%'
+																		END EXPRESSION
+																	END STATEMENT
+																end
+																END STATEMENT
+															END STATEMENT
+														end
+														END STATEMENT
+													END STATEMENT
+												end
+												END STATEMENT
+											END STATEMENT
+										end
+										END STATEMENT
+									END STATEMENT
+								end
+								END STATEMENT
+							else
+							STATEMENT:
+								begin
+								STATEMENT:
+									attack_complex
+									EXPRESSION:
+										dude_obj
+										END EXPRESSION
+									EXPRESSION:
+										0
+										END EXPRESSION
+									EXPRESSION:
+										1
+										END EXPRESSION
+									EXPRESSION:
+										0
+										END EXPRESSION
+									EXPRESSION:
+										0
+										END EXPRESSION
+									EXPRESSION:
+										30000
+										END EXPRESSION
+									EXPRESSION:
+										0
+										END EXPRESSION
+									EXPRESSION:
+										0
+										END EXPRESSION
+									END STATEMENT
+								end
+								END STATEMENT
+							END STATEMENT
+						end
+						END STATEMENT
+					END STATEMENT
+				end
+				END STATEMENT
+			else
+			STATEMENT:
+				begin
+				STATEMENT:
+					if
+					EXPRESSION:
+						tile_num
+						EXPRESSION:
+							self_obj
+							END EXPRESSION
+						local_var
+						EXPRESSION:
+							5
+							END EXPRESSION
+						!=
+						END EXPRESSION
+					then
+					STATEMENT:
+						begin
+						STATEMENT:
+							animate_move_obj_to_tile
+							EXPRESSION:
+								self_obj
+								END EXPRESSION
+							EXPRESSION:
+								local_var
+								EXPRESSION:
+									5
+									END EXPRESSION
+								END EXPRESSION
+							EXPRESSION:
+								0
+								END EXPRESSION
+							END STATEMENT
+						end
+						END STATEMENT
+					else
+					STATEMENT:
+						begin
+						STATEMENT:
+							if
+							EXPRESSION:
+								has_trait
+								EXPRESSION:
+									1
+									END EXPRESSION
+								EXPRESSION:
+									self_obj
+									END EXPRESSION
+								EXPRESSION:
+									10
+									END EXPRESSION
+								local_var
+								EXPRESSION:
+									6
+									END EXPRESSION
+								!=
+								END EXPRESSION
+							then
+							STATEMENT:
+								begin
+								STATEMENT:
+									anim
+									EXPRESSION:
+										self_obj
+										END EXPRESSION
+									EXPRESSION:
+										1000
+										END EXPRESSION
+									EXPRESSION:
+										local_var
+										EXPRESSION:
+											6
+											END EXPRESSION
+										END EXPRESSION
+									END STATEMENT
+								end
+								END STATEMENT
+							END STATEMENT
+						end
+						END STATEMENT
+					END STATEMENT
+				end
+				END STATEMENT
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 6:
+begin
+STATEMENT:
+	if
+	EXPRESSION:
+		source_obj
+		dude_obj
+		==
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			call
+			symbol 43
+			303
+			304
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 7:
+begin
+STATEMENT:
+	if
+	EXPRESSION:
+		cur_map_index
+		24
+		==
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			float_msg
+			EXPRESSION:
+				self_obj
+				END EXPRESSION
+			EXPRESSION:
+				message_str
+				EXPRESSION:
+					195
+					END EXPRESSION
+				EXPRESSION:
+					random
+					EXPRESSION:
+						1000
+						END EXPRESSION
+					EXPRESSION:
+						1003
+						END EXPRESSION
+					END EXPRESSION
+				END EXPRESSION
+			EXPRESSION:
+				2
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	else
+	STATEMENT:
+		begin
+		STATEMENT:
+			if
+			EXPRESSION:
+				global_var
+				EXPRESSION:
+					112
+					END EXPRESSION
+				2
+				==
+				or
+				EXPRESSION:
+					global_var
+					EXPRESSION:
+						403
+						END EXPRESSION
+					game_time
+					864000
+					'/'
+					'-'
+					0
+					<=
+					or
+					EXPRESSION:
+						global_var
+						EXPRESSION:
+							403
+							END EXPRESSION
+						game_time
+						864000
+						'/'
+						'-'
+						31
+						'>'
+						END EXPRESSION
+					and
+					EXPRESSION:
+						global_var
+						EXPRESSION:
+							403
+							END EXPRESSION
+						0
+						'>'
+						END EXPRESSION
+					END EXPRESSION
+				END EXPRESSION
+			then
+			STATEMENT:
+				begin
+				STATEMENT:
+					float_msg
+					EXPRESSION:
+						self_obj
+						END EXPRESSION
+					EXPRESSION:
+						message_str
+						EXPRESSION:
+							97
+							END EXPRESSION
+						EXPRESSION:
+							random
+							EXPRESSION:
+								151
+								END EXPRESSION
+							EXPRESSION:
+								153
+								END EXPRESSION
+							END EXPRESSION
+						END EXPRESSION
+					EXPRESSION:
+						8
+						END EXPRESSION
+					END STATEMENT
+				end
+				END STATEMENT
+			else
+			STATEMENT:
+				begin
+				STATEMENT:
+					move_obj_inven_to_obj
+					EXPRESSION:
+						symbol 0
+						END EXPRESSION
+					EXPRESSION:
+						self_obj
+						END EXPRESSION
+					END STATEMENT
+				STATEMENT:
+					script_overrides
+					END STATEMENT
+				STATEMENT:
+					if
+					EXPRESSION:
+						art_exists
+						EXPRESSION:
+							134873256
+							END EXPRESSION
+						END EXPRESSION
+					then
+					STATEMENT:
+						begin
+						STATEMENT:
+							symbol 5
+							:=
+							EXPRESSION:
+								1
+								END EXPRESSION
+							END STATEMENT
+						STATEMENT:
+							start_gdialog
+							EXPRESSION:
+								97
+								END EXPRESSION
+							EXPRESSION:
+								self_obj
+								END EXPRESSION
+							EXPRESSION:
+								4
+								END EXPRESSION
+							EXPRESSION:
+								168
+								END EXPRESSION
+							EXPRESSION:
+								7
+								END EXPRESSION
+							END STATEMENT
+						end
+						END STATEMENT
+					else
+					STATEMENT:
+						begin
+						STATEMENT:
+							start_gdialog
+							EXPRESSION:
+								97
+								END EXPRESSION
+							EXPRESSION:
+								self_obj
+								END EXPRESSION
+							EXPRESSION:
+								4
+								END EXPRESSION
+							EXPRESSION:
+								-1
+								END EXPRESSION
+							EXPRESSION:
+								-1
+								END EXPRESSION
+							END STATEMENT
+						end
+						END STATEMENT
+					END STATEMENT
+				STATEMENT:
+					gsay_start
+					END STATEMENT
+				STATEMENT:
+					if
+					EXPRESSION:
+						global_var
+						EXPRESSION:
+							128
+							END EXPRESSION
+						2
+						==
+						and
+						EXPRESSION:
+							global_var
+							EXPRESSION:
+								113
+								END EXPRESSION
+							-1
+							==
+							0
+							==
+							END EXPRESSION
+						END EXPRESSION
+					then
+					STATEMENT:
+						begin
+						STATEMENT:
+							if
+							EXPRESSION:
+								local_var
+								EXPRESSION:
+									4
+									END EXPRESSION
+								512
+								bwand
+								0
+								!=
+								END EXPRESSION
+							then
+							STATEMENT:
+								begin
+								STATEMENT:
+									call
+									symbol 37
+									303
+									304
+									END STATEMENT
+								end
+								END STATEMENT
+							else
+							STATEMENT:
+								begin
+								STATEMENT:
+									call
+									symbol 18
+									303
+									304
+									END STATEMENT
+								end
+								END STATEMENT
+							END STATEMENT
+						end
+						END STATEMENT
+					else
+					STATEMENT:
+						begin
+						STATEMENT:
+							if
+							EXPRESSION:
+								global_var
+								EXPRESSION:
+									693
+									END EXPRESSION
+								0
+								'>'
+								and
+								EXPRESSION:
+									global_var
+									EXPRESSION:
+										693
+										END EXPRESSION
+									4
+									'<'
+									END EXPRESSION
+								END EXPRESSION
+							then
+							STATEMENT:
+								begin
+								STATEMENT:
+									if
+									EXPRESSION:
+										local_var
+										EXPRESSION:
+											4
+											END EXPRESSION
+										1024
+										bwand
+										0
+										!=
+										and
+										EXPRESSION:
+											local_var
+											EXPRESSION:
+												4
+												END EXPRESSION
+											2048
+											bwand
+											0
+											!=
+											0
+											==
+											END EXPRESSION
+										END EXPRESSION
+									then
+									STATEMENT:
+										begin
+										STATEMENT:
+											call
+											symbol 19
+											303
+											304
+											END STATEMENT
+										end
+										END STATEMENT
+									else
+									STATEMENT:
+										begin
+										STATEMENT:
+											call
+											symbol 17
+											303
+											304
+											END STATEMENT
+										end
+										END STATEMENT
+									END STATEMENT
+								end
+								END STATEMENT
+							else
+							STATEMENT:
+								begin
+								STATEMENT:
+									if
+									EXPRESSION:
+										local_var
+										EXPRESSION:
+											4
+											END EXPRESSION
+										1
+										bwand
+										0
+										!=
+										END EXPRESSION
+									then
+									STATEMENT:
+										begin
+										STATEMENT:
+											call
+											symbol 16
+											303
+											304
+											END STATEMENT
+										end
+										END STATEMENT
+									else
+									STATEMENT:
+										begin
+										STATEMENT:
+											call
+											symbol 15
+											303
+											304
+											END STATEMENT
+										end
+										END STATEMENT
+									END STATEMENT
+								end
+								END STATEMENT
+							END STATEMENT
+						end
+						END STATEMENT
+					END STATEMENT
+				STATEMENT:
+					gsay_end
+					END STATEMENT
+				STATEMENT:
+					end_dialogue
+					END STATEMENT
+				STATEMENT:
+					move_obj_inven_to_obj
+					EXPRESSION:
+						self_obj
+						END EXPRESSION
+					EXPRESSION:
+						symbol 0
+						END EXPRESSION
+					END STATEMENT
+				end
+				END STATEMENT
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	set_local_var
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		local_var
+		EXPRESSION:
+			4
+			END EXPRESSION
+		1
+		bwor
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 8:
+begin
+STATEMENT:
+	move_obj_inven_to_obj
+	EXPRESSION:
+		symbol 0
+		END EXPRESSION
+	EXPRESSION:
+		self_obj
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		source_obj
+		dude_obj
+		==
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			set_global_var
+			EXPRESSION:
+				5
+				END EXPRESSION
+			EXPRESSION:
+				global_var
+				EXPRESSION:
+					5
+					END EXPRESSION
+				1
+				'+'
+				END EXPRESSION
+			END STATEMENT
+		STATEMENT:
+			if
+			EXPRESSION:
+				global_var
+				EXPRESSION:
+					4
+					END EXPRESSION
+				global_var
+				EXPRESSION:
+					5
+					END EXPRESSION
+				'+'
+				25
+				>=
+				and
+				EXPRESSION:
+					global_var
+					EXPRESSION:
+						4
+						END EXPRESSION
+					3
+					global_var
+					EXPRESSION:
+						5
+						END EXPRESSION
+					'*'
+					'>'
+					or
+					EXPRESSION:
+						global_var
+						EXPRESSION:
+							2
+							END EXPRESSION
+						1
+						==
+						END EXPRESSION
+					END EXPRESSION
+				and
+				EXPRESSION:
+					global_var
+					EXPRESSION:
+						1
+						END EXPRESSION
+					0
+					==
+					END EXPRESSION
+				END EXPRESSION
+			then
+			STATEMENT:
+				begin
+				STATEMENT:
+					set_global_var
+					EXPRESSION:
+						2
+						END EXPRESSION
+					EXPRESSION:
+						1
+						END EXPRESSION
+					END STATEMENT
+				STATEMENT:
+					set_global_var
+					EXPRESSION:
+						3
+						END EXPRESSION
+					EXPRESSION:
+						0
+						END EXPRESSION
+					END STATEMENT
+				end
+				END STATEMENT
+			END STATEMENT
+		STATEMENT:
+			if
+			EXPRESSION:
+				metarule
+				EXPRESSION:
+					51
+					END EXPRESSION
+				EXPRESSION:
+					self_obj
+					END EXPRESSION
+				2
+				==
+				END EXPRESSION
+			then
+			STATEMENT:
+				begin
+				STATEMENT:
+					if
+					EXPRESSION:
+						source_obj
+						dude_obj
+						==
+						END EXPRESSION
+					then
+					STATEMENT:
+						begin
+						STATEMENT:
+							set_global_var
+							EXPRESSION:
+								2
+								END EXPRESSION
+							EXPRESSION:
+								0
+								END EXPRESSION
+							END STATEMENT
+						STATEMENT:
+							set_global_var
+							EXPRESSION:
+								1
+								END EXPRESSION
+							EXPRESSION:
+								global_var
+								EXPRESSION:
+									1
+									END EXPRESSION
+								1
+								'+'
+								END EXPRESSION
+							END STATEMENT
+						STATEMENT:
+							set_global_var
+							EXPRESSION:
+								0
+								END EXPRESSION
+							EXPRESSION:
+								global_var
+								EXPRESSION:
+									0
+									END EXPRESSION
+								-15
+								'+'
+								END EXPRESSION
+							END STATEMENT
+						STATEMENT:
+							debug_msg
+							EXPRESSION:
+								6
+								18
+								'+'
+								530
+								'+'
+								-15
+								'+'
+								546
+								'+'
+								24
+								'+'
+								END EXPRESSION
+							END STATEMENT
+						STATEMENT:
+							set_global_var
+							EXPRESSION:
+								37
+								END EXPRESSION
+							EXPRESSION:
+								0
+								END EXPRESSION
+							END STATEMENT
+						STATEMENT:
+							set_global_var
+							EXPRESSION:
+								38
+								END EXPRESSION
+							EXPRESSION:
+								0
+								END EXPRESSION
+							END STATEMENT
+						STATEMENT:
+							set_global_var
+							EXPRESSION:
+								39
+								END EXPRESSION
+							EXPRESSION:
+								0
+								END EXPRESSION
+							END STATEMENT
+						STATEMENT:
+							set_global_var
+							EXPRESSION:
+								40
+								END EXPRESSION
+							EXPRESSION:
+								0
+								END EXPRESSION
+							END STATEMENT
+						STATEMENT:
+							set_global_var
+							EXPRESSION:
+								41
+								END EXPRESSION
+							EXPRESSION:
+								0
+								END EXPRESSION
+							END STATEMENT
+						STATEMENT:
+							set_global_var
+							EXPRESSION:
+								42
+								END EXPRESSION
+							EXPRESSION:
+								0
+								END EXPRESSION
+							END STATEMENT
+						STATEMENT:
+							set_global_var
+							EXPRESSION:
+								43
+								END EXPRESSION
+							EXPRESSION:
+								0
+								END EXPRESSION
+							END STATEMENT
+						STATEMENT:
+							set_global_var
+							EXPRESSION:
+								44
+								END EXPRESSION
+							EXPRESSION:
+								0
+								END EXPRESSION
+							END STATEMENT
+						STATEMENT:
+							set_global_var
+							EXPRESSION:
+								45
+								END EXPRESSION
+							EXPRESSION:
+								0
+								END EXPRESSION
+							END STATEMENT
+						STATEMENT:
+							symbol 0
+							:=
+							EXPRESSION:
+								global_var
+								EXPRESSION:
+									0
+									END EXPRESSION
+								END EXPRESSION
+							END STATEMENT
+						STATEMENT:
+							if
+							EXPRESSION:
+								has_trait
+								EXPRESSION:
+									0
+									END EXPRESSION
+								EXPRESSION:
+									dude_obj
+									END EXPRESSION
+								EXPRESSION:
+									95
+									END EXPRESSION
+								END EXPRESSION
+							then
+							STATEMENT:
+								begin
+								STATEMENT:
+									symbol 0
+									:=
+									EXPRESSION:
+										global_var
+										EXPRESSION:
+											0
+											END EXPRESSION
+										2
+										'*'
+										END EXPRESSION
+									END STATEMENT
+								end
+								END STATEMENT
+							END STATEMENT
+						STATEMENT:
+							if
+							EXPRESSION:
+								symbol 0
+								1000
+								>=
+								END EXPRESSION
+							then
+							STATEMENT:
+								begin
+								STATEMENT:
+									set_global_var
+									EXPRESSION:
+										37
+										END EXPRESSION
+									EXPRESSION:
+										1
+										END EXPRESSION
+									END STATEMENT
+								end
+								END STATEMENT
+							else
+							STATEMENT:
+								begin
+								STATEMENT:
+									if
+									EXPRESSION:
+										symbol 0
+										750
+										>=
+										END EXPRESSION
+									then
+									STATEMENT:
+										begin
+										STATEMENT:
+											set_global_var
+											EXPRESSION:
+												38
+												END EXPRESSION
+											EXPRESSION:
+												1
+												END EXPRESSION
+											END STATEMENT
+										end
+										END STATEMENT
+									else
+									STATEMENT:
+										begin
+										STATEMENT:
+											if
+											EXPRESSION:
+												symbol 0
+												500
+												>=
+												END EXPRESSION
+											then
+											STATEMENT:
+												begin
+												STATEMENT:
+													set_global_var
+													EXPRESSION:
+														39
+														END EXPRESSION
+													EXPRESSION:
+														1
+														END EXPRESSION
+													END STATEMENT
+												end
+												END STATEMENT
+											else
+											STATEMENT:
+												begin
+												STATEMENT:
+													if
+													EXPRESSION:
+														symbol 0
+														250
+														>=
+														END EXPRESSION
+													then
+													STATEMENT:
+														begin
+														STATEMENT:
+															set_global_var
+															EXPRESSION:
+																40
+																END EXPRESSION
+															EXPRESSION:
+																1
+																END EXPRESSION
+															END STATEMENT
+														end
+														END STATEMENT
+													else
+													STATEMENT:
+														begin
+														STATEMENT:
+															if
+															EXPRESSION:
+																symbol 0
+																-250
+																'>'
+																END EXPRESSION
+															then
+															STATEMENT:
+																begin
+																STATEMENT:
+																	set_global_var
+																	EXPRESSION:
+																		41
+																		END EXPRESSION
+																	EXPRESSION:
+																		1
+																		END EXPRESSION
+																	END STATEMENT
+																end
+																END STATEMENT
+															else
+															STATEMENT:
+																begin
+																STATEMENT:
+																	if
+																	EXPRESSION:
+																		symbol 0
+																		-500
+																		'>'
+																		END EXPRESSION
+																	then
+																	STATEMENT:
+																		begin
+																		STATEMENT:
+																			set_global_var
+																			EXPRESSION:
+																				42
+																				END EXPRESSION
+																			EXPRESSION:
+																				1
+																				END EXPRESSION
+																			END STATEMENT
+																		end
+																		END STATEMENT
+																	else
+																	STATEMENT:
+																		begin
+																		STATEMENT:
+																			if
+																			EXPRESSION:
+																				symbol 0
+																				-750
+																				'>'
+																				END EXPRESSION
+																			then
+																			STATEMENT:
+																				begin
+																				STATEMENT:
+																					set_global_var
+																					EXPRESSION:
+																						43
+																						END EXPRESSION
+																					EXPRESSION:
+																						1
+																						END EXPRESSION
+																					END STATEMENT
+																				end
+																				END STATEMENT
+																			else
+																			STATEMENT:
+																				begin
+																				STATEMENT:
+																					if
+																					EXPRESSION:
+																						symbol 0
+																						-1000
+																						'>'
+																						END EXPRESSION
+																					then
+																					STATEMENT:
+																						begin
+																						STATEMENT:
+																							set_global_var
+																							EXPRESSION:
+																								44
+																								END EXPRESSION
+																							EXPRESSION:
+																								1
+																								END EXPRESSION
+																							END STATEMENT
+																						end
+																						END STATEMENT
+																					else
+																					STATEMENT:
+																						begin
+																						STATEMENT:
+																							set_global_var
+																							EXPRESSION:
+																								45
+																								END EXPRESSION
+																							EXPRESSION:
+																								1
+																								END EXPRESSION
+																							END STATEMENT
+																						end
+																						END STATEMENT
+																					END STATEMENT
+																				end
+																				END STATEMENT
+																			END STATEMENT
+																		end
+																		END STATEMENT
+																	END STATEMENT
+																end
+																END STATEMENT
+															END STATEMENT
+														end
+														END STATEMENT
+													END STATEMENT
+												end
+												END STATEMENT
+											END STATEMENT
+										end
+										END STATEMENT
+									END STATEMENT
+								end
+								END STATEMENT
+							END STATEMENT
+						STATEMENT:
+							set_global_var
+							EXPRESSION:
+								52
+								END EXPRESSION
+							EXPRESSION:
+								global_var
+								EXPRESSION:
+									52
+									END EXPRESSION
+								-8
+								'+'
+								END EXPRESSION
+							END STATEMENT
+						STATEMENT:
+							debug_msg
+							EXPRESSION:
+								6
+								18
+								'+'
+								564
+								'+'
+								-8
+								'+'
+								574
+								'+'
+								24
+								'+'
+								END EXPRESSION
+							END STATEMENT
+						end
+						END STATEMENT
+					END STATEMENT
+				end
+				END STATEMENT
+			END STATEMENT
+		STATEMENT:
+			if
+			EXPRESSION:
+				global_var
+				EXPRESSION:
+					4
+					END EXPRESSION
+				global_var
+				EXPRESSION:
+					5
+					END EXPRESSION
+				'+'
+				25
+				>=
+				and
+				EXPRESSION:
+					global_var
+					EXPRESSION:
+						5
+						END EXPRESSION
+					2
+					global_var
+					EXPRESSION:
+						4
+						END EXPRESSION
+					'*'
+					'>'
+					or
+					EXPRESSION:
+						global_var
+						EXPRESSION:
+							3
+							END EXPRESSION
+						1
+						==
+						END EXPRESSION
+					END EXPRESSION
+				END EXPRESSION
+			then
+			STATEMENT:
+				begin
+				STATEMENT:
+					set_global_var
+					EXPRESSION:
+						3
+						END EXPRESSION
+					EXPRESSION:
+						1
+						END EXPRESSION
+					END STATEMENT
+				STATEMENT:
+					set_global_var
+					EXPRESSION:
+						2
+						END EXPRESSION
+					EXPRESSION:
+						0
+						END EXPRESSION
+					END STATEMENT
+				end
+				END STATEMENT
+			END STATEMENT
+		STATEMENT:
+			set_global_var
+			EXPRESSION:
+				0
+				END EXPRESSION
+			EXPRESSION:
+				global_var
+				EXPRESSION:
+					0
+					END EXPRESSION
+				-10
+				'+'
+				END EXPRESSION
+			END STATEMENT
+		STATEMENT:
+			debug_msg
+			EXPRESSION:
+				6
+				18
+				'+'
+				530
+				'+'
+				-10
+				'+'
+				546
+				'+'
+				24
+				'+'
+				END EXPRESSION
+			END STATEMENT
+		STATEMENT:
+			set_global_var
+			EXPRESSION:
+				37
+				END EXPRESSION
+			EXPRESSION:
+				0
+				END EXPRESSION
+			END STATEMENT
+		STATEMENT:
+			set_global_var
+			EXPRESSION:
+				38
+				END EXPRESSION
+			EXPRESSION:
+				0
+				END EXPRESSION
+			END STATEMENT
+		STATEMENT:
+			set_global_var
+			EXPRESSION:
+				39
+				END EXPRESSION
+			EXPRESSION:
+				0
+				END EXPRESSION
+			END STATEMENT
+		STATEMENT:
+			set_global_var
+			EXPRESSION:
+				40
+				END EXPRESSION
+			EXPRESSION:
+				0
+				END EXPRESSION
+			END STATEMENT
+		STATEMENT:
+			set_global_var
+			EXPRESSION:
+				41
+				END EXPRESSION
+			EXPRESSION:
+				0
+				END EXPRESSION
+			END STATEMENT
+		STATEMENT:
+			set_global_var
+			EXPRESSION:
+				42
+				END EXPRESSION
+			EXPRESSION:
+				0
+				END EXPRESSION
+			END STATEMENT
+		STATEMENT:
+			set_global_var
+			EXPRESSION:
+				43
+				END EXPRESSION
+			EXPRESSION:
+				0
+				END EXPRESSION
+			END STATEMENT
+		STATEMENT:
+			set_global_var
+			EXPRESSION:
+				44
+				END EXPRESSION
+			EXPRESSION:
+				0
+				END EXPRESSION
+			END STATEMENT
+		STATEMENT:
+			set_global_var
+			EXPRESSION:
+				45
+				END EXPRESSION
+			EXPRESSION:
+				0
+				END EXPRESSION
+			END STATEMENT
+		STATEMENT:
+			symbol 0
+			:=
+			EXPRESSION:
+				global_var
+				EXPRESSION:
+					0
+					END EXPRESSION
+				END EXPRESSION
+			END STATEMENT
+		STATEMENT:
+			if
+			EXPRESSION:
+				has_trait
+				EXPRESSION:
+					0
+					END EXPRESSION
+				EXPRESSION:
+					dude_obj
+					END EXPRESSION
+				EXPRESSION:
+					95
+					END EXPRESSION
+				END EXPRESSION
+			then
+			STATEMENT:
+				begin
+				STATEMENT:
+					symbol 0
+					:=
+					EXPRESSION:
+						global_var
+						EXPRESSION:
+							0
+							END EXPRESSION
+						2
+						'*'
+						END EXPRESSION
+					END STATEMENT
+				end
+				END STATEMENT
+			END STATEMENT
+		STATEMENT:
+			if
+			EXPRESSION:
+				symbol 0
+				1000
+				>=
+				END EXPRESSION
+			then
+			STATEMENT:
+				begin
+				STATEMENT:
+					set_global_var
+					EXPRESSION:
+						37
+						END EXPRESSION
+					EXPRESSION:
+						1
+						END EXPRESSION
+					END STATEMENT
+				end
+				END STATEMENT
+			else
+			STATEMENT:
+				begin
+				STATEMENT:
+					if
+					EXPRESSION:
+						symbol 0
+						750
+						>=
+						END EXPRESSION
+					then
+					STATEMENT:
+						begin
+						STATEMENT:
+							set_global_var
+							EXPRESSION:
+								38
+								END EXPRESSION
+							EXPRESSION:
+								1
+								END EXPRESSION
+							END STATEMENT
+						end
+						END STATEMENT
+					else
+					STATEMENT:
+						begin
+						STATEMENT:
+							if
+							EXPRESSION:
+								symbol 0
+								500
+								>=
+								END EXPRESSION
+							then
+							STATEMENT:
+								begin
+								STATEMENT:
+									set_global_var
+									EXPRESSION:
+										39
+										END EXPRESSION
+									EXPRESSION:
+										1
+										END EXPRESSION
+									END STATEMENT
+								end
+								END STATEMENT
+							else
+							STATEMENT:
+								begin
+								STATEMENT:
+									if
+									EXPRESSION:
+										symbol 0
+										250
+										>=
+										END EXPRESSION
+									then
+									STATEMENT:
+										begin
+										STATEMENT:
+											set_global_var
+											EXPRESSION:
+												40
+												END EXPRESSION
+											EXPRESSION:
+												1
+												END EXPRESSION
+											END STATEMENT
+										end
+										END STATEMENT
+									else
+									STATEMENT:
+										begin
+										STATEMENT:
+											if
+											EXPRESSION:
+												symbol 0
+												-250
+												'>'
+												END EXPRESSION
+											then
+											STATEMENT:
+												begin
+												STATEMENT:
+													set_global_var
+													EXPRESSION:
+														41
+														END EXPRESSION
+													EXPRESSION:
+														1
+														END EXPRESSION
+													END STATEMENT
+												end
+												END STATEMENT
+											else
+											STATEMENT:
+												begin
+												STATEMENT:
+													if
+													EXPRESSION:
+														symbol 0
+														-500
+														'>'
+														END EXPRESSION
+													then
+													STATEMENT:
+														begin
+														STATEMENT:
+															set_global_var
+															EXPRESSION:
+																42
+																END EXPRESSION
+															EXPRESSION:
+																1
+																END EXPRESSION
+															END STATEMENT
+														end
+														END STATEMENT
+													else
+													STATEMENT:
+														begin
+														STATEMENT:
+															if
+															EXPRESSION:
+																symbol 0
+																-750
+																'>'
+																END EXPRESSION
+															then
+															STATEMENT:
+																begin
+																STATEMENT:
+																	set_global_var
+																	EXPRESSION:
+																		43
+																		END EXPRESSION
+																	EXPRESSION:
+																		1
+																		END EXPRESSION
+																	END STATEMENT
+																end
+																END STATEMENT
+															else
+															STATEMENT:
+																begin
+																STATEMENT:
+																	if
+																	EXPRESSION:
+																		symbol 0
+																		-1000
+																		'>'
+																		END EXPRESSION
+																	then
+																	STATEMENT:
+																		begin
+																		STATEMENT:
+																			set_global_var
+																			EXPRESSION:
+																				44
+																				END EXPRESSION
+																			EXPRESSION:
+																				1
+																				END EXPRESSION
+																			END STATEMENT
+																		end
+																		END STATEMENT
+																	else
+																	STATEMENT:
+																		begin
+																		STATEMENT:
+																			set_global_var
+																			EXPRESSION:
+																				45
+																				END EXPRESSION
+																			EXPRESSION:
+																				1
+																				END EXPRESSION
+																			END STATEMENT
+																		end
+																		END STATEMENT
+																	END STATEMENT
+																end
+																END STATEMENT
+															END STATEMENT
+														end
+														END STATEMENT
+													END STATEMENT
+												end
+												END STATEMENT
+											END STATEMENT
+										end
+										END STATEMENT
+									END STATEMENT
+								end
+								END STATEMENT
+							END STATEMENT
+						end
+						END STATEMENT
+					END STATEMENT
+				end
+				END STATEMENT
+			END STATEMENT
+		STATEMENT:
+			set_global_var
+			EXPRESSION:
+				52
+				END EXPRESSION
+			EXPRESSION:
+				global_var
+				EXPRESSION:
+					52
+					END EXPRESSION
+				-5
+				'+'
+				END EXPRESSION
+			END STATEMENT
+		STATEMENT:
+			debug_msg
+			EXPRESSION:
+				6
+				18
+				'+'
+				564
+				'+'
+				-5
+				'+'
+				574
+				'+'
+				24
+				'+'
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	set_global_var
+	EXPRESSION:
+		297
+		END EXPRESSION
+	EXPRESSION:
+		global_var
+		EXPRESSION:
+			297
+			END EXPRESSION
+		262144
+		bwor
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 9:
+begin
+STATEMENT:
+	script_overrides
+	END STATEMENT
+STATEMENT:
+	display_msg
+	EXPRESSION:
+		message_str
+		EXPRESSION:
+			97
+			END EXPRESSION
+		EXPRESSION:
+			100
+			local_var
+			EXPRESSION:
+				4
+				END EXPRESSION
+			1
+			bwand
+			0
+			!=
+			'+'
+			END EXPRESSION
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 10:
+begin
+STATEMENT:
+	script_overrides
+	END STATEMENT
+STATEMENT:
+	display_msg
+	EXPRESSION:
+		message_str
+		EXPRESSION:
+			97
+			END EXPRESSION
+		EXPRESSION:
+			102
+			END EXPRESSION
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 11:
+begin
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 12:
+begin
+STATEMENT:
+	if
+	EXPRESSION:
+		source_obj
+		dude_obj
+		==
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			if
+			EXPRESSION:
+				global_var
+				EXPRESSION:
+					52
+					END EXPRESSION
+				-1000
+				<=
+				0
+				==
+				END EXPRESSION
+			then
+			STATEMENT:
+				begin
+				STATEMENT:
+					set_global_var
+					EXPRESSION:
+						52
+						END EXPRESSION
+					EXPRESSION:
+						-1000
+						END EXPRESSION
+					END STATEMENT
+				end
+				END STATEMENT
+			END STATEMENT
+		STATEMENT:
+			call
+			symbol 43
+			303
+			304
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 13:
+begin
+STATEMENT:
+	if
+	EXPRESSION:
+		cur_map_index
+		19
+		==
+		and
+		EXPRESSION:
+			elevation
+			EXPRESSION:
+				self_obj
+				END EXPRESSION
+			global_var
+			EXPRESSION:
+				297
+				END EXPRESSION
+			1
+			bwand
+			0
+			!=
+			!=
+			END EXPRESSION
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			move_to
+			EXPRESSION:
+				self_obj
+				END EXPRESSION
+			EXPRESSION:
+				tile_num
+				EXPRESSION:
+					self_obj
+					END EXPRESSION
+				END EXPRESSION
+			EXPRESSION:
+				global_var
+				EXPRESSION:
+					297
+					END EXPRESSION
+				1
+				bwand
+				0
+				!=
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		metarule
+		EXPRESSION:
+			22
+			END EXPRESSION
+		EXPRESSION:
+			0
+			END EXPRESSION
+		0
+		==
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			if
+			EXPRESSION:
+				metarule
+				EXPRESSION:
+					14
+					END EXPRESSION
+				EXPRESSION:
+					0
+					END EXPRESSION
+				END EXPRESSION
+			then
+			STATEMENT:
+				begin
+				STATEMENT:
+					set_local_var
+					EXPRESSION:
+						5
+						END EXPRESSION
+					EXPRESSION:
+						tile_num
+						EXPRESSION:
+							self_obj
+							END EXPRESSION
+						END EXPRESSION
+					END STATEMENT
+				STATEMENT:
+					set_local_var
+					EXPRESSION:
+						6
+						END EXPRESSION
+					EXPRESSION:
+						has_trait
+						EXPRESSION:
+							1
+							END EXPRESSION
+						EXPRESSION:
+							self_obj
+							END EXPRESSION
+						EXPRESSION:
+							10
+							END EXPRESSION
+						END EXPRESSION
+					END STATEMENT
+				STATEMENT:
+					if
+					EXPRESSION:
+						cur_map_index
+						24
+						!=
+						END EXPRESSION
+					then
+					STATEMENT:
+						begin
+						STATEMENT:
+							critter_add_trait
+							EXPRESSION:
+								self_obj
+								END EXPRESSION
+							EXPRESSION:
+								1
+								END EXPRESSION
+							EXPRESSION:
+								6
+								END EXPRESSION
+							EXPRESSION:
+								28
+								END EXPRESSION
+							END STATEMENT
+						end
+						END STATEMENT
+					END STATEMENT
+				STATEMENT:
+					critter_add_trait
+					EXPRESSION:
+						self_obj
+						END EXPRESSION
+					EXPRESSION:
+						1
+						END EXPRESSION
+					EXPRESSION:
+						5
+						END EXPRESSION
+					EXPRESSION:
+						22
+						END EXPRESSION
+					END STATEMENT
+				end
+				END STATEMENT
+			else
+			STATEMENT:
+				begin
+				STATEMENT:
+					if
+					EXPRESSION:
+						global_var
+						EXPRESSION:
+							402
+							END EXPRESSION
+						512
+						bwand
+						0
+						!=
+						END EXPRESSION
+					then
+					STATEMENT:
+						begin
+						STATEMENT:
+							if
+							EXPRESSION:
+								tile_num
+								EXPRESSION:
+									self_obj
+									END EXPRESSION
+								13923
+								!=
+								END EXPRESSION
+							then
+							STATEMENT:
+								begin
+								STATEMENT:
+									critter_attempt_placement
+									EXPRESSION:
+										self_obj
+										END EXPRESSION
+									EXPRESSION:
+										13923
+										END EXPRESSION
+									EXPRESSION:
+										elevation
+										EXPRESSION:
+											self_obj
+											END EXPRESSION
+										END EXPRESSION
+									END STATEMENT
+								end
+								END STATEMENT
+							END STATEMENT
+						STATEMENT:
+							anim
+							EXPRESSION:
+								self_obj
+								END EXPRESSION
+							EXPRESSION:
+								1000
+								END EXPRESSION
+							EXPRESSION:
+								rotation_to_tile
+								EXPRESSION:
+									tile_num
+									EXPRESSION:
+										self_obj
+										END EXPRESSION
+									END EXPRESSION
+								EXPRESSION:
+									tile_num
+									EXPRESSION:
+										dude_obj
+										END EXPRESSION
+									END EXPRESSION
+								END EXPRESSION
+							END STATEMENT
+						STATEMENT:
+							anim
+							EXPRESSION:
+								dude_obj
+								END EXPRESSION
+							EXPRESSION:
+								1000
+								END EXPRESSION
+							EXPRESSION:
+								rotation_to_tile
+								EXPRESSION:
+									tile_num
+									EXPRESSION:
+										dude_obj
+										END EXPRESSION
+									END EXPRESSION
+								EXPRESSION:
+									tile_num
+									EXPRESSION:
+										self_obj
+										END EXPRESSION
+									END EXPRESSION
+								END EXPRESSION
+							END STATEMENT
+						end
+						END STATEMENT
+					END STATEMENT
+				end
+				END STATEMENT
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		metarule
+		EXPRESSION:
+			22
+			END EXPRESSION
+		EXPRESSION:
+			0
+			END EXPRESSION
+		0
+		==
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			if
+			EXPRESSION:
+				party_member_obj
+				EXPRESSION:
+					obj_pid
+					EXPRESSION:
+						self_obj
+						END EXPRESSION
+					END EXPRESSION
+				0
+				!=
+				0
+				==
+				END EXPRESSION
+			then
+			STATEMENT:
+				begin
+				STATEMENT:
+					if
+					EXPRESSION:
+						cur_map_index
+						24
+						==
+						END EXPRESSION
+					then
+					STATEMENT:
+						begin
+						STATEMENT:
+							if
+							EXPRESSION:
+								global_var
+								EXPRESSION:
+									402
+									END EXPRESSION
+								1024
+								bwand
+								0
+								!=
+								and
+								EXPRESSION:
+									global_var
+									EXPRESSION:
+										310
+										END EXPRESSION
+									0
+									<=
+									END EXPRESSION
+								or
+								EXPRESSION:
+									global_var
+									EXPRESSION:
+										112
+										END EXPRESSION
+									2
+									==
+									or
+									EXPRESSION:
+										global_var
+										EXPRESSION:
+											403
+											END EXPRESSION
+										game_time
+										864000
+										'/'
+										'-'
+										0
+										<=
+										or
+										EXPRESSION:
+											global_var
+											EXPRESSION:
+												403
+												END EXPRESSION
+											game_time
+											864000
+											'/'
+											'-'
+											31
+											'>'
+											END EXPRESSION
+										and
+										EXPRESSION:
+											global_var
+											EXPRESSION:
+												403
+												END EXPRESSION
+											0
+											'>'
+											END EXPRESSION
+										END EXPRESSION
+									END EXPRESSION
+								END EXPRESSION
+							then
+							STATEMENT:
+								begin
+								STATEMENT:
+									debug_msg
+									EXPRESSION:
+										6
+										18
+										'+'
+										426
+										'+'
+										24
+										'+'
+										END EXPRESSION
+									END STATEMENT
+								STATEMENT:
+									if
+									EXPRESSION:
+										has_trait
+										EXPRESSION:
+											1
+											END EXPRESSION
+										EXPRESSION:
+											self_obj
+											END EXPRESSION
+										EXPRESSION:
+											666
+											END EXPRESSION
+										1
+										==
+										END EXPRESSION
+									then
+									STATEMENT:
+										begin
+										STATEMENT:
+											set_obj_visibility
+											EXPRESSION:
+												self_obj
+												END EXPRESSION
+											EXPRESSION:
+												1
+												END EXPRESSION
+											END STATEMENT
+										end
+										END STATEMENT
+									END STATEMENT
+								STATEMENT:
+									destroy_object
+									EXPRESSION:
+										self_obj
+										END EXPRESSION
+									END STATEMENT
+								end
+								END STATEMENT
+							else
+							STATEMENT:
+								begin
+								STATEMENT:
+									if
+									EXPRESSION:
+										global_var
+										EXPRESSION:
+											112
+											END EXPRESSION
+										1
+										==
+										END EXPRESSION
+									then
+									STATEMENT:
+										begin
+										STATEMENT:
+											debug_msg
+											EXPRESSION:
+												6
+												18
+												'+'
+												450
+												'+'
+												24
+												'+'
+												END EXPRESSION
+											END STATEMENT
+										STATEMENT:
+											critter_add_trait
+											EXPRESSION:
+												self_obj
+												END EXPRESSION
+											EXPRESSION:
+												1
+												END EXPRESSION
+											EXPRESSION:
+												6
+												END EXPRESSION
+											EXPRESSION:
+												0
+												END EXPRESSION
+											END STATEMENT
+										STATEMENT:
+											if
+											EXPRESSION:
+												has_trait
+												EXPRESSION:
+													1
+													END EXPRESSION
+												EXPRESSION:
+													self_obj
+													END EXPRESSION
+												EXPRESSION:
+													666
+													END EXPRESSION
+												0
+												==
+												END EXPRESSION
+											then
+											STATEMENT:
+												begin
+												STATEMENT:
+													set_obj_visibility
+													EXPRESSION:
+														self_obj
+														END EXPRESSION
+													EXPRESSION:
+														0
+														END EXPRESSION
+													END STATEMENT
+												end
+												END STATEMENT
+											END STATEMENT
+										end
+										END STATEMENT
+									else
+									STATEMENT:
+										begin
+										STATEMENT:
+											debug_msg
+											EXPRESSION:
+												6
+												18
+												'+'
+												480
+												'+'
+												24
+												'+'
+												END EXPRESSION
+											END STATEMENT
+										STATEMENT:
+											if
+											EXPRESSION:
+												has_trait
+												EXPRESSION:
+													1
+													END EXPRESSION
+												EXPRESSION:
+													self_obj
+													END EXPRESSION
+												EXPRESSION:
+													666
+													END EXPRESSION
+												1
+												==
+												END EXPRESSION
+											then
+											STATEMENT:
+												begin
+												STATEMENT:
+													set_obj_visibility
+													EXPRESSION:
+														self_obj
+														END EXPRESSION
+													EXPRESSION:
+														1
+														END EXPRESSION
+													END STATEMENT
+												end
+												END STATEMENT
+											END STATEMENT
+										end
+										END STATEMENT
+									END STATEMENT
+								end
+								END STATEMENT
+							END STATEMENT
+						end
+						END STATEMENT
+					END STATEMENT
+				end
+				END STATEMENT
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		global_var
+		EXPRESSION:
+			297
+			END EXPRESSION
+		262144
+		bwand
+		0
+		!=
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			destroy_object
+			EXPRESSION:
+				self_obj
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 14:
+begin
+STATEMENT:
+	if
+	EXPRESSION:
+		obj_is_carrying_obj_pid
+		EXPRESSION:
+			self_obj
+			END EXPRESSION
+		EXPRESSION:
+			6
+			END EXPRESSION
+		0
+		==
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			symbol 6
+			:=
+			EXPRESSION:
+				create_object_sid
+				EXPRESSION:
+					6
+					END EXPRESSION
+				EXPRESSION:
+					0
+					END EXPRESSION
+				EXPRESSION:
+					0
+					END EXPRESSION
+				EXPRESSION:
+					-1
+					END EXPRESSION
+				END EXPRESSION
+			END STATEMENT
+		STATEMENT:
+			add_obj_to_inven
+			EXPRESSION:
+				self_obj
+				END EXPRESSION
+			EXPRESSION:
+				symbol 6
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		global_var
+		EXPRESSION:
+			52
+			END EXPRESSION
+		-1000
+		<=
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			if
+			EXPRESSION:
+				has_trait
+				EXPRESSION:
+					1
+					END EXPRESSION
+				EXPRESSION:
+					self_obj
+					END EXPRESSION
+				EXPRESSION:
+					6
+					END EXPRESSION
+				0
+				==
+				END EXPRESSION
+			then
+			STATEMENT:
+				begin
+				STATEMENT:
+					critter_add_trait
+					EXPRESSION:
+						self_obj
+						END EXPRESSION
+					EXPRESSION:
+						1
+						END EXPRESSION
+					EXPRESSION:
+						6
+						END EXPRESSION
+					EXPRESSION:
+						28
+						END EXPRESSION
+					END STATEMENT
+				end
+				END STATEMENT
+			END STATEMENT
+		end
+		END STATEMENT
+	else
+	STATEMENT:
+		begin
+		STATEMENT:
+			if
+			EXPRESSION:
+				cur_map_index
+				24
+				==
+				END EXPRESSION
+			then
+			STATEMENT:
+				begin
+				STATEMENT:
+					critter_add_trait
+					EXPRESSION:
+						self_obj
+						END EXPRESSION
+					EXPRESSION:
+						1
+						END EXPRESSION
+					EXPRESSION:
+						6
+						END EXPRESSION
+					EXPRESSION:
+						0
+						END EXPRESSION
+					END STATEMENT
+				end
+				END STATEMENT
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 15:
+begin
+STATEMENT:
+	gsay_reply
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		155
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		global_var
+		EXPRESSION:
+			113
+			END EXPRESSION
+		2
+		>=
+		and
+		EXPRESSION:
+			global_var
+			EXPRESSION:
+				128
+				END EXPRESSION
+			2
+			==
+			0
+			==
+			END EXPRESSION
+		and
+		EXPRESSION:
+			global_var
+			EXPRESSION:
+				693
+				END EXPRESSION
+			0
+			==
+			END EXPRESSION
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			giq_option
+			EXPRESSION:
+				4
+				END EXPRESSION
+			EXPRESSION:
+				97
+				END EXPRESSION
+			EXPRESSION:
+				5002
+				END EXPRESSION
+			EXPRESSION:
+				symbol 39
+				END EXPRESSION
+			EXPRESSION:
+				50
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	else
+	STATEMENT:
+		begin
+		STATEMENT:
+			if
+			EXPRESSION:
+				get_critter_stat
+				EXPRESSION:
+					dude_obj
+					END EXPRESSION
+				EXPRESSION:
+					1
+					END EXPRESSION
+				6
+				>=
+				and
+				EXPRESSION:
+					global_var
+					EXPRESSION:
+						693
+						END EXPRESSION
+					0
+					==
+					END EXPRESSION
+				END EXPRESSION
+			then
+			STATEMENT:
+				begin
+				STATEMENT:
+					giq_option
+					EXPRESSION:
+						4
+						END EXPRESSION
+					EXPRESSION:
+						97
+						END EXPRESSION
+					EXPRESSION:
+						156
+						END EXPRESSION
+					EXPRESSION:
+						symbol 20
+						END EXPRESSION
+					EXPRESSION:
+						50
+						END EXPRESSION
+					END STATEMENT
+				end
+				END STATEMENT
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		157
+		END EXPRESSION
+	EXPRESSION:
+		symbol 44
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		global_var
+		EXPRESSION:
+			105
+			END EXPRESSION
+		4
+		>=
+		and
+		EXPRESSION:
+			global_var
+			EXPRESSION:
+				105
+				END EXPRESSION
+			7
+			'<'
+			END EXPRESSION
+		or
+		EXPRESSION:
+			global_var
+			EXPRESSION:
+				106
+				END EXPRESSION
+			4
+			>=
+			and
+			EXPRESSION:
+				global_var
+				EXPRESSION:
+					106
+					END EXPRESSION
+				7
+				'<'
+				END EXPRESSION
+			END EXPRESSION
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			giq_option
+			EXPRESSION:
+				4
+				END EXPRESSION
+			EXPRESSION:
+				97
+				END EXPRESSION
+			EXPRESSION:
+				158
+				END EXPRESSION
+			EXPRESSION:
+				symbol 31
+				END EXPRESSION
+			EXPRESSION:
+				50
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		159
+		END EXPRESSION
+	EXPRESSION:
+		symbol 42
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		160
+		END EXPRESSION
+	EXPRESSION:
+		symbol 30
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		-3
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		161
+		END EXPRESSION
+	EXPRESSION:
+		symbol 32
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		-3
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		message_str
+		EXPRESSION:
+			14
+			END EXPRESSION
+		EXPRESSION:
+			300
+			END EXPRESSION
+		END EXPRESSION
+	EXPRESSION:
+		symbol 42
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 16:
+begin
+STATEMENT:
+	gsay_reply
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		163
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		global_var
+		EXPRESSION:
+			113
+			END EXPRESSION
+		2
+		>=
+		and
+		EXPRESSION:
+			global_var
+			EXPRESSION:
+				128
+				END EXPRESSION
+			2
+			==
+			0
+			==
+			END EXPRESSION
+		and
+		EXPRESSION:
+			global_var
+			EXPRESSION:
+				693
+				END EXPRESSION
+			0
+			==
+			END EXPRESSION
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			giq_option
+			EXPRESSION:
+				4
+				END EXPRESSION
+			EXPRESSION:
+				97
+				END EXPRESSION
+			EXPRESSION:
+				5002
+				END EXPRESSION
+			EXPRESSION:
+				symbol 39
+				END EXPRESSION
+			EXPRESSION:
+				50
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	else
+	STATEMENT:
+		begin
+		STATEMENT:
+			if
+			EXPRESSION:
+				get_critter_stat
+				EXPRESSION:
+					dude_obj
+					END EXPRESSION
+				EXPRESSION:
+					1
+					END EXPRESSION
+				6
+				>=
+				and
+				EXPRESSION:
+					global_var
+					EXPRESSION:
+						693
+						END EXPRESSION
+					0
+					==
+					END EXPRESSION
+				END EXPRESSION
+			then
+			STATEMENT:
+				begin
+				STATEMENT:
+					giq_option
+					EXPRESSION:
+						4
+						END EXPRESSION
+					EXPRESSION:
+						97
+						END EXPRESSION
+					EXPRESSION:
+						156
+						END EXPRESSION
+					EXPRESSION:
+						symbol 20
+						END EXPRESSION
+					EXPRESSION:
+						50
+						END EXPRESSION
+					END STATEMENT
+				end
+				END STATEMENT
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		157
+		END EXPRESSION
+	EXPRESSION:
+		symbol 44
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		160
+		END EXPRESSION
+	EXPRESSION:
+		symbol 30
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		global_var
+		EXPRESSION:
+			105
+			END EXPRESSION
+		4
+		>=
+		and
+		EXPRESSION:
+			global_var
+			EXPRESSION:
+				105
+				END EXPRESSION
+			7
+			'<'
+			END EXPRESSION
+		or
+		EXPRESSION:
+			global_var
+			EXPRESSION:
+				106
+				END EXPRESSION
+			4
+			>=
+			and
+			EXPRESSION:
+				global_var
+				EXPRESSION:
+					106
+					END EXPRESSION
+				7
+				'<'
+				END EXPRESSION
+			END EXPRESSION
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			giq_option
+			EXPRESSION:
+				4
+				END EXPRESSION
+			EXPRESSION:
+				97
+				END EXPRESSION
+			EXPRESSION:
+				158
+				END EXPRESSION
+			EXPRESSION:
+				symbol 31
+				END EXPRESSION
+			EXPRESSION:
+				50
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		168
+		END EXPRESSION
+	EXPRESSION:
+		symbol 42
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		-3
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		161
+		END EXPRESSION
+	EXPRESSION:
+		symbol 32
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		-3
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		message_str
+		EXPRESSION:
+			14
+			END EXPRESSION
+		EXPRESSION:
+			300
+			END EXPRESSION
+		END EXPRESSION
+	EXPRESSION:
+		symbol 42
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 17:
+begin
+STATEMENT:
+	gsay_reply
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		171
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		local_var
+		EXPRESSION:
+			4
+			END EXPRESSION
+		2048
+		bwand
+		0
+		!=
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			giq_option
+			EXPRESSION:
+				4
+				END EXPRESSION
+			EXPRESSION:
+				97
+				END EXPRESSION
+			EXPRESSION:
+				5000
+				END EXPRESSION
+			EXPRESSION:
+				symbol 38
+				END EXPRESSION
+			EXPRESSION:
+				50
+				END EXPRESSION
+			END STATEMENT
+		STATEMENT:
+			if
+			EXPRESSION:
+				obj_is_carrying_obj_pid
+				EXPRESSION:
+					dude_obj
+					END EXPRESSION
+				EXPRESSION:
+					261
+					END EXPRESSION
+				0
+				'>'
+				and
+				EXPRESSION:
+					local_var
+					EXPRESSION:
+						4
+						END EXPRESSION
+					1024
+					bwand
+					0
+					!=
+					0
+					==
+					END EXPRESSION
+				END EXPRESSION
+			then
+			STATEMENT:
+				begin
+				STATEMENT:
+					giq_option
+					EXPRESSION:
+						4
+						END EXPRESSION
+					EXPRESSION:
+						97
+						END EXPRESSION
+					EXPRESSION:
+						5003
+						END EXPRESSION
+					EXPRESSION:
+						symbol 40
+						END EXPRESSION
+					EXPRESSION:
+						50
+						END EXPRESSION
+					END STATEMENT
+				end
+				END STATEMENT
+			END STATEMENT
+		end
+		END STATEMENT
+	else
+	STATEMENT:
+		begin
+		STATEMENT:
+			if
+			EXPRESSION:
+				global_var
+				EXPRESSION:
+					113
+					END EXPRESSION
+				2
+				>=
+				END EXPRESSION
+			then
+			STATEMENT:
+				begin
+				STATEMENT:
+					giq_option
+					EXPRESSION:
+						4
+						END EXPRESSION
+					EXPRESSION:
+						97
+						END EXPRESSION
+					EXPRESSION:
+						178
+						END EXPRESSION
+					EXPRESSION:
+						symbol 34
+						END EXPRESSION
+					EXPRESSION:
+						50
+						END EXPRESSION
+					END STATEMENT
+				STATEMENT:
+					giq_option
+					EXPRESSION:
+						4
+						END EXPRESSION
+					EXPRESSION:
+						97
+						END EXPRESSION
+					EXPRESSION:
+						179
+						END EXPRESSION
+					EXPRESSION:
+						symbol 35
+						END EXPRESSION
+					EXPRESSION:
+						51
+						END EXPRESSION
+					END STATEMENT
+				end
+				END STATEMENT
+			else
+			STATEMENT:
+				begin
+				STATEMENT:
+					if
+					EXPRESSION:
+						obj_is_carrying_obj_pid
+						EXPRESSION:
+							dude_obj
+							END EXPRESSION
+						EXPRESSION:
+							261
+							END EXPRESSION
+						0
+						'>'
+						and
+						EXPRESSION:
+							local_var
+							EXPRESSION:
+								4
+								END EXPRESSION
+							1024
+							bwand
+							0
+							!=
+							0
+							==
+							END EXPRESSION
+						END EXPRESSION
+					then
+					STATEMENT:
+						begin
+						STATEMENT:
+							giq_option
+							EXPRESSION:
+								4
+								END EXPRESSION
+							EXPRESSION:
+								97
+								END EXPRESSION
+							EXPRESSION:
+								172
+								END EXPRESSION
+							EXPRESSION:
+								symbol 33
+								END EXPRESSION
+							EXPRESSION:
+								50
+								END EXPRESSION
+							END STATEMENT
+						end
+						END STATEMENT
+					END STATEMENT
+				end
+				END STATEMENT
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		157
+		END EXPRESSION
+	EXPRESSION:
+		symbol 44
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		173
+		END EXPRESSION
+	EXPRESSION:
+		symbol 42
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		-3
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		message_str
+		EXPRESSION:
+			14
+			END EXPRESSION
+		EXPRESSION:
+			300
+			END EXPRESSION
+		END EXPRESSION
+	EXPRESSION:
+		symbol 42
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 18:
+begin
+STATEMENT:
+	set_local_var
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		local_var
+		EXPRESSION:
+			4
+			END EXPRESSION
+		512
+		bwor
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		global_var
+		EXPRESSION:
+			693
+			END EXPRESSION
+		global_var
+		EXPRESSION:
+			693
+			END EXPRESSION
+		0
+		'>'
+		and
+		EXPRESSION:
+			global_var
+			EXPRESSION:
+				693
+				END EXPRESSION
+			4
+			'<'
+			END EXPRESSION
+		!=
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		end
+		END STATEMENT
+	else
+	STATEMENT:
+		begin
+		STATEMENT:
+			if
+			EXPRESSION:
+				global_var
+				EXPRESSION:
+					693
+					END EXPRESSION
+				1
+				==
+				END EXPRESSION
+			then
+			STATEMENT:
+				begin
+				STATEMENT:
+					if
+					EXPRESSION:
+						global_var
+						EXPRESSION:
+							693
+							END EXPRESSION
+						2
+						'<'
+						END EXPRESSION
+					then
+					STATEMENT:
+						begin
+						STATEMENT:
+							set_global_var
+							EXPRESSION:
+								693
+								END EXPRESSION
+							EXPRESSION:
+								2
+								END EXPRESSION
+							END STATEMENT
+						end
+						END STATEMENT
+					END STATEMENT
+				end
+				END STATEMENT
+			else
+			STATEMENT:
+				begin
+				STATEMENT:
+					if
+					EXPRESSION:
+						global_var
+						EXPRESSION:
+							693
+							END EXPRESSION
+						4
+						==
+						END EXPRESSION
+					then
+					STATEMENT:
+						begin
+						STATEMENT:
+							if
+							EXPRESSION:
+								global_var
+								EXPRESSION:
+									693
+									END EXPRESSION
+								4
+								'<'
+								END EXPRESSION
+							then
+							STATEMENT:
+								begin
+								STATEMENT:
+									set_global_var
+									EXPRESSION:
+										693
+										END EXPRESSION
+									EXPRESSION:
+										4
+										END EXPRESSION
+									END STATEMENT
+								end
+								END STATEMENT
+							END STATEMENT
+						end
+						END STATEMENT
+					END STATEMENT
+				end
+				END STATEMENT
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	display_msg
+	EXPRESSION:
+		message_str
+		EXPRESSION:
+			97
+			END EXPRESSION
+		EXPRESSION:
+			230
+			END EXPRESSION
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	set_global_var
+	EXPRESSION:
+		52
+		END EXPRESSION
+	EXPRESSION:
+		global_var
+		EXPRESSION:
+			52
+			END EXPRESSION
+		10
+		'+'
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	give_exp_points
+	EXPRESSION:
+		2500
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	display_msg
+	EXPRESSION:
+		message_str
+		EXPRESSION:
+			14
+			END EXPRESSION
+		EXPRESSION:
+			100
+			END EXPRESSION
+		2500
+		2500
+		5
+		has_trait
+		EXPRESSION:
+			0
+			END EXPRESSION
+		EXPRESSION:
+			dude_obj
+			END EXPRESSION
+		EXPRESSION:
+			50
+			END EXPRESSION
+		'*'
+		'*'
+		100
+		'/'
+		'+'
+		'+'
+		message_str
+		EXPRESSION:
+			14
+			END EXPRESSION
+		EXPRESSION:
+			101
+			END EXPRESSION
+		'+'
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	symbol 3
+	:=
+	EXPRESSION:
+		create_object_sid
+		EXPRESSION:
+			265
+			END EXPRESSION
+		EXPRESSION:
+			0
+			END EXPRESSION
+		EXPRESSION:
+			0
+			END EXPRESSION
+		EXPRESSION:
+			-1
+			END EXPRESSION
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	add_mult_objs_to_inven
+	EXPRESSION:
+		dude_obj
+		END EXPRESSION
+	EXPRESSION:
+		symbol 3
+		END EXPRESSION
+	EXPRESSION:
+		1
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	gsay_reply
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		175
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		1
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		message_str
+		EXPRESSION:
+			14
+			END EXPRESSION
+		EXPRESSION:
+			350
+			END EXPRESSION
+		END EXPRESSION
+	EXPRESSION:
+		symbol 42
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 19:
+begin
+STATEMENT:
+	gsay_reply
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		177
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		local_var
+		EXPRESSION:
+			4
+			END EXPRESSION
+		2048
+		bwand
+		0
+		!=
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			giq_option
+			EXPRESSION:
+				4
+				END EXPRESSION
+			EXPRESSION:
+				97
+				END EXPRESSION
+			EXPRESSION:
+				5000
+				END EXPRESSION
+			EXPRESSION:
+				symbol 38
+				END EXPRESSION
+			EXPRESSION:
+				50
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	else
+	STATEMENT:
+		begin
+		STATEMENT:
+			if
+			EXPRESSION:
+				global_var
+				EXPRESSION:
+					113
+					END EXPRESSION
+				2
+				>=
+				END EXPRESSION
+			then
+			STATEMENT:
+				begin
+				STATEMENT:
+					giq_option
+					EXPRESSION:
+						4
+						END EXPRESSION
+					EXPRESSION:
+						97
+						END EXPRESSION
+					EXPRESSION:
+						178
+						END EXPRESSION
+					EXPRESSION:
+						symbol 34
+						END EXPRESSION
+					EXPRESSION:
+						50
+						END EXPRESSION
+					END STATEMENT
+				STATEMENT:
+					giq_option
+					EXPRESSION:
+						4
+						END EXPRESSION
+					EXPRESSION:
+						97
+						END EXPRESSION
+					EXPRESSION:
+						179
+						END EXPRESSION
+					EXPRESSION:
+						symbol 35
+						END EXPRESSION
+					EXPRESSION:
+						51
+						END EXPRESSION
+					END STATEMENT
+				end
+				END STATEMENT
+			else
+			STATEMENT:
+				begin
+				STATEMENT:
+					if
+					EXPRESSION:
+						obj_is_carrying_obj_pid
+						EXPRESSION:
+							dude_obj
+							END EXPRESSION
+						EXPRESSION:
+							261
+							END EXPRESSION
+						0
+						'>'
+						END EXPRESSION
+					then
+					STATEMENT:
+						begin
+						STATEMENT:
+							giq_option
+							EXPRESSION:
+								4
+								END EXPRESSION
+							EXPRESSION:
+								97
+								END EXPRESSION
+							EXPRESSION:
+								172
+								END EXPRESSION
+							EXPRESSION:
+								symbol 33
+								END EXPRESSION
+							EXPRESSION:
+								50
+								END EXPRESSION
+							END STATEMENT
+						end
+						END STATEMENT
+					END STATEMENT
+				end
+				END STATEMENT
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		157
+		END EXPRESSION
+	EXPRESSION:
+		symbol 44
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		180
+		END EXPRESSION
+	EXPRESSION:
+		symbol 42
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		-3
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		message_str
+		EXPRESSION:
+			14
+			END EXPRESSION
+		EXPRESSION:
+			300
+			END EXPRESSION
+		END EXPRESSION
+	EXPRESSION:
+		symbol 42
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 20:
+begin
+STATEMENT:
+	gsay_reply
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		181
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		6
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		message_str
+		EXPRESSION:
+			97
+			END EXPRESSION
+		EXPRESSION:
+			182
+			END EXPRESSION
+		obj_name
+		EXPRESSION:
+			dude_obj
+			END EXPRESSION
+		'+'
+		message_str
+		EXPRESSION:
+			97
+			END EXPRESSION
+		EXPRESSION:
+			183
+			END EXPRESSION
+		'+'
+		END EXPRESSION
+	EXPRESSION:
+		symbol 45
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		184
+		END EXPRESSION
+	EXPRESSION:
+		symbol 44
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		160
+		END EXPRESSION
+	EXPRESSION:
+		symbol 30
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		1
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		186
+		END EXPRESSION
+	EXPRESSION:
+		symbol 42
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 21:
+begin
+STATEMENT:
+	gsay_reply
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		if
+		EXPRESSION:
+			symbol 5
+			END EXPRESSION
+		EXPRESSION:
+			7700
+			END EXPRESSION
+		EXPRESSION:
+			message_str
+			EXPRESSION:
+				97
+				END EXPRESSION
+			EXPRESSION:
+				187
+				END EXPRESSION
+			obj_name
+			EXPRESSION:
+				dude_obj
+				END EXPRESSION
+			'+'
+			message_str
+			EXPRESSION:
+				97
+				END EXPRESSION
+			EXPRESSION:
+				188
+				END EXPRESSION
+			'+'
+			END EXPRESSION
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		189
+		END EXPRESSION
+	EXPRESSION:
+		symbol 22
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		1
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		190
+		END EXPRESSION
+	EXPRESSION:
+		symbol 16
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 22:
+begin
+STATEMENT:
+	gsay_reply
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		191
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		global_var
+		EXPRESSION:
+			113
+			END EXPRESSION
+		2
+		>=
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			giq_option
+			EXPRESSION:
+				4
+				END EXPRESSION
+			EXPRESSION:
+				97
+				END EXPRESSION
+			EXPRESSION:
+				178
+				END EXPRESSION
+			EXPRESSION:
+				symbol 34
+				END EXPRESSION
+			EXPRESSION:
+				50
+				END EXPRESSION
+			END STATEMENT
+		STATEMENT:
+			giq_option
+			EXPRESSION:
+				4
+				END EXPRESSION
+			EXPRESSION:
+				97
+				END EXPRESSION
+			EXPRESSION:
+				179
+				END EXPRESSION
+			EXPRESSION:
+				symbol 35
+				END EXPRESSION
+			EXPRESSION:
+				51
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	else
+	STATEMENT:
+		begin
+		STATEMENT:
+			giq_option
+			EXPRESSION:
+				8
+				END EXPRESSION
+			EXPRESSION:
+				97
+				END EXPRESSION
+			EXPRESSION:
+				192
+				END EXPRESSION
+			EXPRESSION:
+				symbol 23
+				END EXPRESSION
+			EXPRESSION:
+				50
+				END EXPRESSION
+			END STATEMENT
+		STATEMENT:
+			giq_option
+			EXPRESSION:
+				4
+				END EXPRESSION
+			EXPRESSION:
+				97
+				END EXPRESSION
+			EXPRESSION:
+				193
+				END EXPRESSION
+			EXPRESSION:
+				symbol 46
+				END EXPRESSION
+			EXPRESSION:
+				50
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		194
+		END EXPRESSION
+	EXPRESSION:
+		symbol 44
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		1
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		195
+		END EXPRESSION
+	EXPRESSION:
+		symbol 42
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 23:
+begin
+STATEMENT:
+	if
+	EXPRESSION:
+		global_var
+		EXPRESSION:
+			126
+			END EXPRESSION
+		0
+		==
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			set_global_var
+			EXPRESSION:
+				126
+				END EXPRESSION
+			EXPRESSION:
+				1
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		global_var
+		EXPRESSION:
+			693
+			END EXPRESSION
+		1
+		'<'
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			set_global_var
+			EXPRESSION:
+				693
+				END EXPRESSION
+			EXPRESSION:
+				1
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	gsay_reply
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		196
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		1
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		message_str
+		EXPRESSION:
+			14
+			END EXPRESSION
+		EXPRESSION:
+			350
+			END EXPRESSION
+		END EXPRESSION
+	EXPRESSION:
+		symbol 42
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 24:
+begin
+STATEMENT:
+	gsay_reply
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		197
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		198
+		END EXPRESSION
+	EXPRESSION:
+		symbol 25
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		199
+		END EXPRESSION
+	EXPRESSION:
+		symbol 16
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 25:
+begin
+STATEMENT:
+	if
+	EXPRESSION:
+		global_var
+		EXPRESSION:
+			126
+			END EXPRESSION
+		0
+		==
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			set_global_var
+			EXPRESSION:
+				126
+				END EXPRESSION
+			EXPRESSION:
+				1
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		global_var
+		EXPRESSION:
+			693
+			END EXPRESSION
+		1
+		'<'
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			set_global_var
+			EXPRESSION:
+				693
+				END EXPRESSION
+			EXPRESSION:
+				1
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	gsay_reply
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		200
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		1
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		message_str
+		EXPRESSION:
+			14
+			END EXPRESSION
+		EXPRESSION:
+			350
+			END EXPRESSION
+		END EXPRESSION
+	EXPRESSION:
+		symbol 42
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 26:
+begin
+STATEMENT:
+	gsay_reply
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		201
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		1
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		message_str
+		EXPRESSION:
+			14
+			END EXPRESSION
+		EXPRESSION:
+			350
+			END EXPRESSION
+		END EXPRESSION
+	EXPRESSION:
+		symbol 42
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 27:
+begin
+STATEMENT:
+	gsay_reply
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		202
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		203
+		END EXPRESSION
+	EXPRESSION:
+		symbol 16
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		1
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		204
+		END EXPRESSION
+	EXPRESSION:
+		symbol 42
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 28:
+begin
+STATEMENT:
+	gsay_reply
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		205
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		206
+		END EXPRESSION
+	EXPRESSION:
+		symbol 29
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		1
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		204
+		END EXPRESSION
+	EXPRESSION:
+		symbol 42
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 29:
+begin
+STATEMENT:
+	if
+	EXPRESSION:
+		global_var
+		EXPRESSION:
+			693
+			END EXPRESSION
+		1
+		'<'
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			set_global_var
+			EXPRESSION:
+				693
+				END EXPRESSION
+			EXPRESSION:
+				1
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	gsay_reply
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		208
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		global_var
+		EXPRESSION:
+			113
+			END EXPRESSION
+		2
+		>=
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			giq_option
+			EXPRESSION:
+				4
+				END EXPRESSION
+			EXPRESSION:
+				97
+				END EXPRESSION
+			EXPRESSION:
+				178
+				END EXPRESSION
+			EXPRESSION:
+				symbol 34
+				END EXPRESSION
+			EXPRESSION:
+				50
+				END EXPRESSION
+			END STATEMENT
+		STATEMENT:
+			giq_option
+			EXPRESSION:
+				4
+				END EXPRESSION
+			EXPRESSION:
+				97
+				END EXPRESSION
+			EXPRESSION:
+				179
+				END EXPRESSION
+			EXPRESSION:
+				symbol 35
+				END EXPRESSION
+			EXPRESSION:
+				51
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		203
+		END EXPRESSION
+	EXPRESSION:
+		symbol 16
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		1
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		210
+		END EXPRESSION
+	EXPRESSION:
+		symbol 42
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 30:
+begin
+STATEMENT:
+	gsay_reply
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		211
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		203
+		END EXPRESSION
+	EXPRESSION:
+		symbol 16
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		1
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		159
+		END EXPRESSION
+	EXPRESSION:
+		symbol 42
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 31:
+begin
+STATEMENT:
+	gsay_reply
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		214
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		1
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		215
+		END EXPRESSION
+	EXPRESSION:
+		symbol 42
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 32:
+begin
+STATEMENT:
+	if
+	EXPRESSION:
+		get_critter_stat
+		EXPRESSION:
+			dude_obj
+			END EXPRESSION
+		EXPRESSION:
+			34
+			END EXPRESSION
+		0
+		==
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			gsay_reply
+			EXPRESSION:
+				97
+				END EXPRESSION
+			EXPRESSION:
+				216
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	else
+	STATEMENT:
+		begin
+		STATEMENT:
+			gsay_reply
+			EXPRESSION:
+				97
+				END EXPRESSION
+			EXPRESSION:
+				217
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		1
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		message_str
+		EXPRESSION:
+			14
+			END EXPRESSION
+		EXPRESSION:
+			350
+			END EXPRESSION
+		END EXPRESSION
+	EXPRESSION:
+		symbol 42
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 33:
+begin
+STATEMENT:
+	if
+	EXPRESSION:
+		global_var
+		EXPRESSION:
+			693
+			END EXPRESSION
+		2
+		'<'
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			set_global_var
+			EXPRESSION:
+				693
+				END EXPRESSION
+			EXPRESSION:
+				2
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	symbol 4
+	:=
+	EXPRESSION:
+		obj_is_carrying_obj_pid
+		EXPRESSION:
+			dude_obj
+			END EXPRESSION
+		EXPRESSION:
+			261
+			END EXPRESSION
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		1
+		symbol 4
+		'<'
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			symbol 4
+			:=
+			EXPRESSION:
+				1
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		symbol 4
+		0
+		'>'
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			symbol 3
+			:=
+			EXPRESSION:
+				obj_carrying_pid_obj
+				EXPRESSION:
+					dude_obj
+					END EXPRESSION
+				EXPRESSION:
+					261
+					END EXPRESSION
+				END EXPRESSION
+			END STATEMENT
+		STATEMENT:
+			if
+			EXPRESSION:
+				obj_type
+				EXPRESSION:
+					self_obj
+					END EXPRESSION
+				1
+				==
+				END EXPRESSION
+			then
+			STATEMENT:
+				begin
+				STATEMENT:
+					symbol 3
+					:=
+					EXPRESSION:
+						obj_carrying_pid_obj
+						EXPRESSION:
+							dude_obj
+							END EXPRESSION
+						EXPRESSION:
+							261
+							END EXPRESSION
+						END EXPRESSION
+					END STATEMENT
+				STATEMENT:
+					if
+					EXPRESSION:
+						critter_inven_obj
+						EXPRESSION:
+							self_obj
+							END EXPRESSION
+						EXPRESSION:
+							0
+							END EXPRESSION
+						symbol 3
+						==
+						END EXPRESSION
+					then
+					STATEMENT:
+						begin
+						STATEMENT:
+							if
+							EXPRESSION:
+								obj_item_subtype
+								EXPRESSION:
+									critter_inven_obj
+									EXPRESSION:
+										dude_obj
+										END EXPRESSION
+									EXPRESSION:
+										0
+										END EXPRESSION
+									END EXPRESSION
+								0
+								==
+								END EXPRESSION
+							then
+							STATEMENT:
+								begin
+								STATEMENT:
+									symbol 3
+									:=
+									EXPRESSION:
+										critter_inven_obj
+										EXPRESSION:
+											dude_obj
+											END EXPRESSION
+										EXPRESSION:
+											0
+											END EXPRESSION
+										END EXPRESSION
+									END STATEMENT
+								STATEMENT:
+									debug_msg
+									EXPRESSION:
+										6
+										18
+										'+'
+										408
+										'+'
+										obj_pid
+										EXPRESSION:
+											symbol 3
+											END EXPRESSION
+										'+'
+										24
+										'+'
+										END EXPRESSION
+									END STATEMENT
+								STATEMENT:
+									rm_obj_from_inven
+									EXPRESSION:
+										dude_obj
+										END EXPRESSION
+									EXPRESSION:
+										symbol 3
+										END EXPRESSION
+									END STATEMENT
+								STATEMENT:
+									add_obj_to_inven
+									EXPRESSION:
+										dude_obj
+										END EXPRESSION
+									EXPRESSION:
+										symbol 3
+										END EXPRESSION
+									END STATEMENT
+								end
+								END STATEMENT
+							END STATEMENT
+						end
+						END STATEMENT
+					else
+					STATEMENT:
+						begin
+						STATEMENT:
+							if
+							EXPRESSION:
+								critter_inven_obj
+								EXPRESSION:
+									dude_obj
+									END EXPRESSION
+								EXPRESSION:
+									2
+									END EXPRESSION
+								symbol 3
+								==
+								or
+								EXPRESSION:
+									critter_inven_obj
+									EXPRESSION:
+										dude_obj
+										END EXPRESSION
+									EXPRESSION:
+										1
+										END EXPRESSION
+									symbol 3
+									==
+									END EXPRESSION
+								END EXPRESSION
+							then
+							STATEMENT:
+								begin
+								STATEMENT:
+									metarule
+									EXPRESSION:
+										43
+										END EXPRESSION
+									EXPRESSION:
+										dude_obj
+										END EXPRESSION
+									END STATEMENT
+								end
+								END STATEMENT
+							END STATEMENT
+						end
+						END STATEMENT
+					END STATEMENT
+				end
+				END STATEMENT
+			END STATEMENT
+		STATEMENT:
+			symbol 2
+			:=
+			EXPRESSION:
+				rm_mult_objs_from_inven
+				EXPRESSION:
+					dude_obj
+					END EXPRESSION
+				EXPRESSION:
+					symbol 3
+					END EXPRESSION
+				EXPRESSION:
+					symbol 4
+					END EXPRESSION
+				END EXPRESSION
+			END STATEMENT
+		STATEMENT:
+			destroy_object
+			EXPRESSION:
+				symbol 3
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	symbol 3
+	:=
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	symbol 2
+	:=
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	set_local_var
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		local_var
+		EXPRESSION:
+			4
+			END EXPRESSION
+		1024
+		bwor
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	gsay_reply
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		219
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		1
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		message_str
+		EXPRESSION:
+			14
+			END EXPRESSION
+		EXPRESSION:
+			350
+			END EXPRESSION
+		END EXPRESSION
+	EXPRESSION:
+		symbol 42
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 34:
+begin
+STATEMENT:
+	set_local_var
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		local_var
+		EXPRESSION:
+			4
+			END EXPRESSION
+		2048
+		bwor
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		global_var
+		EXPRESSION:
+			693
+			END EXPRESSION
+		3
+		'<'
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			set_global_var
+			EXPRESSION:
+				693
+				END EXPRESSION
+			EXPRESSION:
+				3
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	gsay_reply
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		220
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		1
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		message_str
+		EXPRESSION:
+			14
+			END EXPRESSION
+		EXPRESSION:
+			350
+			END EXPRESSION
+		END EXPRESSION
+	EXPRESSION:
+		symbol 42
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 35:
+begin
+STATEMENT:
+	gsay_reply
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		221
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		1
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		message_str
+		EXPRESSION:
+			14
+			END EXPRESSION
+		EXPRESSION:
+			350
+			END EXPRESSION
+		END EXPRESSION
+	EXPRESSION:
+		symbol 36
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 36:
+begin
+STATEMENT:
+	set_global_var
+	EXPRESSION:
+		403
+		END EXPRESSION
+	EXPRESSION:
+		-1
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	set_global_var
+	EXPRESSION:
+		297
+		END EXPRESSION
+	EXPRESSION:
+		global_var
+		EXPRESSION:
+			297
+			END EXPRESSION
+		512
+		bwor
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	debug_msg
+	EXPRESSION:
+		6
+		18
+		'+'
+		590
+		'+'
+		97
+		'+'
+		24
+		'+'
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		global_var
+		EXPRESSION:
+			112
+			END EXPRESSION
+		0
+		==
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			set_global_var
+			EXPRESSION:
+				112
+				END EXPRESSION
+			EXPRESSION:
+				1
+				END EXPRESSION
+			END STATEMENT
+		STATEMENT:
+			set_global_var
+			EXPRESSION:
+				52
+				END EXPRESSION
+			EXPRESSION:
+				global_var
+				EXPRESSION:
+					52
+					END EXPRESSION
+				-20
+				'+'
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		global_var
+		EXPRESSION:
+			111
+			END EXPRESSION
+		4
+		>=
+		0
+		==
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			set_global_var
+			EXPRESSION:
+				111
+				END EXPRESSION
+			EXPRESSION:
+				3
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	else
+	STATEMENT:
+		begin
+		STATEMENT:
+			if
+			EXPRESSION:
+				global_var
+				EXPRESSION:
+					111
+					END EXPRESSION
+				7
+				>=
+				0
+				==
+				END EXPRESSION
+			then
+			STATEMENT:
+				begin
+				STATEMENT:
+					set_global_var
+					EXPRESSION:
+						111
+						END EXPRESSION
+					EXPRESSION:
+						8
+						END EXPRESSION
+					END STATEMENT
+				end
+				END STATEMENT
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	game_time_advance
+	EXPRESSION:
+		864000
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	game_time_advance
+	EXPRESSION:
+		864000
+		game_time_hour
+		100
+		'>'
+		'*'
+		1
+		game_time_hour
+		100
+		'/'
+		'-'
+		36000
+		'*'
+		'+'
+		100
+		100
+		'%'
+		game_time_hour
+		100
+		'%'
+		'-'
+		600
+		'*'
+		'+'
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	set_global_var
+	EXPRESSION:
+		402
+		END EXPRESSION
+	EXPRESSION:
+		global_var
+		EXPRESSION:
+			402
+			END EXPRESSION
+		2048
+		bwor
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		global_var
+		EXPRESSION:
+			693
+			END EXPRESSION
+		global_var
+		EXPRESSION:
+			693
+			END EXPRESSION
+		0
+		'>'
+		and
+		EXPRESSION:
+			global_var
+			EXPRESSION:
+				693
+				END EXPRESSION
+			4
+			'<'
+			END EXPRESSION
+		!=
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		end
+		END STATEMENT
+	else
+	STATEMENT:
+		begin
+		STATEMENT:
+			if
+			EXPRESSION:
+				global_var
+				EXPRESSION:
+					693
+					END EXPRESSION
+				1
+				==
+				END EXPRESSION
+			then
+			STATEMENT:
+				begin
+				STATEMENT:
+					if
+					EXPRESSION:
+						global_var
+						EXPRESSION:
+							693
+							END EXPRESSION
+						2
+						'<'
+						END EXPRESSION
+					then
+					STATEMENT:
+						begin
+						STATEMENT:
+							set_global_var
+							EXPRESSION:
+								693
+								END EXPRESSION
+							EXPRESSION:
+								2
+								END EXPRESSION
+							END STATEMENT
+						end
+						END STATEMENT
+					END STATEMENT
+				end
+				END STATEMENT
+			else
+			STATEMENT:
+				begin
+				STATEMENT:
+					if
+					EXPRESSION:
+						global_var
+						EXPRESSION:
+							693
+							END EXPRESSION
+						4
+						==
+						END EXPRESSION
+					then
+					STATEMENT:
+						begin
+						STATEMENT:
+							if
+							EXPRESSION:
+								global_var
+								EXPRESSION:
+									693
+									END EXPRESSION
+								4
+								'<'
+								END EXPRESSION
+							then
+							STATEMENT:
+								begin
+								STATEMENT:
+									set_global_var
+									EXPRESSION:
+										693
+										END EXPRESSION
+									EXPRESSION:
+										4
+										END EXPRESSION
+									END STATEMENT
+								end
+								END STATEMENT
+							END STATEMENT
+						end
+						END STATEMENT
+					END STATEMENT
+				end
+				END STATEMENT
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	load_map
+	EXPRESSION:
+		24
+		END EXPRESSION
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 37:
+begin
+STATEMENT:
+	gsay_reply
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		176
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		obj_is_carrying_obj_pid
+		EXPRESSION:
+			dude_obj
+			END EXPRESSION
+		EXPRESSION:
+			261
+			END EXPRESSION
+		0
+		'>'
+		and
+		EXPRESSION:
+			local_var
+			EXPRESSION:
+				4
+				END EXPRESSION
+			1024
+			bwand
+			0
+			!=
+			0
+			==
+			END EXPRESSION
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			giq_option
+			EXPRESSION:
+				4
+				END EXPRESSION
+			EXPRESSION:
+				97
+				END EXPRESSION
+			EXPRESSION:
+				5004
+				END EXPRESSION
+			EXPRESSION:
+				symbol 41
+				END EXPRESSION
+			EXPRESSION:
+				50
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		157
+		END EXPRESSION
+	EXPRESSION:
+		symbol 44
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		159
+		END EXPRESSION
+	EXPRESSION:
+		symbol 42
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 38:
+begin
+STATEMENT:
+	gsay_reply
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		5001
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		157
+		END EXPRESSION
+	EXPRESSION:
+		symbol 44
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		173
+		END EXPRESSION
+	EXPRESSION:
+		symbol 42
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 39:
+begin
+STATEMENT:
+	if
+	EXPRESSION:
+		global_var
+		EXPRESSION:
+			693
+			END EXPRESSION
+		1
+		'<'
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			set_global_var
+			EXPRESSION:
+				693
+				END EXPRESSION
+			EXPRESSION:
+				1
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	set_local_var
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		local_var
+		EXPRESSION:
+			4
+			END EXPRESSION
+		2048
+		bwor
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		global_var
+		EXPRESSION:
+			693
+			END EXPRESSION
+		3
+		'<'
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			set_global_var
+			EXPRESSION:
+				693
+				END EXPRESSION
+			EXPRESSION:
+				3
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	gsay_reply
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		220
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		157
+		END EXPRESSION
+	EXPRESSION:
+		symbol 44
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		1
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		message_str
+		EXPRESSION:
+			14
+			END EXPRESSION
+		EXPRESSION:
+			350
+			END EXPRESSION
+		END EXPRESSION
+	EXPRESSION:
+		symbol 42
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 40:
+begin
+STATEMENT:
+	symbol 4
+	:=
+	EXPRESSION:
+		obj_is_carrying_obj_pid
+		EXPRESSION:
+			dude_obj
+			END EXPRESSION
+		EXPRESSION:
+			261
+			END EXPRESSION
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		1
+		symbol 4
+		'<'
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			symbol 4
+			:=
+			EXPRESSION:
+				1
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		symbol 4
+		0
+		'>'
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			symbol 3
+			:=
+			EXPRESSION:
+				obj_carrying_pid_obj
+				EXPRESSION:
+					dude_obj
+					END EXPRESSION
+				EXPRESSION:
+					261
+					END EXPRESSION
+				END EXPRESSION
+			END STATEMENT
+		STATEMENT:
+			if
+			EXPRESSION:
+				obj_type
+				EXPRESSION:
+					self_obj
+					END EXPRESSION
+				1
+				==
+				END EXPRESSION
+			then
+			STATEMENT:
+				begin
+				STATEMENT:
+					symbol 3
+					:=
+					EXPRESSION:
+						obj_carrying_pid_obj
+						EXPRESSION:
+							dude_obj
+							END EXPRESSION
+						EXPRESSION:
+							261
+							END EXPRESSION
+						END EXPRESSION
+					END STATEMENT
+				STATEMENT:
+					if
+					EXPRESSION:
+						critter_inven_obj
+						EXPRESSION:
+							self_obj
+							END EXPRESSION
+						EXPRESSION:
+							0
+							END EXPRESSION
+						symbol 3
+						==
+						END EXPRESSION
+					then
+					STATEMENT:
+						begin
+						STATEMENT:
+							if
+							EXPRESSION:
+								obj_item_subtype
+								EXPRESSION:
+									critter_inven_obj
+									EXPRESSION:
+										dude_obj
+										END EXPRESSION
+									EXPRESSION:
+										0
+										END EXPRESSION
+									END EXPRESSION
+								0
+								==
+								END EXPRESSION
+							then
+							STATEMENT:
+								begin
+								STATEMENT:
+									symbol 3
+									:=
+									EXPRESSION:
+										critter_inven_obj
+										EXPRESSION:
+											dude_obj
+											END EXPRESSION
+										EXPRESSION:
+											0
+											END EXPRESSION
+										END EXPRESSION
+									END STATEMENT
+								STATEMENT:
+									debug_msg
+									EXPRESSION:
+										6
+										18
+										'+'
+										408
+										'+'
+										obj_pid
+										EXPRESSION:
+											symbol 3
+											END EXPRESSION
+										'+'
+										24
+										'+'
+										END EXPRESSION
+									END STATEMENT
+								STATEMENT:
+									rm_obj_from_inven
+									EXPRESSION:
+										dude_obj
+										END EXPRESSION
+									EXPRESSION:
+										symbol 3
+										END EXPRESSION
+									END STATEMENT
+								STATEMENT:
+									add_obj_to_inven
+									EXPRESSION:
+										dude_obj
+										END EXPRESSION
+									EXPRESSION:
+										symbol 3
+										END EXPRESSION
+									END STATEMENT
+								end
+								END STATEMENT
+							END STATEMENT
+						end
+						END STATEMENT
+					else
+					STATEMENT:
+						begin
+						STATEMENT:
+							if
+							EXPRESSION:
+								critter_inven_obj
+								EXPRESSION:
+									dude_obj
+									END EXPRESSION
+								EXPRESSION:
+									2
+									END EXPRESSION
+								symbol 3
+								==
+								or
+								EXPRESSION:
+									critter_inven_obj
+									EXPRESSION:
+										dude_obj
+										END EXPRESSION
+									EXPRESSION:
+										1
+										END EXPRESSION
+									symbol 3
+									==
+									END EXPRESSION
+								END EXPRESSION
+							then
+							STATEMENT:
+								begin
+								STATEMENT:
+									metarule
+									EXPRESSION:
+										43
+										END EXPRESSION
+									EXPRESSION:
+										dude_obj
+										END EXPRESSION
+									END STATEMENT
+								end
+								END STATEMENT
+							END STATEMENT
+						end
+						END STATEMENT
+					END STATEMENT
+				end
+				END STATEMENT
+			END STATEMENT
+		STATEMENT:
+			symbol 2
+			:=
+			EXPRESSION:
+				rm_mult_objs_from_inven
+				EXPRESSION:
+					dude_obj
+					END EXPRESSION
+				EXPRESSION:
+					symbol 3
+					END EXPRESSION
+				EXPRESSION:
+					symbol 4
+					END EXPRESSION
+				END EXPRESSION
+			END STATEMENT
+		STATEMENT:
+			destroy_object
+			EXPRESSION:
+				symbol 3
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	symbol 3
+	:=
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	symbol 2
+	:=
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	set_local_var
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		local_var
+		EXPRESSION:
+			4
+			END EXPRESSION
+		1024
+		bwor
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	gsay_reply
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		5005
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		157
+		END EXPRESSION
+	EXPRESSION:
+		symbol 44
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		1
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		message_str
+		EXPRESSION:
+			14
+			END EXPRESSION
+		EXPRESSION:
+			350
+			END EXPRESSION
+		END EXPRESSION
+	EXPRESSION:
+		symbol 42
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 41:
+begin
+STATEMENT:
+	symbol 4
+	:=
+	EXPRESSION:
+		obj_is_carrying_obj_pid
+		EXPRESSION:
+			dude_obj
+			END EXPRESSION
+		EXPRESSION:
+			261
+			END EXPRESSION
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		1
+		symbol 4
+		'<'
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			symbol 4
+			:=
+			EXPRESSION:
+				1
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		symbol 4
+		0
+		'>'
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			symbol 3
+			:=
+			EXPRESSION:
+				obj_carrying_pid_obj
+				EXPRESSION:
+					dude_obj
+					END EXPRESSION
+				EXPRESSION:
+					261
+					END EXPRESSION
+				END EXPRESSION
+			END STATEMENT
+		STATEMENT:
+			if
+			EXPRESSION:
+				obj_type
+				EXPRESSION:
+					self_obj
+					END EXPRESSION
+				1
+				==
+				END EXPRESSION
+			then
+			STATEMENT:
+				begin
+				STATEMENT:
+					symbol 3
+					:=
+					EXPRESSION:
+						obj_carrying_pid_obj
+						EXPRESSION:
+							dude_obj
+							END EXPRESSION
+						EXPRESSION:
+							261
+							END EXPRESSION
+						END EXPRESSION
+					END STATEMENT
+				STATEMENT:
+					if
+					EXPRESSION:
+						critter_inven_obj
+						EXPRESSION:
+							self_obj
+							END EXPRESSION
+						EXPRESSION:
+							0
+							END EXPRESSION
+						symbol 3
+						==
+						END EXPRESSION
+					then
+					STATEMENT:
+						begin
+						STATEMENT:
+							if
+							EXPRESSION:
+								obj_item_subtype
+								EXPRESSION:
+									critter_inven_obj
+									EXPRESSION:
+										dude_obj
+										END EXPRESSION
+									EXPRESSION:
+										0
+										END EXPRESSION
+									END EXPRESSION
+								0
+								==
+								END EXPRESSION
+							then
+							STATEMENT:
+								begin
+								STATEMENT:
+									symbol 3
+									:=
+									EXPRESSION:
+										critter_inven_obj
+										EXPRESSION:
+											dude_obj
+											END EXPRESSION
+										EXPRESSION:
+											0
+											END EXPRESSION
+										END EXPRESSION
+									END STATEMENT
+								STATEMENT:
+									debug_msg
+									EXPRESSION:
+										6
+										18
+										'+'
+										408
+										'+'
+										obj_pid
+										EXPRESSION:
+											symbol 3
+											END EXPRESSION
+										'+'
+										24
+										'+'
+										END EXPRESSION
+									END STATEMENT
+								STATEMENT:
+									rm_obj_from_inven
+									EXPRESSION:
+										dude_obj
+										END EXPRESSION
+									EXPRESSION:
+										symbol 3
+										END EXPRESSION
+									END STATEMENT
+								STATEMENT:
+									add_obj_to_inven
+									EXPRESSION:
+										dude_obj
+										END EXPRESSION
+									EXPRESSION:
+										symbol 3
+										END EXPRESSION
+									END STATEMENT
+								end
+								END STATEMENT
+							END STATEMENT
+						end
+						END STATEMENT
+					else
+					STATEMENT:
+						begin
+						STATEMENT:
+							if
+							EXPRESSION:
+								critter_inven_obj
+								EXPRESSION:
+									dude_obj
+									END EXPRESSION
+								EXPRESSION:
+									2
+									END EXPRESSION
+								symbol 3
+								==
+								or
+								EXPRESSION:
+									critter_inven_obj
+									EXPRESSION:
+										dude_obj
+										END EXPRESSION
+									EXPRESSION:
+										1
+										END EXPRESSION
+									symbol 3
+									==
+									END EXPRESSION
+								END EXPRESSION
+							then
+							STATEMENT:
+								begin
+								STATEMENT:
+									metarule
+									EXPRESSION:
+										43
+										END EXPRESSION
+									EXPRESSION:
+										dude_obj
+										END EXPRESSION
+									END STATEMENT
+								end
+								END STATEMENT
+							END STATEMENT
+						end
+						END STATEMENT
+					END STATEMENT
+				end
+				END STATEMENT
+			END STATEMENT
+		STATEMENT:
+			symbol 2
+			:=
+			EXPRESSION:
+				rm_mult_objs_from_inven
+				EXPRESSION:
+					dude_obj
+					END EXPRESSION
+				EXPRESSION:
+					symbol 3
+					END EXPRESSION
+				EXPRESSION:
+					symbol 4
+					END EXPRESSION
+				END EXPRESSION
+			END STATEMENT
+		STATEMENT:
+			destroy_object
+			EXPRESSION:
+				symbol 3
+				END EXPRESSION
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	symbol 3
+	:=
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	symbol 2
+	:=
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	set_local_var
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		local_var
+		EXPRESSION:
+			4
+			END EXPRESSION
+		1024
+		bwor
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	gsay_reply
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		5006
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		157
+		END EXPRESSION
+	EXPRESSION:
+		symbol 44
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	giq_option
+	EXPRESSION:
+		1
+		END EXPRESSION
+	EXPRESSION:
+		97
+		END EXPRESSION
+	EXPRESSION:
+		message_str
+		EXPRESSION:
+			14
+			END EXPRESSION
+		EXPRESSION:
+			350
+			END EXPRESSION
+		END EXPRESSION
+	EXPRESSION:
+		symbol 42
+		END EXPRESSION
+	EXPRESSION:
+		50
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 42:
+begin
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 43:
+begin
+STATEMENT:
+	set_local_var
+	EXPRESSION:
+		4
+		END EXPRESSION
+	EXPRESSION:
+		local_var
+		EXPRESSION:
+			4
+			END EXPRESSION
+		2
+		bwor
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 44:
+begin
+STATEMENT:
+	gdialog_mod_barter
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+STATEMENT:
+	if
+	EXPRESSION:
+		global_var
+		EXPRESSION:
+			128
+			END EXPRESSION
+		2
+		==
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			call
+			symbol 37
+			303
+			304
+			END STATEMENT
+		end
+		END STATEMENT
+	else
+	STATEMENT:
+		begin
+		STATEMENT:
+			if
+			EXPRESSION:
+				global_var
+				EXPRESSION:
+					693
+					END EXPRESSION
+				0
+				'>'
+				and
+				EXPRESSION:
+					global_var
+					EXPRESSION:
+						693
+						END EXPRESSION
+					4
+					'<'
+					END EXPRESSION
+				END EXPRESSION
+			then
+			STATEMENT:
+				begin
+				STATEMENT:
+					if
+					EXPRESSION:
+						local_var
+						EXPRESSION:
+							4
+							END EXPRESSION
+						1024
+						bwand
+						0
+						!=
+						and
+						EXPRESSION:
+							local_var
+							EXPRESSION:
+								4
+								END EXPRESSION
+							2048
+							bwand
+							0
+							!=
+							0
+							==
+							END EXPRESSION
+						END EXPRESSION
+					then
+					STATEMENT:
+						begin
+						STATEMENT:
+							call
+							symbol 19
+							303
+							304
+							END STATEMENT
+						end
+						END STATEMENT
+					else
+					STATEMENT:
+						begin
+						STATEMENT:
+							call
+							symbol 17
+							303
+							304
+							END STATEMENT
+						end
+						END STATEMENT
+					END STATEMENT
+				end
+				END STATEMENT
+			else
+			STATEMENT:
+				begin
+				STATEMENT:
+					call
+					symbol 16
+					303
+					304
+					END STATEMENT
+				end
+				END STATEMENT
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 45:
+begin
+STATEMENT:
+	if
+	EXPRESSION:
+		global_var
+		EXPRESSION:
+			52
+			END EXPRESSION
+		1
+		>=
+		or
+		EXPRESSION:
+			has_trait
+			EXPRESSION:
+				0
+				END EXPRESSION
+			EXPRESSION:
+				dude_obj
+				END EXPRESSION
+			EXPRESSION:
+				39
+				END EXPRESSION
+			and
+			EXPRESSION:
+				global_var
+				EXPRESSION:
+					52
+					END EXPRESSION
+				-1
+				<=
+				END EXPRESSION
+			END EXPRESSION
+		or
+		EXPRESSION:
+			273
+			symbol 3
+			303
+			304
+			500
+			>=
+			END EXPRESSION
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			call
+			symbol 21
+			303
+			304
+			END STATEMENT
+		end
+		END STATEMENT
+	else
+	STATEMENT:
+		begin
+		STATEMENT:
+			if
+			EXPRESSION:
+				global_var
+				EXPRESSION:
+					52
+					END EXPRESSION
+				-1
+				<=
+				and
+				EXPRESSION:
+					has_trait
+					EXPRESSION:
+						0
+						END EXPRESSION
+					EXPRESSION:
+						dude_obj
+						END EXPRESSION
+					EXPRESSION:
+						39
+						END EXPRESSION
+					not
+					END EXPRESSION
+				or
+				EXPRESSION:
+					273
+					symbol 3
+					303
+					304
+					-500
+					<=
+					END EXPRESSION
+				END EXPRESSION
+			then
+			STATEMENT:
+				begin
+				STATEMENT:
+					call
+					symbol 27
+					303
+					304
+					END STATEMENT
+				end
+				END STATEMENT
+			else
+			STATEMENT:
+				begin
+				STATEMENT:
+					call
+					symbol 28
+					303
+					304
+					END STATEMENT
+				end
+				END STATEMENT
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 46:
+begin
+STATEMENT:
+	if
+	EXPRESSION:
+		has_skill
+		EXPRESSION:
+			dude_obj
+			END EXPRESSION
+		EXPRESSION:
+			17
+			END EXPRESSION
+		END EXPRESSION
+	then
+	STATEMENT:
+		begin
+		STATEMENT:
+			call
+			symbol 24
+			303
+			304
+			END STATEMENT
+		end
+		END STATEMENT
+	else
+	STATEMENT:
+		begin
+		STATEMENT:
+			call
+			symbol 26
+			303
+			304
+			END STATEMENT
+		end
+		END STATEMENT
+	END STATEMENT
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+
+
+PROCEDURE 47:
+begin
+STATEMENT:
+	return
+	EXPRESSION:
+		0
+		END EXPRESSION
+	END STATEMENT
+end
+

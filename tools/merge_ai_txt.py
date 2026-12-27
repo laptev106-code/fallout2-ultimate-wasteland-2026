@@ -18,8 +18,8 @@ def extract_file(dat_path, inner_name):
                 return zlib.decompress(data) if is_compressed else data
     return None
 
-miria_ai = extract_file(r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\DB_Enchanced_Miria.dat", "data/ai.txt").decode('ascii', errors='replace')
-ecco_ai = extract_file(r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_y_ecco.dat", "data/ai.txt").decode('ascii', errors='replace')
+miria_ai = extract_file(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\DB_Enchanced_Miria.dat", "data/ai.txt").decode('ascii', errors='replace')
+ecco_ai = extract_file(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_y_ecco.dat", "data/ai.txt").decode('ascii', errors='replace')
 
 def get_sections(text):
     sections = {}
@@ -61,7 +61,7 @@ assert "body_type=Miria" in merged_text
 assert "[PARTY SULIK BERSERK]" in merged_text
 
 # Save to both profiles in rpu_russian_uncensored.dat/data/ai.txt
-for p in [r"E:\Fallout2_Ultimate\Fallout2_Gameplay", r"E:\Fallout2_Ultimate\Fallout2_HD"]:
+for p in [r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay", r"E:\Games\Fallout2_Ultimate\Fallout2_HD"]:
     out_dir = os.path.join(p, "mods", "rpu_russian_uncensored.dat", "data")
     os.makedirs(out_dir, exist_ok=True)
     out_file = os.path.join(out_dir, "ai.txt")

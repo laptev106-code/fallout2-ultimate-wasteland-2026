@@ -40,5 +40,5 @@ def update_f2_res(file_path):
         f.writelines(new_lines)
     print(f"Updated {file_path}")
 
-for root in ["E:/Fallout2_Ultimate/Fallout2_Gameplay", "E:/Fallout2_Ultimate/Fallout2_HD"]:
+for root in ["E:/Games/Fallout2_Ultimate/Fallout2_Gameplay", "E:/Games/Fallout2_Ultimate/Fallout2_HD"]:
     update_f2_res(os.path.join(root, "f2_res.ini"))

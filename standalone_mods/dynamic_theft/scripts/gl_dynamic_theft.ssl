@@ -13,14 +13,21 @@
 #include "command.h"
 #include "sfall.h"
 #include "maps.h"
+#include "scripts.h"
 #include "sfall/lib.arrays.h"
+#include "dik.h"
 
 #define INI_PRIMARY "mods\\dynamic_theft.ini"
 #define INI_FALLBACK "dynamic_theft.ini"
 #define SAVED_PHASE_MAP "dyn_dt_ph"
 #define SAVED_TIME_MAP  "dyn_dt_tm"
 #define SAVED_TILE_MAP  "dyn_dt_tl"
+#define SAVED_RECID_MAP "dyn_dt_rc"
+#define SAVED_RTIME_MAP "dyn_dt_rt"
+#define RECIDIVISM_DECAY_TICKS (6048000)
 #define PID_CAR_TRUNK (455)
+#define ACTION_LOOT_CONT  (998)
+#define ACTION_OPEN_TABLE (999)
 
 // Procedures
 procedure start;
@@ -31,11 +38,34 @@ procedure steal_proc_handler;
 procedure use_skill_on_handler;
 procedure use_obj_on_handler;
 procedure description_obj_handler;
+procedure remove_inven_obj_handler;
+procedure inventory_move_handler;
+procedure game_mode_change_handler;
 procedure theft_str(variable msg_num);
+procedure dt_clear_channels;
+procedure dt_scan(variable targ, variable action_type);
+procedure dt_los(variable cr, variable targ, variable rad, variable d);
+procedure dt_valid_target(variable targ);
+procedure is_free_container_pid(variable pid);
+procedure is_quest_or_unique_pid(variable pid);
+procedure is_quest_or_unique_obj(variable item_obj);
+procedure is_future_companion(variable cr);
 procedure is_container_target(variable obj);
+procedure get_law_town_rep_gvar(variable m);
+procedure is_peaceful_town_map;
+procedure is_loose_theft_target(variable obj);
+procedure is_protected_property_obj(variable obj);
+procedure mark_own_ground_item(variable item);
+procedure is_own_ground_item(variable item, variable consume);
+procedure mark_own_cont_item(variable cont, variable item, variable count);
+procedure own_cont_quantity(variable cont, variable item, variable count, variable consume);
+procedure has_active_witness_readonly(variable targ);
 procedure get_track_key(variable obj);
 procedure save_track_entry(variable track_key, variable phase, variable witness);
+procedure get_town_recidivism;
+procedure inc_town_recidivism;
 procedure handle_container_theft(variable container_obj, variable action_type, variable override_ret);
+procedure handle_loose_item_theft(variable item_obj);
 procedure check_witnesses(variable targ, variable action_type, variable allow_luck_save);
 procedure pick_warning_phrase(variable witness_obj, variable phase);
 procedure play_alert_reaction(variable witness_obj, variable phrase_id, variable phase);
@@ -43,13 +73,42 @@ procedure is_immune_witness(variable critter_obj);
 procedure get_regional_group(variable town_id);
 procedure get_armor_stealth_mod;
 procedure has_active_stealth_boy;
+procedure get_witness_sex_appeal(variable w);
+procedure calc_bribe_cost(variable w);
+procedure calc_speech_req(variable w);
+procedure is_town_guard(variable cr);
+procedure find_nearest_guard(variable center_obj);
+procedure is_major_theft_crime(variable targ_obj);
+procedure get_arrest_greeting_id;
+procedure apply_town_rep_penalty(variable delta);
+procedure alert_nearby_guards(variable leader_w);
+procedure unlock_or_step_out_jail(variable cell_tile, variable fallback_tile);
+procedure clear_session_stolen;
+procedure stack_units(variable it, variable n);
+procedure player_units(variable pid);
+procedure return_units(variable dest, variable it, variable need);
+procedure record_session_stolen(variable item_obj, variable cnt);
+procedure transfer_session_stolen_to(variable dest_obj);
+procedure arrest_node_001;
+procedure arrest_node_speech;
+procedure arrest_node_bribe;
+procedure arrest_node_intimidate;
+procedure arrest_node_surrender;
+procedure arrest_node_combat;
+procedure arrest_node_exit;
+procedure arrest_node_done;
+procedure apply_arrest_consequence(variable w);
 
 // Config & state variables
 variable theft_msg_id := -1;
 variable cfg_enabled := 1;
 variable cfg_debug := 0;
+variable cfg_arrest_dialog := 1;
 variable cfg_examine_status := 1;
 variable cfg_scan_radius := 10;
+variable dt_radius := 7, dt_close := 3, dt_step := 6, dt_cap := 24;
+variable dt_max_pen := 45, dt_ex_target := 1, dt_lighting := 1;
+variable dt_current_target := 0, dt_target_map := -1, dt_target_id := -1;
 variable cfg_base_timer := 4;
 variable cfg_memory_min := 5;
 variable cfg_safe_dist := 2;
@@ -67,15 +126,48 @@ variable cfg_sex_appeal := 1;
 variable cfg_ignore_kids := 1;
 variable cfg_ignore_slaves := 1;
 variable cfg_ignore_addicts := 1;
+variable cfg_no_sneak_pen := 45;
+variable cfg_no_sneak_pct := 25;
+variable cfg_only_peaceful := 1;
+variable cfg_track_own := 1;
+variable cfg_guard_radius := 12;
+variable cfg_confiscate := 1;
+variable cfg_bribe_mult := 150;
+variable cfg_major_cost := 400;
 
-// Runtime anti-spam timer for Luck saving throw
+// Runtime anti-spam timer for Luck saving throw & INTFACELOOT session guard
 variable last_luck_save_time := 0;
+variable loot_session_cont := 0;
+variable loot_return_cont := 0;
+variable loot_was_spotted := 0;
+variable pending_arrest_witness := 0;
+variable pending_arrest_target := 0;
+variable pending_guard_summon := 0;
+variable pending_arrest_unarmed := 0;
+variable guard_orig_tile := 0;
+variable guard_orig_elev := 0;
+variable summoned_guard := 0;
+variable arrest_outcome := 0;
+variable arrest_bribe_cost := 0;
+variable arrest_is_major := 0;
+variable arrest_major_item := 0;
+variable arrest_lockpick_flag := 0;
+variable last_arrest_track_key := 0;
+variable is_confiscating := 0;
+variable session_stolen_val := 0;
+variable session_stolen_pids := 0;
+variable session_stolen_cnts := 0;
 
-// Persistent flat sFall scalar maps + runtime-only witness object map (cleared on map change)
+// Persistent flat sFall scalar maps + runtime-only witness/ownership maps (cleared on map change)
 variable theft_phase_map := 0;
 variable theft_time_map  := 0;
 variable theft_tile_map  := 0;
+variable recid_map       := 0;
+variable rtime_map       := 0;
 variable witness_map     := 0;
+variable own_drop_map    := 0;
+variable own_cont_map    := 0;
+variable session_floor := 0;   // runtime only: PID -> inventory before first move; observed item handles
 
 procedure ensure_tracker_maps begin
    if (theft_phase_map == 0) then begin
@@ -99,10 +191,222 @@ procedure ensure_tracker_maps begin
          save_array(SAVED_TILE_MAP, theft_tile_map);
       end
    end
+   if (recid_map == 0) then begin
+      recid_map := load_array(SAVED_RECID_MAP);
+      if (recid_map == 0) then begin
+         recid_map := create_array_map;
+         save_array(SAVED_RECID_MAP, recid_map);
+      end
+   end
+   if (rtime_map == 0) then begin
+      rtime_map := load_array(SAVED_RTIME_MAP);
+      if (rtime_map == 0) then begin
+         rtime_map := create_array_map;
+         save_array(SAVED_RTIME_MAP, rtime_map);
+      end
+   end
    if (witness_map == 0) then begin
       witness_map := create_array_map;
       fix_array(witness_map);
    end
+   if (own_drop_map == 0) then begin
+      own_drop_map := create_array_map;
+      fix_array(own_drop_map);
+   end
+   if (own_cont_map == 0) then begin
+      own_cont_map := create_array_map;
+      fix_array(own_cont_map);
+   end
+   if (session_floor == 0) then begin
+      session_floor := create_array_map;
+      fix_array(session_floor);
+   end
+   if (session_stolen_pids == 0) then begin
+      session_stolen_pids := create_array_list(0);
+      fix_array(session_stolen_pids);
+   end
+   if (session_stolen_cnts == 0) then begin
+      session_stolen_cnts := create_array_list(0);
+      fix_array(session_stolen_cnts);
+   end
+end
+
+procedure clear_session_stolen begin
+   if (session_floor != 0) then free_array(session_floor);
+   session_floor := 0;
+   session_stolen_val := 0;
+   arrest_major_item := 0;
+   if (session_stolen_pids != 0) then begin
+      free_array(session_stolen_pids);
+      session_stolen_pids := 0;
+   end
+   if (session_stolen_cnts != 0) then begin
+      free_array(session_stolen_cnts);
+      session_stolen_cnts := 0;
+   end
+   session_stolen_pids := create_array_list(0);
+   fix_array(session_stolen_pids);
+   session_stolen_cnts := create_array_list(0);
+   fix_array(session_stolen_cnts);
+end
+
+// HOOK_REMOVEINVENOBJ runs before the move; its quantity is an intent, not a receipt.
+procedure stack_units(variable it, variable n) begin
+   variable cap, tail;
+   if (n <= 0 or it == 0) then return 0;
+   if (obj_item_subtype(it) != item_type_ammo) then return n;
+   cap := get_proto_data(obj_pid(it), PROTO_AM_PACK_SIZE);
+   tail := get_weapon_ammo_count(it);
+   if (tail < 1 or tail > cap) then return 0;
+   return (n - 1) * cap + tail;
+end
+
+procedure player_units(variable pid) begin
+   variable it, slot := 0, total := 0;
+   variable worn_it := critter_inven_obj(dude_obj, INVEN_TYPE_WORN);
+   variable lh_it := critter_inven_obj(dude_obj, INVEN_TYPE_LEFT_HAND);
+   variable rh_it := critter_inven_obj(dude_obj, INVEN_TYPE_RIGHT_HAND);
+   while (true) do begin
+      it := inven_ptr(dude_obj, slot);
+      if (not it) then break;
+      if (obj_pid(it) == pid and it != worn_it and it != lh_it and it != rh_it) then begin
+         total += stack_units(it, obj_is_carrying_obj(dude_obj, it));
+      end
+      slot++;
+   end
+   return total;
+end
+
+// Whole stack members keep their data. Split only ordinary ammunition and
+// debit the original tail only when its fragment belongs to the destination.
+procedure return_units(variable dest, variable it, variable need) begin
+   variable n, tail, fragment, removed, units;
+   if (need <= 0 or dest == 0 or it == 0 or dest == dude_obj) then return 0;
+   n := obj_is_carrying_obj(dude_obj, it);
+   if (n <= 0) then return 0;
+   if (obj_item_subtype(it) == item_type_ammo) then begin
+      tail := stack_units(it, 1);
+      if (tail < 1) then return 0;
+      if (need < tail) then begin
+         fragment := create_object_sid(obj_pid(it), 0, 0, -1);
+         if (not fragment) then return 0;
+         set_weapon_ammo_count(fragment, need);
+         add_obj_to_inven(dest, fragment);
+         if (obj_is_carrying_obj(dest, fragment) <= 0) then begin
+            destroy_object(fragment);
+            return 0;
+         end
+         set_weapon_ammo_count(it, tail - need);
+         return need;
+      end
+      n := 1;
+   end else begin
+      if (n > need) then n := need;
+      if (n > 99999) then n := 99999;
+   end
+   units := stack_units(it, n);
+   removed := rm_mult_objs_from_inven(dude_obj, it, n);
+   if (removed <= 0) then return 0;
+   if (obj_is_carrying_obj(dude_obj, it) > 0) then return 0;
+   if (removed != n) then begin
+      add_mult_objs_to_inven(dude_obj, it, removed);
+      return 0;
+   end
+   add_mult_objs_to_inven(dest, it, removed);
+   if (obj_is_carrying_obj(dest, it) <= 0) then begin
+      add_mult_objs_to_inven(dude_obj, it, removed);
+      return 0;
+   end
+   return units;
+end
+
+procedure record_session_stolen(variable item_obj, variable cnt) begin
+   variable pid, cost, len, i, found := 0;
+   if (item_obj == 0) then return;
+   if (cnt <= 0) then cnt := 1;
+   pid := obj_pid(item_obj);
+   if (is_quest_or_unique_obj(item_obj)) then begin
+      arrest_major_item := 1;
+   end
+   cost := get_proto_data(pid, PROTO_IT_COST);
+   if (cost < 1) then cost := 1;
+   if (obj_item_subtype(item_obj) == item_type_ammo) then begin
+      variable cap := get_proto_data(pid, PROTO_AM_PACK_SIZE);
+      if (cap <= 0) then return;
+      session_stolen_val += ((cost * cnt) + cap - 1) / cap;
+   end else session_stolen_val += cost * cnt;
+   call ensure_tracker_maps;
+   session_floor["obj_" + item_obj] := 1;
+   len := len_array(session_stolen_pids);
+   for (i := 0; i < len; i++) begin
+      if (session_stolen_pids[i] == pid) then begin
+         session_stolen_cnts[i] := session_stolen_cnts[i] + cnt;
+         found := 1;
+         break;
+      end
+   end
+   if (not found) then begin
+      resize_array(session_stolen_pids, len + 1);
+      resize_array(session_stolen_cnts, len + 1);
+      // Original instances are never substitutes for the remainder of a split.
+      variable seen, slot := 0;
+      while (true) do begin
+         seen := inven_ptr(dude_obj, slot);
+         if (not seen) then break;
+         if (obj_pid(seen) == pid) then session_floor["before_" + seen] := 1;
+         slot++;
+      end
+      session_floor[pid] := player_units(pid);
+      session_stolen_pids[len] := pid;
+      session_stolen_cnts[len] := cnt;
+   end
+end
+
+procedure transfer_session_stolen_to(variable dest_obj) begin
+   variable len, i, pid, need_cnt, slot, it, gained, removed, moved_any := 0;
+   variable worn_it, lh_it, rh_it;
+   if (session_stolen_pids == 0 or session_floor == 0) then return 0;
+   len := len_array(session_stolen_pids);
+   if (len <= 0) then begin
+      call clear_session_stolen;
+      return 0;
+   end
+   if (dest_obj == 0) then begin
+      call clear_session_stolen;
+      return 0;
+   end
+   worn_it := critter_inven_obj(dude_obj, INVEN_TYPE_WORN);
+   lh_it := critter_inven_obj(dude_obj, INVEN_TYPE_LEFT_HAND);
+   rh_it := critter_inven_obj(dude_obj, INVEN_TYPE_RIGHT_HAND);
+   is_confiscating := 1;
+   for (i := 0; i < len; i++) begin
+      pid := session_stolen_pids[i];
+      need_cnt := session_stolen_cnts[i];
+      gained := player_units(pid) - session_floor[pid];
+      if (need_cnt > gained) then need_cnt := gained;
+      slot := 0;
+      while (need_cnt > 0) do begin
+         it := inven_ptr(dude_obj, slot);
+         if (it == 0) then break;
+         if ((it != worn_it) and (it != lh_it) and (it != rh_it) and (obj_pid(it) == pid)) then begin
+            // Non-fungible items: never substitute an unrelated object with the same PID.
+            if (obj_item_subtype(it) == item_type_ammo or map_contains_key(session_floor, "obj_" + it)
+                or (map_contains_key(session_floor, "split_" + pid) and not map_contains_key(session_floor, "before_" + it))) then begin
+               removed := return_units(dest_obj, it, need_cnt);
+               if (removed > 0) then begin
+                  need_cnt -= removed;
+                  moved_any := 1;
+                  slot := 0;
+                  continue;
+               end
+            end
+         end
+         slot := slot + 1;
+      end
+   end
+   is_confiscating := 0;
+   call clear_session_stolen;
+   return moved_any;
 end
 
 procedure map_enter_p_proc begin
@@ -110,9 +414,44 @@ procedure map_enter_p_proc begin
       free_array(witness_map);
       witness_map := 0;
    end
+   if (own_drop_map != 0) then begin
+      free_array(own_drop_map);
+      own_drop_map := 0;
+   end
+   if (own_cont_map != 0) then begin
+      free_array(own_cont_map);
+      own_cont_map := 0;
+   end
    witness_map := create_array_map;
    fix_array(witness_map);
-   set_sfall_global("DYN_BLK", 0);
+   own_drop_map := create_array_map;
+   fix_array(own_drop_map);
+   own_cont_map := create_array_map;
+   fix_array(own_cont_map);
+   call clear_session_stolen;
+   loot_session_cont := 0;
+   loot_return_cont := 0;
+   loot_was_spotted := 0;
+   pending_arrest_witness := 0;
+   pending_arrest_target := 0;
+   pending_guard_summon := 0;
+   pending_arrest_unarmed := 0;
+   guard_orig_tile := 0;
+   guard_orig_elev := 0;
+   summoned_guard := 0;
+   arrest_lockpick_flag := 0;
+   last_arrest_track_key := 0;
+   call dt_clear_channels;
+end
+
+procedure dt_clear_channels begin
+   set_sfall_global("DYN_BLK1", 0);
+   set_sfall_global("DYN_WPEN", 0);
+   set_sfall_global("DYN_WCNT", 0);
+   set_sfall_global("DYN_CAUG", 0);
+   dt_current_target := 0;
+   dt_target_map := -1;
+   dt_target_id := -1;
 end
 
 procedure theft_str(variable msg_num) begin
@@ -124,17 +463,43 @@ end
 
 procedure start begin
    if game_loaded then begin
+      call dt_clear_channels;
       // Force-reset all map/array handles on Load Game or New Game so stale pointers never survive same-map reloads
       theft_msg_id := -1;
       last_luck_save_time := 0;
-      // FIX-104: освобождаем runtime-карту свидетелей перед сбросом хэндлов (persistent-карты восстановит load_array)
-      if (witness_map != 0) then begin
-         free_array(witness_map);
-      end
+      loot_session_cont := 0;
+      loot_return_cont := 0;
+      loot_was_spotted := 0;
+      pending_arrest_witness := 0;
+      pending_arrest_target := 0;
+      pending_guard_summon := 0;
+      pending_arrest_unarmed := 0;
+      guard_orig_tile := 0;
+      guard_orig_elev := 0;
+      summoned_guard := 0;
+      arrest_lockpick_flag := 0;
+      arrest_major_item := 0;
+      last_arrest_track_key := 0;
+      is_confiscating := 0;
+      session_stolen_val := 0;
+      // FIX-104: free runtime maps before handle reset (persistent maps restored via load_array)
+      if (witness_map != 0) then free_array(witness_map);
+      if (own_drop_map != 0) then free_array(own_drop_map);
+      if (own_cont_map != 0) then free_array(own_cont_map);
+      if (session_floor != 0) then free_array(session_floor);
+      session_floor := 0;
+      if (session_stolen_pids != 0) then free_array(session_stolen_pids);
+      if (session_stolen_cnts != 0) then free_array(session_stolen_cnts);
       theft_phase_map := 0;
       theft_time_map := 0;
       theft_tile_map := 0;
+      recid_map := 0;
+      rtime_map := 0;
       witness_map := 0;
+      own_drop_map := 0;
+      own_cont_map := 0;
+      session_stolen_pids := 0;
+      session_stolen_cnts := 0;
       variable ini_path := INI_PRIMARY;
       variable val;
 
@@ -151,6 +516,21 @@ procedure start begin
 
       val := get_ini_setting(ini_path + "|General|DebugLog");
       if (val >= 0) then cfg_debug := val;
+
+      val := get_ini_setting(ini_path + "|General|ArrestDialog");
+      if (val >= 0) then cfg_arrest_dialog := val;
+
+      val := get_ini_setting(ini_path + "|General|GuardCallRadius");
+      if (val > 0) then cfg_guard_radius := val;
+
+      val := get_ini_setting(ini_path + "|General|ConfiscateStolenOnArrest");
+      if (val >= 0) then cfg_confiscate := val;
+
+      val := get_ini_setting(ini_path + "|General|BribeValueMultiplier");
+      if (val >= 100) then cfg_bribe_mult := val;
+
+      val := get_ini_setting(ini_path + "|General|MajorTheftCostThreshold");
+      if (val > 0) then cfg_major_cost := val;
 
       val := get_ini_setting(ini_path + "|General|EnableExamineStatus");
       if (val >= 0) then cfg_examine_status := val;
@@ -203,24 +583,266 @@ procedure start begin
       val := get_ini_setting(ini_path + "|Immunity|IgnoreAddicts");
       if (val >= 0) then cfg_ignore_addicts := val;
 
+      val := get_ini_setting(ini_path + "|Detection|NoSneakPenalty");
+      if (val >= 0) then cfg_no_sneak_pen := val;
+
+      val := get_ini_setting(ini_path + "|Detection|NoSneakSkillPct");
+      if (val >= 0) then cfg_no_sneak_pct := val;
+
+      val := get_ini_setting(ini_path + "|Detection|OnlyPeacefulTowns");
+      if (val >= 0) then cfg_only_peaceful := val;
+
+      val := get_ini_setting(ini_path + "|Detection|TrackOwnDrops");
+      if (val >= 0) then cfg_track_own := val;
+
+      dt_radius := 7; dt_close := 3; dt_step := 6; dt_cap := 24;
+      dt_max_pen := 45; dt_ex_target := 1; dt_lighting := 1;
+      val := get_ini_setting(ini_path + "|Detection|StealScanRadius");
+      if (val >= 1 and val <= 15) then dt_radius := val;
+      val := get_ini_setting(ini_path + "|Detection|StealCloseQuarterRadius");
+      if (val >= 1 and val <= 3) then dt_close := val;
+      val := get_ini_setting(ini_path + "|Detection|CrowdDetectionStep");
+      if (val >= 0 and val <= 12) then dt_step := val;
+      val := get_ini_setting(ini_path + "|Detection|CrowdDetectionCap");
+      if (val >= 0 and val <= 45) then dt_cap := val;
+      val := get_ini_setting(ini_path + "|Detection|StealCrowdMaxPenalty");
+      if (val >= 0 and val <= 45) then dt_max_pen := val;
+      val := get_ini_setting(ini_path + "|Detection|ExcludeTargetFromCrowdCount");
+      if (val >= 0 and val <= 1) then dt_ex_target := val;
+      val := get_ini_setting(ini_path + "|Detection|UseTileLight");
+      if (val >= 0 and val <= 1) then dt_lighting := val;
+
       // Register hooks
       register_hook_proc(HOOK_STDPROCEDURE, std_proc_handler);
       register_hook_proc(HOOK_STEAL, steal_proc_handler);
       register_hook_proc(HOOK_USESKILLON, use_skill_on_handler);
       register_hook_proc(HOOK_USEOBJON, use_obj_on_handler);
       register_hook_proc(HOOK_DESCRIPTIONOBJ, description_obj_handler);
+      register_hook_proc(HOOK_REMOVEINVENOBJ, remove_inven_obj_handler);
+      register_hook_proc(HOOK_INVENTORYMOVE, inventory_move_handler);
+      register_hook_proc(HOOK_GAMEMODECHANGE, game_mode_change_handler);
 
       call ensure_tracker_maps;
+      set_global_script_repeat(0);
+   end else if (pending_arrest_witness != 0) then begin
+      if (get_game_mode == 0 and not combat_is_initialized) then begin
+         variable aw := pending_arrest_witness;
+         variable summon := pending_guard_summon;
+         variable dest_tile;
+         variable dist_r, d, placed := 0;
+         pending_arrest_witness := 0;
+         pending_guard_summon := 0;
+         set_global_script_repeat(0);
+         if (aw != 0 and not is_critter_dead(aw)) then begin
+            reg_anim_clear(dude_obj);
+            reg_anim_clear(aw);
+            summoned_guard := 0;
+            if (summon) then begin
+               guard_orig_tile := tile_num(aw);
+               guard_orig_elev := elevation(aw);
+               summoned_guard := aw;
+               gfade_out(400);
+               for (dist_r := 1; dist_r <= 2; dist_r++) begin
+                  for (d := 0; d < 6; d++) begin
+                     dest_tile := tile_num_in_direction(tile_num(dude_obj), d, dist_r);
+                     if (dest_tile > 0 and obj_blocking_tile(dest_tile, elevation(dude_obj), BLOCKING_TYPE_BLOCK) == 0) then begin
+                        move_to(aw, dest_tile, elevation(dude_obj));
+                        placed := 1;
+                        break;
+                     end
+                  end
+                  if (placed) then break;
+               end
+               anim(aw, 1000, rotation_to_tile(tile_num(aw), tile_num(dude_obj)));
+               gfade_in(400);
+            end
+            arrest_outcome := 1; // Esc-safe default: combat/flee unless explicitly resolved
+            arrest_is_major := is_major_theft_crime(pending_arrest_target);
+            pending_arrest_target := 0;
+            arrest_bribe_cost := calc_bribe_cost(aw);
+            set_self(aw);
+            start_gdialog(-1, aw, 4, -1, -1);
+            gSay_Start;
+               call arrest_node_001;
+            gSay_End;
+            end_dialogue;
+            set_self(0);
+            call apply_arrest_consequence(aw);
+         end else begin
+            pending_arrest_target := 0;
+            pending_arrest_unarmed := 0;
+            arrest_lockpick_flag := 0;
+            call clear_session_stolen;
+         end
+      end else if (combat_is_initialized) then begin
+         pending_arrest_witness := 0;
+         pending_arrest_target := 0;
+         pending_guard_summon := 0;
+         pending_arrest_unarmed := 0;
+         arrest_lockpick_flag := 0;
+         set_global_script_repeat(0);
+         call clear_session_stolen;
+      end
    end
+end
+
+procedure is_quest_or_unique_pid(variable pid) begin
+   if (pid == 55 or pid == 89 or pid == 98 or pid == 99 or pid == 221) then return 1;
+   if ((pid >= 252 and pid <= 256) or pid == 266 or pid == 267 or pid == 298) then return 1;
+   if (pid == 302 or pid == 303 or (pid >= 305 and pid <= 307) or pid == 312) then return 1;
+   if ((pid >= 335 and pid <= 343) or pid == 356 or pid == 366 or pid == 373 or pid == 377) then return 1;
+   if (pid == 413 or pid == 414 or pid == 422 or (pid >= 444 and pid <= 456)) then return 1;
+   if (pid == 471 or pid == 479 or pid == 488 or pid == 492 or pid == 495) then return 1;
+   if ((pid >= 503 and pid <= 506) or pid == 537 or pid == 545 or pid == 557 or pid == 559) then return 1;
+   return 0;
+end
+
+procedure is_quest_or_unique_obj(variable item_obj) begin
+   if (item_obj == 0) then return 0;
+   if (obj_item_subtype(item_obj) == item_type_key_item) then return 1;
+   return is_quest_or_unique_pid(obj_pid(item_obj));
+end
+
+procedure is_future_companion(variable cr) begin
+   variable sidx;
+   if (cr == 0) then return 0;
+   sidx := get_object_data(cr, OBJ_DATA_SCRIPT_INDEX);
+   if (sidx == SCRIPT_DCVIC or sidx == SCRIPT_MCDAVIN or sidx == SCRIPT_MCMIRIA) then return 1;
+   if (sidx == SCRIPT_GCLENNY or sidx == SCRIPT_SCLENNY or sidx == SCRIPT_KCSULIK) then return 1;
+   if (sidx == SCRIPT_NHMYRON or sidx == SCRIPT_OCGORIS or sidx == SCRIPT_VCCASIDY) then return 1;
+   if (sidx == SCRIPT_HCMARCUS or sidx == SCRIPT_CCK9) then return 1;
+   return 0;
+end
+
+procedure is_free_container_pid(variable pid) begin
+   if (pid == PID_CAR_TRUNK) then return 1;
+   if ((pid == 46) or (pid == 90) or (pid == 93)) then return 1;
+   if ((pid == 211) or (pid == 250) or (pid == 251)) then return 1;
+   if (((pid >= 344) and (pid <= 347)) or ((pid >= 374) and (pid <= 376))) then return 1;
+   return 0;
 end
 
 procedure is_container_target(variable obj) begin
    if (obj == 0) then return 0;
    if (obj_type(obj) != OBJ_TYPE_ITEM) then return 0;
    if (obj_item_subtype(obj) != item_type_container) then return 0;
-   if (obj_pid(obj) == PID_CAR_TRUNK) then return 0;
+   if (is_free_container_pid(obj_pid(obj))) then return 0;
    if (tile_num(obj) <= 0) then return 0;
    return 1;
+end
+
+// Map indices are interleaved across towns. Keep this table explicit.
+// Neutral merchant maps are protected but have no persistent town reputation.
+procedure get_law_town_rep_gvar(variable m) begin
+   if (m == MAP_ARROYO_VILLAGE or m == MAP_ARROYO_BRIDGE) then return GVAR_TOWN_REP_ARROYO;
+   if (m == MAP_DEN_ENTRANCE or m == MAP_DEN_BUSINESS or m == MAP_DEN_RESIDENTIAL) then return GVAR_TOWN_REP_THE_DEN;
+   if (m == MAP_KLAMATH_1 or m == MAP_KLAMATH_MALL or m == MAP_KLAMATH_GRAZE) then return GVAR_TOWN_REP_KLAMATH;
+   if (m == MAP_VAULTCITY_COURTYARD or m == MAP_VAULTCITY_DOWNTOWN or m == MAP_VAULTCITY_COUNCIL or m == MAP_VAULT_CITY_VAULT) then return GVAR_TOWN_REP_VAULT_CITY;
+   if (m == MAP_MODOC_MAINSTREET or m == MAP_MODOC_BEDNBREAKFAST or m == MAP_MODOC_BRAHMINPASTURES or m == MAP_MODOC_GARDEN) then return GVAR_TOWN_REP_MODOC;
+   if (m == MAP_GHOST_FARM) then return GVAR_TOWN_REP_GHOST_FARM;
+   if (m == MAP_GECKO_SETTLEMENT or m == MAP_GECKO_POWER_PLANT or m == MAP_GECKO_JUNKYARD) then return GVAR_TOWN_REP_GECKO;
+   if (m == MAP_NCR_DOWNTOWN or m == MAP_NCR_COUNCIL or m == MAP_NCR_WESTIN_RANCH or m == MAP_NCR_GRAZING_LANDS or m == MAP_NCR_BAZAAR) then return GVAR_TOWN_REP_NCR;
+   if (m == MAP_NEW_RENO_1 or m == MAP_NEW_RENO_2 or m == MAP_NEW_RENO_3 or m == MAP_NEW_RENO_4 or m == MAP_NEW_RENO_CHOP_SHOP or m == MAP_NEW_RENO_STABLES or m == MAP_NEW_RENO_BOXING or m == MAP_NEW_RENO_VB) then return GVAR_TOWN_REP_NEW_RENO;
+   if (m == MAP_REDDING_DOWNTOWN or m == MAP_REDDING_MINE_ENT) then return GVAR_TOWN_REP_REDDING;
+   if (m == MAP_BROKEN_HILLS1 or m == MAP_BROKEN_HILLS2) then return GVAR_TOWN_REP_BROKEN_HILLS;
+   if (m == MAP_SAN_FRAN_TANKER or m == MAP_SAN_FRAN_DOCK or m == MAP_SAN_FRAN_CHINATOWN or m == MAP_SHI_TEMPLE or m == MAP_SAN_FRAN_SUB) then return GVAR_TOWN_REP_SAN_FRANCISCO;
+   if (m == MAP_ABBEY_OUTSIDE or m == MAP_ABBEY_BASEMENT) then return GVAR_TOWN_REP_ABBEY;
+   if (m == MAP_PRIMITIVE_TRIBE1 or m == MAP_PRIMITIVE_TRIBE2) then return GVAR_TOWN_REP_PRIMITIVE_TRIBE;
+   if (m == MAP_VAULT_VILLAGE) then return GVAR_TOWN_REP_VAULT_VILLAGE;
+   return -1;
+end
+
+procedure is_peaceful_town_map begin
+   variable m := cur_map_index;
+   return ((get_law_town_rep_gvar(m) >= 0) or (m == MAP_MERCHANT) or (m == MAP_VILMERCH));
+end
+
+procedure is_protected_property_obj(variable obj) begin
+   if (obj == 0) then return 0;
+   if (cfg_only_peaceful and (not is_peaceful_town_map)) then return 0;
+   if (is_container_target(obj)) then begin
+      return has_active_witness_readonly(obj);
+   end
+   if (is_loose_theft_target(obj)) then begin
+      if (is_own_ground_item(obj, 0)) then return 0;
+      return has_active_witness_readonly(obj);
+   end
+   return 0;
+end
+
+procedure is_loose_theft_target(variable obj) begin
+   if (obj == 0) then return 0;
+   if (obj_type(obj) != OBJ_TYPE_ITEM) then return 0;
+   if (obj_item_subtype(obj) == item_type_container) then return 0;
+   if (is_free_container_pid(obj_pid(obj))) then return 0;
+   if (tile_num(obj) <= 0) then return 0;
+   return 1;
+end
+
+procedure mark_own_ground_item(variable item) begin
+   variable key_pos;
+   variable cnt;
+   if ((not cfg_track_own) or (item == 0)) then return;
+   call ensure_tracker_maps;
+   own_drop_map[item] := 1;
+   key_pos := "" + elevation(dude_obj) + "_" + tile_num(dude_obj) + "_" + obj_pid(item);
+   cnt := 0;
+   if (map_contains_key(own_drop_map, key_pos)) then cnt := own_drop_map[key_pos];
+   own_drop_map[key_pos] := cnt + 1;
+end
+
+procedure is_own_ground_item(variable item, variable consume) begin
+   variable key_pos;
+   variable cnt;
+   if ((not cfg_track_own) or (item == 0)) then return 0;
+   call ensure_tracker_maps;
+   if (map_contains_key(own_drop_map, item)) then begin
+      if (own_drop_map[item] != 0) then begin
+         if (consume) then own_drop_map[item] := 0;
+         key_pos := "" + elevation(item) + "_" + tile_num(item) + "_" + obj_pid(item);
+         if (consume and map_contains_key(own_drop_map, key_pos)) then begin
+            cnt := own_drop_map[key_pos];
+            if (cnt > 0) then own_drop_map[key_pos] := cnt - 1;
+         end
+         return 1;
+      end
+   end
+   key_pos := "" + elevation(item) + "_" + tile_num(item) + "_" + obj_pid(item);
+   if (map_contains_key(own_drop_map, key_pos)) then begin
+      cnt := own_drop_map[key_pos];
+      if (cnt > 0) then begin
+         if (consume) then own_drop_map[key_pos] := cnt - 1;
+         return 1;
+      end
+   end
+   return 0;
+end
+
+procedure mark_own_cont_item(variable cont, variable item, variable count) begin
+   variable key_str;
+   variable cur_cnt := 0;
+   if ((not cfg_track_own) or (cont == 0) or (item == 0)) then return;
+   if (count <= 0) then count := 1;
+   call ensure_tracker_maps;
+   key_str := "" + get_track_key(cont) + "_" + obj_pid(item);
+   if (map_contains_key(own_cont_map, key_str)) then cur_cnt := own_cont_map[key_str];
+   own_cont_map[key_str] := cur_cnt + count;
+end
+
+procedure own_cont_quantity(variable cont, variable item, variable count, variable consume) begin
+   variable key_str;
+   variable cur_cnt := 0;
+   if ((not cfg_track_own) or (cont == 0) or (item == 0)) then return 0;
+   if (count <= 0) then count := 1;
+   call ensure_tracker_maps;
+   key_str := "" + get_track_key(cont) + "_" + obj_pid(item);
+   if (map_contains_key(own_cont_map, key_str)) then begin
+      cur_cnt := own_cont_map[key_str];
+      if (cur_cnt > count) then cur_cnt := count;
+        if (consume) then own_cont_map[key_str] := own_cont_map[key_str] - cur_cnt;
+        return cur_cnt;
+    end
+    return 0;
 end
 
 procedure get_track_key(variable obj) begin
@@ -240,6 +862,30 @@ procedure save_track_entry(variable track_key, variable phase, variable witness)
    theft_time_map[track_key]  := game_time;
    theft_tile_map[track_key]  := tile_num(dude_obj);
    witness_map[track_key]     := witness;
+   if (phase == 3) then last_arrest_track_key := track_key;
+end
+
+procedure get_town_recidivism begin
+   variable t := cur_town, cnt := 0, last_t := 0;
+   call ensure_tracker_maps;
+   if (map_contains_key(recid_map, t)) then begin
+      cnt := recid_map[t];
+      if (map_contains_key(rtime_map, t)) then begin
+         last_t := rtime_map[t];
+         if ((game_time - last_t) >= RECIDIVISM_DECAY_TICKS) then begin
+            cnt := 0;
+            recid_map[t] := 0;
+         end
+      end
+   end
+   return cnt;
+end
+
+procedure inc_town_recidivism begin
+   variable t := cur_town, cnt := 0;
+   cnt := get_town_recidivism;
+   recid_map[t] := cnt + 1;
+   rtime_map[t] := game_time;
 end
 
 procedure is_immune_witness(variable critter_obj) begin
@@ -250,6 +896,8 @@ procedure is_immune_witness(variable critter_obj) begin
    if (obj_type(critter_obj) != OBJ_TYPE_CRITTER) then return 1;
    if (is_critter_dead(critter_obj)) then return 1;
    if (is_critter_prone(critter_obj)) then return 1;
+   if ((get_flags(critter_obj) bwand FLAG_HIDDEN) != 0) then return 1;
+   if (has_trait(TRAIT_OBJECT, critter_obj, OBJECT_TEAM_NUM) == TEAM_PLAYER) then return 1;
 
    // Ignore party members
    foreach (variable member in party_member_list_critters) begin
@@ -285,15 +933,18 @@ end
 procedure get_armor_stealth_mod begin
    variable armor_obj;
    variable armor_pid;
+   variable pen := 0;
 
    armor_obj := critter_inven_obj(dude_obj, INVEN_TYPE_WORN);
    if (armor_obj == 0) then return 0;
 
    armor_pid := obj_pid(armor_obj);
 
-   // Metal armor clatter penalty
+   // Metal armor clatter penalty (halved by Silent Running)
    if ((armor_pid == 2) or (armor_pid == 240) or (armor_pid == 380)) then begin
-      return cfg_metal_penalty;
+      pen := cfg_metal_penalty;
+      if (has_trait(TRAIT_PERK, dude_obj, PERK_silent_running)) then pen := pen / 2;
+      return pen;
    end
 
    // Power armor heavy servos penalty
@@ -347,8 +998,449 @@ procedure pick_warning_phrase(variable witness_obj, variable phase) begin
    return (base_id + offset);
 end
 
+procedure is_town_guard(variable cr) begin
+   variable w_obj;
+   if (is_immune_witness(cr)) then return 0;
+   if (critter_can_barter(cr)) then return 0;
+   if (get_critter_stat(cr, STAT_iq) < 4) then return 0;
+   if (is_future_companion(cr)) then return 0;
+   if (critter_is_armed(cr)) then return 1;
+   w_obj := inven_ptr(cr, 0);
+   if (w_obj != 0) then begin
+      if (obj_item_subtype(w_obj) == item_type_weapon) then return 1;
+   end
+   return 0;
+end
+
+procedure find_nearest_guard(variable center_obj) begin
+   variable cr_list, best_unnamed := 0, best_ud := 999, best_named := 0, best_nd := 999, d, hfid;
+   if (center_obj == 0) then return 0;
+   cr_list := objects_in_radius(tile_num(center_obj), cfg_guard_radius, elevation(center_obj), LIST_CRITTERS);
+   if (cr_list == 0) then return 0;
+   foreach (variable cr in cr_list) begin
+      if (cr == center_obj) then continue;
+      if (not is_town_guard(cr)) then continue;
+      d := tile_distance_objs(cr, dude_obj);
+      hfid := get_proto_data(obj_pid(cr), PROTO_CR_HEAD_FID);
+      if (hfid <= 0) then begin
+         if (d < best_ud) then begin
+            best_ud := d;
+            best_unnamed := cr;
+         end
+      end else begin
+         if (d < best_nd) then begin
+            best_nd := d;
+            best_named := cr;
+         end
+      end
+   end
+   if (best_unnamed != 0) then return best_unnamed;
+   return best_named;
+end
+
+procedure is_major_theft_crime(variable targ_obj) begin
+   variable m := cur_map_index, pid;
+   if (arrest_major_item) then return 1;
+   if (session_stolen_val >= cfg_major_cost) then return 1;
+   if (m == MAP_VAULT_CITY_VAULT or m == MAP_NCR_COUNCIL or m == MAP_SHI_TEMPLE or m == MAP_GECKO_POWER_PLANT) then return 1;
+   if (targ_obj != 0) then begin
+      pid := obj_pid(targ_obj);
+      if (pid == 501 or pid == 502) then return 1; // Wall Safe / Floor Safe
+      if (obj_type(targ_obj) == OBJ_TYPE_ITEM and obj_item_subtype(targ_obj) != item_type_container) then begin
+         if (is_quest_or_unique_obj(targ_obj)) then return 1;
+      end
+   end
+   return 0;
+end
+
+procedure get_arrest_greeting_id begin
+   variable town := get_law_town_rep_gvar(cur_map_index);
+   if (town == GVAR_TOWN_REP_ARROYO) then return 7630;
+   if (town == GVAR_TOWN_REP_VAULT_CITY) then return 7632;
+   if (town == GVAR_TOWN_REP_GECKO) then return 7633;
+   if (town == GVAR_TOWN_REP_REDDING or town == GVAR_TOWN_REP_MODOC or town == GVAR_TOWN_REP_GHOST_FARM) then return 7634;
+   if (town == GVAR_TOWN_REP_BROKEN_HILLS) then return 7635;
+   if (town == GVAR_TOWN_REP_NCR) then return 7636;
+   if (town == GVAR_TOWN_REP_SAN_FRANCISCO) then return 7637;
+   if (town == GVAR_TOWN_REP_ABBEY or town == GVAR_TOWN_REP_VAULT_VILLAGE or town == GVAR_TOWN_REP_PRIMITIVE_TRIBE) then return 7638;
+   return 7631;
+end
+
+procedure apply_town_rep_penalty(variable delta) begin
+   variable gvar_id := get_law_town_rep_gvar(cur_map_index);
+   if (gvar_id >= 0) then begin
+      set_global_var(gvar_id, global_var(gvar_id) + delta);
+   end
+end
+
+procedure get_witness_sex_appeal(variable w) begin
+   variable ktype;
+   if (w == 0) then return 0;
+   if (not has_trait(TRAIT_TRAIT, dude_obj, TRAIT_sex_appeal)) then return 0;
+   ktype := critter_kill_type(w);
+   if ((ktype == KILL_TYPE_men_kills) or (ktype == KILL_TYPE_women_kills)) then begin
+      if (get_critter_stat(dude_obj, STAT_gender) != get_critter_stat(w, STAT_gender)) then return 1;
+   end
+   return 0;
+end
+
+procedure calc_bribe_cost(variable w) begin
+   variable town := get_law_town_rep_gvar(cur_map_index), base := 150, disc := 0, min_c := 80, val_cost, recid;
+   if (town == GVAR_TOWN_REP_ARROYO) then return 0;
+   if (town == GVAR_TOWN_REP_REDDING or town == GVAR_TOWN_REP_BROKEN_HILLS or (town == GVAR_TOWN_REP_NEW_RENO)) then begin
+      base := 300;
+      min_c := 150;
+   end else if ((town == GVAR_TOWN_REP_VAULT_CITY) or (town == GVAR_TOWN_REP_NCR) or (town == GVAR_TOWN_REP_SAN_FRANCISCO)) then begin
+      base := 500;
+      min_c := 250;
+   end
+   if ((town == GVAR_TOWN_REP_NEW_RENO) and (global_var(GVAR_NEW_RENO_MADE_MAN) > 0)) then begin
+      base := base * 75 / 100;
+   end
+   val_cost := (session_stolen_val * cfg_bribe_mult) / 100;
+   if (val_cost > base) then base := val_cost;
+   recid := get_town_recidivism;
+   if (recid > 0) then begin
+      base := base + (base * recid / 2);
+   end
+   if (session_stolen_val > min_c) then min_c := session_stolen_val;
+   disc := (has_skill(dude_obj, SKILL_BARTER) + has_skill(dude_obj, SKILL_SPEECH)) / 5;
+   if (disc > 40) then disc := 40;
+   if (has_trait(TRAIT_PERK, dude_obj, PERK_master_thief)) then disc += 15;
+   if (get_witness_sex_appeal(w)) then disc += 15;
+   if ((town == GVAR_TOWN_REP_NEW_RENO) and has_trait(TRAIT_PERK, dude_obj, PERK_kama_sutra_perk) and get_witness_sex_appeal(w)) then disc += 15;
+   if (disc > 60) then disc := 60;
+   base := base - ((base * disc) / 100);
+   if (base < min_c) then base := min_c;
+   return base;
+end
+
+procedure calc_speech_req(variable w) begin
+   variable town := get_law_town_rep_gvar(cur_map_index), req := 65, recid, has_cult := 0;
+   if ((town == GVAR_TOWN_REP_VAULT_CITY) or (town == GVAR_TOWN_REP_NCR)) then req := 80;
+   else if ((town == GVAR_TOWN_REP_THE_DEN) or (town == GVAR_TOWN_REP_NEW_RENO)) then req := 55;
+   if (arrest_is_major) then req += 20;
+   if (arrest_lockpick_flag) then req += 15;
+   recid := get_town_recidivism;
+   req += (recid * 10);
+   if (has_trait(TRAIT_PERK, dude_obj, PERK_presence)) then req -= 10;
+   if (has_trait(TRAIT_PERK, dude_obj, PERK_harmless_perk)) then req -= 10;
+   if (has_trait(TRAIT_PERK, dude_obj, PERK_smooth_talker)) then req -= 10;
+   if (has_trait(TRAIT_PERK, dude_obj, PERK_cult_of_personality)) then begin
+      has_cult := 1;
+      req -= 10;
+   end
+   if (has_trait(TRAIT_PERK, dude_obj, PERK_karma_beacon_perk) and (global_var(GVAR_PLAYER_REPUTATION) >= 100)) then req -= 10;
+   if (get_witness_sex_appeal(w)) then req -= 10;
+   if ((town == GVAR_TOWN_REP_NEW_RENO) and has_trait(TRAIT_PERK, dude_obj, PERK_kama_sutra_perk) and get_witness_sex_appeal(w)) then req -= 10;
+   if ((town == GVAR_TOWN_REP_NEW_RENO) and (global_var(GVAR_NEW_RENO_MADE_MAN) > 0)) then req -= 10;
+   if (not has_cult) then begin
+      if (global_var(GVAR_CHILDKILLER_REPUTATION) >= 2) then req += 20;
+      if ((global_var(GVAR_REPUTATION_SLAVER) > 0) and (not (town == GVAR_TOWN_REP_THE_DEN))) then req += 15;
+   end
+   if (req < 25) then req := 25;
+   if (req > 130) then req := 130;
+   return req;
+end
+
+procedure arrest_node_exit begin
+   arrest_outcome := 0;
+end
+
+procedure arrest_node_done begin
+   // Keeps current arrest_outcome (e.g. 4 for intimidate)
+end
+
+procedure arrest_node_combat begin
+   arrest_outcome := 1;
+end
+
+procedure arrest_node_intimidate begin
+   arrest_outcome := 4;
+   gsay_reply(0, theft_str(7614));
+   giQ_Option(1, 0, theft_str(7611), arrest_node_done, 50);
+end
+
+procedure arrest_node_surrender begin
+   variable m := cur_map_index;
+   if (m == MAP_ARROYO_VILLAGE or m == MAP_ARROYO_BRIDGE) then begin
+      arrest_outcome := 5;
+   end else if (m == MAP_REDDING_DOWNTOWN or m == MAP_BROKEN_HILLS1 or m == MAP_NCR_DOWNTOWN or m == MAP_NCR_COUNCIL or m == MAP_VAULTCITY_DOWNTOWN or m == MAP_VAULTCITY_COUNCIL or m == MAP_VAULT_CITY_VAULT) then begin
+      arrest_outcome := 2;
+   end else begin
+      arrest_outcome := 3;
+   end
+end
+
+procedure arrest_node_bribe begin
+   if (arrest_is_major or arrest_bribe_cost <= 0) then begin
+      gsay_reply(0, theft_str(7616));
+      giQ_Option(1, 0, theft_str(7603), arrest_node_surrender, 50);
+      giQ_Option(1, 0, theft_str(7604), arrest_node_combat, 51);
+      return;
+   end
+   item_caps_adjust(dude_obj, -arrest_bribe_cost);
+   arrest_outcome := 6;
+   gsay_reply(0, theft_str(7607));
+   giQ_Option(1, 0, theft_str(7611), arrest_node_done, 50);
+end
+
+procedure arrest_node_speech begin
+   variable req := calc_speech_req(self_obj);
+   if (has_skill(dude_obj, SKILL_SPEECH) >= req) then begin
+      arrest_outcome := 0;
+      gsay_reply(0, theft_str(7605));
+      giQ_Option(1, 0, theft_str(7611), arrest_node_exit, 50);
+   end else begin
+      gsay_reply(0, theft_str(7606));
+      if ((not arrest_is_major) and (arrest_bribe_cost > 0) and (item_caps_total(dude_obj) >= arrest_bribe_cost)) then begin
+         giQ_Option(4, 0, sprintf(theft_str(7602), arrest_bribe_cost), arrest_node_bribe, 50);
+      end
+      giQ_Option(1, 0, theft_str(7603), arrest_node_surrender, 50);
+      giQ_Option(1, 0, theft_str(7604), arrest_node_combat, 51);
+   end
+end
+
+procedure arrest_node_001 begin
+   variable greet_msg, req, can_intimidate := 0, recid, st_req := 7;
+   greet_msg := theft_str(get_arrest_greeting_id);
+   recid := get_town_recidivism;
+   if (has_trait(TRAIT_PERK, dude_obj, PERK_empathy) and (recid < 3)) then begin
+      req := calc_speech_req(self_obj);
+      greet_msg := greet_msg + " " + sprintf(theft_str(7612), req);
+   end
+   gsay_reply(0, greet_msg);
+   if (recid < 3) then begin
+      giQ_Option(4, 0, theft_str(7601), arrest_node_speech, 50);
+   end
+   if ((not arrest_is_major) and (arrest_bribe_cost > 0) and (item_caps_total(dude_obj) >= arrest_bribe_cost)) then begin
+      giQ_Option(4, 0, sprintf(theft_str(7602), arrest_bribe_cost), arrest_node_bribe, 50);
+   end
+   if (pending_arrest_unarmed) then begin
+      if (has_trait(TRAIT_PERK, dude_obj, PERK_presence)) then st_req := 6;
+      if ((get_critter_stat(dude_obj, STAT_st) >= st_req) or (has_skill(dude_obj, SKILL_SPEECH) >= 65) or (global_var(GVAR_CHILDKILLER_REPUTATION) >= 2) or (global_var(GVAR_REPUTATION_SLAVER) > 0) or (has_trait(TRAIT_PERK, dude_obj, PERK_karma_beacon_perk) and (global_var(GVAR_PLAYER_REPUTATION) <= -100))) then begin
+         can_intimidate := 1;
+      end
+      if (can_intimidate) then begin
+         giQ_Option(4, 0, theft_str(7613), arrest_node_intimidate, 51);
+      end
+   end
+   giQ_Option(1, 0, theft_str(7603), arrest_node_surrender, 50);
+   giQ_Option(1, 0, theft_str(7604), arrest_node_combat, 51);
+end
+
+procedure alert_nearby_guards(variable leader_w) begin
+   variable leader_team, cr_list;
+   if (leader_w == 0) then return;
+   leader_team := has_trait(TRAIT_OBJECT, leader_w, OBJECT_TEAM_NUM);
+   cr_list := objects_in_radius(tile_num(dude_obj), 8, elevation(dude_obj), LIST_CRITTERS);
+   if (cr_list != 0) then begin
+      foreach (variable cr in cr_list) begin
+         if (cr == leader_w or is_immune_witness(cr)) then continue;
+         if (has_trait(TRAIT_OBJECT, cr, OBJECT_TEAM_NUM) == leader_team) then begin
+            if (is_town_guard(cr) and obj_can_see_obj(cr, dude_obj)) then begin
+               attack_setup(cr, dude_obj);
+            end
+         end
+      end
+   end
+   attack_setup(leader_w, dude_obj);
+end
+
+procedure unlock_or_step_out_jail(variable cell_tile, variable fallback_tile) begin
+   variable door_obj;
+   foreach (door_obj in objects_in_radius(cell_tile, 4, 0, LIST_SCENERY)) begin
+      if (obj_is_locked(door_obj)) then begin
+         move_to(dude_obj, fallback_tile, 0);
+         return;
+      end
+   end
+end
+
+procedure apply_arrest_consequence(variable w) begin
+   variable m, fine, cur_hp, target_hp, rep_pen := -2, unarmed_flag, ret_target, moved_any := 0, cit;
+   unarmed_flag := pending_arrest_unarmed;
+   pending_arrest_unarmed := 0;
+   arrest_lockpick_flag := 0;
+
+   if (arrest_outcome == 1) then begin
+      call clear_session_stolen;
+      summoned_guard := 0;
+      loot_return_cont := 0;
+      loot_was_spotted := 0;
+      if (w != 0 and not is_critter_dead(w)) then begin
+         if (unarmed_flag) then begin
+            display_msg(theft_str(7623));
+            call apply_town_rep_penalty(-3);
+         end else begin
+            call alert_nearby_guards(w);
+         end
+      end
+      return;
+   end
+
+   if (last_arrest_track_key != 0) then begin
+      call ensure_tracker_maps;
+      theft_phase_map[last_arrest_track_key] := 0;
+      last_arrest_track_key := 0;
+   end
+
+   if (arrest_outcome == 4) then begin
+      call clear_session_stolen;
+      loot_return_cont := 0;
+      loot_was_spotted := 0;
+      summoned_guard := 0;
+      call apply_town_rep_penalty(-2);
+      display_msg(theft_str(7615));
+      return;
+   end
+
+   call inc_town_recidivism;
+
+   if (arrest_outcome == 0) then begin
+      // Smooth-talked out: return any items snatched in front of guard back to container
+      if (loot_return_cont != 0) then begin
+         moved_any := transfer_session_stolen_to(loot_return_cont);
+         if (moved_any) then display_msg(theft_str(7624));
+      end else begin
+         call clear_session_stolen;
+      end
+      loot_return_cont := 0;
+      loot_was_spotted := 0;
+      if (summoned_guard != 0 and not is_critter_dead(summoned_guard) and guard_orig_tile > 0) then begin
+         gfade_out(300);
+         move_to(summoned_guard, guard_orig_tile, guard_orig_elev);
+         gfade_in(300);
+      end
+      summoned_guard := 0;
+      return;
+   end
+
+   if (arrest_outcome == 6) then begin
+      // Bribe paid: goods kept by player, guard returns to post
+      call clear_session_stolen;
+      loot_return_cont := 0;
+      loot_was_spotted := 0;
+      if (summoned_guard != 0 and not is_critter_dead(summoned_guard) and guard_orig_tile > 0) then begin
+         gfade_out(300);
+         move_to(summoned_guard, guard_orig_tile, guard_orig_elev);
+         gfade_in(300);
+      end
+      summoned_guard := 0;
+      return;
+   end
+
+   if (not cfg_confiscate) then begin
+        call clear_session_stolen;
+    end
+    if (loot_return_cont != 0) then ret_target := loot_return_cont; else ret_target := w;
+
+   if (arrest_outcome == 5) then begin
+      moved_any := transfer_session_stolen_to(ret_target);
+      if (moved_any) then display_msg(theft_str(7617));
+      loot_return_cont := 0;
+      loot_was_spotted := 0;
+      summoned_guard := 0;
+      call apply_town_rep_penalty(-3);
+      set_global_var(GVAR_PLAYER_REPUTATION, global_var(GVAR_PLAYER_REPUTATION) - 5);
+      display_msg(theft_str(7618));
+      return;
+   end
+
+   if (arrest_is_major) then rep_pen := -4;
+   call apply_town_rep_penalty(rep_pen);
+
+   if (arrest_outcome == 2) then begin
+      m := cur_map_index;
+      gfade_out(600);
+      moved_any := transfer_session_stolen_to(ret_target);
+      if (moved_any) then display_msg(theft_str(7617));
+      loot_return_cont := 0;
+      loot_was_spotted := 0;
+      if (summoned_guard != 0 and not is_critter_dead(summoned_guard) and guard_orig_tile > 0) then begin
+         move_to(summoned_guard, guard_orig_tile, guard_orig_elev);
+      end
+      summoned_guard := 0;
+      if (m == MAP_VAULTCITY_DOWNTOWN or m == MAP_VAULTCITY_COUNCIL or m == MAP_VAULT_CITY_VAULT) then begin
+         cit := global_var(GVAR_VAULT_CITIZEN);
+         if ((m != MAP_VAULT_CITY_VAULT) and (not arrest_is_major) and (cit == CITIZEN_REAL_CITIZEN or cit == CITIZEN_CAPTAIN_GUARD)) then begin
+            fine := item_caps_total(dude_obj);
+            if (fine > 200) then fine := 200;
+            if (fine > 0) then item_caps_adjust(dude_obj, -fine);
+            gfade_in(600);
+            display_msg(sprintf(theft_str(7608), fine));
+            return;
+         end
+         display_msg(theft_str(7609));
+         gfade_in(600);
+         load_map(MAP_VAULTCITY_COURTYARD, 0);
+         return;
+      end
+      if (m == MAP_NCR_COUNCIL) then begin
+         display_msg(theft_str(7620));
+         gfade_in(600);
+         load_map(MAP_NCR_DOWNTOWN, 0);
+         return;
+      end
+      fine := item_caps_total(dude_obj);
+      if (fine > 100) then fine := 100;
+      if (fine > 0) then item_caps_adjust(dude_obj, -fine);
+      if (m == MAP_REDDING_DOWNTOWN) then begin
+         move_to(dude_obj, 23286, 0);
+         game_time_advance(6 * ONE_GAME_HOUR);
+         call unlock_or_step_out_jail(23286, 22281);
+         gfade_in(600);
+         display_msg(sprintf(theft_str(7608), fine));
+         return;
+      end else if (m == MAP_BROKEN_HILLS1) then begin
+         move_to(dude_obj, 18287, 0);
+         game_time_advance(6 * ONE_GAME_HOUR);
+         call unlock_or_step_out_jail(18287, 18284);
+         gfade_in(600);
+         display_msg(sprintf(theft_str(7608), fine));
+         return;
+      end else if (m == MAP_NCR_DOWNTOWN) then begin
+         move_to(dude_obj, 17889, 0);
+         game_time_advance(6 * ONE_GAME_HOUR);
+         move_to(dude_obj, 16291, 0);
+         gfade_in(600);
+         display_msg(sprintf(theft_str(7619), fine));
+         return;
+      end
+      game_time_advance(6 * ONE_GAME_HOUR);
+      gfade_in(600);
+      display_msg(sprintf(theft_str(7608), fine));
+      return;
+   end
+
+   if (arrest_outcome == 3) then begin
+      gfade_out(600);
+      moved_any := transfer_session_stolen_to(ret_target);
+      if (moved_any) then display_msg(theft_str(7617));
+      loot_return_cont := 0;
+      loot_was_spotted := 0;
+      if (summoned_guard != 0 and not is_critter_dead(summoned_guard) and guard_orig_tile > 0) then begin
+         move_to(summoned_guard, guard_orig_tile, guard_orig_elev);
+      end
+      summoned_guard := 0;
+      fine := item_caps_total(dude_obj);
+      if (fine > 150) then fine := 150;
+      if (fine > 0) then item_caps_adjust(dude_obj, -fine);
+      cur_hp := get_critter_stat(dude_obj, STAT_current_hp);
+      target_hp := random(4, 10);
+      if (cur_hp > target_hp) then begin
+         critter_heal(dude_obj, -(cur_hp - target_hp));
+      end
+      reg_anim_clear(dude_obj);
+      anim(dude_obj, ANIM_fall_back, 0);
+      game_time_advance(2 * ONE_GAME_HOUR);
+      gfade_in(600);
+      display_msg(sprintf(theft_str(7610), fine));
+   end
+end
+
 procedure play_alert_reaction(variable witness_obj, variable phrase_id, variable phase) begin
-   variable weapon_obj;
+   variable weapon_obj, guard_obj;
    if (witness_obj == 0) then return;
    if (is_critter_dead(witness_obj)) then return;
 
@@ -370,45 +1462,100 @@ procedure play_alert_reaction(variable witness_obj, variable phrase_id, variable
       display_msg(theft_str(7021));
    end else begin
       display_msg(theft_str(7022));
-      attack_setup(witness_obj, dude_obj);
+      if (cfg_arrest_dialog != 0 and get_critter_stat(witness_obj, STAT_iq) >= 4) then begin
+         if (is_town_guard(witness_obj)) then begin
+            pending_arrest_witness := witness_obj;
+            pending_guard_summon := 0;
+            pending_arrest_unarmed := 0;
+         end else begin
+            guard_obj := find_nearest_guard(witness_obj);
+            if (guard_obj != 0) then begin
+               float_msg(witness_obj, theft_str(7621), FLOAT_MSG_RED);
+               display_msg(theft_str(7622));
+               pending_arrest_witness := guard_obj;
+               pending_guard_summon := 1;
+               pending_arrest_unarmed := 0;
+            end else begin
+               pending_arrest_witness := witness_obj;
+               pending_guard_summon := 0;
+               pending_arrest_unarmed := 1;
+            end
+         end
+         set_global_script_repeat(1);
+      end else begin
+         call clear_session_stolen;
+         attack_setup(witness_obj, dude_obj);
+      end
    end
 end
 
-procedure check_witnesses(variable targ, variable action_type, variable allow_luck_save) begin
-   variable critter_list;
-   variable best_witness := 0;
-   variable best_detection := -999;
-   variable saw_potential_witness := 0;
-   variable cur_dist;
-   variable rot_to_dude;
-   variable witness_rot;
-   variable angle_diff;
-   variable sector_mod;
-   variable light_mod := 0;
-   variable detection_val;
-   variable sneak_skill;
-   variable pe_val;
-   variable luck_val;
-   variable luck_roll;
-   variable armor_noise;
-   variable stealth_boy_active := 0;
-   variable perk_stealth := 0;
-   variable tool_bonus := 0;
-   variable ktype;
+procedure dt_valid_target(variable targ) begin
+   if (not targ or targ == -1 or targ == dude_obj or obj_type(targ) != OBJ_TYPE_CRITTER) then return 0;
+   if (is_critter_dead(targ) or party_member_obj(obj_pid(targ)) == targ) then return 0;
+   return (elevation(targ) == elevation(dude_obj));
+end
 
-   critter_list := objects_in_radius(tile_num(dude_obj), cfg_scan_radius, elevation(dude_obj), LIST_CRITTERS);
-   if (critter_list == 0) then return 0;
+// Geometry only. A body can screen a witness partially, a wall cannot.
+procedure dt_los(variable cr, variable targ, variable rad, variable d) begin
+   variable t := tile_num(dude_obj), block, tail, to_target;
+   if (d > rad or elevation(cr) != elevation(dude_obj) or tile_num(cr) < 0 or t < 0 or t >= 40000) then return 0;
+   block := obj_blocking_line(cr, t, BLOCKING_TYPE_SHOOT);
+   if (block == 0 or block == dude_obj) then return 2;
+   if (block == -1 or obj_type(block) != OBJ_TYPE_CRITTER) then return 0;
+   // Check the remaining segment as well: a body must not mask a wall.
+   tail := obj_blocking_line(block, t, BLOCKING_TYPE_SHOOT);
+   if (tail != 0 and tail != dude_obj) then return 0;
+   if (block == targ) then return 2;
+   if (not targ or targ == -1 or elevation(targ) != elevation(dude_obj) or tile_num(targ) < 0) then return 0;
+   to_target := obj_blocking_line(cr, tile_num(targ), BLOCKING_TYPE_SHOOT);
+   if (to_target == 0 or to_target == targ or to_target == dude_obj) then return 1;
+   return 0;
+end
 
-   // Perk stealth & social modifiers
-   if (has_trait(TRAIT_PERK, dude_obj, PERK_harmless_perk)) then perk_stealth := perk_stealth + 15;
-   if (has_trait(TRAIT_PERK, dude_obj, PERK_master_thief)) then perk_stealth := perk_stealth + 15;
-   else if (has_trait(TRAIT_PERK, dude_obj, PERK_thief_perk)) then perk_stealth := perk_stealth + 10;
+// Local array: witness/detection/others/penalty/nearest/noise/sneak/stealth-boy/LOS.
+procedure dt_scan(variable targ, variable action_type) begin
+   variable critter_list, best_witness := 0, best_detection := -999, saw_potential_witness := 0;
+   variable cur_dist, rot_to_dude, witness_rot, angle_diff, sector_mod, light_mod := 0, detection_val;
+   variable sneak_skill, eff_sneak, steal_bonus := 0, no_sneak_pen := 0, pe_val, armor_noise;
+   variable stealth_boy_active := 0, perk_stealth := 0, tool_bonus := 0, ktype, is_sneak_mode;
+   variable rad := cfg_scan_radius, light, los, wt, hurt, pick := (action_type == SKILL_STEAL);
+   variable crowd := 0, pen := 0, nearest := 0, nearest_d := 999, extra := 0;
+   if (pick) then rad := dt_radius;
+   critter_list := objects_in_radius(tile_num(dude_obj), rad, elevation(dude_obj), LIST_CRITTERS);
+   if (critter_list == 0) then return [0,-999,0,0,0,0,0,0,0];
 
-   // Lockpick tools noise reduction
+   // Perk stealth & social modifiers (calibrated against sfall/perks.ini skill bonuses)
+   if (has_trait(TRAIT_PERK, dude_obj, PERK_harmless_perk)) then perk_stealth := perk_stealth + 10;
+   if (has_trait(TRAIT_PERK, dude_obj, PERK_master_thief)) then perk_stealth := perk_stealth + 10;
+   else if (has_trait(TRAIT_PERK, dude_obj, PERK_thief_perk)) then perk_stealth := perk_stealth + 5;
+
+   is_sneak_mode := dude_is_sneaking;
+
+   // Lockpick tools & Lockpick skill noise reduction (when sneaking)
    if ((action_type == 77) or (action_type == 411)) then begin
       tool_bonus := cfg_lockpick_bonus + 5;
    end else if ((action_type == SKILL_LOCKPICK) or (action_type == 84) or (action_type == 410)) then begin
       tool_bonus := cfg_lockpick_bonus;
+   end
+   if ((tool_bonus > 0) and is_sneak_mode) then begin
+      variable lp_bonus := has_skill(dude_obj, SKILL_LOCKPICK) / 8;
+      if (lp_bonus > 15) then lp_bonus := 15;
+      tool_bonus := tool_bonus + lp_bonus;
+   end
+
+   // Sleight of hand bonus (Steal) when snatching from containers, tabletops or pickpocketing
+   if ((action_type == ACTION_OPEN_TABLE) or (action_type == ACTION_LOOT_CONT)) then begin
+      steal_bonus := has_skill(dude_obj, SKILL_STEAL) / 5;
+      if (steal_bonus > 20) then steal_bonus := 20;
+      if (has_trait(TRAIT_PERK, dude_obj, PERK_pickpocket)) then begin
+         steal_bonus := steal_bonus + 10;
+      end
+   end else if (action_type == SKILL_STEAL) then begin
+      steal_bonus := has_skill(dude_obj, SKILL_STEAL) / 6;
+      if (steal_bonus > 15) then steal_bonus := 15;
+      if (has_trait(TRAIT_PERK, dude_obj, PERK_pickpocket)) then begin
+         steal_bonus := steal_bonus + 10;
+      end
    end
 
    sneak_skill := has_skill(dude_obj, SKILL_SNEAK);
@@ -418,52 +1565,72 @@ procedure check_witnesses(variable targ, variable action_type, variable allow_lu
       sneak_skill := sneak_skill + cfg_stealth_boy_bonus;
    end
 
-   if ((game_time_hour >= 1900) or (game_time_hour < 600)) then begin
-      light_mod := 25;
-      if (has_trait(TRAIT_PERK, dude_obj, PERK_night_vision)) then begin
-         light_mod := light_mod + 10;
-      end
+   if (is_sneak_mode or stealth_boy_active) then begin
+      eff_sneak := sneak_skill * 7 / 10;
+   end else begin
+      eff_sneak := sneak_skill * cfg_no_sneak_pct / 100;
+      no_sneak_pen := cfg_no_sneak_pen;
    end
 
-   armor_noise := get_armor_stealth_mod;
 
+   if (dt_lighting) then light := tile_light(elevation(dude_obj), tile_num(dude_obj));
+   else light := 65536 if (game_time_hour >= 600 and game_time_hour < 1900) else 0;
+   if (light >= 0 and light <= 26214) then begin
+      light_mod := 25;
+      if (has_trait(TRAIT_PERK, dude_obj, PERK_night_vision)) then light_mod += 10;
+      if ((is_sneak_mode or stealth_boy_active) and has_trait(TRAIT_PERK, dude_obj, PERK_ghost)) then light_mod += 5;
+   end else if (light > 26214 and light <= 42598) then begin
+      light_mod := 12;
+      if (has_trait(TRAIT_PERK, dude_obj, PERK_night_vision)) then light_mod += 5;
+   end
+   if (not is_sneak_mode and not stealth_boy_active) then light_mod := light_mod / 2;
+
+   armor_noise := get_armor_stealth_mod;
    foreach (variable cr in critter_list) begin
       if (is_immune_witness(cr)) then continue;
-
-      if (not obj_can_see_obj(cr, dude_obj)) then begin
-         if ((targ == 0) or (not obj_can_see_obj(cr, targ))) then continue;
-      end
-
+      if ((not pick) and is_future_companion(cr)) then continue;
+      if (pick and dt_ex_target and cr == targ) then continue;
       cur_dist := tile_distance_objs(cr, dude_obj);
-      if (action_type == SKILL_STEAL) then begin
-         if (cur_dist > cfg_scan_radius or cur_dist > 6) then continue;
-      end else begin
-         if (cur_dist > cfg_scan_radius) then continue;
-      end
-
+      los := dt_los(cr, targ, rad, cur_dist);
+      if (los == 0) then continue;
       saw_potential_witness := 1;
-
       pe_val := get_critter_stat(cr, STAT_pe);
       rot_to_dude := rotation_to_tile(tile_num(cr), tile_num(dude_obj));
       witness_rot := has_trait(TRAIT_OBJECT, cr, OBJECT_CUR_ROT);
-
-      angle_diff := (rot_to_dude - witness_rot);
+      angle_diff := rot_to_dude - witness_rot;
       if (angle_diff < 0) then angle_diff := -angle_diff;
       if (angle_diff > 3) then angle_diff := 6 - angle_diff;
-
+      wt := 0;
       if (angle_diff == 0) then begin
-         sector_mod := 30;
+         sector_mod := 35 if pick else 30;
+         wt := 12 if (cur_dist <= 3) else (8 if (cur_dist <= 5) else 4);
       end else if (angle_diff == 1) then begin
-         sector_mod := 0;
+         sector_mod := 5 if pick else 0;
+         wt := 8 if (cur_dist <= 3) else (5 if (cur_dist <= 5) else 2);
+      end else if (pick) then begin
+         if (not is_sneak_mode and not stealth_boy_active and cur_dist <= dt_close) then begin
+            sector_mod := -10 if (cur_dist <= 2) else -25;
+            wt := 5 if (cur_dist <= 2) else 3;
+         end else if ((is_sneak_mode or stealth_boy_active) and armor_noise == 0) then begin
+            sector_mod := -65;
+            if (is_sneak_mode and not stealth_boy_active and cur_dist <= 2) then wt := 2;
+         end else begin
+            if (armor_noise == 0) then continue;
+            sector_mod := -50;
+         end
       end else begin
-         sector_mod := -50;
-         if (action_type == SKILL_STEAL and (armor_noise == 0)) then continue;
-         if (dude_is_sneaking and (armor_noise == 0)) then continue;
+         if ((is_sneak_mode or stealth_boy_active) and armor_noise == 0) then continue;
+         sector_mod := -15 if (not is_sneak_mode and not stealth_boy_active and cur_dist <= 5) else -50;
       end
-
-      detection_val := (pe_val * 10) - (sneak_skill * 7 / 10) - (cur_dist * 6) + sector_mod - light_mod + armor_noise - perk_stealth - tool_bonus;
-
-      // Sex Appeal applies strictly to opposite-gender human NPCs
+      if (pick and (wt > 0 or armor_noise > 0) and (cr != targ or not dt_ex_target)) then begin
+         if (los == 1) then wt := wt / 2;
+         crowd += 1;
+         pen += wt;
+         if (cr != targ and cur_dist < nearest_d) then begin nearest := cr; nearest_d := cur_dist; end
+      end else if (not pick) then crowd += 1;
+      hurt := 6 if (los == 1) else 0;
+      detection_val := (pe_val * 10) - eff_sneak - (cur_dist * 6) + sector_mod - light_mod + armor_noise - perk_stealth - tool_bonus - steal_bonus + no_sneak_pen - hurt;
+// Sex Appeal applies strictly to opposite-gender human NPCs
       if (cfg_sex_appeal and has_trait(TRAIT_TRAIT, dude_obj, TRAIT_sex_appeal)) then begin
          ktype := critter_kill_type(cr);
          if ((ktype == KILL_TYPE_men_kills) or (ktype == KILL_TYPE_women_kills)) then begin
@@ -473,47 +1640,77 @@ procedure check_witnesses(variable targ, variable action_type, variable allow_lu
          end
       end
 
+      
+      // A quiet back-facing witness in Sneak adds bustle but never starts an alert.
+      if ((pick and angle_diff >= 2 and (stealth_boy_active or is_sneak_mode) and not armor_noise)) then continue;
       if (detection_val > best_detection) then begin
          best_detection := detection_val;
          best_witness := cr;
       end
    end
+   if (crowd > 1 and best_witness) then begin
+      if (pick) then begin
+         extra := (crowd - 1) * dt_step;
+         if (extra > dt_cap) then extra := dt_cap;
+      end else begin
+         extra := (crowd - 1) * 5;
+         if (extra > 20) then extra := 20;
+      end
+      best_detection += extra;
+   end
+   if (crowd > 0 and pick) then begin
+      if (is_sneak_mode) then pen := pen * 65 / 100;
+      if (stealth_boy_active) then pen := pen * 30 / 100;
+      if (armor_noise > 0) then pen += armor_noise / 3;
+      if (pen > dt_max_pen) then pen := dt_max_pen;
+   end
+   if (crowd > 10) then crowd := 10;
+   return [best_witness,best_detection,crowd,pen,nearest,armor_noise,is_sneak_mode,stealth_boy_active,saw_potential_witness];
+end
 
-   // No witnesses in LOS -> silent return without phantom log messages
-   if (saw_potential_witness == 0) then return 0;
-
-   // Detected by at least one witness
-   if ((best_witness != 0) and (best_detection > 0)) then begin
-      // Balanced Luck saving throw (5%-25%, Phase 0 only, with cooldown)
+procedure check_witnesses(variable targ, variable action_type, variable allow_luck_save) begin
+   variable a := dt_scan(targ, action_type), luck_val, pick := (action_type == SKILL_STEAL);
+   if (pick) then begin
+      set_sfall_global("DYN_WPEN", a[3]);
+      set_sfall_global("DYN_WCNT", a[2]);
+   end
+   if (not a[8]) then return 0;
+   if (a[0] and a[1] > 0) then begin
       if (allow_luck_save and cfg_luck_enabled) then begin
          luck_val := get_critter_stat(dude_obj, STAT_lu);
-         if ((luck_val >= cfg_luck_thresh) and (((game_time - last_luck_save_time) / 10) >= cfg_luck_cooldown)) then begin
-            luck_roll := random(1, 20);
-            if (luck_roll <= (luck_val - 5)) then begin
+         if (luck_val >= cfg_luck_thresh and (((game_time - last_luck_save_time) / 10) >= cfg_luck_cooldown)) then begin
+            if (random(1,20) <= luck_val-5) then begin
                last_luck_save_time := game_time;
-               display_msg(theft_str(random(7000, 7004)));
+               if (pick) then set_sfall_global("DYN_WPEN",a[3]/2);
+               display_msg(theft_str(random(7000,7004)));
                return 0;
             end
          end
       end
-
-      if (armor_noise > 0) then begin
-         display_msg(theft_str(7033));
-      end
-      return best_witness;
+      if (a[5] > 0) then display_msg(theft_str(7033));
+      else if (not a[6] and not a[7] and not pick) then display_msg(theft_str(7035));
+      return a[0];
    end
+   if (a[7]) then display_msg(theft_str(7032));
+   else if (action_type == 77 or action_type == 411) then display_msg(theft_str(7030));
+   else if (action_type == 84 or action_type == 410) then display_msg(theft_str(7031));
+   else if (a[6]) then display_msg(theft_str(7010));
+   return 0;
+end
 
-   // Escaped detection despite nearby witnesses: provide meaningful tactical feedback
-   if (stealth_boy_active) then begin
-      display_msg(theft_str(7032));
-   end else if ((action_type == 77) or (action_type == 411)) then begin
-      display_msg(theft_str(7030));
-   end else if ((action_type == 84) or (action_type == 410)) then begin
-      display_msg(theft_str(7031));
-   end else if (dude_is_sneaking) then begin
-      display_msg(theft_str(7010));
+procedure has_active_witness_readonly(variable targ) begin
+   variable critter_list;
+   variable cur_dist;
+   if (targ == 0) then return 0;
+   critter_list := objects_in_radius(tile_num(targ), cfg_scan_radius, elevation(targ), LIST_CRITTERS);
+   if (critter_list == 0) then return 0;
+   foreach (variable cr in critter_list) begin
+      if (is_immune_witness(cr)) then continue;
+      cur_dist := tile_distance_objs(cr, targ);
+      if (cur_dist > cfg_scan_radius) then continue;
+       variable blocker := obj_blocking_line(cr, tile_num(targ), BLOCKING_TYPE_SHOOT);
+       if (blocker == 0 or blocker == targ) then return 1;
    end
-
    return 0;
 end
 
@@ -530,10 +1727,12 @@ procedure handle_container_theft(variable container_obj, variable action_type, v
    variable recorded_tile;
    variable dist_moved;
 
-   set_sfall_global("DYN_BLK", 0);
+   set_sfall_global("DYN_BLK1", 0);
 
    if (combat_is_initialized) then return;
+   if (cfg_only_peaceful and (not is_peaceful_town_map)) then return;
    if (not is_container_target(container_obj)) then return;
+   if (((action_type == 6) or (action_type == 8)) and (inven_ptr(container_obj, 0) == 0)) then return;
 
    call ensure_tracker_maps;
 
@@ -541,6 +1740,9 @@ procedure handle_container_theft(variable container_obj, variable action_type, v
    effective_timer := cfg_base_timer + (ch_val - 5);
    if (has_trait(TRAIT_PERK, dude_obj, PERK_presence)) then begin
       effective_timer := effective_timer + 1;
+   end
+   if (has_trait(TRAIT_PERK, dude_obj, PERK_empathy)) then begin
+      effective_timer := effective_timer + 2;
    end
    if (effective_timer < 2) then effective_timer := 2;
 
@@ -584,13 +1786,109 @@ procedure handle_container_theft(variable container_obj, variable action_type, v
    end
 
    call save_track_entry(track_key, phase, witness);
+   if (action_type == ACTION_LOOT_CONT) then begin
+      loot_was_spotted := 1;
+      loot_return_cont := container_obj;
+   end
+   if (phase == 3) then begin
+      pending_arrest_target := container_obj;
+      if ((action_type == SKILL_LOCKPICK) or (action_type == 84) or (action_type == 410) or (action_type == 77) or (action_type == 411)) then begin
+         arrest_lockpick_flag := 1;
+      end else begin
+         arrest_lockpick_flag := 0;
+      end
+   end
 
    phrase_id := pick_warning_phrase(witness, phase);
    call play_alert_reaction(witness, phrase_id, phase);
 
    if ((phase == 1) or (phase == 2) or (phase == 3)) then begin
-      set_sfall_return(override_ret);
+      if (override_ret != -999) then begin
+         set_sfall_return(override_ret);
+      end
    end
+end
+
+procedure handle_loose_item_theft(variable item_obj) begin
+   variable witness := 0;
+   variable track_key;
+   variable phase := 0;
+   variable last_time := 0;
+   variable elapsed_seconds := 0;
+   variable phrase_id;
+   variable ch_val;
+   variable effective_timer;
+   variable recorded_tile;
+   variable dist_moved;
+
+   set_sfall_global("DYN_BLK1", 0);
+
+   if (combat_is_initialized) then return;
+   if ((get_game_mode bwand (BARTER bwor DIALOG)) != 0) then return;
+   if (cfg_only_peaceful and (not is_peaceful_town_map)) then return;
+   if (not is_loose_theft_target(item_obj)) then return;
+   if (is_own_ground_item(item_obj, 1)) then return;
+
+   call ensure_tracker_maps;
+
+   ch_val := get_critter_stat(dude_obj, STAT_ch);
+   effective_timer := cfg_base_timer + (ch_val - 5);
+   if (has_trait(TRAIT_PERK, dude_obj, PERK_presence)) then begin
+      effective_timer := effective_timer + 1;
+   end
+   if (has_trait(TRAIT_PERK, dude_obj, PERK_empathy)) then begin
+      effective_timer := effective_timer + 2;
+   end
+   if (effective_timer < 2) then effective_timer := 2;
+
+   track_key := get_track_key(item_obj);
+
+   if (map_contains_key(theft_phase_map, track_key)) then begin
+      phase := theft_phase_map[track_key];
+      last_time := theft_time_map[track_key];
+      recorded_tile := theft_tile_map[track_key];
+      if (map_contains_key(witness_map, track_key)) then begin
+         witness := witness_map[track_key];
+      end else begin
+         witness := 0;
+      end
+
+      elapsed_seconds := (game_time - last_time) / 10;
+      dist_moved := tile_distance(tile_num(dude_obj), recorded_tile);
+
+      if (elapsed_seconds > (cfg_memory_min * 60)) then begin
+         phase := 0;
+      end else begin
+         if (phase == 1) then begin
+            if ((dist_moved >= cfg_safe_dist) and (elapsed_seconds >= cfg_retreat_calm) and (elapsed_seconds >= effective_timer)) then begin
+               phase := 1;
+            end else begin
+               phase := 2;
+            end
+         end else if (phase == 2) then begin
+            phase := 3;
+         end
+      end
+   end
+
+   if ((phase == 0) or (witness == 0) or is_critter_dead(witness) or is_critter_prone(witness)) then begin
+      witness := check_witnesses(item_obj, ACTION_OPEN_TABLE, (phase == 0));
+      if (witness == 0) then begin
+         return;
+      end
+      if (phase == 0) then phase := 1;
+   end
+
+   call save_track_entry(track_key, phase, witness);
+   if (phase == 3) then begin
+      pending_arrest_target := item_obj;
+      arrest_lockpick_flag := 0;
+   end
+
+   phrase_id := pick_warning_phrase(witness, phase);
+   call play_alert_reaction(witness, phrase_id, phase);
+
+   set_sfall_return(0);
 end
 
 procedure std_proc_handler begin
@@ -612,18 +1910,23 @@ procedure use_skill_on_handler begin
    variable skill_id   := get_sfall_arg;
 
    if (user_cr != dude_obj) then return;
+   if (skill_id == SKILL_STEAL and dt_valid_target(targ_obj) and not combat_is_initialized and (not cfg_only_peaceful or is_peaceful_town_map)) then begin
+      variable a := dt_scan(targ_obj, SKILL_STEAL);
+      if (a[2] > 0) then display_msg(string_format2(theft_str(7046), a[2], a[3]));
+      return;
+   end
    if (not is_container_target(targ_obj)) then return;
 
    if ((skill_id == SKILL_STEAL) or (skill_id == SKILL_LOCKPICK)) then begin
-      call handle_container_theft(targ_obj, skill_id, 1);
+      call handle_container_theft(targ_obj, skill_id, -1);
    end
 end
 
 procedure use_obj_on_handler begin
-   variable user_cr    := get_sfall_arg;
-   variable item_used  := get_sfall_arg;
-   variable targ_obj   := get_sfall_arg;
-   variable item_pid;
+    variable targ_obj := get_sfall_arg;
+    variable user_cr := get_sfall_arg;
+    variable item_used := get_sfall_arg;
+    variable item_pid;
 
    if (user_cr != dude_obj) then return;
    if (item_used == 0) then return;
@@ -632,36 +1935,218 @@ procedure use_obj_on_handler begin
    item_pid := obj_pid(item_used);
 
    if ((item_pid == 84) or (item_pid == 410) or (item_pid == 77) or (item_pid == 411)) then begin
-      call handle_container_theft(targ_obj, item_pid, 1);
+      call handle_container_theft(targ_obj, item_pid, 0);
    end
 end
 
 procedure description_obj_handler begin
    variable examined_obj := get_sfall_arg;
-   variable orig_desc    := get_sfall_arg;
+    variable orig_desc, msg_id;
    variable track_key;
-   variable track_info;
    variable phase;
    variable last_time;
    variable elapsed;
 
+   if (cfg_only_peaceful and (not is_peaceful_town_map)) then return;
    if (cfg_examine_status == 0) then return;
-   if (not is_container_target(examined_obj)) then return;
+   if (examined_obj == 0) then return;
+    if (obj_type(examined_obj) != OBJ_TYPE_ITEM) then return;
+    msg_id := get_proto_data(obj_pid(examined_obj), PROTO_TEXTID);
+    orig_desc := "";
+    if (msg_id > 0) then orig_desc := message_str_game(GAME_MSG_PRO_ITEM, msg_id + 1);
+    if (orig_desc == 0 or orig_desc == "" or orig_desc == "Error" or orig_desc == "<Error>") then orig_desc := obj_name(examined_obj);
+    orig_desc := orig_desc + " ";
    call ensure_tracker_maps;
 
-   track_key := get_track_key(examined_obj);
-
-   if (map_contains_key(theft_phase_map, track_key)) then begin
-      phase := theft_phase_map[track_key];
-      last_time := theft_time_map[track_key];
-      elapsed := (game_time - last_time) / 10;
-
-      if (elapsed <= (cfg_memory_min * 60)) then begin
-         if (phase == 1) then begin
-            set_sfall_return(orig_desc + theft_str(7041));
-         end else if (phase == 2) then begin
-            set_sfall_return(orig_desc + theft_str(7042));
+   if (is_container_target(examined_obj)) then begin
+      track_key := get_track_key(examined_obj);
+      if (map_contains_key(theft_phase_map, track_key)) then begin
+         phase := theft_phase_map[track_key];
+         last_time := theft_time_map[track_key];
+         elapsed := (game_time - last_time) / 10;
+         if (elapsed <= (cfg_memory_min * 60)) then begin
+            if (phase == 1) then begin
+               set_sfall_return(orig_desc + theft_str(7041));
+               return;
+            end else if (phase == 2) then begin
+               set_sfall_return(orig_desc + theft_str(7042));
+               return;
+            end
          end
+      end
+      if ((not cfg_only_peaceful) or is_peaceful_town_map) then begin
+         if (has_active_witness_readonly(examined_obj)) then begin
+            if (has_trait(TRAIT_PERK, dude_obj, PERK_empathy)) then begin
+               if (is_major_theft_crime(examined_obj)) then begin
+                  set_sfall_return(orig_desc + theft_str(7043) + theft_str(7640));
+               end else begin
+                  set_sfall_return(orig_desc + theft_str(7043));
+               end
+            end else begin
+               set_sfall_return(orig_desc + theft_str(7043));
+            end
+         end else begin
+            if (has_trait(TRAIT_PERK, dude_obj, PERK_empathy)) then begin
+               set_sfall_return(orig_desc + theft_str(7044) + theft_str(7641));
+            end else begin
+               set_sfall_return(orig_desc + theft_str(7044));
+            end
+         end
+      end
+      return;
+   end
+
+   if (is_loose_theft_target(examined_obj)) then begin
+      if (is_own_ground_item(examined_obj, 0)) then begin
+         set_sfall_return(orig_desc + theft_str(7045));
+         return;
+      end
+      if ((not cfg_only_peaceful) or is_peaceful_town_map) then begin
+         track_key := get_track_key(examined_obj);
+         if (map_contains_key(theft_phase_map, track_key)) then begin
+            phase := theft_phase_map[track_key];
+            last_time := theft_time_map[track_key];
+            elapsed := (game_time - last_time) / 10;
+            if (elapsed <= (cfg_memory_min * 60)) then begin
+               if (phase == 1) then begin
+                  set_sfall_return(orig_desc + theft_str(7041));
+                  return;
+               end else if (phase == 2) then begin
+                  set_sfall_return(orig_desc + theft_str(7042));
+                  return;
+               end
+            end
+         end
+         if (has_active_witness_readonly(examined_obj)) then begin
+            if (has_trait(TRAIT_PERK, dude_obj, PERK_empathy)) then begin
+               if (is_major_theft_crime(examined_obj)) then begin
+                  set_sfall_return(orig_desc + theft_str(7043) + theft_str(7640));
+               end else begin
+                  set_sfall_return(orig_desc + theft_str(7043));
+               end
+            end else begin
+               set_sfall_return(orig_desc + theft_str(7043));
+            end
+         end else begin
+            if (has_trait(TRAIT_PERK, dude_obj, PERK_empathy)) then begin
+               set_sfall_return(orig_desc + theft_str(7044) + theft_str(7641));
+            end else begin
+               set_sfall_return(orig_desc + theft_str(7044));
+            end
+         end
+      end
+   end
+end
+
+procedure remove_inven_obj_handler begin
+   variable owner  := get_sfall_arg;
+   variable item   := get_sfall_arg;
+   variable count  := get_sfall_arg;
+   variable reason := get_sfall_arg;
+   variable dest   := get_sfall_arg;
+
+   if (is_confiscating) then return;
+   if (cfg_only_peaceful and (not is_peaceful_town_map)) then return;
+   if (combat_is_initialized) then return;
+   if ((get_game_mode bwand (BARTER bwor DIALOG)) != 0) then return;
+   if (reason != RMOBJ_ITEM_MOVE) then return;
+   if ((owner == 0) or (item == 0) or (dest == 0)) then return;
+
+   count := stack_units(item, count);
+   if (count <= 0) then return;
+   // Player placing own item into a container -> remember so taking it back is free
+   if ((owner == dude_obj) and is_container_target(dest)) then begin
+      // A voluntary partial return replaces the remaining stack pointer.
+      // Credit only the pre-owned part of this deposit as a personal item.
+      if (session_floor != 0 and loot_return_cont == dest) then begin
+         variable pid := obj_pid(item);
+         variable split_key := "split_" + pid;
+         variable debt;
+         if (map_contains_key(session_floor, "obj_" + item)
+             or (map_contains_key(session_floor, split_key) and not map_contains_key(session_floor, "before_" + item))) then begin
+            debt := player_units(pid) - session_floor[pid];
+            if (debt > 0) then begin
+               if (count < stack_units(item, obj_is_carrying_obj(dude_obj, item))) then session_floor[split_key] := 1;
+               count -= debt;
+               if (count <= 0) then return;
+            end
+         end
+      end
+      call mark_own_cont_item(dest, item, count);
+      return;
+   end
+
+   if (dest != dude_obj) then return;
+   if (not is_container_target(owner)) then return;
+   count := count - own_cont_quantity(owner, item, count, 1);
+    if (count <= 0) then return;
+
+   loot_return_cont := owner;
+   call record_session_stolen(item, count);
+
+   // Anti-spam guard for "Take All" inside one INTFACELOOT session
+   if ((get_game_mode bwand INTFACELOOT) != 0) then begin
+      if (loot_session_cont == owner) then return;
+      loot_session_cont := owner;
+   end
+
+   call handle_container_theft(owner, ACTION_LOOT_CONT, -999);
+end
+
+procedure inventory_move_handler begin
+   variable slot := get_sfall_arg;
+   variable item := get_sfall_arg;
+
+   if (item == 0) then return;
+
+   if (cfg_only_peaceful and (not is_peaceful_town_map)) then return;
+   if (slot == 6) then begin
+      call mark_own_ground_item(item);
+      return;
+   end
+
+   if (slot == 7) then begin
+      call handle_loose_item_theft(item);
+   end
+end
+
+procedure game_mode_change_handler begin
+   variable old_mode := get_sfall_arg_at(1);
+   variable cur_mode := get_game_mode;
+   variable moved_any := 0, caught, orig, key, a, w, entry;
+   if (cur_mode bwand LOADGAME) then begin
+      call dt_clear_channels;
+      return;
+   end
+   if (((old_mode bwand INTFACELOOT) != 0) and ((cur_mode bwand INTFACELOOT) == 0)) then begin
+      caught := get_sfall_global_int("DYN_CAUG");
+      orig := dt_current_target;
+      key := dt_target_id;
+      if (dt_target_map != cur_map_index) then orig := 0;
+      call dt_clear_channels;
+      if (caught > 0 and orig and not combat_is_initialized) then begin
+         foreach entry in list_as_array(LIST_CRITTERS) begin
+            if (entry == orig and get_object_data(entry,OBJ_DATA_ID) == key and dt_valid_target(entry)) then begin
+               a := dt_scan(entry, SKILL_STEAL);
+               w := a[4];
+               if (w and not is_immune_witness(w)) then begin
+                  display_msg(sprintf(theft_str(7048),obj_name(w)));
+                  call play_alert_reaction(w,pick_warning_phrase(w,2),2);
+               end
+               break;
+            end
+         end
+      end
+      loot_session_cont := 0;
+      if (pending_arrest_witness == 0) then begin
+         if (loot_was_spotted and loot_return_cont != 0) then begin
+            moved_any := transfer_session_stolen_to(loot_return_cont);
+            if (moved_any) then display_msg(theft_str(7624));
+         end else begin
+            call clear_session_stolen;
+         end
+         loot_return_cont := 0;
+         loot_was_spotted := 0;
       end
    end
 end
@@ -680,12 +2165,15 @@ procedure steal_proc_handler begin
    variable phase := 0;
    variable last_time := 0;
    variable elapsed_seconds;
+   variable item_cost;
 
-   set_sfall_global("DYN_BLK", 0);
-   if (combat_is_initialized) then return;
-   if (thief != dude_obj) then return;
-   if (target == 0) then return;
-   if (obj_type(target) != OBJ_TYPE_CRITTER) then return;
+   call dt_clear_channels;
+   if (combat_is_initialized or thief != dude_obj or not dt_valid_target(target)) then return;
+   if (cfg_only_peaceful and not is_peaceful_town_map) then return;
+   if (not (get_game_mode bwand INTFACELOOT)) then return;
+   dt_current_target := target;
+   dt_target_map := cur_map_index;
+   dt_target_id := get_object_data(target, OBJ_DATA_ID);
 
    call ensure_tracker_maps;
 
@@ -721,14 +2209,27 @@ procedure steal_proc_handler begin
 
    call save_track_entry(track_key, phase, witness);
 
+   if (phase == 3) then begin
+      pending_arrest_target := target;
+      arrest_lockpick_flag := 0;
+      if ((is_plant == 0) and (item_obj != 0)) then begin
+         if (is_quest_or_unique_obj(item_obj)) then arrest_major_item := 1;
+         item_cost := get_proto_data(obj_pid(item_obj), PROTO_IT_COST);
+         if (item_cost < 1) then item_cost := 1;
+         if (count <= 0) then count := 1;
+         session_stolen_val := session_stolen_val + (item_cost * count);
+      end
+   end
+
    phrase_id := pick_warning_phrase(witness, phase);
+   if (phase <= 2) then display_msg(sprintf(theft_str(7048), obj_name(witness)));
    call play_alert_reaction(witness, phrase_id, phase);
 
-   set_sfall_global("DYN_BLK", 1);
-
-   if (phase == 3) then begin
+   set_sfall_global("DYN_BLK1", 1);
+   if ((phase == 3) and (pending_arrest_witness == 0)) then begin
       set_sfall_return(0);
    end else begin
       set_sfall_return(2);
+      if (phase == 3 and (get_game_mode bwand INTFACELOOT)) then tap_key(DIK_ESCAPE);
    end
 end

@@ -78,8 +78,8 @@ def build_master_patch():
 
     # 3. Pack into target locations
     targets = [
-        r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat",
-        r"E:\Fallout2_Ultimate\Fallout2_HD\mods\rpu_russian_uncensored.dat",
+        r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat",
+        r"E:\Games\Fallout2_Ultimate\Fallout2_HD\mods\rpu_russian_uncensored.dat",
         r"D:\AG games mods\fallout2-ultimate-wasteland-2026\mods\rpu_russian_uncensored.dat"
     ]
 

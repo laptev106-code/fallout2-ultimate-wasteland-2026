@@ -14,6 +14,6 @@ def list_dat(p):
             files.append(name)
         return files
 
-files = list_dat("E:/Fallout2_Ultimate/Fallout2_Gameplay/mods/fo2tweaks.dat")
+files = list_dat("E:/Games/Fallout2_Ultimate/Fallout2_Gameplay/mods/fo2tweaks.dat")
 for f in files:
     print(f)

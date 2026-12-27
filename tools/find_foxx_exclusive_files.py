@@ -6,7 +6,7 @@ from tools.engine_full_audit import read_dat2_directory
 from tools.exhaustive_foxx_diff import build_vfs_map
 
 FOXX_MASTER = r"E:\Games\Fallout 2 (Expansion Version)\master.dat"
-GAMEPLAY_DIR = r"E:\Fallout2_Ultimate\Fallout2_Gameplay"
+GAMEPLAY_DIR = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay"
 
 def main():
     print("=" * 70)

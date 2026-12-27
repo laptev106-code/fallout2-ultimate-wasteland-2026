@@ -17,12 +17,12 @@ def get_msg_from_dat(dat_path, target_rel):
                 return zlib.decompress(raw) if packed else raw
     return None
 
-RPU_ENG_DAT = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu.dat"
+RPU_ENG_DAT = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu.dat"
 eng_torr = get_msg_from_dat(RPU_ENG_DAT, "text/english/dialog/kctorr.msg").decode('latin1')
 print("English Torr in rpu.dat total lines:", len(eng_torr.splitlines()))
 
 # Check which numbers are in our Russian kctorr.msg
-with open(r"E:\Fallout2_Ultimate\Fallout2_Gameplay\DATA\text\russian\dialog\kctorr.msg", "r", encoding="cp1251") as f:
+with open(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\DATA\text\russian\dialog\kctorr.msg", "r", encoding="cp1251") as f:
     rus_torr = f.read()
 
 import re

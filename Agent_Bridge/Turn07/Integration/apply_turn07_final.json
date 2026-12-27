@@ -1,0 +1,676 @@
+{
+  "entries": [
+    {
+      "root": "project",
+      "path": "mods/qa_medicine_nagor_revive.dat",
+      "source": "Medicine/project/mods/qa_medicine_nagor_revive.dat",
+      "source_sha256": "74d2250f4d361b13c4807cd39ab3a0d7adfcf6f667d333892f95d42892b10a18",
+      "target_sha256": "355c9e437de04f2902ad766e0cd452236e644397ee270c0dd866e24c62fad1b0"
+    },
+    {
+      "root": "project",
+      "path": "tools/_pbs_fork/gl_pbs_healing_skills.ssl",
+      "source": "Medicine/project/tools/_pbs_fork/gl_pbs_healing_skills.ssl",
+      "source_sha256": "3a348c470d4163ed01cb172a11a1eefdab8799e924b30e46b637be2a6ae41dd0",
+      "target_sha256": "c651ec25a6d84c0466a39d8637f23ac29f9217e2928b675dc4150719381f3b25"
+    },
+    {
+      "root": "project",
+      "path": "tools/gl_companion_revive.int",
+      "source": "Medicine/project/tools/gl_companion_revive.int",
+      "source_sha256": "82e01befa3dae8fbbf05db4ae01ef731ec4f7a9904c18f04ae9352e3a5a42b30",
+      "target_sha256": "baa3916d1040d4ce6332fe64578e996ee35ff02cd4ce4d0fb851afb62f0ee7e9"
+    },
+    {
+      "root": "project",
+      "path": "tools/gl_companion_revive.ssl",
+      "source": "Medicine/project/tools/gl_companion_revive.ssl",
+      "source_sha256": "387eb33bc210d7798f6f7861c920e09f49dd8497971bf4f15715d235c3a0ae8c",
+      "target_sha256": "dcdda517796af9088888b7840e344387f7b42bdccfa3da37ced7a0aeb1a10fbd"
+    },
+    {
+      "root": "project",
+      "path": "tools/gl_pbs_healing_skills.int",
+      "source": "Medicine/project/tools/gl_pbs_healing_skills.int",
+      "source_sha256": "fbe85d3e4bd614137b7f9b6c81bad6275f6247d119760bb7975e898408a49c47",
+      "target_sha256": "dc0d65ea0d794332cfd25668e97edc67e09bb077f8a1f73e02758fc7c5d084ac"
+    },
+    {
+      "root": "project",
+      "path": "tools/gl_survival_rest.int",
+      "source": "Medicine/project/tools/gl_survival_rest.int",
+      "source_sha256": "b7d297ce45f1b8e43effb72e4b4a0e15b8cb9f9689afda38343e37f6d29c6ee5",
+      "target_sha256": "256f8f8d0b8a382394a580ea984c13e546911b4ae5c791fc8928b538e4d560e0"
+    },
+    {
+      "root": "project",
+      "path": "tools/kctorr.int",
+      "source": "Medicine/project/tools/kctorr.int",
+      "source_sha256": "7b037a9966f3547f7bf3a404215cccf22e049c224f0f65bd31c7ba921a43ebd9",
+      "target_sha256": "4ea29b5b350deb8e3b727914d7cecd59c3b27355fc8e8271a76b7cca2a43677d"
+    },
+    {
+      "root": "project",
+      "path": "tools/pack_qa_medicine_revive.py",
+      "source": "Medicine/project/tools/pack_qa_medicine_revive.py",
+      "source_sha256": "41ddf74c6a6ccc91b0cec961c8769cd7f23db6ec05530e5c52eae887568941fb",
+      "target_sha256": "a86e167c96b0e5597c11190402f497f4519fb27fd1dc6821a670db2e886b5cca"
+    },
+    {
+      "root": "project",
+      "path": "launcher_nextgen/main.py",
+      "source": "UI/launcher_nextgen/main.py",
+      "source_sha256": "1f498cedf8c4ff9f360db655687354b2442920068c5d9bdfac4cefeaea37d448",
+      "target_sha256": "47d7f444f0115b9c6b05d1ec2660f0cc55b6615f1e0286468b839d0603266d45"
+    },
+    {
+      "root": "project",
+      "path": "launcher_nextgen/ui/js/app.js",
+      "source": "UI/launcher_nextgen/ui/js/app.js",
+      "source_sha256": "4713098be8c03f9854aaeb3ed637225b68fa9ac3349168040eb51cd6e7d0244e",
+      "target_sha256": "c0653cf0b0debba6891670c052a6aab41857c1c3b64c25bdce6c10b08a234d4f"
+    },
+    {
+      "root": "project",
+      "path": "launcher_nextgen/ui/index.html",
+      "source": "UI/launcher_nextgen/ui/index.html",
+      "source_sha256": "e985df3386ad9d707d1dc1b472b7e9cbb35a4a20ade1b59cefe4765090519ca7",
+      "target_sha256": "2e0bc39354158f643eab2bb0a950d42c77051a4c203b4f14dca68950a5309df1"
+    },
+    {
+      "root": "project",
+      "path": "launcher_nextgen/ui/js/i18n.js",
+      "source": "UI/launcher_nextgen/ui/js/i18n.js",
+      "source_sha256": "6ecdf3decde8057cc921d9c353091de685bab7a57b19b15f9fc4f207bc4c21ee",
+      "target_sha256": "b82280e0ad737e84459df593592fe41b515258c3fc909e1f1caf5fcd21e35a34"
+    },
+    {
+      "root": "project",
+      "path": "tools/headers/sfall.h",
+      "source": "Integration/HeaderABI/tools_headers_sfall.h",
+      "source_sha256": "04396c2f80be319c98be360024e271835ca96fc5ec10c3326f866f2273c590d6",
+      "target_sha256": "ec427be2612cb36a9c4626234115de9b92b3f3b1b3996f3adb7c978d4b47686b"
+    },
+    {
+      "root": "project",
+      "path": "tools/headers/sfall/sfall.h",
+      "source": "Integration/HeaderABI/tools_headers_sfall_sfall.h",
+      "source_sha256": "04396c2f80be319c98be360024e271835ca96fc5ec10c3326f866f2273c590d6",
+      "target_sha256": "ec427be2612cb36a9c4626234115de9b92b3f3b1b3996f3adb7c978d4b47686b"
+    },
+    {
+      "root": "project",
+      "path": "templates/golden_configs/ddraw.ini",
+      "source": "Integration/golden_ddraw.ini",
+      "source_sha256": "305db0aa479966ecbdea86ac9f03ebb88f73e8d2cf8a6659f7282ff0c95fb519",
+      "target_sha256": "3e0767762531537bfd9ffa33272c653a8668d0679c445e3d933d8206a1f85f22"
+    },
+    {
+      "root": "project",
+      "path": "mods/turn07_gameplay_fixes.dat",
+      "source": "Integration/Projection/Fallout2_Gameplay/mods/turn07_gameplay_fixes.dat",
+      "source_sha256": "e1fb83081109bec26b55a4644bbe75f05026b7c2e62517e6b7fe0060a3944c78",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "mods/turn07_hd_common_fixes.dat",
+      "source": "Integration/Projection/Fallout2_HD/mods/turn07_hd_common_fixes.dat",
+      "source_sha256": "624b8e09215ad066fd6798c324c8acd7432dff751b92c099dec7e5b36b90ac02",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "tools/engine_full_audit.py",
+      "source": "Tools/Verified/tools/engine_full_audit.py",
+      "source_sha256": "52dfd2366b009915146e8b297c945ff3285e3e41fb1be8b030be77c4d49c2a84",
+      "target_sha256": "8b282019a28e55b479fc0c25460a00b173074466869e1f376bd354e432029955"
+    },
+    {
+      "root": "project",
+      "path": "tools/deep_balance_audit.py",
+      "source": "Tools/Verified/tools/deep_balance_audit.py",
+      "source_sha256": "17cfb519c9a4b0906f28b73150d115bf2894825eb372dae4bc945e3763c7dd72",
+      "target_sha256": "a57092b6442d61a11c783894f14075fb5f2e40dc3fa783a3d894907e6546d4cb"
+    },
+    {
+      "root": "project",
+      "path": "tools/switch_balance_preset.py",
+      "source": "Tools/Verified/tools/switch_balance_preset.py",
+      "source_sha256": "ad2cb3131a71b4f501a44d6b910fdb36df7498e5dea3de02e2f2bd43bf1e13dd",
+      "target_sha256": "ecc08a69f9aea5c76b66fbe9ac2c00776be1ccab7cabfcdafc2bd38676077b69"
+    },
+    {
+      "root": "project",
+      "path": "tools/pack_dat.py",
+      "source": "Tools/Verified/tools/pack_dat.py",
+      "source_sha256": "ecb6c2f3ad7f72a918ff06145248b08cb8dd11d6b4c131654963b0886f266d17",
+      "target_sha256": "e019c41f216b24fd218260e75e2e1252472b2e24e3331130b48bafdbed626906"
+    },
+    {
+      "root": "project",
+      "path": "tools/deploy_kcyellow_fix.py",
+      "source": "Tools/Verified/tools/deploy_kcyellow_fix.py",
+      "source_sha256": "0be5fed9861cd71992d762063533d85537ab867cc4e71074f120f1b96158137d",
+      "target_sha256": "2e64828212f035749ee1d341dadb5807e1ea158ddcea7373f08e1e5d5d2ebd48"
+    },
+    {
+      "root": "project",
+      "path": "tools/build_run3_balance.py",
+      "source": "Tools/Verified/tools/build_run3_balance.py",
+      "source_sha256": "1389dddac7743c60b47fb647618d8e56600fc288f486dcd61001d1e3f360dea9",
+      "target_sha256": "8758f2282847455482a2e0dd74883be20ecfa3e6c293fde1e15800d2248d54a5"
+    },
+    {
+      "root": "project",
+      "path": "launcher_nextgen/update_scope.py",
+      "source": "Release/launcher_nextgen/update_scope.py",
+      "source_sha256": "904481a58fdf541daddf2238b6027ef251aa6dda2ca0cc7e4b21c642da8843b7",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "launcher_nextgen/updater.py",
+      "source": "Release/launcher_nextgen/updater.py",
+      "source_sha256": "f3cb7e9db2b43ab61cd8426ac9467e3d815d2b584cf53546bcef8c940795d7f9",
+      "target_sha256": "895edb058378fe724067b8d89f53ffcbb325d027f73ea61272bf486802ee39a3"
+    },
+    {
+      "root": "project",
+      "path": "launcher_nextgen/Fallout2_NextGen_Launcher.spec",
+      "source": "Release/launcher_nextgen/Fallout2_NextGen_Launcher.spec",
+      "source_sha256": "829885b6f57d1188338864e79ce165f16f1c7f4f0e8a1f690d46d297c49d4fc2",
+      "target_sha256": "b9cd287fc3fb7f7fc82069ebc50744d30b432dc552e7fcad637aa2a90827cdb0"
+    },
+    {
+      "root": "project",
+      "path": "tools/publish_update.py",
+      "source": "Release/tools/publish_update.py",
+      "source_sha256": "3f6a6e7209c3324ad69f01d3fdcdc48674bff6258179622f55541118dbfc6ff2",
+      "target_sha256": "be87dc55a4b504cf49b6dd9c489cb2065de042934dfe55bd969aa512386917c8"
+    },
+    {
+      "root": "project",
+      "path": "tools/release_staging.py",
+      "source": "Release/tools/release_staging.py",
+      "source_sha256": "3bb27929c546e99233ce853db748a2ad256683e4730f609372a88a8407b2c1a5",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/setup_script.iss",
+      "source": "Release/installer/setup_script.iss",
+      "source_sha256": "204a5a236afbc27d310faf1a8e7e3f8fdfccd06a0c0deefab481fc316fceb6da",
+      "target_sha256": "061e8e55d2645b87228449c0b7b881fcbef3ff536adef034258424db25755c90"
+    },
+    {
+      "root": "project",
+      "path": "launcher_nextgen/checksums.json",
+      "source": "Integration/Manifest129/checksums.json",
+      "source_sha256": "de2edbf8af21d00f5f94ff1395ffc649df7de415a81830f40274bd000c6507bd",
+      "target_sha256": "a13caf848ec523c8e216ba40f252411f233cd0285d5a5bb325eee5b3eedd51b0"
+    },
+    {
+      "root": "project",
+      "path": "launcher_nextgen/version.json",
+      "source": "Integration/LauncherCandidate/version.json",
+      "source_sha256": "854ba8b367bc818d7c3b447e97fea079c1c83c5c55310dbecc74cd6c5d84eefe",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "Fallout2_NextGen_Launcher.exe",
+      "source": "Integration/launcher_dist/Fallout2_NextGen_Launcher.exe",
+      "source_sha256": "68e8d356dd6c1c777c48fd74af34143f08e588ae05a0108c75d9589d494c9518",
+      "target_sha256": "a61d65b64e2d45bf0bea5105c957638f7dfdcc81d30822d7ac2e40b6e95ab35a"
+    },
+    {
+      "root": "project",
+      "path": "dist/Fallout2_NextGen_Launcher.exe",
+      "source": "Integration/launcher_dist/Fallout2_NextGen_Launcher.exe",
+      "source_sha256": "68e8d356dd6c1c777c48fd74af34143f08e588ae05a0108c75d9589d494c9518",
+      "target_sha256": "a61d65b64e2d45bf0bea5105c957638f7dfdcc81d30822d7ac2e40b6e95ab35a"
+    },
+    {
+      "root": "project",
+      "path": "installer/release_allowlist.json",
+      "source": "Release/preview/release_allowlist.json",
+      "source_sha256": "c14c8b05a4bb74518436b2a720e9c29e6863bfd98fd245de5bf4699fd597969f",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "release_baseline.json",
+      "source": "Release/preview/release_baseline.json",
+      "source_sha256": "19463cab6adf8a9b119bece57297ac83d87776ee8bf22c1affa37fee07e49632",
+      "target_sha256": "9c0be3893a6ccfadf93306b843015879d8df6109f18bd889eeb1ff5254194c59"
+    },
+    {
+      "root": "project",
+      "path": "tools/test_release_stage.py",
+      "source": "Release/tools/test_release_stage.py",
+      "source_sha256": "5be9ddde92bbc3fd98d059ba76ac97bcb06acb42ee41891880ae3ee609a2e5e5",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "tools/test_update_signatures.py",
+      "source": "Release/tools/test_update_signatures.py",
+      "source_sha256": "ad1b55c8d2db3a1fe141d4f929906d2193169270428e635c307cd0e49a64f2f8",
+      "target_sha256": "1248c4c3a275c77b1c01bffdd6281dc1d7262e6758d4ff266356b0841c656bad"
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_Gameplay/ddraw.ini",
+      "source": "Release/installer/release_defaults/Fallout2_Gameplay/ddraw.ini",
+      "source_sha256": "fbe46ec6c59913db59db7e5b71e8161e8199ba702beb380c53afbd9cf330ee29",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_Gameplay/f2_res.ini",
+      "source": "Release/installer/release_defaults/Fallout2_Gameplay/f2_res.ini",
+      "source_sha256": "0a65fcfa2ae8b4285c213d7dd3d09d7432bd9f960d0dd132b4ed08aa8d0b7a22",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_Gameplay/fallout2.cfg",
+      "source": "Release/installer/release_defaults/Fallout2_Gameplay/fallout2.cfg",
+      "source_sha256": "0f87c099a4ee66977fe86742beb001d643e9bee8d908d695171ffc8c95634070",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_Gameplay/mods/AmmoGlovz.ini",
+      "source": "Release/installer/release_defaults/Fallout2_Gameplay/mods/AmmoGlovz.ini",
+      "source_sha256": "74280fcf08e76b58707cbfd8e32724b5d1abae792ee988490c9d54b4571bfdeb",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_Gameplay/mods/AmmoYAAM.ini",
+      "source": "Release/installer/release_defaults/Fallout2_Gameplay/mods/AmmoYAAM.ini",
+      "source_sha256": "ae360dd2419764f80912c48367d9655306ca9b3b186444cf11e93a685ac6210b",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_Gameplay/mods/companion_revive.ini",
+      "source": "Release/installer/release_defaults/Fallout2_Gameplay/mods/companion_revive.ini",
+      "source_sha256": "56cd63953714d1d712ad584dc18a7f9ab4bd4cbc4d207702e876b2f41e269249",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_Gameplay/mods/dynamic_theft.ini",
+      "source": "Release/installer/release_defaults/Fallout2_Gameplay/mods/dynamic_theft.ini",
+      "source_sha256": "ca1f5966f572c73d3a1bc34025d3184d483860211bdddb76974c8009d5a28506",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_Gameplay/mods/elevators.ini",
+      "source": "Release/installer/release_defaults/Fallout2_Gameplay/mods/elevators.ini",
+      "source_sha256": "8b3f7bb53a1d96c5810e71c0d7b891b873ac85a8ab7f6e58d57efc9556e6d8b7",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_Gameplay/mods/fo2tweaks.ini",
+      "source": "Release/installer/release_defaults/Fallout2_Gameplay/mods/fo2tweaks.ini",
+      "source_sha256": "1019ef2e18f0bca83f5d8a4a3fc684cff498165902358f7f0aca83e51c3b8d93",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_Gameplay/mods/foxx_rebuild_tribute.ini",
+      "source": "Release/installer/release_defaults/Fallout2_Gameplay/mods/foxx_rebuild_tribute.ini",
+      "source_sha256": "456100dd24f6c4aaae60e72bbd02cfccde408a481ae99656e403db9f74c86ee6",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_Gameplay/mods/gl_highlighting.ini",
+      "source": "Release/installer/release_defaults/Fallout2_Gameplay/mods/gl_highlighting.ini",
+      "source_sha256": "e61b2707c02c69d20014e0dc95c8f93c1fd5c5e4ba377a9fb16baa1321a38cc7",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_Gameplay/mods/gl_laststand.ini",
+      "source": "Release/installer/release_defaults/Fallout2_Gameplay/mods/gl_laststand.ini",
+      "source_sha256": "2d7ea28b2770c31707becbad5cc24326d581d93af36540ff7928e9bbf3a25a23",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_Gameplay/mods/gl_map_blur_fx.ini",
+      "source": "Release/installer/release_defaults/Fallout2_Gameplay/mods/gl_map_blur_fx.ini",
+      "source_sha256": "e0052f1154e2a441b5688cb37bee7d9e231f4ea27d659a5df0101702630441ad",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_Gameplay/mods/gl_qol_interface.ini",
+      "source": "Release/installer/release_defaults/Fallout2_Gameplay/mods/gl_qol_interface.ini",
+      "source_sha256": "07e83d4ad29842943a1f03b5331b71388829fe4c5f63b7543b3eaa0dbe0af218",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_Gameplay/mods/InventoryFilter.dat/InvenFilter.ini",
+      "source": "Release/installer/release_defaults/Fallout2_Gameplay/mods/InventoryFilter.dat/InvenFilter.ini",
+      "source_sha256": "73ae406c56b8958c0ba1596da924988d0b300b3bd33fb5cb75513f5fa3f52b4f",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_Gameplay/mods/npc_variety.ini",
+      "source": "Release/installer/release_defaults/Fallout2_Gameplay/mods/npc_variety.ini",
+      "source_sha256": "849c044242dec1d30e61c38648245cac1347b1e11df2804f2638b47fd8b9a6e6",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_Gameplay/mods/npcarmor.ini",
+      "source": "Release/installer/release_defaults/Fallout2_Gameplay/mods/npcarmor.ini",
+      "source_sha256": "e3caeae69a25c43b840fe06a6dd1b996e6bc9fea8fc6d627f4d94b2c1cbde088",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_Gameplay/mods/party_orders.ini",
+      "source": "Release/installer/release_defaults/Fallout2_Gameplay/mods/party_orders.ini",
+      "source_sha256": "e1ea5e2f460b76a1742186af3da2e620ec75be31b6b95a7688499a79bc4c0226",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_Gameplay/mods/rpg_balance_2026.ini",
+      "source": "Release/installer/release_defaults/Fallout2_Gameplay/mods/rpg_balance_2026.ini",
+      "source_sha256": "cda971d7f7c66b768de7aead776db57d41b42babc6db2933c9a37da161b8f07e",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_Gameplay/mods/rpu.ini",
+      "source": "Release/installer/release_defaults/Fallout2_Gameplay/mods/rpu.ini",
+      "source_sha256": "0191462a6614b294bff5bb7ca7426e9a7a330e2132b353a19e742dbde43b27bd",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_Gameplay/mods/sfall-mods.ini",
+      "source": "Release/installer/release_defaults/Fallout2_Gameplay/mods/sfall-mods.ini",
+      "source_sha256": "0e6c9d6b45784574fd91941d355d08f6ad9e1d4595145f3486f4474c3231ae0d",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_Gameplay/mods/smooth_arrow.ini",
+      "source": "Release/installer/release_defaults/Fallout2_Gameplay/mods/smooth_arrow.ini",
+      "source_sha256": "5c188afa93b461783fb82692bf53546e121424235204e8ad65957a47f3860327",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_Gameplay/mods/survival_rest.ini",
+      "source": "Release/installer/release_defaults/Fallout2_Gameplay/mods/survival_rest.ini",
+      "source_sha256": "308f83763ee6c70a52328b939e9c5ffb9886b1ada9c3d3e808160d2b9cd63f51",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_Gameplay/mods/tactical_encounters.ini",
+      "source": "Release/installer/release_defaults/Fallout2_Gameplay/mods/tactical_encounters.ini",
+      "source_sha256": "3d694e95291b97280bab51a61340a72c1fe53396e35bb6864f36af1d59270610",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_Gameplay/mods/upu.ini",
+      "source": "Release/installer/release_defaults/Fallout2_Gameplay/mods/upu.ini",
+      "source_sha256": "9e55b758d73d22b0eb6f252cd5b3dfe5d276cccc09c036713232b8408ee7636d",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_Gameplay/mods/wasteland_voices.ini",
+      "source": "Release/installer/release_defaults/Fallout2_Gameplay/mods/wasteland_voices.ini",
+      "source_sha256": "d9f62cd1963fe0a0b4499d322156e12552d76c700b3cdaa153baffb498f87503",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_HD/ddraw.ini",
+      "source": "Release/installer/release_defaults/Fallout2_HD/ddraw.ini",
+      "source_sha256": "fa2f0594b1aad02eed8f1bd8cd80344dc855d2e9d9524d63d8f5b4fa33479f89",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_HD/f2_res.ini",
+      "source": "Release/installer/release_defaults/Fallout2_HD/f2_res.ini",
+      "source_sha256": "0a65fcfa2ae8b4285c213d7dd3d09d7432bd9f960d0dd132b4ed08aa8d0b7a22",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_HD/fallout2.cfg",
+      "source": "Release/installer/release_defaults/Fallout2_HD/fallout2.cfg",
+      "source_sha256": "0328a7e6c560575ea5d16b31fe97fccb9039949aa2b131e0ac42d7d05720cc82",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_HD/mods/elevators.ini",
+      "source": "Release/installer/release_defaults/Fallout2_HD/mods/elevators.ini",
+      "source_sha256": "8b3f7bb53a1d96c5810e71c0d7b891b873ac85a8ab7f6e58d57efc9556e6d8b7",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_HD/mods/fo2tweaks.ini",
+      "source": "Release/installer/release_defaults/Fallout2_HD/mods/fo2tweaks.ini",
+      "source_sha256": "f152838518da136113039bdef92297367fe0525a7cbf99b387a977417913eafe",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_HD/mods/foxx_rebuild_tribute.ini",
+      "source": "Release/installer/release_defaults/Fallout2_HD/mods/foxx_rebuild_tribute.ini",
+      "source_sha256": "456100dd24f6c4aaae60e72bbd02cfccde408a481ae99656e403db9f74c86ee6",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_HD/mods/gl_highlighting.ini",
+      "source": "Release/installer/release_defaults/Fallout2_HD/mods/gl_highlighting.ini",
+      "source_sha256": "e711a19072ea03c0f832dbdab1cb1b42797df18b3f18e7a45993681c2e265a8c",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_HD/mods/gl_laststand.ini",
+      "source": "Release/installer/release_defaults/Fallout2_HD/mods/gl_laststand.ini",
+      "source_sha256": "2272dbaf53b2f98af5aee40afdb42c4cfbc2c6cb0c9fa058e52f441420c5d1a4",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_HD/mods/gl_map_blur_fx.ini",
+      "source": "Release/installer/release_defaults/Fallout2_HD/mods/gl_map_blur_fx.ini",
+      "source_sha256": "e0052f1154e2a441b5688cb37bee7d9e231f4ea27d659a5df0101702630441ad",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_HD/mods/gl_qol_interface.ini",
+      "source": "Release/installer/release_defaults/Fallout2_HD/mods/gl_qol_interface.ini",
+      "source_sha256": "07e83d4ad29842943a1f03b5331b71388829fe4c5f63b7543b3eaa0dbe0af218",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_HD/mods/InventoryFilter.dat/InvenFilter.ini",
+      "source": "Release/installer/release_defaults/Fallout2_HD/mods/InventoryFilter.dat/InvenFilter.ini",
+      "source_sha256": "73ae406c56b8958c0ba1596da924988d0b300b3bd33fb5cb75513f5fa3f52b4f",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_HD/mods/npcarmor.ini",
+      "source": "Release/installer/release_defaults/Fallout2_HD/mods/npcarmor.ini",
+      "source_sha256": "e3caeae69a25c43b840fe06a6dd1b996e6bc9fea8fc6d627f4d94b2c1cbde088",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_HD/mods/party_orders.ini",
+      "source": "Release/installer/release_defaults/Fallout2_HD/mods/party_orders.ini",
+      "source_sha256": "e1ea5e2f460b76a1742186af3da2e620ec75be31b6b95a7688499a79bc4c0226",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_HD/mods/rpu.ini",
+      "source": "Release/installer/release_defaults/Fallout2_HD/mods/rpu.ini",
+      "source_sha256": "0191462a6614b294bff5bb7ca7426e9a7a330e2132b353a19e742dbde43b27bd",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_HD/mods/sfall-mods.ini",
+      "source": "Release/installer/release_defaults/Fallout2_HD/mods/sfall-mods.ini",
+      "source_sha256": "0e6c9d6b45784574fd91941d355d08f6ad9e1d4595145f3486f4474c3231ae0d",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/Fallout2_HD/mods/upu.ini",
+      "source": "Release/installer/release_defaults/Fallout2_HD/mods/upu.ini",
+      "source_sha256": "9e55b758d73d22b0eb6f252cd5b3dfe5d276cccc09c036713232b8408ee7636d",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/info_before_ru.txt",
+      "source": "Release/installer/info_before_ru.txt",
+      "source_sha256": "001b6e4cc8e78c44b518c414b8eaf10aa331f041c0954653cf865fbd40af1e44",
+      "target_sha256": "28b9d93ca126ffc9862295252d2a6ecbc331dd1cabe28a02ac40cd7d8e27ef2b"
+    },
+    {
+      "root": "project",
+      "path": "installer/info_before_en.txt",
+      "source": "Release/installer/info_before_en.txt",
+      "source_sha256": "f4128fb4861b06e92a108382b94cc57f30d9e85639c2f575bd956a3122bbb1f9",
+      "target_sha256": "7197b5f678a069e98b47e4c143309e9c1ed3c7b81555a2cdd95c329c7de27d7a"
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/balance_presets/baseline_verified/ddraw.ini",
+      "source": "Release/installer/release_defaults/balance_presets/baseline_verified/ddraw.ini",
+      "source_sha256": "b8b97ed8e7aa843ded13585275ab7d6751b875a87d53ff6be1942877512d8ffa",
+      "target_sha256": null
+    },
+    {
+      "root": "project",
+      "path": "installer/release_defaults/balance_presets/rework_2026/ddraw.ini",
+      "source": "Release/installer/release_defaults/balance_presets/rework_2026/ddraw.ini",
+      "source_sha256": "92f6bffa9d051b79b432705415c9e2035a2d34c8bbbb059ee66b6db70e5274cb",
+      "target_sha256": null
+    },
+    {
+      "root": "installed",
+      "path": "Fallout2_Gameplay/mods/qa_medicine_nagor_revive.dat",
+      "source": "Medicine/project/mods/qa_medicine_nagor_revive.dat",
+      "source_sha256": "74d2250f4d361b13c4807cd39ab3a0d7adfcf6f667d333892f95d42892b10a18",
+      "target_sha256": "355c9e437de04f2902ad766e0cd452236e644397ee270c0dd866e24c62fad1b0"
+    },
+    {
+      "root": "installed",
+      "path": "launcher_nextgen/main.py",
+      "source": "UI/launcher_nextgen/main.py",
+      "source_sha256": "1f498cedf8c4ff9f360db655687354b2442920068c5d9bdfac4cefeaea37d448",
+      "target_sha256": "47d7f444f0115b9c6b05d1ec2660f0cc55b6615f1e0286468b839d0603266d45"
+    },
+    {
+      "root": "installed",
+      "path": "launcher_nextgen/ui/js/app.js",
+      "source": "UI/launcher_nextgen/ui/js/app.js",
+      "source_sha256": "4713098be8c03f9854aaeb3ed637225b68fa9ac3349168040eb51cd6e7d0244e",
+      "target_sha256": "c0653cf0b0debba6891670c052a6aab41857c1c3b64c25bdce6c10b08a234d4f"
+    },
+    {
+      "root": "installed",
+      "path": "launcher_nextgen/ui/index.html",
+      "source": "UI/launcher_nextgen/ui/index.html",
+      "source_sha256": "e985df3386ad9d707d1dc1b472b7e9cbb35a4a20ade1b59cefe4765090519ca7",
+      "target_sha256": "2e0bc39354158f643eab2bb0a950d42c77051a4c203b4f14dca68950a5309df1"
+    },
+    {
+      "root": "installed",
+      "path": "launcher_nextgen/ui/js/i18n.js",
+      "source": "UI/launcher_nextgen/ui/js/i18n.js",
+      "source_sha256": "6ecdf3decde8057cc921d9c353091de685bab7a57b19b15f9fc4f207bc4c21ee",
+      "target_sha256": "b82280e0ad737e84459df593592fe41b515258c3fc909e1f1caf5fcd21e35a34"
+    },
+    {
+      "root": "installed",
+      "path": "Fallout2_Gameplay/mods/turn07_gameplay_fixes.dat",
+      "source": "Integration/Projection/Fallout2_Gameplay/mods/turn07_gameplay_fixes.dat",
+      "source_sha256": "e1fb83081109bec26b55a4644bbe75f05026b7c2e62517e6b7fe0060a3944c78",
+      "target_sha256": null
+    },
+    {
+      "root": "installed",
+      "path": "Fallout2_HD/mods/turn07_hd_common_fixes.dat",
+      "source": "Integration/Projection/Fallout2_HD/mods/turn07_hd_common_fixes.dat",
+      "source_sha256": "624b8e09215ad066fd6798c324c8acd7432dff751b92c099dec7e5b36b90ac02",
+      "target_sha256": null
+    },
+    {
+      "root": "installed",
+      "path": "launcher_nextgen/update_scope.py",
+      "source": "Release/launcher_nextgen/update_scope.py",
+      "source_sha256": "904481a58fdf541daddf2238b6027ef251aa6dda2ca0cc7e4b21c642da8843b7",
+      "target_sha256": null
+    },
+    {
+      "root": "installed",
+      "path": "launcher_nextgen/updater.py",
+      "source": "Release/launcher_nextgen/updater.py",
+      "source_sha256": "f3cb7e9db2b43ab61cd8426ac9467e3d815d2b584cf53546bcef8c940795d7f9",
+      "target_sha256": null
+    },
+    {
+      "root": "installed",
+      "path": "Fallout2_Gameplay/mods/mods_order.txt",
+      "source": "Integration/Projection/Fallout2_Gameplay/mods/mods_order.txt",
+      "source_sha256": "068837f73cdad6434d707618f2ac9a2d0bfdcdf0d6c8129283ab77b91819f974",
+      "target_sha256": "a5e41f32305737aea94e28a2d43bdb628b7d5cf6162715aa6d56b2b048bba9a6"
+    },
+    {
+      "root": "installed",
+      "path": "Fallout2_HD/mods/mods_order.txt",
+      "source": "Integration/Projection/Fallout2_HD/mods/mods_order.txt",
+      "source_sha256": "cf5c2ca66040dd2d61d8506b7a3bd6ae4d0d7607285ac8324c825e216ac008ec",
+      "target_sha256": "c9844bf571a7039d7e4b0395960c31509b36f4919343f1ed222cb3e45c18215a"
+    },
+    {
+      "root": "installed",
+      "path": "checksums.json",
+      "source": "Integration/Manifest129/checksums.json",
+      "source_sha256": "de2edbf8af21d00f5f94ff1395ffc649df7de415a81830f40274bd000c6507bd",
+      "target_sha256": "a13caf848ec523c8e216ba40f252411f233cd0285d5a5bb325eee5b3eedd51b0"
+    },
+    {
+      "root": "installed",
+      "path": "Fallout2_NextGen_Launcher.exe",
+      "source": "Integration/launcher_dist/Fallout2_NextGen_Launcher.exe",
+      "source_sha256": "68e8d356dd6c1c777c48fd74af34143f08e588ae05a0108c75d9589d494c9518",
+      "target_sha256": "a61d65b64e2d45bf0bea5105c957638f7dfdcc81d30822d7ac2e40b6e95ab35a"
+    }
+  ]
+}

@@ -2,8 +2,8 @@ import shutil, os, subprocess
 
 src = r"D:\AG games mods\fallout2-ultimate-wasteland-2026\tools\gl_highlighting.int"
 targets = [
-    r"E:\Fallout2_Ultimate\Fallout2_Gameplay\DATA\scripts\gl_highlighting.int",
-    r"E:\Fallout2_Ultimate\Fallout2_HD\DATA\scripts\gl_highlighting.int"
+    r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\DATA\scripts\gl_highlighting.int",
+    r"E:\Games\Fallout2_Ultimate\Fallout2_HD\DATA\scripts\gl_highlighting.int"
 ]
 
 for t in targets:
@@ -27,7 +27,7 @@ def disable_fo2_high(ini_path):
         f.writelines(new_lines)
     print(f"Set highlighting=0 in {ini_path}")
 
-for root in [r"E:\Fallout2_Ultimate\Fallout2_Gameplay", r"E:\Fallout2_Ultimate\Fallout2_HD", r"D:\AG games mods\fallout2-ultimate-wasteland-2026"]:
+for root in [r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay", r"E:\Games\Fallout2_Ultimate\Fallout2_HD", r"D:\AG games mods\fallout2-ultimate-wasteland-2026"]:
     disable_fo2_high(os.path.join(root, "mods", "fo2tweaks.ini"))
 
 # Repack DAT

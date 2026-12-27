@@ -3,8 +3,8 @@ import subprocess
 
 src = r"D:\AG games mods\fallout2-ultimate-wasteland-2026\tools\gl_temple_hints.int"
 targets = [
-    r"E:\Fallout2_Ultimate\Fallout2_Gameplay\DATA\scripts\gl_temple_hints.int",
-    r"E:\Fallout2_Ultimate\Fallout2_HD\DATA\scripts\gl_temple_hints.int"
+    r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\DATA\scripts\gl_temple_hints.int",
+    r"E:\Games\Fallout2_Ultimate\Fallout2_HD\DATA\scripts\gl_temple_hints.int"
 ]
 
 for t in targets:

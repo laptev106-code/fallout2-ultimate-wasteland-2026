@@ -48,5 +48,5 @@ def audit_proto_texts(pname, pdir):
         for itm in missing_items[:15]:
             print(f'  PID {itm[0]} ({itm[1]}): has_name={itm[2]}, has_desc={itm[3]}')
 
-audit_proto_texts('Gameplay', r'E:\Fallout2_Ultimate\Fallout2_Gameplay')
-audit_proto_texts('HD', r'E:\Fallout2_Ultimate\Fallout2_HD')
+audit_proto_texts('Gameplay', r'E:\Games\Fallout2_Ultimate\Fallout2_Gameplay')
+audit_proto_texts('HD', r'E:\Games\Fallout2_Ultimate\Fallout2_HD')

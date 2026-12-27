@@ -3,7 +3,7 @@ sys.path.insert(0, 'launcher_nextgen')
 import main
 
 print('Testing LauncherBridge...')
-bridge = main.LauncherBridge(r'E:\Fallout2_Ultimate')
+bridge = main.LauncherBridge(r'E:\Games\Fallout2_Ultimate')
 print('Bridge root_dir:', bridge.root_dir)
 
 cfg = bridge.read_config()

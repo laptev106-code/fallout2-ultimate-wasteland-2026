@@ -3,7 +3,7 @@ import os
 
 patch_torr = extract_file(os.path.join(base, "talking_heads_that_rpu_map_update_patch.dat"), "scripts/kctorr.int")
 th_torr = extract_file(os.path.join(base, "talking_heads.dat"), "scripts/kctorr.int")
-uncens_torr = open(r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat\scripts\kctorr.int", "rb").read()
+uncens_torr = open(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat\scripts\kctorr.int", "rb").read()
 
 print("Patch Torr size:", len(patch_torr) if patch_torr else "None")
 print("TH Torr size:", len(th_torr) if th_torr else "None")

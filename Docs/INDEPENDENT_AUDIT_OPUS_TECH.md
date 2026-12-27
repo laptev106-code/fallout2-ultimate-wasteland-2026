@@ -1,7 +1,7 @@
 # INDEPENDENT_AUDIT_OPUS_TECH — Fallout 2: Ultimate Wasteland Edition (2026)
 
 **Дата:** 3 декабря 2026
-**Профиль:** `E:\Fallout2_Ultimate\Fallout2_Gameplay\` (EcCo + 248 talking heads + авторские модули)
+**Профиль:** `E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\` (EcCo + 248 talking heads + авторские модули)
 **Движок:** sFall **5.1.5.1** (`ddraw.dll`, 1 832 960 B, 19.03.2026; версия подтверждена строкой `5.1.5.1` в бинаре), DX9, `Mode=6`, кадр 1280×720 → вывод 2560×1440.
 **Режим работы:** READ-ONLY. Ни один файл сборки не изменён. Временные парсеры лежали в `%TEMP%\f2audit\` и после работы удалены.
 **Оговорка о подвижности конфигов:** во время аудита (23:34–00:10) лаунчер перезаписал `ddraw.ini` и `f2_res.ini` (`Mode 4→6`, `TextureFilter 2→0`, `IFACE_BAR_WIDTH 800→640`, `IFACE_BAR_SIDE_ART 3→6`, `SCALE_BUTTONS_AND_TEXT_MENU 0→1`, `gl_map_blur_fx.ini Enable 0→1`). Все выводы по INI даны по финальному снапшоту; выводы по коду, DAT и `.int` от этого не зависят.

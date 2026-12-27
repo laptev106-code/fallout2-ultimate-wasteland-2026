@@ -1,0 +1,1461 @@
+{
+  "scanned": 176,
+  "errors": [],
+  "noIndex": [
+    [
+      "newr1a",
+      -1,
+      1
+    ],
+    [
+      "newr2a",
+      -1,
+      2
+    ]
+  ],
+  "sources": "Active QA VFS at 2026-12-16, regular map files only; never reads SAVEGAME",
+  "rows": [
+    {
+      "name": "broken1",
+      "index": [
+        78
+      ],
+      "headerIndex": 78,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 91,
+        "objId": 101,
+        "tile": -1,
+        "elev": 0,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 454916,
+      "groundElevation": 0,
+      "parents": [
+        {
+          "pid": 16777666,
+          "objId": 32,
+          "tile": 25892,
+          "elev": 0,
+          "scriptIndex": 589
+        }
+      ]
+    },
+    {
+      "name": "broken2",
+      "index": [
+        79
+      ],
+      "headerIndex": 79,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 232,
+        "tile": -1,
+        "elev": 0,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 403836,
+      "groundElevation": 0,
+      "parents": [
+        {
+          "pid": 16777304,
+          "objId": 48,
+          "tile": 24667,
+          "elev": 0,
+          "scriptIndex": 1173
+        }
+      ]
+    },
+    {
+      "name": "denbus1",
+      "index": [
+        6
+      ],
+      "headerIndex": 6,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 60,
+        "tile": -1,
+        "elev": 2,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 533308,
+      "groundElevation": 2,
+      "parents": [
+        {
+          "pid": 135,
+          "objId": 0,
+          "tile": 24683,
+          "elev": 2,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "depolv1",
+      "index": [
+        27
+      ],
+      "headerIndex": 27,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 58,
+        "tile": -1,
+        "elev": 0,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 181228,
+      "groundElevation": 0,
+      "parents": [
+        {
+          "pid": 158,
+          "objId": 78,
+          "tile": 16863,
+          "elev": 0,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "depolva",
+      "index": [
+        28
+      ],
+      "headerIndex": -1,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 91,
+        "objId": 1720,
+        "tile": -1,
+        "elev": 0,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 283972,
+      "groundElevation": 0,
+      "parents": [
+        {
+          "pid": 134,
+          "objId": 536,
+          "tile": 28085,
+          "elev": 0,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "depolvb",
+      "index": [
+        29
+      ],
+      "headerIndex": 29,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 2801,
+        "tile": -1,
+        "elev": 0,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 83708,
+      "groundElevation": 0,
+      "parents": [
+        {
+          "pid": 187,
+          "objId": 196,
+          "tile": 14713,
+          "elev": 0,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "desert7",
+      "index": [
+        84
+      ],
+      "headerIndex": 84,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 91,
+        "objId": 0,
+        "tile": 20117,
+        "elev": 0,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 182144,
+      "groundElevation": 0,
+      "parents": []
+    },
+    {
+      "name": "encgd",
+      "index": [
+        131
+      ],
+      "headerIndex": 131,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 380,
+        "tile": -1,
+        "elev": 0,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 2,
+      "chargeOffset": 178056,
+      "groundElevation": 0,
+      "parents": [
+        {
+          "pid": 198,
+          "objId": 260,
+          "tile": 19342,
+          "elev": 0,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "enctrp",
+      "index": [
+        134
+      ],
+      "headerIndex": -1,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 756,
+        "tile": -1,
+        "elev": 0,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 2,
+      "chargeOffset": 86596,
+      "groundElevation": 0,
+      "parents": [
+        {
+          "pid": 133,
+          "objId": 712,
+          "tile": 18076,
+          "elev": 0,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "enctrp",
+      "index": [
+        134
+      ],
+      "headerIndex": -1,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 408,
+        "objId": 716,
+        "tile": -1,
+        "elev": 0,
+        "scriptIndex": -1
+      },
+      "raw": -858993460,
+      "qty": 1,
+      "chargeOffset": 87968,
+      "groundElevation": 0,
+      "parents": [
+        {
+          "pid": 133,
+          "objId": 710,
+          "tile": 18082,
+          "elev": 0,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "enctrp",
+      "index": [
+        134
+      ],
+      "headerIndex": -1,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 409,
+        "objId": 718,
+        "tile": -1,
+        "elev": 0,
+        "scriptIndex": -1
+      },
+      "raw": -858993460,
+      "qty": 1,
+      "chargeOffset": 88064,
+      "groundElevation": 0,
+      "parents": [
+        {
+          "pid": 133,
+          "objId": 710,
+          "tile": 18082,
+          "elev": 0,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "epamain1",
+      "index": [
+        170
+      ],
+      "headerIndex": 170,
+      "asset": "foxx_rebuild_tribute.dat",
+      "item": {
+        "pid": 47,
+        "objId": 226,
+        "tile": -1,
+        "elev": 0,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 289300,
+      "groundElevation": 0,
+      "parents": [
+        {
+          "pid": 137,
+          "objId": 38,
+          "tile": 28864,
+          "elev": 0,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "epamain1",
+      "index": [
+        170
+      ],
+      "headerIndex": 170,
+      "asset": "foxx_rebuild_tribute.dat",
+      "item": {
+        "pid": 47,
+        "objId": 684,
+        "tile": -1,
+        "elev": 1,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 345044,
+      "groundElevation": 1,
+      "parents": [
+        {
+          "pid": 133,
+          "objId": 366,
+          "tile": 15685,
+          "elev": 1,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "epax",
+      "index": [
+        157
+      ],
+      "headerIndex": 157,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 4788,
+        "tile": -1,
+        "elev": 1,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 380384,
+      "groundElevation": 1,
+      "parents": [
+        {
+          "pid": 157,
+          "objId": 594,
+          "tile": 10908,
+          "elev": 1,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "mbase12",
+      "index": [
+        49
+      ],
+      "headerIndex": -1,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 91,
+        "objId": 540,
+        "tile": -1,
+        "elev": 1,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 438368,
+      "groundElevation": 1,
+      "parents": [
+        {
+          "pid": 189,
+          "objId": 852,
+          "tile": 18465,
+          "elev": 1,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "navarro",
+      "index": [
+        109
+      ],
+      "headerIndex": 109,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 9104,
+        "tile": -1,
+        "elev": 2,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 922496,
+      "groundElevation": 2,
+      "parents": [
+        {
+          "pid": 134,
+          "objId": 4564,
+          "tile": 13311,
+          "elev": 2,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "navarro",
+      "index": [
+        109
+      ],
+      "headerIndex": 109,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 2206,
+        "tile": -1,
+        "elev": 2,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 1113636,
+      "groundElevation": 2,
+      "parents": [
+        {
+          "pid": 130,
+          "objId": 2182,
+          "tile": 25275,
+          "elev": 2,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "ncr1",
+      "index": [
+        42
+      ],
+      "headerIndex": -1,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 22,
+        "tile": -1,
+        "elev": 0,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 377200,
+      "groundElevation": 0,
+      "parents": [
+        {
+          "pid": 63,
+          "objId": 799,
+          "tile": 22323,
+          "elev": 0,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "ncr1",
+      "index": [
+        42
+      ],
+      "headerIndex": -1,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 91,
+        "objId": 30,
+        "tile": -1,
+        "elev": 0,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 377296,
+      "groundElevation": 0,
+      "parents": [
+        {
+          "pid": 63,
+          "objId": 799,
+          "tile": 22323,
+          "elev": 0,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "ncr1",
+      "index": [
+        42
+      ],
+      "headerIndex": -1,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 32,
+        "tile": -1,
+        "elev": 0,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 2,
+      "chargeOffset": 452260,
+      "groundElevation": 0,
+      "parents": [
+        {
+          "pid": 16777304,
+          "objId": 26,
+          "tile": 26928,
+          "elev": 0,
+          "scriptIndex": 462
+        }
+      ]
+    },
+    {
+      "name": "ncr1",
+      "index": [
+        42
+      ],
+      "headerIndex": -1,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 2953,
+        "tile": -1,
+        "elev": 1,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 691132,
+      "groundElevation": 1,
+      "parents": [
+        {
+          "pid": 135,
+          "objId": 0,
+          "tile": 21707,
+          "elev": 1,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "newr1",
+      "index": [
+        54
+      ],
+      "headerIndex": 54,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 202,
+        "tile": -1,
+        "elev": 2,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 580560,
+      "groundElevation": 2,
+      "parents": [
+        {
+          "pid": 44,
+          "objId": 191,
+          "tile": 13055,
+          "elev": 2,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "newr1a",
+      "index": [],
+      "headerIndex": -1,
+      "asset": "master.dat",
+      "item": {
+        "pid": 47,
+        "objId": 202,
+        "tile": -1,
+        "elev": 2,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 153156,
+      "groundElevation": 2,
+      "parents": [
+        {
+          "pid": 44,
+          "objId": 191,
+          "tile": 13655,
+          "elev": 2,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "newr2",
+      "index": [
+        55
+      ],
+      "headerIndex": 55,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 228,
+        "tile": -1,
+        "elev": 0,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 377444,
+      "groundElevation": 0,
+      "parents": [
+        {
+          "pid": 188,
+          "objId": 94,
+          "tile": 22490,
+          "elev": 0,
+          "scriptIndex": 1207
+        }
+      ]
+    },
+    {
+      "name": "newr2",
+      "index": [
+        55
+      ],
+      "headerIndex": 55,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 396,
+        "tile": -1,
+        "elev": 1,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 657864,
+      "groundElevation": 1,
+      "parents": [
+        {
+          "pid": 60,
+          "objId": 278,
+          "tile": 25712,
+          "elev": 1,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "newr2",
+      "index": [
+        55
+      ],
+      "headerIndex": 55,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 52,
+        "tile": -1,
+        "elev": 1,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 668904,
+      "groundElevation": 1,
+      "parents": [
+        {
+          "pid": 131,
+          "objId": 63,
+          "tile": 27105,
+          "elev": 1,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "newr2a",
+      "index": [],
+      "headerIndex": -1,
+      "asset": "master.dat",
+      "item": {
+        "pid": 47,
+        "objId": 396,
+        "tile": -1,
+        "elev": 1,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 197040,
+      "groundElevation": 1,
+      "parents": [
+        {
+          "pid": 60,
+          "objId": 278,
+          "tile": 25712,
+          "elev": 1,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "newr2a",
+      "index": [],
+      "headerIndex": -1,
+      "asset": "master.dat",
+      "item": {
+        "pid": 47,
+        "objId": 52,
+        "tile": -1,
+        "elev": 1,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 206412,
+      "groundElevation": 1,
+      "parents": [
+        {
+          "pid": 131,
+          "objId": 63,
+          "tile": 26905,
+          "elev": 1,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "newr3",
+      "index": [
+        56
+      ],
+      "headerIndex": 56,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 74,
+        "tile": -1,
+        "elev": 0,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 94004,
+      "groundElevation": 0,
+      "parents": [
+        {
+          "pid": 128,
+          "objId": 24,
+          "tile": 9241,
+          "elev": 0,
+          "scriptIndex": 657
+        }
+      ]
+    },
+    {
+      "name": "newr4",
+      "index": [
+        57
+      ],
+      "headerIndex": 57,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 269,
+        "tile": -1,
+        "elev": 0,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 253796,
+      "groundElevation": 0,
+      "parents": [
+        {
+          "pid": 63,
+          "objId": 1540,
+          "tile": 19917,
+          "elev": 0,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "newr4",
+      "index": [
+        57
+      ],
+      "headerIndex": 57,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 224,
+        "tile": -1,
+        "elev": 0,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 286260,
+      "groundElevation": 0,
+      "parents": [
+        {
+          "pid": 145,
+          "objId": 24,
+          "tile": 21707,
+          "elev": 0,
+          "scriptIndex": 1213
+        }
+      ]
+    },
+    {
+      "name": "newr4",
+      "index": [
+        57
+      ],
+      "headerIndex": 57,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 327,
+        "tile": -1,
+        "elev": 0,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 304024,
+      "groundElevation": 0,
+      "parents": [
+        {
+          "pid": 501,
+          "objId": 32,
+          "tile": 22879,
+          "elev": 0,
+          "scriptIndex": 650
+        }
+      ]
+    },
+    {
+      "name": "newrba",
+      "index": [
+        61
+      ],
+      "headerIndex": 61,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 20,
+        "tile": -1,
+        "elev": 0,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 77260,
+      "groundElevation": 0,
+      "parents": [
+        {
+          "pid": 189,
+          "objId": 2799,
+          "tile": 18709,
+          "elev": 0,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "newrgo",
+      "index": [
+        59
+      ],
+      "headerIndex": 59,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 91,
+        "objId": 160,
+        "tile": -1,
+        "elev": 0,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 353436,
+      "groundElevation": 0,
+      "parents": [
+        {
+          "pid": 376,
+          "objId": 57,
+          "tile": 27688,
+          "elev": 0,
+          "scriptIndex": 68
+        }
+      ]
+    },
+    {
+      "name": "raiders2",
+      "index": [
+        93
+      ],
+      "headerIndex": 93,
+      "asset": "rpu_y_ecco.dat",
+      "item": {
+        "pid": 47,
+        "objId": 332,
+        "tile": -1,
+        "elev": 2,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 426172,
+      "groundElevation": 2,
+      "parents": [
+        {
+          "pid": 502,
+          "objId": 388,
+          "tile": 11889,
+          "elev": 2,
+          "scriptIndex": 797
+        }
+      ]
+    },
+    {
+      "name": "reddown",
+      "index": [
+        64
+      ],
+      "headerIndex": 64,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 91,
+        "objId": 156,
+        "tile": -1,
+        "elev": 0,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 266004,
+      "groundElevation": 0,
+      "parents": [
+        {
+          "pid": 152,
+          "objId": 1628,
+          "tile": 20525,
+          "elev": 0,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "reddown",
+      "index": [
+        64
+      ],
+      "headerIndex": 64,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 294,
+        "tile": -1,
+        "elev": 0,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 306416,
+      "groundElevation": 0,
+      "parents": [
+        {
+          "pid": 147,
+          "objId": 1672,
+          "tile": 22331,
+          "elev": 0,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "rndforvr",
+      "index": [
+        105
+      ],
+      "headerIndex": 105,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 44,
+        "tile": -1,
+        "elev": 1,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 218624,
+      "groundElevation": 1,
+      "parents": [
+        {
+          "pid": 132,
+          "objId": 2070,
+          "tile": 20501,
+          "elev": 1,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "safehs1",
+      "index": [
+        163
+      ],
+      "headerIndex": 163,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 0,
+        "tile": -1,
+        "elev": 0,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 112612,
+      "groundElevation": 0,
+      "parents": [
+        {
+          "pid": 189,
+          "objId": 0,
+          "tile": 19883,
+          "elev": 0,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "sfchina",
+      "index": [
+        137
+      ],
+      "headerIndex": 137,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 4683,
+        "tile": -1,
+        "elev": 0,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 246476,
+      "groundElevation": 0,
+      "parents": [
+        {
+          "pid": 180,
+          "objId": 4677,
+          "tile": 14941,
+          "elev": 0,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "sfchina2",
+      "index": [
+        148
+      ],
+      "headerIndex": 148,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 750,
+        "tile": -1,
+        "elev": 1,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 432728,
+      "groundElevation": 1,
+      "parents": [
+        {
+          "pid": 132,
+          "objId": 756,
+          "tile": 12528,
+          "elev": 1,
+          "scriptIndex": 543
+        }
+      ]
+    },
+    {
+      "name": "sfchina2",
+      "index": [
+        148
+      ],
+      "headerIndex": 148,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 184,
+        "tile": -1,
+        "elev": 1,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 493260,
+      "groundElevation": 2,
+      "parents": [
+        {
+          "pid": 132,
+          "objId": 172,
+          "tile": 12528,
+          "elev": 2,
+          "scriptIndex": 543
+        }
+      ]
+    },
+    {
+      "name": "sfsub",
+      "index": [
+        169
+      ],
+      "headerIndex": -1,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 44,
+        "tile": -1,
+        "elev": 1,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 108508,
+      "groundElevation": 1,
+      "parents": [
+        {
+          "pid": 578,
+          "objId": 64,
+          "tile": 14704,
+          "elev": 1,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "v15ent",
+      "index": [
+        37
+      ],
+      "headerIndex": 37,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 1170,
+        "tile": -1,
+        "elev": 1,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 264668,
+      "groundElevation": 1,
+      "parents": [
+        {
+          "pid": 128,
+          "objId": 1156,
+          "tile": 18083,
+          "elev": 1,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "vault13",
+      "index": [
+        40
+      ],
+      "headerIndex": 40,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 1764,
+        "tile": -1,
+        "elev": 2,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 411016,
+      "groundElevation": 2,
+      "parents": [
+        {
+          "pid": 132,
+          "objId": 338,
+          "tile": 20497,
+          "elev": 2,
+          "scriptIndex": 543
+        }
+      ]
+    },
+    {
+      "name": "vault13",
+      "index": [
+        40
+      ],
+      "headerIndex": 40,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 91,
+        "objId": 1964,
+        "tile": -1,
+        "elev": 2,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 411204,
+      "groundElevation": 2,
+      "parents": [
+        {
+          "pid": 132,
+          "objId": 338,
+          "tile": 20497,
+          "elev": 2,
+          "scriptIndex": 543
+        }
+      ]
+    },
+    {
+      "name": "vctyctyd",
+      "index": [
+        15
+      ],
+      "headerIndex": 15,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 266,
+        "tile": -1,
+        "elev": 0,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 265344,
+      "groundElevation": 0,
+      "parents": [
+        {
+          "pid": 132,
+          "objId": 30,
+          "tile": 22883,
+          "elev": 0,
+          "scriptIndex": 1242
+        }
+      ]
+    },
+    {
+      "name": "vctydwtn",
+      "index": [
+        16
+      ],
+      "headerIndex": -1,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 198,
+        "tile": -1,
+        "elev": 0,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 376444,
+      "groundElevation": 0,
+      "parents": [
+        {
+          "pid": 135,
+          "objId": 24,
+          "tile": 31297,
+          "elev": 0,
+          "scriptIndex": 1249
+        }
+      ]
+    },
+    {
+      "name": "vctyvlt",
+      "index": [
+        30
+      ],
+      "headerIndex": 30,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 590,
+        "tile": -1,
+        "elev": 0,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 135156,
+      "groundElevation": 0,
+      "parents": [
+        {
+          "pid": 16777304,
+          "objId": 562,
+          "tile": 13084,
+          "elev": 0,
+          "scriptIndex": 94
+        }
+      ]
+    },
+    {
+      "name": "vctyvlt",
+      "index": [
+        30
+      ],
+      "headerIndex": 30,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 28,
+        "tile": -1,
+        "elev": 0,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 168600,
+      "groundElevation": 0,
+      "parents": [
+        {
+          "pid": 137,
+          "objId": 886,
+          "tile": 16892,
+          "elev": 0,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "vctyvlt",
+      "index": [
+        30
+      ],
+      "headerIndex": 30,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 32,
+        "tile": -1,
+        "elev": 2,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 409104,
+      "groundElevation": 2,
+      "parents": [
+        {
+          "pid": 132,
+          "objId": 2070,
+          "tile": 20501,
+          "elev": 2,
+          "scriptIndex": -1
+        }
+      ]
+    },
+    {
+      "name": "vilmerch",
+      "index": [
+        168
+      ],
+      "headerIndex": 168,
+      "asset": "rpu.dat",
+      "item": {
+        "pid": 47,
+        "objId": 1119,
+        "tile": -1,
+        "elev": 0,
+        "scriptIndex": -1
+      },
+      "raw": 0,
+      "qty": 1,
+      "chargeOffset": 82840,
+      "groundElevation": 0,
+      "parents": [
+        {
+          "pid": 16777283,
+          "objId": 1175,
+          "tile": 18892,
+          "elev": 0,
+          "scriptIndex": 1514
+        }
+      ]
+    }
+  ]
+}

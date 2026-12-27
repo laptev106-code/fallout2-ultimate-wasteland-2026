@@ -1,0 +1,301 @@
+/*
+   [TESTING] Survival Rest, Food Cap (70%) & Stimpak Cost Scaling
+   Script: gl_survival_rest.ssl
+   - Field rest (>= 6h) heals up to 25% max HP (short wait = 0 HP)
+   - Only healing from food is capped; preserve non-HP effects
+   - Stimpaks & Super Stimpaks cost scaled via PROTO_IT_COST
+*/
+
+#pragma sce
+#define SCRIPT_REALNAME "gl_survival_rest"
+
+#include "define.h"
+#include "sfall.h"
+#include "define_extra.h"
+
+#define FOOD_MUTATED_FRUIT    (71)
+#define FOOD_IGUANA_STICK     (81)
+#define FOOD_MEAT_STICK       (103)
+#define FOOD_MEAT_JERKY       (284)
+#define FOOD_CHEEZY_POOFS     (295)
+#define FOOD_COOKIE           (378)
+#define FOOD_PBS_1            (627)
+#define FOOD_PBS_2            (628)
+#define STIM_REGULAR          (40)
+#define STIM_SUPER            (144)
+
+variable cfg_enabled := 1;
+variable cfg_field_cap_pct := 25;
+variable cfg_min_rest_hours := 6;
+variable cfg_food_cap_pct := 70;
+variable cfg_stim_cost := 300;
+variable cfg_super_stim_cost := 550;
+variable rest_msg_id := -1;
+variable rest_start_time := 0;
+
+procedure start;
+procedure map_enter_p_proc;
+procedure resttimer_hook;
+variable food_queue, timer_line := -1, timer_active := 0;
+#define M4_DRUGSEFFECT 49
+#define M4_SETRESTTIMER 57
+#define M4_CONFIRMED_SLEEP "M4_DSLP1"
+#define M4_FATIGUE_SLEEP_TICKS (6 * ONE_GAME_HOUR)
+
+// RESTTIMER's normal end can report a future tick before the engine installs it.
+// These fields are transient and deliberately not restored from savegames.
+variable rest_start_map := -1, rest_local_start := 0;
+variable sleep_pending := 0, sleep_pending_tick := 0, sleep_pending_map := -1;
+
+procedure get_msg(variable num) begin
+   if (rest_msg_id >= 0) then
+      return message_str_game(rest_msg_id, num);
+   return "";
+end
+
+// No other rest-mode writer in the QA VFS. Preserve the profile's shared mode mask.
+procedure apply_mode begin
+   set_rest_mode(get_sfall_global_int("M4_RESTM") bwor RESTMODE_NO_HEALING);
+end
+
+procedure apply_stimpak_costs begin
+   if (cfg_stim_cost > 0) then
+      set_proto_data(STIM_REGULAR, PROTO_IT_COST, cfg_stim_cost);
+   if (cfg_super_stim_cost > 0) then
+      set_proto_data(STIM_SUPER, PROTO_IT_COST, cfg_super_stim_cost);
+end
+
+procedure food_delta(variable who, variable amount) begin
+   variable room := get_critter_stat(who,STAT_max_hp) * cfg_food_cap_pct / 100 - get_critter_stat(who,STAT_current_hp);
+   if (room <= 0) then return 0;
+   return room if amount > room else amount;
+end
+
+// Hook 49 runs at scheduling time. Transfer only positive delayed HP to a saved queue.
+// Other stats, withdrawals, poison, radiation and non-healing food stay with the engine.
+procedure food_effect begin
+   variable who := get_sfall_arg;
+   variable pid := get_sfall_arg;
+   variable delay := get_sfall_arg;
+   variable x := get_sfall_arg;
+   variable dx := get_sfall_arg;
+   variable y := get_sfall_arg;
+   variable dy := get_sfall_arg;
+   variable z := get_sfall_arg;
+   variable dz := get_sfall_arg;
+   variable amount, n, allowed;
+   if (not who or delay < 0) then return;
+   if (pid != 71 and pid != 81 and pid != 103 and pid != 627 and pid != 628) then return;
+   if (who != dude_obj and not is_in_array(who,party_member_list(false))) then return;
+   if (x == -2 and y == STAT_current_hp) then begin
+      if (dy <= 0) then return;
+      amount := random(dx,dy);
+   end else if (x == STAT_current_hp) then amount := dx;
+   else if (y == STAT_current_hp) then amount := dy;
+   if (amount <= 0) then return;
+   if (delay > 0) then begin
+      n := len_array(food_queue);
+      resize_array(food_queue,n+3);
+      food_queue[n] := game_time + delay;
+      food_queue[n+1] := get_object_data(who,OBJ_DATA_ID);
+      food_queue[n+2] := amount;
+      allowed := 0;
+   end else allowed := food_delta(who,amount);
+   if (x == -2) then begin
+      dx := allowed;
+      dy := allowed;
+   end else if (x == STAT_current_hp) then dx := allowed;
+   else dy := allowed;
+   set_sfall_return(-1);
+   set_sfall_return(-1);
+   set_sfall_return(x);
+   set_sfall_return(dx);
+   set_sfall_return(y);
+   set_sfall_return(dy);
+   set_sfall_return(z);
+   set_sfall_return(dz);
+end
+
+procedure flush_food begin
+   variable i, n := 0, who, hp;
+   if (not food_queue) then return;
+   if (not len_array(food_queue)) then return;
+   for (i := 0; i+2 < len_array(food_queue); i += 3) begin
+      if (food_queue[i] > game_time) then begin
+         food_queue[n] := food_queue[i];
+         food_queue[n+1] := food_queue[i+1];
+         food_queue[n+2] := food_queue[i+2];
+         n += 3;
+      end else begin
+         foreach (who in party_member_list(false)) begin
+            if (not who or get_object_data(who,OBJ_DATA_ID) != food_queue[i+1]) then continue;
+            if (get_object_data(who,OBJ_DATA_DAMAGE_FLAGS) bwand (DAM_KNOCKED_OUT bwor DAM_DEAD)) then break;
+            hp := food_delta(who,food_queue[i+2]);
+            if (hp > 0) then critter_heal(who,hp);
+            break;
+         end
+      end
+   end
+   resize_array(food_queue,n);
+end
+
+procedure heal_party_to_field_cap begin
+   variable list, crit, max_hp, cur_hp, cap_hp, dude_healed := 0, dude_capped := 0;
+   list := party_member_list(false);
+   foreach (crit in list) begin
+      if (crit != 0 and ((critter_state(crit) bwand CRITTER_IS_DEAD) == 0)) then begin
+         if (critter_kill_type(crit) == KILL_TYPE_robot_kills or get_proto_data(obj_pid(crit),PROTO_CR_BODY_TYPE) == CR_BODY_ROBOTIC or (get_object_data(crit,OBJ_DATA_DAMAGE_FLAGS) bwand DAM_KNOCKED_OUT)) then continue;
+         max_hp := get_critter_stat(crit, STAT_max_hp);
+         cur_hp := get_critter_stat(crit, STAT_current_hp);
+         cap_hp := (max_hp * cfg_field_cap_pct) / 100;
+         if (cap_hp < 1 and max_hp > 0) then cap_hp := 1;
+         if (cur_hp < cap_hp) then begin
+            critter_heal(crit, cap_hp - cur_hp);
+            if (crit == dude_obj) then dude_healed := 1;
+         end else if (crit == dude_obj and cur_hp < max_hp) then begin
+            dude_capped := 1;
+         end
+      end
+   end
+   if (dude_healed) then
+      display_msg(get_msg(100));
+   else if (dude_capped) then
+      display_msg(get_msg(101));
+end
+
+procedure discard_sleep begin
+   sleep_pending := 0;
+   sleep_pending_tick := 0;
+   sleep_pending_map := -1;
+end
+
+procedure confirm_sleep begin
+   variable expected := sleep_pending_tick;
+   variable origin := sleep_pending_map;
+   if (not sleep_pending) then return;
+   call discard_sleep;
+   if ((get_game_mode bwand (WORLDMAP bwor LOADGAME)) or cur_map_index != origin) then return;
+   // A mismatch is terminal: later waiting must never "catch up" to this tick.
+   if (game_time != expected) then return;
+   set_sfall_global(M4_CONFIRMED_SLEEP, game_time);
+end
+
+procedure timer_selection begin
+   call confirm_sleep;
+   timer_line := get_sfall_arg;
+   rest_start_time := game_time;
+   rest_start_map := cur_map_index;
+   rest_local_start := (get_game_mode bwand (WORLDMAP bwor LOADGAME)) == 0;
+   timer_active := 1;
+end
+
+procedure mode_changed begin
+   variable event := get_sfall_arg;
+   variable old_mode := get_sfall_arg;
+   if (event != 0 or (get_game_mode bwand LOADGAME) or (old_mode bwand LOADGAME)) then begin
+      call discard_sleep;
+      rest_local_start := 0;
+      timer_active := 0;
+      if (event != 0) then return;
+   end
+   if (get_game_mode bwand WORLDMAP) then begin
+      if (get_sfall_global_int("NAG_CHAS")) then set_sfall_global("NAG_CHAS",0);
+      if (get_sfall_global_int("NAG_ALLY")) then set_sfall_global("NAG_STOP",1);
+      call discard_sleep;
+      rest_local_start := 0;
+   end
+   if (not (get_game_mode bwand PIPBOY)) then begin
+      call confirm_sleep;
+      timer_active := 0;
+      rest_local_start := 0;
+   end
+end
+
+procedure resttimer_hook begin
+   variable tick := get_sfall_arg;
+   variable event := get_sfall_arg;
+   if (event == -1) then begin
+      call discard_sleep;
+      rest_local_start := 0;
+      timer_active := 0;
+      return;
+   end
+   // No SETRESTTIMER for "until healed": stop the unbounded vanilla loop.
+   if (not timer_active) then begin
+      if (event == 0) then set_sfall_return(1);
+      return;
+   end
+   call flush_food;
+   if (event != 1) then return;
+   timer_active := 0;
+   if (rest_local_start and timer_line >= 0 and timer_line <= 7 and
+       not (get_game_mode bwand (WORLDMAP bwor LOADGAME)) and cur_map_index == rest_start_map and
+       tick - rest_start_time >= M4_FATIGUE_SLEEP_TICKS) then begin
+      sleep_pending := 1;
+      sleep_pending_tick := tick;
+      sleep_pending_map := rest_start_map;
+   end
+   rest_local_start := 0;
+   if (tick - rest_start_time < cfg_min_rest_hours * ONE_GAME_HOUR) then return;
+   if (get_sfall_global_int("NAG_CHAS")) then set_sfall_global("NAG_CHAS",0);
+   // Fixed-duration lines 0..7 only. Waiting until a time of day never heals.
+   if (timer_line >= 0 and timer_line <= 7) then call heal_party_to_field_cap;
+end
+
+procedure start begin
+   variable ini := "mods\\survival_rest.ini", val;
+   if (game_loaded) then begin
+      call discard_sleep;
+      timer_line := -1;
+      timer_active := 0;
+      rest_local_start := 0;
+      rest_start_map := -1;
+      val := get_ini_setting(ini + "|General|Enabled");
+      if (val == 0) then begin
+         cfg_enabled := 0;
+         return;
+      end
+      val := get_ini_setting(ini + "|Rest|FieldCapPct");
+      if (val > 0) then cfg_field_cap_pct := val;
+      val := get_ini_setting(ini + "|Rest|MinRestHoursForFieldHeal");
+      if (val > 0) then cfg_min_rest_hours := val;
+      val := get_ini_setting(ini + "|Food|FoodCapPct");
+      if (val > 0) then cfg_food_cap_pct := val;
+      val := get_ini_setting(ini + "|Stimpaks|StimpakCost");
+      if (val > 0) then cfg_stim_cost := val;
+      val := get_ini_setting(ini + "|Stimpaks|SuperStimpakCost");
+      if (val > 0) then cfg_super_stim_cost := val;
+
+      rest_msg_id := add_extra_msg_file("survival_rest.msg");
+      call apply_stimpak_costs;
+
+      food_queue := load_array("med4.food.v1");
+      if (not food_queue) then begin
+         food_queue := create_array_list(0);
+         save_array("med4.food.v1",food_queue);
+      end
+      call apply_mode;
+      register_hook_proc(HOOK_RESTTIMER,resttimer_hook);
+      register_hook_proc(M4_SETRESTTIMER,timer_selection);
+      register_hook_proc(M4_DRUGSEFFECT,food_effect);
+      register_hook_proc(HOOK_GAMEMODECHANGE,mode_changed);
+      set_global_script_repeat(10);
+   end
+   if (cfg_enabled) then begin
+      call flush_food;
+      if (get_sfall_global_int("NAG_CHAS") and (get_game_mode bwand WORLDMAP)) then set_sfall_global("NAG_CHAS",0);
+   end
+end
+
+procedure map_enter_p_proc begin
+   if (rest_start_map != cur_map_index) then begin
+      call discard_sleep;
+      timer_active := 0;
+      rest_local_start := 0;
+   end
+   if (cfg_enabled) then begin
+      call apply_stimpak_costs;
+      call apply_mode;
+      call flush_food;
+   end
+end

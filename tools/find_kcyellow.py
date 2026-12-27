@@ -17,9 +17,9 @@ def search_dat(dat_path, query):
                 print(f"Found in {os.path.basename(dat_path)}: {name}")
 
 for d in [
-    r"E:\Fallout2_Ultimate\Fallout2_Gameplay\master.dat",
-    r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu.dat",
-    r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian.dat"
+    r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\master.dat",
+    r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu.dat",
+    r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian.dat"
 ]:
     search_dat(d, "yellow")
     search_dat(d, "dog")

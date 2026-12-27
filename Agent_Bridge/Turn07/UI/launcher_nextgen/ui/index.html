@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fallout 2: Авторская сборка 2026 // Pip-Boy 2000 Plus</title>
+  <link rel="icon" type="image/png" href="assets/vault13_icon.png">
+  <link rel="shortcut icon" href="assets/vault13_icon.ico">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/crt.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/authentic-crt.css">
+  <link rel="stylesheet" href="css/pipboy-tv.css">
+</head>
+<body class="crt-flicker">
+  <div class="crt-container">
+    <!-- Hardware Canvas for Floating Radioactive Ash & Embers -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- CRT Tube Overlays: Scanlines, Convex Glass Vignette, Tube Bezel -->
+    <div id="crt-overlay" class="crt-overlay">
+      <div class="crt-vignette"></div>
+      <div class="crt-tube-bezel"></div>
+    </div>
+
+    <div class="app-wrapper">
+      <!-- 1. Header Bar -->
+      <header class="app-header">
+        <div class="brand-section">
+          <img src="assets/vault_tec_clean_emblem.svg" alt="Vault-Tec Logo" class="brand-vault-logo" style="height: 28px; width: 28px; vertical-align: middle; margin-right: 8px;">
+          <span class="brand-logo glow-text">VAULT-TEC</span>
+          <span class="brand-badge" style="display: inline-flex; align-items: center; gap: 6px;">
+            <img src="assets/vault13_icon.png" style="width: 18px; height: 18px; vertical-align: middle;" alt="Vault 13 Gear">
+            <span>VAULT 13 // PIP-BOY 2000 PLUS</span>
+          </span>
+          <span style="font-size: 11px; color: var(--phosphor-dim);">// АВТОРСКАЯ СБОРКА 2026</span>
+        </div>
+
+        <div class="header-status-pills">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span>ДВИЖОК: SFALL 5.1.5.1</span>
+          </div>
+          <div class="status-pill">
+            <span class="status-dot" style="background-color: var(--cyan-primary); box-shadow: 0 0 6px rgba(0,229,255,0.5);"></span>
+            <span id="header-res-pill">ЭКРАН: 2560x1440 2K</span>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <button id="btn-toggle-lang" class="ctrl-btn" title="Переключение языка игры и лаунчера (RU / EN)">LANG: RU</button>
+          <button id="btn-toggle-sound" class="ctrl-btn" title="Включение/отключение звуков интерфейса">SOUND: ON</button>
+          <button id="btn-toggle-hum" class="ctrl-btn" title="Включение/отключение лампового фонового гула ЭЛТ">HUM: ON</button>
+          <button id="btn-toggle-crt" class="ctrl-btn" title="Переключение эффекта кинескопа: NEW (натуральный) / CLASSIC (старый) / OFF">CRT: NEW</button>
+        </div>
+      </header>
+
+      <!-- 2. Main Body (Sidebar + Viewport) -->
+      <div class="app-body">
+        <!-- Sidebar Navigation -->
+        <nav class="app-sidebar">
+          <div class="terminal-nav-plate" aria-hidden="true"><span>VAULT-TEC / NAV</span><b>06</b></div>
+          <button class="nav-item active" data-view="launch" aria-current="page">
+            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5.5h18v13H3z M9 9l6 3-6 3z M6 21h12"/></svg></span>
+            <span class="nav-label">ЗАПУСК ИГРЫ</span>
+          </button>
+          <button class="nav-item" data-view="catalog">
+            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v15H4z M4 8h16 M8 12h2 M13 12h4 M8 16h2 M13 16h4 M7 3v3 M17 3v3"/></svg></span>
+            <span class="nav-label" id="nav-catalog-label">КАТАЛОГ МОДОВ (52)</span>
+          </button>
+          <button class="nav-item" data-view="settings">
+            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h4m4 0h8M4 12h9m4 0h3M4 18h3m4 0h9"/><circle cx="10" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg></span>
+            <span class="nav-label">НАСТРОЙКИ ИГРЫ</span>
+          </button>
+          <button class="nav-item" data-view="saves">
+            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3.5h12l3 3v14H5z M8 3.5v5h8v-5 M8 20.5v-8h9v8 M13 5v2"/></svg></span>
+            <span class="nav-label">СОХРАНЕНИЯ</span>
+          </button>
+          <button class="nav-item" data-view="feedback">
+            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 18v-5a8 8 0 0 1 16 0v5 M4 13h4v6H6a2 2 0 0 1-2-2 M20 13h-4v6h2a2 2 0 0 0 2-2 M16 19c0 2-2 2-5 2"/></svg></span>
+            <span class="nav-label">СВЯЗЬ И БАГ-РЕПОРТ</span>
+          </button>
+          <button class="nav-item" data-view="changelog">
+            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h11l3 3v13H5z M15 4v4h4 M8 11h8 M8 14h8 M8 17h5 M3 6v14"/></svg></span>
+            <span class="nav-label">ЖУРНАЛ ИЗМЕНЕНИЙ</span>
+          </button>
+
+          <div class="sidebar-vaultboy">
+            <div class="terminal-tuner-plate" aria-hidden="true"><span>PIP-BOY 2000</span><span>VT &#183; 13</span></div>
+            <div id="pipboy-tv-screen" class="crt-screen-frame" data-program="launch">
+              <div class="tuner-picture-tube" aria-hidden="true">
+                <div class="tuner-channel-program crt-hologram">
+                  <img id="pipboy-channel-img" class="tuner-actor" src="assets/vault_boy_thumbsup.png" alt="">
+                </div>
+                <div class="crt-scanline-overlay"></div>
+                <div class="tuner-interference"></div>
+                <div class="tuner-photo-shading"></div>
+                <span id="pipboy-channel-badge" class="crt-channel-badge">CH-01</span>
+              </div>
+            </div>
+            <div class="vaultboy-tag">
+              <span class="crt-status-dot" aria-hidden="true"></span><span id="pipboy-channel-label">ПОЛЕВОЙ ТЕРМИНАЛ</span>
+            </div>
+            <div class="terminal-tuner-foot"><span aria-hidden="true">SIG / A</span><i aria-hidden="true"></i><button type="button" class="tuner-motion" id="btn-tuner-motion" aria-pressed="true">MOTION: ON</button></div>
+          </div>
+        </nav>
+
+        <!-- Viewport Area -->
+        <main class="app-viewport">
+          <!-- VIEW 1: ЗАПУСК -->
+          <section id="view-launch" class="view-page active">
+            <!-- AUTO-UPDATE BANNER (GitHub Releases) -->
+            <div id="update-banner" class="update-banner" style="display: none;">
+              <div class="update-banner-main">
+                <div class="update-banner-info">
+                  <div class="update-banner-title">
+                    <span id="update-banner-heading">ДОСТУПНО ОБНОВЛЕНИЕ ИГРЫ</span>
+                    <span id="update-version-badge" class="update-version-badge">v1.0.0</span>
+                    <span id="update-size-label" class="update-size-label"></span>
+                  </div>
+                  <div id="update-changelog-line" class="update-changelog-line"></div>
+                </div>
+                <div class="update-banner-actions">
+                  <button id="btn-update-action" class="btn-update-action">ОБНОВИТЬ ИГРУ</button>
+                </div>
+              </div>
+              <div id="update-progress-wrap" class="update-progress-wrap" style="display: none;">
+                <div class="update-progress-track">
+                  <div id="update-progress-bar" class="update-progress-bar" style="width: 0%;"></div>
+                </div>
+                <div class="update-progress-meta">
+                  <span role="status" id="update-status-text">Подготовка...</span>
+                  <span id="update-percent-text">0%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="quick-health-bar" id="quick-health-banner" role="status">
+              <span id="quick-health-icon">···</span><strong id="quick-health-title">Проверка</strong>
+              <span id="quick-health-desc"></span>
+              <button class="ctrl-btn" id="btn-quick-doctor">ДИАГНОСТИКА</button>
+              <button class="ctrl-btn" id="btn-quick-isolate" style="display:none">ИЗОЛИРОВАТЬ</button>
+            </div>
+            <div class="launch-grid">
+              <!-- PROFILE 1: ULTIMATE / EXPANDED -->
+              <div class="profile-card">
+                <div class="profile-hero">
+                  <img class="profile-poster-img" src="assets/new_reno_hero.png" alt="Ultimate / Expanded">
+                  <div class="profile-badge-overlay" id="badge-gameplay-mods">ECCO + АВТОРСКИЕ МОДЫ (40 АКТИВНЫХ)</div>
+                </div>
+                <div class="profile-content">
+                  <div class="profile-title">ULTIMATE / EXPANDED</div>
+                  <div class="profile-subtitle">RPU v28 + баланс EcCo + авторские моды (sFall 5.1.5.1)</div>
+                  <div class="profile-story">
+                    <p class="story-lead">Расширенный режим со всеми модами и переработанным балансом.</p>
+                    <p id="gameplay-story-desc">К Restoration Project добавлены 40 активных модулей: экономика и крафт EcCo (44 рецепта), баллистика патронов, пакеты Foxx и KeysHelp, новое воровство с охраной и тюрьмами, разнообразие массовки, плавная стрелка и тактические встречи [ТЕСТИРУЕТСЯ], живые голоса городов, 248 говорящих голов и музыка 44.1 кГц (52 карточки в каталоге с учётом планов v1.1).</p>
+                    <p class="story-tail">Перевод без цензуры 1С — в духе классики 1998 года.</p>
+                  </div>
+                  <button id="btn-launch-gameplay" class="btn-launch">
+                    <span>▶ ЗАПУСК ULTIMATE / EXPANDED</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- PROFILE 2: CANON / CLEAN -->
+              <div class="profile-card">
+                <div class="profile-hero">
+                  <img class="profile-poster-img" src="assets/posters/dustlight.png" alt="Canon / Clean">
+                  <div class="profile-badge-overlay" style="border-color: var(--amber-primary); color: var(--amber-primary);">RPU БЕЗ ECCO // CANON &amp; CLEAN</div>
+                </div>
+                <div class="profile-content">
+                  <div class="profile-title">CANON / CLEAN (КЛАССИКА)</div>
+                  <div class="profile-subtitle">RPU v28 без EcCo · выбор движка Dustlight CE / sFall</div>
+                  <div class="profile-story">
+                    <p class="story-lead">Оригинальный баланс Fallout 2 на базе Restoration Project.</p>
+                    <p>Исправления багов RPU, перевод 18+ без цензуры, 248 говорящих голов (включая Коннара №70) и музыка 44.1 кГц. Без экономики EcCo, крафта, Last Stand, живых голосов и нового воровства.</p>
+                    <p class="story-tail">Для тех, кто хочет классический баланс 1998 года без лишних усложнений.</p>
+                  </div>
+                  <div class="hd-engine-box">
+                    <div id="hd-engine-label" class="hd-engine-label">Движок запуска:</div>
+                    <div class="hd-engine-switch" role="radiogroup" aria-labelledby="hd-engine-label">
+                      <button type="button" id="hd-engine-opt-dustlight" class="hd-engine-btn active" role="radio" aria-checked="true" data-engine="dustlight">
+                        <span class="hd-engine-title">Dustlight CE</span>
+                        <span class="hd-engine-tag">Свет и тени (DX11)</span>
+                      </button>
+                      <button type="button" id="hd-engine-opt-sfall" class="hd-engine-btn" role="radio" aria-checked="false" data-engine="sfall">
+                        <span class="hd-engine-title">Classic sFall</span>
+                        <span class="hd-engine-tag">5.1.5.1 · Все QoL</span>
+                      </button>
+                    </div>
+                    <p id="hd-engine-note" class="hd-engine-note">Динамическое освещение, мягкие тени, светящийся огонь/экраны и тёмные ночи (Ctrl+F7), плюс поддержка HD-пака 2x/3x/4x в папке hd/ (Ctrl+F8). Ограничение CE: не работают sFall-модули (.int) — подсветка по Shift, автоперезарядка и автодвери.</p>
+                  </div>
+                  <button id="btn-launch-hd" class="btn-launch btn-launch--amber">
+                    <span>▶ ЗАПУСК CANON · DUSTLIGHT</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- QUICK QoL & TUTORIAL TOGGLE PANEL -->
+            <div class="launch-quick-qol-panel">
+              <div class="qol-panel-title">
+                <span class="qol-icon">⚡</span>
+                <span>БЫСТРЫЕ НАСТРОЙКИ ИГРЫ (ДЛЯ ОБОИХ РЕЖИМОВ)</span>
+              </div>
+              <div class="qol-toggles-grid">
+                <!-- 1. ВСЕГДА БЕГАТЬ -->
+                <label class="qol-toggle-item">
+                  <input type="checkbox" id="quick-toggle-alwaysrun" class="qol-checkbox" checked>
+                  <div class="qol-label-desc">
+                    <span class="qol-label-text">Всегда бегать (Auto-Run)</span>
+                    <span class="qol-subtext">Персонаж передвигается бегом по умолчанию без удержания Shift</span>
+                  </div>
+                </label>
+
+                <!-- 2. АВТОПЕРЕЗАРЯДКА -->
+                <label class="qol-toggle-item">
+                  <input type="checkbox" id="quick-toggle-autoreload" class="qol-checkbox">
+                  <div class="qol-label-desc">
+                    <span class="qol-label-text">Автоперезарядка оружия</span>
+                    <span class="qol-subtext">Автоматически пополняет боезапас из рюкзака после окончания боя</span>
+                  </div>
+                </label>
+
+                <!-- 3. ОБЪЕДИНЕННАЯ ТАКТИЧЕСКАЯ ПОДСВЕТКА (ОБЪЕДИНИ !!!) -->
+                <div class="qol-unified-highlight-card">
+                  <!-- Левая колонка: Подсветка предметов и Линия видимости CheckLOS -->
+                  <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <label style="display: flex; align-items: flex-start; gap: 8px; cursor: pointer;">
+                      <input type="checkbox" id="quick-toggle-hl-master" class="qol-checkbox" checked style="width: 18px; height: 18px; margin-top: 2px; accent-color: var(--green-primary); cursor: pointer;">
+                      <div class="qol-label-desc">
+                        <span class="qol-label-text">Подсветка предметов (Shift / Caps)</span>
+                        <span class="qol-subtext">Цветные контуры предметов, сундуков и тел при зажатом Shift</span>
+                      </div>
+                    </label>
+                    <label style="display: flex; align-items: flex-start; gap: 8px; cursor: pointer;">
+                      <input type="checkbox" id="quick-toggle-hl-checklos" class="qol-checkbox" checked style="width: 18px; height: 18px; margin-top: 2px; accent-color: var(--green-primary); cursor: pointer;">
+                      <div class="qol-label-desc">
+                        <span class="qol-label-text">Линия видимости</span>
+                        <span class="qol-subtext">Честный режим: скрывать подсветку за глухими стенами без рентгена</span>
+                      </div>
+                    </label>
+                    <label style="display: flex; align-items: flex-start; gap: 8px; cursor: pointer;">
+                      <input type="checkbox" id="quick-toggle-hl-critters" class="qol-checkbox" checked style="width: 18px; height: 18px; margin-top: 2px; accent-color: var(--green-primary); cursor: pointer;">
+                      <div class="qol-label-desc">
+                        <span class="qol-label-text">Враги и существа заранее (Shift / Caps)</span>
+                        <span class="qol-subtext">Оранжевый контур живых целей в прямой видимости ещё до начала боя</span>
+                      </div>
+                    </label>
+                    <label style="display: flex; align-items: flex-start; gap: 8px; cursor: pointer;">
+                      <input type="checkbox" id="quick-toggle-hl-combat-lof" class="qol-checkbox" checked style="width: 18px; height: 18px; margin-top: 2px; accent-color: var(--green-primary); cursor: pointer;">
+                      <div class="qol-label-desc">
+                        <span class="qol-label-text">Прострел врагов в бою (Красный)</span>
+                        <span class="qol-subtext">Сразу подсвечивает врагов на линии огня оружия без наведения прицела</span>
+                      </div>
+                    </label>
+                  </div>
+
+                  <!-- Правая колонка: Выделение целей в бою -->
+                  <div style="display: flex; flex-direction: column; gap: 6px; justify-content: center; height: 100%;">
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                      <span class="qol-label-text">Выделение врагов в бою</span>
+                    </div>
+                    <select id="quick-select-target-highlight" class="form-select qol-inline-select">
+                      <option value="2" selected>Все цели в бою (Красный контур)</option>
+                      <option value="1">Цель под курсором (Фокус)</option>
+                      <option value="0">Отключено</option>
+                    </select>
+                    <span class="qol-subtext">Красная обводка вокруг врагов в пошаговом бою</span>
+                  </div>
+                </div>
+
+                <!-- 4. ЗАКРЫТИЕ ИНВЕНТАРЯ КЛИКОМ ВНЕ ОКНА -->
+                <label class="qol-toggle-item">
+                  <input type="checkbox" id="quick-toggle-qol-clickoutside" class="qol-checkbox" checked>
+                  <div class="qol-label-desc">
+                    <span class="qol-label-text">Закрытие инвентаря кликом вне окна</span>
+                    <span class="qol-subtext">Клик в свободную область экрана закрывает инвентарь или сундук</span>
+                  </div>
+                </label>
+
+                <!-- 5. ОБУЧЕНИЕ В ХРАМЕ ИСПЫТАНИЙ -->
+                <label class="qol-toggle-item">
+                  <input type="checkbox" id="quick-toggle-temple-tutorial" class="qol-checkbox" checked>
+                  <div class="qol-label-desc">
+                    <span class="qol-label-text">Обучение в Храме Испытаний</span>
+                    <span class="qol-subtext">Подсказки старейшин в храме по тактике боя, ловушкам и выживанию</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 2: КАТАЛОГ МОДОВ -->
+          <section id="view-catalog" class="view-page">
+            <div class="catalog-filters">
+              <input id="catalog-search" type="search" aria-label="Поиск модов" placeholder="Поиск модов">
+              <button class="filter-pill active" data-filter="ALL">ВСЕ (52 МОДОВ)</button>
+              <button class="filter-pill" data-filter="КВЕСТЫ">КВЕСТЫ И МИР</button>
+              <button class="filter-pill" data-filter="ВИЗУАЛ">ВИЗУАЛ И АНИМАЦИИ</button>
+              <button class="filter-pill" data-filter="СПУТНИКИ">НАПАРНИКИ</button>
+              <button class="filter-pill" data-filter="ГЕЙМПЛЕЙ">ГЕЙМПЛЕЙ И УДОБСТВО</button>
+              <button class="filter-pill" data-filter="КОМЬЮНИТИ">КОМЬЮНИТИ (ФОКС)</button>
+              <button class="filter-pill" data-filter="ТЕСТИРУЕТСЯ" style="color: #00ff66; border-color: rgba(0, 255, 102, 0.45);">[✓] ТЕСТИРУЮТСЯ (ВКЛЮЧЕНЫ)</button>
+              <button class="filter-pill" data-filter="В ПЛАНАХ" style="color: #ffb000; border-color: rgba(255, 176, 0, 0.45);">[◷] В ПЛАНАХ (НЕ ВКЛЮЧЕНЫ)</button>
+              <button class="filter-pill" data-filter="ЗВУК">ЗВУК 44.1 КГЦ</button>
+              <button class="filter-pill" data-filter="ДВИЖОК">ДВИЖОК И ЯДРО</button>
+              <button class="filter-pill" data-filter="ПЕРЕВОД">ПЕРЕВОД 18+</button>
+              <button id="btn-toggle-thumbs" class="view-toggle-btn" style="margin-left: auto;" title="Переключение режима каталога: постеры или компактный текстовый список">[▤] ПОСТЕРЫ: ВКЛ</button>
+            </div>
+            <div id="catalog-cards-container" class="catalog-grid"></div>
+          </section>
+
+          <!-- VIEW 3: НАСТРОЙКИ ГРАФИКИ -->
+          <section id="view-settings" class="view-page">
+            <div class="config-container">
+              <div class="section-box">
+                <div class="section-title">ДИСПЛЕЙ И ВИДЕОРЕЖИМ</div>
+                <div class="section-desc">Настройки сразу сохраняются в конфигах игры.</div>
+
+                <div class="form-group">
+                  <div class="form-label-block">
+                    <span class="form-label">1. РАЗРЕШЕНИЕ ЭКРАНА:</span>
+                    <span class="form-hint">Родное разрешение вашего монитора, чтобы картинка была чёткой и не расплывалась.</span>
+                  </div>
+                  <select id="select-res" class="form-select">
+                    <option value="1920x1080" selected>1920x1080 (Full HD 1080p — Рекомендуется)</option>
+                    <option value="2560x1440">2560x1440 (2K QHD)</option>
+                    <option value="3840x2160">3840x2160 (4K Ultra HD)</option>
+                    <option value="1600x900">1600x900</option>
+                    <option value="1280x720">1280x720 (720p HD)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <div class="form-label-block">
+                    <span class="form-label">2. РЕЖИМ ОТОБРАЖЕНИЯ:</span>
+                    <span class="form-hint">Для быстрого переключения между окнами выберите режим без рамок.</span>
+                  </div>
+                  <select id="select-mode" class="form-select">
+                    <option value="fullscreen" selected>На весь экран</option>
+                    <option value="borderless">Окно без рамок (Borderless)</option>
+                    <option value="windowed">Оконный режим (Windowed)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <div class="form-label-block">
+                    <span class="form-label">3. МАСШТАБ ИНТЕРФЕЙСА (SCALE):</span>
+                    <span class="form-hint">Недоступны масштабы, при которых остаётся меньше 640×480.</span>
+                  </div>
+                  <select id="select-scale" class="form-select">
+                    <option value="2x" selected>2X (Крупный чёткий интерфейс — для Full HD и 2K)</option>
+                    <option value="1x">1X (Мелкий оригинальный интерфейс без увеличения)</option>
+                    <option value="4x">4X (Очень крупный интерфейс — для 4K)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <div class="form-label-block">
+                    <span class="form-label">4. СГЛАЖИВАНИЕ КАРТИНКИ:</span>
+                    <span class="form-hint">Сохранить чёткие края пикселей или сгладить их.</span>
+                  </div>
+                  <select id="select-filter" class="form-select">
+                    <option value="point" selected>Чёткие пиксели (резкий пиксель-арт и шрифты)</option>
+                    <option value="bilinear">Мягкое сглаживание (билинейное)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <div class="form-label-block">
+                    <span class="form-label">5. ЦВЕТОКОРРЕКЦИЯ И ЭФФЕКТЫ (RESHADE):</span>
+                    <span class="form-hint">Необязательные фильтры изображения. Включаются только по желанию.</span>
+                  </div>
+                  <select id="select-reshade" class="form-select">
+                    <option value="off" selected>Выключено (оригинальная картинка, самые чёткие шрифты)</option>
+                    <option value="soft">Мягкий пресет #163 (дебандинг и тёплый LUT)</option>
+                    <option value="cinema">Контрастный пресет #88 (дебандинг и глубокие тени LUT)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <div class="form-label-block">
+                    <span class="form-label">6. ОГРАНИЧЕНИЕ КАДРОВ (FPS LOCK):</span>
+                    <span class="form-hint">Лимит драйвера NVIDIA. В sFall остаётся LimitFPS=0.</span>
+                    <span id="drs-status" class="form-hint" role="status"></span>
+                  </div>
+                  <select id="select-fps" class="form-select">
+                    <option value="0" selected>Без ограничения (Рекомендуется · sFall FAQ)</option>
+                    <option value="60">60 FPS (Ограничитель драйвера — может вызывать лаги DX9)</option>
+                    <option value="120">120 FPS (Для экранов 120 Гц)</option>
+                    <option value="144">144 FPS (Для мониторов 144 Гц)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="section-box">
+                <div class="section-title">ЗВУК И МУЗЫКАЛЬНЫЙ БАЛАНС</div>
+                <div class="section-desc">Громкость музыки Марка Моргана (44.1 кГц) и игровых звуков.</div>
+
+                <div class="form-group">
+                  <div class="form-label-block">
+                    <span class="form-label">МУЗЫКАЛЬНЫЕ КОМПОЗИЦИИ:</span>
+                    <span class="form-hint">Громкость фоновой музыки локаций.</span>
+                  </div>
+                  <div class="slider-container">
+                    <input id="slider-music" type="range" min="0" max="100" value="80" class="form-slider">
+                    <span id="val-music" class="slider-val">80%</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <div class="form-label-block">
+                    <span class="form-label">ЗВУКОВЫЕ ЭФФЕКТЫ (SFX):</span>
+                    <span class="form-hint">Громкость выстрелов, шагов и взрывов.</span>
+                  </div>
+                  <div class="slider-container">
+                    <input id="slider-sfx" type="range" min="0" max="100" value="80" class="form-slider">
+                    <span id="val-sfx" class="slider-val">80%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="section-box">
+                <div class="section-title">ИГРОВОЙ ПРОЦЕСС И УДОБСТВО</div>
+                <div class="section-desc">Удобные мелочи, которые экономят время в игре.</div>
+
+                <div class="form-group">
+                  <label class="diag-checkbox-label" style="margin-top: 4px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input id="toggle-autoreload" type="checkbox" style="width: 18px; height: 18px; accent-color: var(--green-primary);">
+                    <span style="font-size: 13px; color: var(--text-main);">Автоматическая перезарядка оружия после боя (пополнение патронов из рюкзака)</span>
+                  </label>
+                </div>
+
+                <div class="form-group">
+                  <label class="diag-checkbox-label" style="margin-top: 8px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input id="toggle-alwaysrun" type="checkbox" checked style="width: 18px; height: 18px; accent-color: var(--green-primary);">
+                    <span style="font-size: 13px; color: var(--text-main);">Всегда бегать (Auto-Run по умолчанию)</span>
+                  </label>
+                </div>
+
+                <div class="form-group">
+                  <label class="diag-checkbox-label" style="margin-top: 8px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input id="toggle-temple-tutorial" type="checkbox" checked style="width: 18px; height: 18px; accent-color: var(--green-primary);">
+                    <span style="font-size: 13px; color: var(--text-main);">Обучающие подсказки в Храме Испытаний (советы по механике, клавишам и выживанию)</span>
+                  </label>
+                </div>
+
+                <div class="form-group">
+                  <label class="diag-checkbox-label" style="margin-top: 8px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input id="toggle-autodoors" type="checkbox" checked style="width: 18px; height: 18px; accent-color: var(--green-primary);">
+                    <span style="font-size: 13px; color: var(--text-main);">Автоматически открывать незапертые двери при подходе персонажа</span>
+                  </label>
+                </div>
+
+                <div class="form-group">
+                  <label class="diag-checkbox-label" style="margin-top: 8px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input id="toggle-qol-clickoutside" type="checkbox" checked style="width: 18px; height: 18px; accent-color: var(--green-primary);">
+                    <span style="font-size: 13px; color: var(--text-main);">Закрывать инвентарь и сундуки кликом по пустому месту экрана</span>
+                  </label>
+                </div>
+
+                <div class="form-group">
+                  <label class="diag-checkbox-label" style="margin-top: 8px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input id="toggle-qol-closeontakeall" type="checkbox" checked style="width: 18px; height: 18px; accent-color: var(--green-primary);">
+                    <span style="font-size: 13px; color: var(--text-main);">Автоматически закрывать пустой контейнер после кнопки «Забрать всё»</span>
+                  </label>
+                </div>
+
+                <div class="form-group">
+                  <label class="diag-checkbox-label" style="margin-top: 8px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input id="toggle-mapblur" type="checkbox" style="width: 18px; height: 18px; accent-color: var(--green-primary);">
+                    <span style="font-size: 13px; color: var(--text-main);">Мягкое размытие фона за меню Паузы, Персонажа и Pip-Boy (диалоги и инвентарь чёткие)</span>
+                  </label>
+                </div>
+
+                <div class="form-group">
+                  <label class="diag-checkbox-label" style="margin-top: 8px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input id="toggle-wasteland-voices" type="checkbox" checked style="width: 18px; height: 18px; accent-color: var(--green-primary);">
+                    <span style="font-size: 13px; color: var(--text-main);">Живые голоса Пустоши — фоновые реплики жителей и напарников (в расширенном режиме)</span>
+                  </label>
+                </div>
+
+                <div class="form-group">
+                  <label class="diag-checkbox-label" style="margin-top: 8px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input id="toggle-laststand-surrender" type="checkbox" checked style="width: 18px; height: 18px; accent-color: var(--green-primary);">
+                    <span style="font-size: 13px; color: var(--text-main);">Раненые противники могут сдаться [ТЕСТИРУЕТСЯ]</span>
+                  </label>
+                </div>
+
+                <div class="form-group">
+                  <label class="diag-checkbox-label" style="margin-top: 8px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input id="toggle-dynamic-theft" type="checkbox" checked style="width: 18px; height: 18px; accent-color: var(--green-primary);">
+                    <span style="font-size: 13px; color: var(--text-main);">Новое воровство и реакция свидетелей [ТЕСТИРУЕТСЯ] (в расширенном режиме)</span>
+                  </label>
+                </div>
+
+                <div class="form-group">
+                  <label class="diag-checkbox-label" style="margin-top: 8px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input id="toggle-npc-variety" type="checkbox" checked style="width: 18px; height: 18px; accent-color: var(--green-primary);">
+                    <span style="font-size: 13px; color: var(--text-main);">Разнообразие внешности массовки [ТЕСТИРУЕТСЯ] (в расширенном режиме)</span>
+                  </label>
+                </div>
+
+                <div class="form-group">
+                  <label class="diag-checkbox-label" style="margin-top: 8px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input id="toggle-smooth-arrow" type="checkbox" checked style="width: 18px; height: 18px; accent-color: var(--green-primary);">
+                    <span style="font-size: 13px; color: var(--text-main);">Плавное движение по клику вне боя [ТЕСТИРУЕТСЯ]</span>
+                  </label>
+                  <label class="diag-checkbox-label" style="margin-top: 8px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input id="toggle-tactical-encounters" type="checkbox" checked style="width: 18px; height: 18px; accent-color: var(--green-primary);">
+                    <span style="font-size: 13px; color: var(--text-main);">Тактические встречи: Скиталец + Скрытность [ТЕСТИРУЕТСЯ]</span>
+                  </label>
+                  <div class="form-label-block" style="margin-top: 8px;">
+                    <span id="medicine-status" role="status" style="font-size: 13px; color: var(--text-main);">Медицина V2: проверка…</span>
+                    <span class="form-hint">Только просмотр. Частичное отключение может оставить напарника в нокауте после загрузки.</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="diag-checkbox-label" style="margin-top: 8px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input id="toggle-run-speed" type="checkbox" checked style="width: 18px; height: 18px; accent-color: var(--green-primary);">
+                    <span style="font-size: 13px; color: var(--text-main);">Ускоренный бег героя и напарников (убирает черепаший шаг в броне)</span>
+                  </label>
+                </div>
+
+                <div class="form-group">
+                  <label class="diag-checkbox-label" style="margin-top: 8px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input id="toggle-smooth-scroll" disabled type="checkbox" checked style="width: 18px; height: 18px; accent-color: var(--green-primary);">
+                    <span style="font-size: 13px; color: var(--text-main);">Плавный ввод · всегда включён (ProcessorIdle=1)</span>
+                  </label>
+                </div>
+
+                <div class="form-group" style="margin-top: 14px;">
+                  <div class="form-label-block">
+                    <span id="label-game-language-title" class="form-label">ЯЗЫК ИГРЫ И ЛАУНЧЕРА (RU / EN):</span>
+                    <span id="label-game-language-hint" class="form-hint">Язык меню, диалогов и озвучки.</span>
+                  </div>
+                  <select id="select-game-language" class="form-select" style="max-width: 320px;">
+                    <option value="russian" selected>Русский (1С + Фаргус, CP1251)</option>
+                    <option value="english">English (Original 1998 + RPU)</option>
+                  </select>
+                </div>
+
+                <div class="form-group" style="margin-top: 14px;">
+                  <div class="form-label-block">
+                    <span class="form-label">СКОРОСТЬ ИГРЫ И АНИМАЦИЙ (sFall):</span>
+                    <span class="form-hint">В классическом профиле скорость всегда равна 100%.</span>
+                  </div>
+                  <select id="select-game-speed" class="form-select" style="max-width: 320px;">
+                    <option value="100">100% — Классика 1998</option>
+                    <option value="125">125% — Комфортно</option>
+                    <option value="145">145% — Быстро</option>
+                    <option value="175">175% — Ускорено (по умолчанию)</option>
+                    <option value="200">200% — Турбо</option>
+                  </select>
+                </div>
+
+                <div class="form-group" style="margin-top: 14px;">
+                  <div class="form-label-block">
+                    <span class="form-label">БЫСТРЫЕ СОХРАНЕНИЯ ПО КРУГУ (F5):</span>
+                    <span class="form-hint">F5 перезаписывает 10 слотов одной страницы. Выбор меняет оба установленных профиля. Свои диапазоны сохраняются до нового выбора.</span>
+                  </div>
+                  <select id="select-quicksave" class="form-select" style="max-width: 320px;">
+                    <option id="quicksave-custom" value="custom" disabled hidden>Свои настройки</option>
+                    <option value="0">Ротация отключена</option>
+                    <option value="7">Страница 7 · 10 слотов</option>
+                    <option value="8">Страница 8 · 10 слотов</option>
+                    <option value="9">Страница 9 · 10 слотов</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="section-box">
+                <div class="section-title">ПОДСВЕТКА ПРЕДМЕТОВ И ВРАГОВ (Shift / Caps Lock)</div>
+                <div class="section-desc">Что именно подсвечивать на земле, в ящиках и во время боя.</div>
+
+                <div class="form-group">
+                  <div class="form-label-block">
+                    <span class="form-label">ВЫДЕЛЕНИЕ ВРАГОВ В БОЮ:</span>
+                    <span class="form-hint">Красная обводка вокруг противников во время боя.</span>
+                  </div>
+                  <select id="select-target-highlight" class="form-select">
+                    <option value="2" selected>Все цели в бою (Красный контур)</option>
+                    <option value="1">Цель под курсором (Фокус)</option>
+                    <option value="0">Отключено</option>
+                  </select>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; padding: 12px 0;">
+                  <label class="diag-checkbox-label" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input id="toggle-hl-master" type="checkbox" checked style="width: 17px; height: 17px; accent-color: var(--green-primary);">
+                    <span style="font-size: 13px; color: var(--text-main);">Общая подсветка (Shift / Caps Lock)</span>
+                  </label>
+                  <label class="diag-checkbox-label" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input id="toggle-hl-checklos" type="checkbox" checked style="width: 17px; height: 17px; accent-color: var(--green-primary);">
+                    <span style="font-size: 13px; color: var(--text-main);">Только в поле зрения</span>
+                  </label>
+                  <label class="diag-checkbox-label" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input id="toggle-hl-critters" type="checkbox" checked style="width: 17px; height: 17px; accent-color: var(--green-primary);">
+                    <span style="font-size: 13px; color: var(--text-main);">Противники до начала боя (оранжевый)</span>
+                  </label>
+                  <label class="diag-checkbox-label" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input id="toggle-hl-combat-lof" type="checkbox" checked style="width: 17px; height: 17px; accent-color: var(--green-primary);">
+                    <span style="font-size: 13px; color: var(--text-main);">Линия огня в бою</span>
+                  </label>
+                  <label class="diag-checkbox-label" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input id="toggle-hl-skipempty" type="checkbox" style="width: 17px; height: 17px; accent-color: var(--green-primary);">
+                    <span style="font-size: 13px; color: var(--text-main);">Скрыть пустые ящики и тела</span>
+                  </label>
+                  <label class="diag-checkbox-label" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input id="toggle-hl-items" type="checkbox" checked style="width: 17px; height: 17px; accent-color: var(--green-primary);">
+                    <span style="font-size: 13px; color: var(--text-main);">Предметы на земле (Желтый)</span>
+                  </label>
+                  <label class="diag-checkbox-label" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input id="toggle-hl-containers" type="checkbox" checked style="width: 17px; height: 17px; accent-color: var(--green-primary);">
+                    <span style="font-size: 13px; color: var(--text-main);">Контейнеры с лутом (Зеленый)</span>
+                  </label>
+                  <label class="diag-checkbox-label" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input id="toggle-hl-empty-cont" type="checkbox" checked style="width: 17px; height: 17px; accent-color: var(--green-primary);">
+                    <span style="font-size: 13px; color: var(--text-main);">Пустые контейнеры (Серый)</span>
+                  </label>
+                  <label class="diag-checkbox-label" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input id="toggle-hl-corpses" type="checkbox" checked style="width: 17px; height: 17px; accent-color: var(--green-primary);">
+                    <span style="font-size: 13px; color: var(--text-main);">Тела с добычей (Желтый)</span>
+                  </label>
+                  <label class="diag-checkbox-label" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input id="toggle-hl-empty-corp" type="checkbox" checked style="width: 17px; height: 17px; accent-color: var(--green-primary);">
+                    <span style="font-size: 13px; color: var(--text-main);">Пустые тела (Серый)</span>
+                  </label>
+                  <label class="diag-checkbox-label" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input id="toggle-hl-scenery" type="checkbox" checked style="width: 17px; height: 17px; accent-color: var(--green-primary);">
+                    <span style="font-size: 13px; color: var(--text-main);">Терминалы, лестницы и люки (Фиолетовый)</span>
+                  </label>
+                  <label class="diag-checkbox-label" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                    <input id="toggle-hl-doors" type="checkbox" checked style="width: 17px; height: 17px; accent-color: var(--green-primary);">
+                    <span style="font-size: 13px; color: var(--text-main);">Запертые двери (Красный)</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="section-box">
+                <div class="section-title">ПАМЯТКА ПО УПРАВЛЕНИЮ И ГОРЯЧИМ КЛАВИШАМ</div>
+                <div class="section-desc">Основные клавиши управления в сборке.</div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; font-size: 13px;">
+                  <div style="background: rgba(0,0,0,0.3); border: 1px solid rgba(43,245,88,0.2); border-radius: 6px; padding: 10px;">
+                    <div style="color: var(--green-primary); font-weight: bold; margin-bottom: 6px;">ОСНОВНЫЕ ДЕЙСТВИЯ И УДОБСТВО</div>
+                    <div><b style="color: #fff;">Caps Lock:</b> Постоянная подсветка (тумблер: включил и бегаешь)</div>
+                    <div><b style="color: #fff;">Shift (зажать):</b> Временная подсветка предметов и сундуков</div>
+                    <div><b style="color: #fff;">Ctrl + клик:</b> Быстрый перенос предмета (без перетаскивания)</div>
+                    <div><b style="color: #fff;">Shift + клик:</b> Перенос всей пачки предметов сразу</div>
+                    <div><b style="color: #fff;">Колёсико мыши:</b> Прокрутка рюкзака и торговли</div>
+                    <div><b style="color: #fff;">СКМ (средняя кнопка):</b> Быстрое переключение руки / оружия (B)</div>
+                    <div><b style="color: #fff;">TAB:</b> Карта местности (Automap)</div>
+                  </div>
+
+                  <div style="background: rgba(0,0,0,0.3); border: 1px solid rgba(43,245,88,0.2); border-radius: 6px; padding: 10px;">
+                    <div style="color: var(--green-primary); font-weight: bold; margin-bottom: 6px;">СОХРАНЕНИЯ И ПРИКАЗЫ СПУТНИКАМ</div>
+                    <div><b style="color: #fff;">F5:</b> Быстрое сохранение (QuickSave)</div>
+                    <div><b style="color: #fff;">F8:</b> Быстрая загрузка (QuickLoad)</div>
+                    <div><b style="color: #fff;">F9 / F1 / K:</b> Загрузка / Помощь / Памятка</div>
+                    <div><b style="color: #fff;">H:</b> Приказ напарникам убрать оружие</div>
+                    <div><b style="color: #fff;">F / G:</b> Лечиться / Обыскать трупы</div>
+                    <div><b style="color: #fff;">R / X / Ctrl+T:</b> Ко мне / Рассредоточиться / Лутать землю</div>
+                    <div><b style="color: #fff;">Ctrl + B:</b> Переключение патронов у напарников (AP / JHP)</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="settings-sticky-bar">
+                <button id="btn-save-settings" class="btn-primary" style="flex: 1;">СОХРАНИТЬ И ПРИМЕНИТЬ НАСТРОЙКИ</button>
+                <span class="settings-autosave-hint">Изменения применяются автоматически</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 4: СОХРАНЕНИЯ -->
+          <section id="view-saves" class="view-page">
+            <div class="saves-profile-bar" style="display: flex; gap: 10px; margin-bottom: 14px;">
+              <button id="btn-saves-profile-gameplay" class="filter-pill active" data-profile="gameplay">РЕЖИМ: ULTIMATE / EXPANDED</button>
+              <button id="btn-saves-profile-hd" class="filter-pill" data-profile="hd">РЕЖИМ: CANON / CLEAN</button>
+            </div>
+            <div class="saves-actions-bar">
+              <button id="btn-backup-saves" class="btn-primary">СОЗДАТЬ РЕЗЕРВНУЮ КОПИЮ (ZIP)</button>
+              <button id="btn-open-saves-dir" class="ctrl-btn" style="padding: 10px 18px; font-size: 13px;">ОТКРЫТЬ ПАПКУ СОХРАНЕНИЙ</button>
+            </div>
+            <div id="saves-slots-container" class="save-slot-grid"></div>
+            <div class="saves-backup-manager" style="margin-top: 20px; padding: 14px; background: rgba(0,255,102,0.03); border: 1px solid var(--border-muted); border-radius: 4px;">
+              <div class="section-title" style="font-size: 13px; margin-bottom: 8px;">АРХИВЫ РЕЗЕРВНЫХ КОПИЙ (BACKUPS):</div>
+              <div style="display: flex; gap: 10px; align-items: center;">
+                <select id="select-backups-list" class="form-select" style="flex: 1;">
+                  <option value="">(Архивы не найдены)</option>
+                </select>
+                <button id="btn-restore-save" class="ctrl-btn" style="padding: 10px 16px; font-size: 12px;">♻ ВОССТАНОВИТЬ ИЗ АРХИВА</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 5: СВЯЗЬ И БАГ-РЕПОРТ -->
+          <section id="view-feedback" class="view-page">
+            <div class="feedback-grid">
+              <!-- Left Column: Channel Links -->
+              <div class="social-links-panel">
+                <div class="section-title">СООБЩЕСТВО И ПОДДЕРЖКА</div>
+                <div class="section-desc">Живые каналы связи, поддержка и проверка файлов игры.</div>
+
+                <a id="card-tg-bot" class="channel-card" data-url="https://t.me/fallout2_ult_support_bot">
+                  <div class="channel-info">
+                    <h4>TELEGRAM SUPPORT BOT</h4>
+                    <p>Отправка сообщений об ошибках, логов и предложений автору</p>
+                  </div>
+                  <span style="font-size: 18px;">↗</span>
+                </a>
+
+                <a id="card-boosty" class="channel-card" data-url="https://boosty.to/fallout2ultimate">
+                  <div class="channel-info">
+                    <h4>BOOSTY АВТОРА</h4>
+                    <p>Новости разработки, заметки по обновлениям и поддержка проекта</p>
+                  </div>
+                  <span style="font-size: 18px;">↗</span>
+                </a>
+
+                <a id="card-threads" class="channel-card" data-url="https://www.threads.net/@genix106">
+                  <div class="channel-info">
+                    <h4>THREADS (@genix106)</h4>
+                    <p>Дневник разработки, скриншоты, опросы и обратная связь</p>
+                  </div>
+                  <span style="font-size: 18px;">↗</span>
+                </a>
+
+                <div class="doctor-panel">
+                  <button class="ctrl-btn" id="btn-run-smart-health">ПРОВЕРИТЬ ПРОФИЛИ</button>
+                  <span id="smart-health-badge"></span>
+                  <button class="ctrl-btn" id="btn-isolate-conflicts" style="display:none">ИЗОЛИРОВАТЬ СКРИПТЫ</button>
+                  <div id="smart-health-results" aria-live="polite"></div>
+                </div>
+                <!-- Integrity Doctor & Auto-Update Panel -->
+                <div class="integrity-card" style="margin-top: 14px; padding: 14px; background: rgba(0,255,102,0.03); border: 1px solid var(--border-muted); border-radius: 4px;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <span style="font-family: var(--font-display); font-size: 13px; font-weight: 700; color: var(--pip-green); letter-spacing: 1px;">ПРОВЕРКА ФАЙЛОВ И ОБНОВЛЕНИЙ</span>
+                    <span id="integrity-badge" class="badge badge-canon" style="display: none;">ГОТОВО</span>
+                  </div>
+                  <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 10px; line-height: 1.4;">Проверка целостности архивов и ручной запрос патчей сборки с GitHub Releases.</p>
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button id="btn-run-integrity" class="ctrl-btn" style="flex: 1; padding: 8px 12px; font-size: 12px; font-weight: 700;">ПРОВЕРИТЬ ФАЙЛЫ ИГРЫ</button>
+                    <button id="btn-manual-check-update" class="ctrl-btn" style="flex: 1; padding: 8px 12px; font-size: 12px; font-weight: 700;">ПРОВЕРИТЬ ОБНОВЛЕНИЯ</button>
+                  </div>
+                  <div id="manual-update-status" style="margin-top: 8px; font-family: var(--font-mono); font-size: 11px; color: var(--phosphor-dim);">Версия сборки: проверка...</div>
+                  <div id="integrity-results" style="display: none; margin-top: 10px; font-family: var(--font-mono); font-size: 11px; max-height: 140px; overflow-y: auto; background: rgba(0,0,0,0.6); padding: 8px; border: 1px solid var(--border-muted); border-radius: 2px;"></div>
+                </div>
+              </div>
+
+              <!-- Right Column: Interactive Feedback & Bug Report Form -->
+              <div class="report-form-panel">
+                <div class="section-title">ФОРМА БАГ-РЕПОРТА И ОБРАТНОЙ СВЯЗИ</div>
+                <div class="section-desc">Нашли ошибку или хотите предложить улучшение? Заполните форму — лаунчер сам приложит нужные логи.</div>
+
+                <div>
+                  <label class="form-label" style="margin-bottom: 6px;">КАТЕГОРИЯ ОБРАЩЕНИЯ:</label>
+                  <select id="report-type" class="form-select" style="width: 100%;">
+                    <option value="Баг в квесте / диалоге">Баг в квесте или диалоге</option>
+                    <option value="Вылет / Зависание (Crash)">Вылет или зависание игры (Crash)</option>
+                    <option value="Графика / Разрешение">Проблема с графикой или разрешением</option>
+                    <option value="Предложение / Идея">Предложение новой функции или мода</option>
+                    <option value="Отзыв / Благодарность">Отзыв / Благодарность</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="form-label" style="margin-bottom: 6px;">ПРОФИЛЬ И РЕЖИМ СБОРКИ:</label>
+                  <select id="report-profile" class="form-select" style="width: 100%;">
+                    <option value="Ultimate / Expanded (sFall 5.1.5.1 + RPU + EcCo + авторские моды)">Ultimate / Expanded (sFall 5.1.5.1 + RPU + EcCo + авторские моды)</option>
+                    <option value="Canon / Clean (RPU без EcCo — чистый баланс 1998)">Canon / Clean (RPU без EcCo — чистый баланс 1998)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="form-label" style="margin-bottom: 6px;">ОПИСАНИЕ ПРОБЛЕМЫ ИЛИ ОТЗЫВ:</label>
+                  <textarea id="report-text" class="form-textarea" placeholder="Опишите, в какой локации произошла ошибка, какие действия привели к ней, или поделитесь впечатлениями..."></textarea>
+                </div>
+
+                <div id="report-passport-box" class="passport-preview-box">
+                  <div class="passport-header">
+                    <span class="passport-title">СПИСОК ПОДКЛЮЧЁННЫХ МОДОВ</span>
+                    <div class="passport-meta">
+                      <span id="passport-mode-badge" class="passport-badge">ОПРЕДЕЛЕНИЕ...</span>
+                      <span id="passport-dat-count" class="passport-count">0 .DAT</span>
+                    </div>
+                  </div>
+                  <pre id="report-passport-preview" class="passport-body">Чтение mods_order.txt выбранного профиля...</pre>
+                </div>
+
+                <label class="diag-checkbox-label">
+                  <input id="report-attach-diag" type="checkbox" checked>
+                  <span>Прикрепить настройки и логи игры (список модов добавляется всегда)</span>
+                </label>
+
+                <div style="display: flex; gap: 12px; margin-top: 8px;">
+                  <button id="btn-submit-report" class="btn-primary" style="flex: 1;">ОТПРАВИТЬ В TELEGRAM</button>
+                  <button id="btn-copy-report" class="ctrl-btn" style="padding: 10px 16px; font-size: 12px;">СКОПИРОВАТЬ ОТЧЁТ</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 6: ЖУРНАЛ ИЗМЕНЕНИЙ (CHANGELOG) -->
+          <section id="view-changelog" class="view-page">
+            <div class="feedback-layout" style="display: flex; flex-direction: column; gap: 12px; height: 100%;">
+              <div class="panel-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-muted); padding-bottom: 8px;">
+                <div>
+                  <div class="section-title glow-text" style="font-size: 15px; margin-bottom: 3px;">ЖУРНАЛ ИЗМЕНЕНИЙ // ЧТО ИСПРАВЛЕНО В СБОРКЕ</div>
+                  <div class="section-desc" style="font-size: 11px;">Полный список правок квестов, боёвки, перевода и интерфейса.</div>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                  <button id="btn-open-changelog-file" class="ctrl-btn" style="padding: 6px 12px; font-size: 11px; font-weight: bold; color: var(--phosphor-bright); border-color: var(--phosphor-primary);">[≡] ОТКРЫТЬ В БЛОКНОТЕ</button>
+                  <button id="btn-copy-changelog" class="ctrl-btn" style="padding: 6px 12px; font-size: 11px;">[+] СКОПИРОВАТЬ</button>
+                </div>
+              </div>
+
+              <!-- Search filter input -->
+              <div style="display: flex; gap: 8px; align-items: center;">
+                <span style="font-size: 11px; color: var(--phosphor-dim); font-family: var(--font-mono); font-weight: bold;">[ФИЛЬТР]:</span>
+                <input id="changelog-search-input" type="text" class="form-input" placeholder="Поиск: Кага, Арройо, медицина, подсветка, бартер..." style="flex: 1; padding: 5px 8px; font-size: 11px;">
+                <button id="btn-reset-changelog-search" class="ctrl-btn" style="padding: 5px 10px; font-size: 11px;">СБРОС</button>
+              </div>
+
+              <!-- Changelog Terminal Container -->
+              <div id="changelog-container" style="flex: 1; min-height: 380px; max-height: 480px; background: rgba(0, 0, 0, 0.75); border: 1px solid rgba(43, 245, 88, 0.3); border-radius: 4px; padding: 12px; overflow-y: auto; font-family: var(--font-mono); font-size: 11px; line-height: 1.45; color: var(--phosphor-primary); white-space: pre-wrap; user-select: text;">Загрузка журнала изменений...</div>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <!-- 3. Footer Bar -->
+      <footer class="app-footer">
+        <div>PIP-BOY 2000 // СИСТЕМА ГОТОВА</div>
+        <div>
+          <span>СБОРКА: </span>
+          <span style="color: var(--phosphor-bright);">АВТОРСКАЯ СБОРКА 2026</span>
+          <span style="margin: 0 10px;">|</span>
+          <a class="footer-link" onclick="window.app.switchView('feedback')">ОБРАТНАЯ СВЯЗЬ</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN MOD INSPECTION MODAL -->
+  <div id="modal-overlay" class="modal-overlay" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title-text">
+      <div class="modal-header">
+        <div id="modal-title-text" class="modal-title">МОДУЛЬ</div>
+        <button id="modal-close" class="modal-close-btn" type="button" aria-label="Закрыть сведения">&times;</button>
+      </div>
+      <div class="modal-body" tabindex="0">
+        <div class="modal-poster-wrap">
+          <img id="modal-poster-view" class="modal-poster-img" src="" alt="Poster">
+        </div>
+        <div id="modal-desc-view" class="modal-desc-text"></div>
+        <div id="modal-author-view" style="font-size: 12px; color: var(--phosphor-dim); margin: 8px 0 12px 0;"></div>
+        <div class="section-title" style="font-size: 14px; margin-bottom: 8px;">ОСНОВНЫЕ ХАРАКТЕРИСТИКИ:</div>
+        <ul id="modal-specs-list" class="feature-list"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/particles.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/mods_data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

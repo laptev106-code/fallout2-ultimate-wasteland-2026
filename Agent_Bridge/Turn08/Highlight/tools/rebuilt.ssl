@@ -1,0 +1,517 @@
+/*
+   Fallout 2 Ultimate Wasteland Edition 2026
+   Clean Zero-Flicker Highlighting & Object Radar (sFall 4.5.1 / D3D9)
+   - Left / Right Shift (Hold): Temporary illumination
+   - Caps Lock (Press): Persistent toggle on/off with on-screen status
+   - Color coding:
+       * Bright Yellow (16): Ground loot and corpses with items
+       * Glowing Green (8): Containers with loot (ignores FLAG_NOHIGHLIGHT on real containers)
+       * Red (2): Locked doors and locked containers
+       * Purple (64): Interactive props, terminals, ladders, stairs, elevators & manholes
+       * Dark Yellow / Amber (32): Living non-party critters out of combat (optional)
+       * Subtle Gray (4): Empty looted containers and corpses
+   - CheckLOS: Optional line-of-sight filter (blocking walls/doors hide unseen objects)
+   - Floor-Aware: Only illuminates objects on player's current elevation
+   - sFall 4.5.1 strict compliance: 8-char global variable 'GL_PHIGH'
+*/
+
+#pragma sce
+#define SCRIPT_REALNAME "gl_highlighting"
+#include "headers/define.h"
+#include "headers/sfall/sfall.h"
+#include "headers/sfall/define_extra.h"
+
+#define INI_FILE                    "mods\\gl_highlighting.ini"
+#define SFALL_GLOBAL_VAR            "GL_PHIGH"
+
+#define COLOR_ITEMS                 (16) // Bright yellow for loot on ground
+#define COLOR_CORPSES               (16) // Bright yellow for corpses with loot
+#define COLOR_CORPSE_EMPTY          (4)  // Subtle gray for empty corpses
+#define COLOR_CONTAINERS            (8)  // Glowing green for containers with loot
+#define COLOR_CONTAINER_EMPTY       (4)  // Subtle gray for empty looted containers
+#define COLOR_LOCKED                (2)  // Red for locked doors & locked containers
+#define COLOR_INTERACTIVE_SCENERY   (64) // Purple for terminals, ladders, stairs, manholes
+#define COLOR_CRITTERS              (32) // Dark yellow/amber for living non-party critters
+
+#define NO_HIGHLIGHT(obj)           (get_flags(obj) bwand FLAG_NOHIGHLIGHT)
+#define IS_HIDDEN(obj)              (get_flags(obj) bwand FLAG_HIDDEN)
+#define NO_STEAL(obj)               (get_proto_data(obj_pid(obj), PROTO_CR_FLAGS) bwand CFLG_NOSTEAL)
+#define IS_EMPTY(obj)               (inven_ptr(obj, 0) == 0)
+
+procedure start;
+procedure LoadHighlightConfig;
+procedure IsInLOS(variable obj);
+procedure IsDecorativeShelf(variable item_pid);
+procedure IsTransitionScenery(variable obj);
+procedure SetObjOutline(variable obj, variable color);
+procedure ClearAllOutlines;
+procedure ClearCombatLofOutlines;
+procedure ApplyCombatLofOutlines;
+procedure ApplyOutlines;
+procedure ShowStatusMsg(variable is_on);
+procedure KeyPressHandler;
+procedure GameModeChangeHandler;
+procedure InventoryMoveHandler;
+
+variable persistent_active := 0;
+variable shift_hold_active := 0;
+variable last_dude_tile    := -1;
+variable prev_tick_tile    := -1;
+variable pending_refresh   := 0;
+variable sc_trans_cache    := 0;
+variable dirty_outlines    := 0;
+variable last_cbt_tile     := -1;
+variable last_cbt_hand     := -1;
+variable last_cbt_cursor   := -1;
+
+variable cfg_items         := 1;
+variable cfg_containers    := 1;
+variable cfg_empty_cont    := 1;
+variable cfg_corpses       := 1;
+variable cfg_empty_corp    := 1;
+variable cfg_scenery       := 1;
+variable cfg_doors         := 1;
+variable cfg_check_los     := 1;
+variable cfg_critters      := 1;
+variable cfg_skip_empty    := 0;
+variable cfg_combat_lof    := 1;
+
+procedure RefreshAfterTurn begin
+    if (get_sfall_arg_at(0) == 0 and get_sfall_arg_at(1) != dude_obj) then last_cbt_tile := -1;
+end
+
+procedure start begin
+   variable gmode, cur_tile;
+   if game_loaded then begin
+      if (sfall_ver_major < 4) then return;
+      shift_hold_active := 0; // 1=left, 2=right, 3=both. Never carry a held key across loads.
+      call LoadHighlightConfig;
+      persistent_active := get_sfall_global_int(SFALL_GLOBAL_VAR);
+      if (sc_trans_cache != 0) then free_array(sc_trans_cache);
+      sc_trans_cache := create_array(-1, 0);
+      fix_array(sc_trans_cache);
+
+      register_hook_proc(HOOK_KEYPRESS, KeyPressHandler);
+        register_hook_proc(HOOK_COMBATTURN, RefreshAfterTurn);
+      register_hook_proc(HOOK_GAMEMODECHANGE, GameModeChangeHandler);
+      register_hook_proc(HOOK_INVENTORYMOVE, InventoryMoveHandler);
+
+      set_global_script_type(1);
+      // Run repeat tick every 20 frames (~3 times per second)
+      set_global_script_repeat(20);
+
+      if persistent_active then call ApplyOutlines;
+   end else begin
+      gmode := get_game_mode;
+      if ((gmode bwand (COMBAT bwor PCOMBAT)) == gmode) then begin
+         if (cfg_combat_lof and ((gmode bwand (COMBAT bwor PCOMBAT)) != 0)) then begin
+            cur_tile := tile_num(dude_obj);
+            if (cur_tile != last_cbt_tile or active_hand != last_cbt_hand or get_cursor_mode != last_cbt_cursor) then begin
+               last_cbt_tile := cur_tile;
+               last_cbt_hand := active_hand;
+               last_cbt_cursor := get_cursor_mode;
+               call ApplyCombatLofOutlines;
+            end
+         end
+      end
+      // Repeat tick: update ONLY if player moved to a new tile
+      if (persistent_active or shift_hold_active) then begin
+         gmode := get_game_mode;
+         if ((gmode bwand (COMBAT bwor PCOMBAT)) == gmode) then begin
+            cur_tile := tile_num(dude_obj);
+            if (cur_tile != prev_tick_tile) then begin
+               prev_tick_tile := cur_tile;
+               if (last_dude_tile < 0 or tile_distance(cur_tile, last_dude_tile) >= 2) then begin
+                  last_dude_tile := cur_tile;
+                  pending_refresh := 0;
+                  call ApplyOutlines;
+               end else begin
+                  pending_refresh := 1;
+               end
+            end else if (pending_refresh) then begin
+               last_dude_tile := cur_tile;
+               pending_refresh := 0;
+               call ApplyOutlines;
+            end
+         end
+      end
+   end
+end
+
+procedure LoadHighlightConfig begin
+   variable val;
+   val := get_ini_setting(INI_FILE + "|Highlighting|Items");
+   if (val >= 0) then cfg_items := val;
+   val := get_ini_setting(INI_FILE + "|Highlighting|Containers");
+   if (val >= 0) then cfg_containers := val;
+   val := get_ini_setting(INI_FILE + "|Highlighting|EmptyContainers");
+   if (val >= 0) then cfg_empty_cont := val;
+   val := get_ini_setting(INI_FILE + "|Highlighting|Corpses");
+   if (val >= 0) then cfg_corpses := val;
+   val := get_ini_setting(INI_FILE + "|Highlighting|EmptyCorpses");
+   if (val >= 0) then cfg_empty_corp := val;
+   val := get_ini_setting(INI_FILE + "|Highlighting|Scenery");
+   if (val >= 0) then cfg_scenery := val;
+   val := get_ini_setting(INI_FILE + "|Highlighting|Doors");
+   if (val >= 0) then cfg_doors := val;
+   val := get_ini_setting(INI_FILE + "|Highlighting|CheckLOS");
+   if (val >= 0) then cfg_check_los := val;
+   val := get_ini_setting(INI_FILE + "|Highlighting|Critters");
+   if (val >= 0) then cfg_critters := val;
+   val := get_ini_setting(INI_FILE + "|Highlighting|SkipEmpty");
+   if (val >= 0) then cfg_skip_empty := val;
+   val := get_ini_setting(INI_FILE + "|Highlighting|CombatLofHighlight");
+   if (val >= 0) then cfg_combat_lof := val;
+end
+
+procedure IsInLOS(variable obj) begin
+   variable blocker, origin, steps;
+   if (not obj) then return 0;
+   if (not cfg_check_los) then return 1;
+   if (tile_distance_objs(dude_obj, obj) > 45) then return 0;
+   if (tile_distance_objs(dude_obj, obj) <= 2) then return 1;
+
+   origin := dude_obj;
+   steps := 0;
+   while (steps < 4) do begin
+      blocker := obj_blocking_line(origin, tile_num(obj), BLOCKING_TYPE_SHOOT);
+      if (blocker == 0 or blocker == obj) then return 1;
+      // Allow seeing past critters standing in the line of sight
+      if (obj_type(blocker) == OBJ_TYPE_CRITTER) then begin
+         if (blocker == origin) then return 0;
+         origin := blocker;
+         steps := steps + 1;
+      end else begin
+         return 0;
+      end
+   end
+   return 0;
+end
+
+procedure IsDecorativeShelf(variable item_pid) begin
+   // Empty decorative bookshelves (fo2tweaks skip_items=148,150,154,156)
+   if (item_pid == 148 or item_pid == 150 or item_pid == 154 or item_pid == 156) then return 1;
+   return 0;
+end
+
+procedure SetObjOutline(variable obj, variable color) begin
+   if (get_outline(obj) != color) then begin
+      set_outline(obj, color);
+      dirty_outlines := 1;
+   end
+end
+
+procedure IsTransitionScenery(variable obj) begin
+   variable sc_pid_val, cached, stype_val, res;
+   sc_pid_val := obj_pid(obj);
+   if (sc_pid_val == 33554629) then return 1;
+   if (sc_trans_cache != 0) then begin
+      cached := get_array(sc_trans_cache, sc_pid_val);
+      if (cached > 0) then return (cached - 1);
+   end
+   stype_val := get_proto_data(sc_pid_val, 32);
+   res := (stype_val >= 1 and stype_val <= 4);
+   if (sc_trans_cache != 0) then set_array(sc_trans_cache, sc_pid_val, res + 1);
+   return res;
+end
+
+procedure ClearAllOutlines begin
+   variable obj, in_cbt;
+   dirty_outlines := 0;
+   in_cbt := (get_game_mode bwand (COMBAT bwor PCOMBAT));
+
+   if (cfg_items or cfg_containers) then begin
+      foreach obj in list_as_array(LIST_GROUNDITEMS) begin
+         if obj then call SetObjOutline(obj, 0);
+      end
+   end
+   if (cfg_corpses or (cfg_critters and not in_cbt)) then begin
+      foreach obj in list_as_array(LIST_CRITTERS) begin
+         if (obj and obj != dude_obj) then begin
+            if (is_critter_dead(obj)) then begin
+               call SetObjOutline(obj, 0);
+            end else if (not in_cbt) then begin
+               call SetObjOutline(obj, 0);
+            end
+         end
+      end
+   end
+   if (cfg_scenery or cfg_doors) then begin
+      foreach obj in list_as_array(LIST_SCENERY) begin
+         if obj then call SetObjOutline(obj, 0);
+      end
+   end
+   if (dirty_outlines) then tile_refresh_display;
+end
+
+procedure ClearCombatLofOutlines begin
+   variable obj, dude_elev;
+   dirty_outlines := 0;
+   dude_elev := elevation(dude_obj);
+   foreach obj in list_as_array(LIST_CRITTERS) begin
+      if (obj and obj != dude_obj) then begin
+         if (elevation(obj) == dude_elev and not is_critter_dead(obj)) then begin
+            if (get_outline(obj) == OUTLINE_RED_GLOW) then call SetObjOutline(obj, 0);
+         end
+      end
+   end
+   if (dirty_outlines) then tile_refresh_display;
+end
+
+procedure ApplyCombatLofOutlines begin
+   variable obj, dude_elev, slot, wpn, wp_pid, r1, r2, max_rng, p_list, is_party, cstate, is_hostile;
+   if (not cfg_combat_lof) then return;
+   if ((get_game_mode bwand (COMBAT bwor PCOMBAT)) == 0) then return;
+   if (get_cursor_mode == CURSOR_TARGETING) then return;
+
+   dirty_outlines := 0;
+   dude_elev := elevation(dude_obj);
+   slot := INVEN_TYPE_RIGHT_HAND;
+   if (active_hand == 0) then slot := INVEN_TYPE_LEFT_HAND;
+   wpn := critter_inven_obj(dude_obj, slot);
+   max_rng := 1;
+   if (wpn != 0) then begin
+      if (obj_item_subtype(wpn) == item_type_weapon) then begin
+         wp_pid := obj_pid(wpn);
+         r1 := get_proto_data(wp_pid, PROTO_WP_RANGE_1);
+         r2 := get_proto_data(wp_pid, PROTO_WP_RANGE_2);
+         if (r1 > max_rng) then max_rng := r1;
+         if (r2 > max_rng) then max_rng := r2;
+      end
+   end
+
+   p_list := party_member_list_critters;
+   foreach obj in list_as_array(LIST_CRITTERS) begin
+      if (obj and obj != dude_obj and obj != outlined_object) then begin
+         if (elevation(obj) != dude_elev or IS_HIDDEN(obj) or is_critter_dead(obj)) then continue;
+         is_party := (has_trait(TRAIT_OBJECT, obj, OBJECT_TEAM_NUM) == TEAM_PLAYER);
+         if (not is_party and p_list != 0) then begin
+            if (is_in_array(obj, p_list)) then is_party := 1;
+         end
+         if (is_party) then continue;
+
+         cstate := get_object_data(obj, OBJ_DATA_COMBAT_STATE);
+         is_hostile := ((cstate bwand 1) != 0 or get_object_data(obj, OBJ_DATA_WHO_HIT_ME) != 0);
+         if (is_hostile and tile_distance_objs(dude_obj, obj) <= max_rng and obj_blocking_line(dude_obj, tile_num(obj), BLOCKING_TYPE_SHOOT) == obj) then begin
+            call SetObjOutline(obj, OUTLINE_RED_GLOW);
+         end else if (get_outline(obj) == OUTLINE_RED_GLOW) then begin
+            call SetObjOutline(obj, 0);
+         end
+      end
+   end
+   if (dirty_outlines) then tile_refresh_display;
+end
+
+procedure ApplyOutlines begin
+   variable obj, itm_pid, sid, dude_elev, in_cbt, p_list, is_party, is_trans, out_obj;
+
+   dirty_outlines := 0;
+   dude_elev := elevation(dude_obj);
+   in_cbt := (get_game_mode bwand (COMBAT bwor PCOMBAT));
+   out_obj := outlined_object;
+   p_list := 0;
+   if (cfg_critters and not in_cbt) then p_list := party_member_list_critters;
+
+   // 1. Ground Items & Containers
+   if (cfg_items or cfg_containers) then begin
+      foreach obj in list_as_array(LIST_GROUNDITEMS) begin
+         if (obj and obj != out_obj) then begin
+            if (elevation(obj) != dude_elev or IS_HIDDEN(obj)) then continue;
+            if (tile_distance_objs(dude_obj, obj) > 45) then begin
+               call SetObjOutline(obj, 0);
+               continue;
+            end
+            if (obj_item_subtype(obj) == item_type_container) then begin
+               if (cfg_containers) then begin
+                  itm_pid := obj_pid(obj);
+                  if (IS_EMPTY(obj) and IsDecorativeShelf(itm_pid)) then begin
+                     call SetObjOutline(obj, 0);
+                  end else if (not IsInLOS(obj)) then begin
+                     call SetObjOutline(obj, 0);
+                  end else if (obj_is_locked(obj)) then begin
+                     if (cfg_doors) then call SetObjOutline(obj, COLOR_LOCKED);
+                     else if (not IS_EMPTY(obj)) then call SetObjOutline(obj, COLOR_CONTAINERS);
+                     else if (cfg_empty_cont and not cfg_skip_empty) then call SetObjOutline(obj, COLOR_CONTAINER_EMPTY);
+                     else call SetObjOutline(obj, 0);
+                  end else if (IS_EMPTY(obj)) then begin
+                     if (cfg_empty_cont and not cfg_skip_empty) then call SetObjOutline(obj, COLOR_CONTAINER_EMPTY);
+                     else call SetObjOutline(obj, 0);
+                  end else begin
+                     call SetObjOutline(obj, COLOR_CONTAINERS);
+                  end
+               end
+            end else if (not NO_HIGHLIGHT(obj)) then begin
+               if (cfg_items) then begin
+                  if (IsInLOS(obj)) then call SetObjOutline(obj, COLOR_ITEMS);
+                  else call SetObjOutline(obj, 0);
+               end
+            end
+         end
+      end
+   end
+
+   // 2. Dead Bodies & Pre-Combat Living Critters
+   if (cfg_corpses or (cfg_critters and not in_cbt)) then begin
+      foreach obj in list_as_array(LIST_CRITTERS) begin
+         if (obj and obj != dude_obj and obj != out_obj) then begin
+            if (elevation(obj) != dude_elev or IS_HIDDEN(obj)) then continue;
+            if (tile_distance_objs(dude_obj, obj) > 45) then begin
+               if (is_critter_dead(obj) or not in_cbt) then call SetObjOutline(obj, 0);
+               continue;
+            end
+            if (is_critter_dead(obj)) then begin
+               if (cfg_corpses and not NO_STEAL(obj)) then begin
+                  if (not IsInLOS(obj)) then begin
+                     call SetObjOutline(obj, 0);
+                  end else if (not IS_EMPTY(obj)) then begin
+                     call SetObjOutline(obj, COLOR_CORPSES);
+                  end else if (cfg_empty_corp and not cfg_skip_empty) then begin
+                     call SetObjOutline(obj, COLOR_CORPSE_EMPTY);
+                  end else begin
+                     call SetObjOutline(obj, 0);
+                  end
+               end
+            end else if (cfg_critters and not in_cbt) then begin
+               is_party := (has_trait(TRAIT_OBJECT, obj, OBJECT_TEAM_NUM) == TEAM_PLAYER);
+               if (not is_party and p_list != 0) then begin
+                  if (is_in_array(obj, p_list)) then is_party := 1;
+               end
+               if (not is_party) then begin
+                  if (IsInLOS(obj)) then call SetObjOutline(obj, COLOR_CRITTERS);
+                  else call SetObjOutline(obj, 0);
+               end
+            end
+         end
+      end
+   end
+
+   // 3. Interactive Props, Ladders, Stairs, Manholes & Locked Doors
+   if (cfg_scenery or cfg_doors) then begin
+      foreach obj in list_as_array(LIST_SCENERY) begin
+         if (obj and obj != out_obj) then begin
+            if (elevation(obj) != dude_elev or IS_HIDDEN(obj)) then continue;
+            if (tile_distance_objs(dude_obj, obj) > 45) then begin
+               call SetObjOutline(obj, 0);
+               continue;
+            end
+            // Fast path when only locked doors are highlighted: skip 99.9% of walls/props in O(1)
+            if (not cfg_scenery) then begin
+               if (not obj_is_locked(obj) or obj_is_open(obj)) then begin
+                  call SetObjOutline(obj, 0);
+                  continue;
+               end
+            end
+            is_trans := IsTransitionScenery(obj);
+            sid := get_object_data(obj, OBJ_DATA_SID);
+            if (is_trans or (sid != -1 and not NO_HIGHLIGHT(obj))) then begin
+               if (not IsInLOS(obj)) then begin
+                  call SetObjOutline(obj, 0);
+               end else if ((not is_trans) and obj_is_locked(obj) and not obj_is_open(obj)) then begin
+                  if (cfg_doors) then call SetObjOutline(obj, COLOR_LOCKED);
+                  else call SetObjOutline(obj, 0);
+               end else if (cfg_scenery) then begin
+                  call SetObjOutline(obj, COLOR_INTERACTIVE_SCENERY);
+               end else begin
+                  call SetObjOutline(obj, 0);
+               end
+            end
+         end
+      end
+   end
+   if (dirty_outlines) then tile_refresh_display;
+end
+
+procedure ShowStatusMsg(variable is_on) begin
+   variable lang;
+   lang := get_ini_string("fallout2.cfg|system|language");
+   if (lang == "english") then begin
+      if is_on then
+         display_msg("Highlighting: ON");
+      else
+         display_msg("Highlighting: OFF");
+   end else begin
+      if is_on then
+         display_msg("Подсветка: ВКЛ");
+      else
+         display_msg("Подсветка: ВЫКЛ");
+   end
+end
+
+procedure KeyPressHandler begin
+   variable pressed  := get_sfall_arg;
+   variable scanCode := get_sfall_arg;
+   variable gmode;
+
+   // Always clear temporary Shift hold on key release, even if a modal menu opened mid-hold
+   if ((scanCode == 42 or scanCode == 54) and not pressed) then begin
+      if (shift_hold_active) then begin
+         if (scanCode == 42) then shift_hold_active := shift_hold_active bwand 2;
+         else shift_hold_active := shift_hold_active bwand 1;
+         if (not persistent_active and not shift_hold_active) then call ClearAllOutlines;
+      end
+      return;
+   end
+
+   // Block keypress during modal blocking screens
+   gmode := get_game_mode;
+   if (not ((gmode bwand (COMBAT bwor PCOMBAT)) == gmode)) then return;
+
+   // Caps Lock (key 58) -> Persistent Toggle
+   if (scanCode == 58 and pressed) then begin
+      persistent_active := not persistent_active;
+      set_sfall_global(SFALL_GLOBAL_VAR, persistent_active);
+      if persistent_active then begin
+         call ApplyOutlines;
+         call ShowStatusMsg(1);
+      end else begin
+         if (not shift_hold_active) then call ClearAllOutlines;
+         call ShowStatusMsg(0);
+      end
+      return;
+   end
+
+   // Left Shift (42) or Right Shift (54) -> Temporary Hold
+   if (scanCode == 42 or scanCode == 54) then begin
+      if (pressed) then begin
+         if (not shift_hold_active and not persistent_active) then call ApplyOutlines;
+         if (scanCode == 42) then shift_hold_active := shift_hold_active bwor 1;
+         else shift_hold_active := shift_hold_active bwor 2;
+      end
+   end
+end
+
+procedure GameModeChangeHandler begin
+   variable gmode, prev_mode;
+   gmode := get_game_mode;
+   if (not ((gmode bwand (COMBAT bwor PCOMBAT)) == gmode)) then begin
+      if (shift_hold_active) then begin
+         shift_hold_active := 0;
+         if (not persistent_active) then call ClearAllOutlines;
+      end
+      return;
+   end
+   // When returning from menus/inventory/loot/dialog/worldmap back to the game map
+   prev_mode := get_sfall_arg_at(1);
+   if ((prev_mode bwand (COMBAT bwor PCOMBAT)) != 0 and (gmode bwand (COMBAT bwor PCOMBAT)) == 0) then begin
+      last_cbt_tile := -1;
+      call ClearCombatLofOutlines;
+   end
+   if (cfg_combat_lof and (gmode bwand (COMBAT bwor PCOMBAT)) != 0) then begin
+      last_cbt_tile := tile_num(dude_obj);
+      last_cbt_hand := active_hand;
+      last_cbt_cursor := get_cursor_mode;
+      call ApplyCombatLofOutlines;
+   end
+   if ((persistent_active or shift_hold_active) and ((prev_mode bwand (WORLDMAP bwor DIALOG bwor ESCMENU bwor LOADGAME bwor CHARSCREEN bwor PIPBOY bwor AUTOMAP bwor BARTER bwor INVENTORY bwor INTFACELOOT)) != 0)) then begin
+      call ApplyOutlines;
+   end
+end
+
+procedure InventoryMoveHandler begin
+   // Clear outline when an item is picked up (slot 7 = ground pickup)
+   variable slot := get_sfall_arg_at(0);
+   variable itm  := get_sfall_arg_at(1);
+   if ((persistent_active or shift_hold_active) and slot == 7 and itm != 0) then begin
+      set_outline(itm, 0);
+   end
+end

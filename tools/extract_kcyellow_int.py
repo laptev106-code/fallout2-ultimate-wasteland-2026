@@ -17,9 +17,9 @@ def get_file(dat_path, target_rel):
                 return zlib.decompress(raw) if packed else raw
     return None
 
-raw = get_file(r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu.dat", "scripts/kcyellow.int")
+raw = get_file(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu.dat", "scripts/kcyellow.int")
 if not raw:
-    raw = get_file(r"E:\Fallout2_Ultimate\Fallout2_Gameplay\master.dat", "scripts/kcyellow.int")
+    raw = get_file(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\master.dat", "scripts/kcyellow.int")
 
 with open(r"E:\FALLOUT Ult pjt\tools\kcyellow.int", "wb") as f:
     f.write(raw)

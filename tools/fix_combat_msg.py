@@ -86,8 +86,8 @@ for src, dst in replacements.items():
 print(f"Successfully replaced {replaced_count} of {len(replacements)} strings!")
 
 targets = [
-    r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat\text\russian\game\combat.msg",
-    r"E:\Fallout2_Ultimate\Fallout2_HD\mods\rpu_russian_uncensored.dat\text\russian\game\combat.msg",
+    r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat\text\russian\game\combat.msg",
+    r"E:\Games\Fallout2_Ultimate\Fallout2_HD\mods\rpu_russian_uncensored.dat\text\russian\game\combat.msg",
     r"D:\AG games mods\fallout2-ultimate-wasteland-2026\text\russian\game\combat.msg"
 ]
 

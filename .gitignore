@@ -44,3 +44,15 @@ launcher_config.json
 
 tools/bug_reporter_bot/config.json
 bugs_inbox/
+
+# Local backups, temporary QA captures, and duplicate candidate snapshots
+Backups/
+backups/
+QA_ui_20261214/
+launcher_tv_art_drafts/
+Agent_Bridge/**/*rollback*/
+Agent_Bridge/Turn07/Integration/LauncherCandidate/
+Agent_Bridge/Turn08/LauncherFinal/
+fallout_data.db
+*.sav
+*.bin

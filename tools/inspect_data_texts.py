@@ -1,6 +1,6 @@
 import os
 
-base = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\DATA\text"
+base = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\DATA\text"
 for root, dirs, files in os.walk(base):
     for f in files:
         fp = os.path.join(root, f)

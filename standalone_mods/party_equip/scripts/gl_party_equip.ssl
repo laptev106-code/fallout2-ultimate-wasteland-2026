@@ -1,0 +1,691 @@
+/*
+   =============================================================================
+   [TEST] PARTY MANUAL EQUIPMENT & WEAPON LOCK // sFall 5.1.5.1 Global Script
+   Standalone Module for Fallout 2: Ultimate Wasteland Edition (2026)
+   =============================================================================
+   - Hotkey (default E / DIK_E=18, configurable in mods\party_equip.ini) out of
+     combat opens a native equipment dialog for the hovered companion or a
+     companion picker if hovering elsewhere.
+   - Allows directly equipping any compatible weapon or armor from the
+     companion's inventory, or unequipping them (unarmed / remove armor).
+   - Locks the chosen weapon via HOOK_BESTWEAPON (register_hook_proc_spec,
+     running after EcCo's gl_pbs_ai) and HOOK_CANUSEWEAPON (for unarmed lock),
+     persisted in sFall array "PEQ_WPN" (zero VAULT13.GAM edits).
+*/
+
+#pragma sce
+#define SCRIPT_REALNAME "gl_party_equip"
+#include "define.h"
+#include "define_extra.h"
+#include "command.h"
+#include "sfall.h"
+#include "sfall/lib.arrays.h"
+
+#define INI_PRIMARY   "mods\\party_equip.ini"
+#define INI_FALLBACK  "party_equip.ini"
+#define SAVED_WPN_MAP "PEQ_WPN"
+#define PAGE_SIZE     (6)
+
+// Procedures
+procedure start;
+procedure ensure_wpn_map;
+procedure peq_str(variable msg_num);
+procedure keypress_handler;
+procedure bestweapon_lock_handler;
+procedure canuseweapon_lock_handler;
+procedure can_wear_armor(variable cr);
+procedure can_use_weapon_anim(variable cr, variable wpn);
+procedure weapon_has_ammo_or_melee(variable cr, variable wpn);
+procedure collect_active_party;
+procedure collect_weapons(variable cr);
+procedure collect_armors(variable cr);
+procedure get_current_weapon(variable cr);
+procedure open_equip_menu;
+procedure node_party_picker;
+procedure node_companion_main;
+procedure node_weapon_list;
+procedure node_armor_list;
+procedure node_unequip_weapon;
+procedure node_unequip_armor;
+procedure node_clear_lock;
+procedure node_page_prev;
+procedure node_page_next;
+procedure node_close;
+procedure apply_party_pick(variable slot_idx);
+procedure apply_item_pick(variable slot_idx);
+procedure slot_party_0;
+procedure slot_party_1;
+procedure slot_party_2;
+procedure slot_party_3;
+procedure slot_party_4;
+procedure slot_party_5;
+procedure slot_item_0;
+procedure slot_item_1;
+procedure slot_item_2;
+procedure slot_item_3;
+procedure slot_item_4;
+procedure slot_item_5;
+
+// Config
+variable peq_msg_id := -1;
+variable cfg_enabled := 1;
+variable cfg_hotkey := 18; // DIK_E
+variable cfg_lock_combat := 1;
+variable cfg_debug := 0;
+
+// Persistent map: companion PID -> locked weapon PID (0 = auto AI, -1 = unarmed)
+variable locked_wpn_map := 0;
+
+// Runtime dialog state
+variable pending_open := 0;
+variable pending_target := 0;
+variable cur_companion := 0;
+variable cur_mode := 0; // 0 = party picker, 1 = weapon list, 2 = armor list
+variable cur_page := 0;
+variable party_arr := 0;
+variable item_arr := 0;
+
+procedure peq_str(variable msg_num) begin
+   if (peq_msg_id >= 0) then begin
+      return message_str_game(peq_msg_id, msg_num);
+   end
+   return "";
+end
+
+procedure ensure_wpn_map begin
+   if (locked_wpn_map == 0) then begin
+      locked_wpn_map := load_array(SAVED_WPN_MAP);
+      if (locked_wpn_map == 0) then begin
+         locked_wpn_map := create_array_map;
+         save_array(SAVED_WPN_MAP, locked_wpn_map);
+      end
+   end
+end
+
+procedure can_wear_armor(variable cr) begin
+   variable kt;
+   if (cr == 0) then return 0;
+   kt := critter_kill_type(cr);
+   return ((kt == KILL_TYPE_men_kills) or (kt == KILL_TYPE_women_kills));
+end
+
+procedure can_use_weapon_anim(variable cr, variable wpn) begin
+   variable pid, weap_anim, base_fid, test_fid;
+   if (cr == 0 or wpn == 0) then return 0;
+   if (obj_item_subtype(wpn) != item_type_weapon) then return 0;
+   pid := obj_pid(wpn);
+   if (get_proto_data(pid, PROTO_IT_COST) <= 0 and obj_weight(wpn) == 0) then return 0;
+   weap_anim := get_proto_data(pid, PROTO_WP_ANIM);
+   if (weap_anim > 0) then begin
+      base_fid := obj_art_fid(cr);
+      test_fid := (base_fid bwand 0xFF000FFF) bwor (weap_anim * 0x1000);
+      if (not art_exists(test_fid)) then return 0;
+      // FIX-191: stance alone is insufficient. Verify the primary firearm pose.
+      if (weapon_attack_mode1(pid) == ATTACK_MODE_SINGLE and not art_exists(test_fid bwor (45 * 65536))) then return 0;
+      if (weapon_attack_mode1(pid) == ATTACK_MODE_BURST and not art_exists(test_fid bwor (46 * 65536))) then return 0;
+   end
+   return 1;
+end
+
+procedure peq_ammo_rounds_by_pid(variable cr, variable apid) begin
+   variable i := 0, it, qty, psz, tail, total := 0;
+   if (cr == 0 or apid <= 0) then return 0;
+   psz := get_proto_data(apid, PROTO_AM_PACK_SIZE);
+   if (psz <= 0) then psz := 1;
+   while (true) do begin
+      it := inven_ptr(cr, i);
+      if (it == 0) then break;
+      if (obj_pid(it) == apid) then begin
+         qty := obj_is_carrying_obj(cr, it);
+         tail := get_weapon_ammo_count(it);
+         if (tail < 0) then tail := 0;
+         if (tail > psz) then tail := psz;
+         if (qty > 0) then total += (qty - 1) * psz + tail;
+      end
+      i++;
+   end
+   return total;
+end
+
+procedure weapon_has_ammo_or_melee(variable cr, variable wpn) begin
+   variable wpid, ammo_pid, wcal, mag_size, loaded_pid, loaded_cnt, need_cost, avail, eff_mag, i := 0, it, ipid;
+   if (cr == 0 or wpn == 0) then return 0;
+   wpid := obj_pid(wpn);
+   ammo_pid := get_proto_data(wpid, PROTO_WP_AMMO_PID);
+   if (ammo_pid <= 0) then return 1;
+   // G03 (UWE 1.1.2): respect AMMOCOST per attack, mag_size cap, and compatible caliber on empty mag (never mix loaded mag).
+   need_cost := get_ini_setting("ecco_config\\combat.ini|AMMOCOST|" + wpid);
+   if (need_cost < 1) then need_cost := 1;
+   mag_size := get_proto_data(wpid, PROTO_WP_MAG_SIZE);
+   loaded_cnt := get_weapon_ammo_count(wpn);
+   if (loaded_cnt >= need_cost) then return 1;
+   if (mag_size > 0 and mag_size < need_cost) then return 0;
+   if (loaded_cnt > 0) then begin
+      loaded_pid := get_weapon_ammo_pid(wpn);
+      if (loaded_pid > 0) then begin
+         avail := peq_ammo_rounds_by_pid(cr, loaded_pid);
+         eff_mag := loaded_cnt + avail;
+         if (mag_size > 0 and eff_mag > mag_size) then eff_mag := mag_size;
+         if (eff_mag >= need_cost) then return 1;
+      end
+      return 0;
+   end
+   wcal := get_proto_data(wpid, PROTO_WP_CALIBER);
+   while (true) do begin
+      it := inven_ptr(cr, i);
+      if (it == 0) then break;
+      if (obj_item_subtype(it) == item_type_ammo) then begin
+         ipid := obj_pid(it);
+         if (get_proto_data(ipid, PROTO_AM_CALIBER) == wcal) then begin
+            avail := peq_ammo_rounds_by_pid(cr, ipid);
+            eff_mag := avail;
+            if (mag_size > 0 and eff_mag > mag_size) then eff_mag := mag_size;
+            if (eff_mag >= need_cost) then return 1;
+         end
+      end
+      i++;
+   end
+   return 0;
+end
+
+procedure get_current_weapon(variable cr) begin
+   variable w;
+   if (cr == 0) then return 0;
+   w := critter_inven_obj(cr, INVEN_TYPE_RIGHT_HAND);
+   if (w != 0 and obj_item_subtype(w) == item_type_weapon) then return w;
+   w := critter_inven_obj(cr, INVEN_TYPE_LEFT_HAND);
+   if (w != 0 and obj_item_subtype(w) == item_type_weapon) then return w;
+   return 0;
+end
+
+procedure collect_active_party begin
+   variable members, m;
+   if (party_arr != 0) then free_array(party_arr);
+   party_arr := create_array_list(0);
+   members := party_member_list_critters;
+   foreach (m in members) begin
+      if (m != 0 and m != dude_obj and not is_critter_dead(m)) then begin
+         if (elevation(m) == elevation(dude_obj)) then begin
+            resize_array(party_arr, len_array(party_arr) + 1);
+            party_arr[len_array(party_arr) - 1] := m;
+         end
+      end
+   end
+end
+
+procedure collect_weapons(variable cr) begin
+   variable i := 0, it;
+   if (item_arr != 0) then free_array(item_arr);
+   item_arr := create_array_list(0);
+   if (cr == 0) then return;
+   while (true) do begin
+      it := inven_ptr(cr, i);
+      if (it == 0) then break;
+      if (can_use_weapon_anim(cr, it)) then begin
+         resize_array(item_arr, len_array(item_arr) + 1);
+         item_arr[len_array(item_arr) - 1] := it;
+      end
+      i++;
+   end
+end
+
+procedure collect_armors(variable cr) begin
+   variable i := 0, it;
+   if (item_arr != 0) then free_array(item_arr);
+   item_arr := create_array_list(0);
+   if (cr == 0) then return;
+   while (true) do begin
+      it := inven_ptr(cr, i);
+      if (it == 0) then break;
+      if (obj_item_subtype(it) == item_type_armor) then begin
+         resize_array(item_arr, len_array(item_arr) + 1);
+         item_arr[len_array(item_arr) - 1] := it;
+      end
+      i++;
+   end
+end
+
+procedure keypress_handler begin
+   variable pressed := get_sfall_arg;
+   variable scancode := get_sfall_arg;
+   variable hover_obj;
+
+   if (cfg_enabled == 0) then return;
+   if (pressed != 1 or scancode != cfg_hotkey) then return;
+   if (combat_is_initialized) then return;
+   if (get_game_mode != 0) then return;
+   if (pending_open != 0) then return;
+
+   pending_target := 0;
+   hover_obj := obj_under_cursor(0, 1);
+   if (hover_obj != 0 and hover_obj != dude_obj and obj_type(hover_obj) == OBJ_TYPE_CRITTER) then begin
+      if (not is_critter_dead(hover_obj) and party_member_obj(obj_pid(hover_obj)) == hover_obj) then begin
+         pending_target := hover_obj;
+      end
+   end
+
+   pending_open := 1;
+   set_global_script_repeat(1);
+end
+
+procedure bestweapon_lock_handler begin
+   variable critter := get_sfall_arg;
+   variable weaponChosen := get_sfall_arg;
+   variable weapon1 := get_sfall_arg;
+   variable weapon2 := get_sfall_arg;
+   variable target := get_sfall_arg;
+   variable cpid, lock_pid;
+
+   if (cfg_enabled == 0 or cfg_lock_combat == 0) then return;
+   if (critter == 0 or critter == dude_obj) then return;
+   cpid := obj_pid(critter);
+   if (party_member_obj(cpid) != critter) then return;
+
+   call ensure_wpn_map;
+   if (not map_contains_key(locked_wpn_map, cpid)) then return;
+   lock_pid := locked_wpn_map[cpid];
+   if (lock_pid <= 0) then return;
+
+   if (weapon1 != 0 and obj_pid(weapon1) == lock_pid) then begin
+      if (can_use_weapon_anim(critter,weapon1) and weapon_has_ammo_or_melee(critter, weapon1)) then begin
+         set_sfall_return(weapon1);
+         return;
+      end
+   end
+   if (weapon2 != 0 and obj_pid(weapon2) == lock_pid) then begin
+      if (can_use_weapon_anim(critter,weapon2) and weapon_has_ammo_or_melee(critter, weapon2)) then begin
+         set_sfall_return(weapon2);
+         return;
+      end
+   end
+end
+
+procedure canuseweapon_lock_handler begin
+   variable critter := get_sfall_arg;
+   variable item := get_sfall_arg;
+   variable atk_type := get_sfall_arg;
+   variable orig_res := get_sfall_arg;
+   variable cpid, lock_pid;
+
+   if (cfg_enabled == 0 or cfg_lock_combat == 0) then return;
+   if (orig_res == 0 or critter == 0 or critter == dude_obj or item == 0) then return;
+   cpid := obj_pid(critter);
+   if (party_member_obj(cpid) != critter) then return;
+
+   call ensure_wpn_map;
+   if (not map_contains_key(locked_wpn_map, cpid)) then return;
+   lock_pid := locked_wpn_map[cpid];
+   // If player explicitly locked companion to bare hands (-1), block non-unarmed weapons in AI
+   if (lock_pid == -1) then begin
+      if (obj_item_subtype(item) == item_type_weapon) then begin
+         if (get_proto_data(obj_pid(item), PROTO_WP_ANIM) > 0) then begin
+            set_sfall_return(0);
+         end
+      end
+   end
+end
+
+procedure open_equip_menu begin
+   variable anchor, cnt;
+   call ensure_wpn_map;
+   call collect_active_party;
+   cnt := len_array(party_arr);
+   if (cnt <= 0) then begin
+      display_msg(peq_str(146));
+      return;
+   end
+
+   cur_page := 0;
+   if (pending_target != 0) then begin
+      cur_companion := pending_target;
+      anchor := pending_target;
+   end else if (cnt == 1) then begin
+      cur_companion := party_arr[0];
+      anchor := cur_companion;
+   end else begin
+      cur_companion := 0;
+      anchor := party_arr[0];
+   end
+
+   set_self(anchor);
+   start_gdialog(-1, anchor, 4, -1, -1);
+   gSay_Start;
+      if (cur_companion != 0) then begin
+         call node_companion_main;
+      end else begin
+         call node_party_picker;
+      end
+   gSay_End;
+   end_dialogue;
+   set_self(0);
+end
+
+procedure node_party_picker begin
+   variable cnt, start_idx, i, idx, cr, label;
+   cur_mode := 0;
+   cnt := len_array(party_arr);
+   start_idx := cur_page * PAGE_SIZE;
+
+   gsay_reply(0, peq_str(100));
+
+   for (i := 0; i < PAGE_SIZE; i++) begin
+      idx := start_idx + i;
+      if (idx >= cnt) then break;
+      cr := party_arr[idx];
+      label := obj_name(cr);
+      if (i == 0) then giQ_Option(1, 0, label, slot_party_0, 50);
+      else if (i == 1) then giQ_Option(1, 0, label, slot_party_1, 50);
+      else if (i == 2) then giQ_Option(1, 0, label, slot_party_2, 50);
+      else if (i == 3) then giQ_Option(1, 0, label, slot_party_3, 50);
+      else if (i == 4) then giQ_Option(1, 0, label, slot_party_4, 50);
+      else if (i == 5) then giQ_Option(1, 0, label, slot_party_5, 50);
+   end
+
+   if (start_idx + PAGE_SIZE < cnt) then begin
+      giQ_Option(1, 0, peq_str(102), node_page_next, 50);
+   end
+   if (cur_page > 0) then begin
+      giQ_Option(1, 0, peq_str(103), node_page_prev, 50);
+   end
+   giQ_Option(1, 0, peq_str(101), node_close, 50);
+end
+
+procedure node_companion_main begin
+   variable cur_w, cur_a, w_name, a_name, lock_tag, cpid, lock_pid;
+   if (cur_companion == 0) then begin
+      call node_party_picker;
+      return;
+   end
+
+   cpid := obj_pid(cur_companion);
+   lock_pid := 0;
+   if (map_contains_key(locked_wpn_map, cpid)) then lock_pid := locked_wpn_map[cpid];
+
+   cur_w := get_current_weapon(cur_companion);
+   cur_a := critter_inven_obj(cur_companion, INVEN_TYPE_WORN);
+
+   if (cur_w != 0) then w_name := obj_name(cur_w); else w_name := peq_str(105);
+   if (cur_a != 0) then a_name := obj_name(cur_a); else a_name := peq_str(105);
+
+   if (lock_pid > 0) then lock_tag := peq_str(106);
+   else if (lock_pid == -1) then lock_tag := peq_str(108);
+   else lock_tag := peq_str(107);
+
+   gsay_reply(0, string_format4(peq_str(104), obj_name(cur_companion), w_name, lock_tag, a_name));
+
+   cur_page := 0;
+   giQ_Option(1, 0, peq_str(110), node_weapon_list, 50);
+   if (can_wear_armor(cur_companion)) then begin
+      giQ_Option(1, 0, peq_str(111), node_armor_list, 50);
+   end
+   if (lock_pid != 0) then begin
+      giQ_Option(1, 0, peq_str(112), node_clear_lock, 50);
+   end
+   if (len_array(party_arr) > 1) then begin
+      giQ_Option(1, 0, peq_str(113), node_party_picker, 50);
+   end
+   giQ_Option(1, 0, peq_str(101), node_close, 50);
+end
+
+procedure node_weapon_list begin
+   variable cnt, start_idx, i, idx, it, cur_w, label, ammo_pid, ammo_cnt;
+   cur_mode := 1;
+   call collect_weapons(cur_companion);
+   cnt := len_array(item_arr);
+   cur_w := get_current_weapon(cur_companion);
+   start_idx := cur_page * PAGE_SIZE;
+
+   if (cnt <= 0 and cur_w == 0) then begin
+      gsay_reply(0, sprintf(peq_str(123), obj_name(cur_companion)));
+      giQ_Option(1, 0, peq_str(114), node_companion_main, 50);
+      return;
+   end
+
+   gsay_reply(0, sprintf(peq_str(120), obj_name(cur_companion)));
+
+   for (i := 0; i < PAGE_SIZE; i++) begin
+      idx := start_idx + i;
+      if (idx >= cnt) then break;
+      it := item_arr[idx];
+      label := obj_name(it);
+      ammo_pid := get_proto_data(obj_pid(it), PROTO_WP_AMMO_PID);
+      if (ammo_pid > 0) then begin
+         ammo_cnt := get_weapon_ammo_count(it);
+         label := label + " (" + ammo_cnt + ")";
+      end
+      if (it == cur_w) then begin
+         label := label + " " + peq_str(122);
+      end
+      if (i == 0) then giQ_Option(1, 0, label, slot_item_0, 50);
+      else if (i == 1) then giQ_Option(1, 0, label, slot_item_1, 50);
+      else if (i == 2) then giQ_Option(1, 0, label, slot_item_2, 50);
+      else if (i == 3) then giQ_Option(1, 0, label, slot_item_3, 50);
+      else if (i == 4) then giQ_Option(1, 0, label, slot_item_4, 50);
+      else if (i == 5) then giQ_Option(1, 0, label, slot_item_5, 50);
+   end
+
+   if (start_idx + PAGE_SIZE < cnt) then begin
+      giQ_Option(1, 0, peq_str(102), node_page_next, 50);
+   end
+   if (cur_page > 0) then begin
+      giQ_Option(1, 0, peq_str(103), node_page_prev, 50);
+   end
+   giQ_Option(1, 0, peq_str(121), node_unequip_weapon, 50);
+   giQ_Option(1, 0, peq_str(114), node_companion_main, 50);
+end
+
+procedure node_armor_list begin
+   variable cnt, start_idx, i, idx, it, cur_a, label;
+   cur_mode := 2;
+   if (not can_wear_armor(cur_companion)) then begin
+      gsay_reply(0, peq_str(147));
+      giQ_Option(1, 0, peq_str(114), node_companion_main, 50);
+      return;
+   end
+
+   call collect_armors(cur_companion);
+   cnt := len_array(item_arr);
+   cur_a := critter_inven_obj(cur_companion, INVEN_TYPE_WORN);
+   start_idx := cur_page * PAGE_SIZE;
+
+   if (cnt <= 0 and cur_a == 0) then begin
+      gsay_reply(0, sprintf(peq_str(133), obj_name(cur_companion)));
+      giQ_Option(1, 0, peq_str(114), node_companion_main, 50);
+      return;
+   end
+
+   gsay_reply(0, sprintf(peq_str(130), obj_name(cur_companion)));
+
+   for (i := 0; i < PAGE_SIZE; i++) begin
+      idx := start_idx + i;
+      if (idx >= cnt) then break;
+      it := item_arr[idx];
+      label := obj_name(it);
+      if (it == cur_a) then begin
+         label := label + " " + peq_str(132);
+      end
+      if (i == 0) then giQ_Option(1, 0, label, slot_item_0, 50);
+      else if (i == 1) then giQ_Option(1, 0, label, slot_item_1, 50);
+      else if (i == 2) then giQ_Option(1, 0, label, slot_item_2, 50);
+      else if (i == 3) then giQ_Option(1, 0, label, slot_item_3, 50);
+      else if (i == 4) then giQ_Option(1, 0, label, slot_item_4, 50);
+      else if (i == 5) then giQ_Option(1, 0, label, slot_item_5, 50);
+   end
+
+   if (start_idx + PAGE_SIZE < cnt) then begin
+      giQ_Option(1, 0, peq_str(102), node_page_next, 50);
+   end
+   if (cur_page > 0) then begin
+      giQ_Option(1, 0, peq_str(103), node_page_prev, 50);
+   end
+   if (cur_a != 0) then begin
+      giQ_Option(1, 0, peq_str(131), node_unequip_armor, 50);
+   end
+   giQ_Option(1, 0, peq_str(114), node_companion_main, 50);
+end
+
+procedure apply_party_pick(variable slot_idx) begin
+   variable idx := (cur_page * PAGE_SIZE) + slot_idx;
+   if (idx >= 0 and idx < len_array(party_arr)) then begin
+      cur_companion := party_arr[idx];
+      cur_page := 0;
+   end
+   call node_companion_main;
+end
+
+procedure apply_item_pick(variable slot_idx) begin
+   variable idx := (cur_page * PAGE_SIZE) + slot_idx;
+   variable it, cur_a, cpid;
+   if (cur_companion == 0 or idx < 0 or idx >= len_array(item_arr)) then begin
+      call node_companion_main;
+      return;
+   end
+   it := item_arr[idx];
+   cpid := obj_pid(cur_companion);
+
+   if (cur_mode == 1) then begin
+      if (not can_use_weapon_anim(cur_companion,it)) then return;
+      // Equip chosen weapon and lock it in combat AI
+      inven_unwield(cur_companion);
+      wield_obj_critter(cur_companion, it);
+      if (cfg_lock_combat) then begin
+         call ensure_wpn_map;
+         locked_wpn_map[cpid] := obj_pid(it);
+         display_msg(string_format2(peq_str(140), obj_name(cur_companion), obj_name(it)));
+      end else begin
+         display_msg(string_format2(peq_str(141), obj_name(cur_companion), obj_name(it)));
+      end
+   end else if (cur_mode == 2) then begin
+      // Cleanly unwield existing armor first so gl_npcarmor receives unwield + wield
+      cur_a := critter_inven_obj(cur_companion, INVEN_TYPE_WORN);
+      if (cur_a != 0 and cur_a != it) then begin
+         unwield_slot(cur_companion, INVEN_TYPE_WORN);
+      end
+      if (cur_a != it) then begin
+         wield_obj_critter(cur_companion, it);
+      end
+      display_msg(string_format2(peq_str(144), obj_name(cur_companion), obj_name(it)));
+   end
+
+   cur_page := 0;
+   call node_companion_main;
+end
+
+procedure node_unequip_weapon begin
+   variable cpid;
+   if (cur_companion != 0) then begin
+      cpid := obj_pid(cur_companion);
+      inven_unwield(cur_companion);
+      if (cfg_lock_combat) then begin
+         call ensure_wpn_map;
+         locked_wpn_map[cpid] := -1;
+      end
+      display_msg(sprintf(peq_str(142), obj_name(cur_companion)));
+   end
+   cur_page := 0;
+   call node_companion_main;
+end
+
+procedure node_unequip_armor begin
+   if (cur_companion != 0) then begin
+      if (critter_inven_obj(cur_companion, INVEN_TYPE_WORN) != 0) then begin
+         unwield_slot(cur_companion, INVEN_TYPE_WORN);
+      end
+      display_msg(sprintf(peq_str(145), obj_name(cur_companion)));
+   end
+   cur_page := 0;
+   call node_companion_main;
+end
+
+procedure node_clear_lock begin
+   variable cpid;
+   if (cur_companion != 0) then begin
+      cpid := obj_pid(cur_companion);
+      call ensure_wpn_map;
+      locked_wpn_map[cpid] := 0;
+      display_msg(sprintf(peq_str(143), obj_name(cur_companion)));
+   end
+   cur_page := 0;
+   call node_companion_main;
+end
+
+procedure node_page_prev begin
+   if (cur_page > 0) then cur_page := cur_page - 1;
+   if (cur_mode == 0) then call node_party_picker;
+   else if (cur_mode == 1) then call node_weapon_list;
+   else call node_armor_list;
+end
+
+procedure node_page_next begin
+   cur_page := cur_page + 1;
+   if (cur_mode == 0) then call node_party_picker;
+   else if (cur_mode == 1) then call node_weapon_list;
+   else call node_armor_list;
+end
+
+procedure node_close begin
+end
+
+procedure slot_party_0 begin call apply_party_pick(0); end
+procedure slot_party_1 begin call apply_party_pick(1); end
+procedure slot_party_2 begin call apply_party_pick(2); end
+procedure slot_party_3 begin call apply_party_pick(3); end
+procedure slot_party_4 begin call apply_party_pick(4); end
+procedure slot_party_5 begin call apply_party_pick(5); end
+
+procedure slot_item_0 begin call apply_item_pick(0); end
+procedure slot_item_1 begin call apply_item_pick(1); end
+procedure slot_item_2 begin call apply_item_pick(2); end
+procedure slot_item_3 begin call apply_item_pick(3); end
+procedure slot_item_4 begin call apply_item_pick(4); end
+procedure slot_item_5 begin call apply_item_pick(5); end
+
+procedure start begin
+   variable ini_path, val;
+   if (game_loaded) then begin
+      peq_msg_id := -1;
+      pending_open := 0;
+      pending_target := 0;
+      cur_companion := 0;
+      cur_mode := 0;
+      cur_page := 0;
+      if (party_arr != 0) then free_array(party_arr);
+      if (item_arr != 0) then free_array(item_arr);
+      party_arr := 0;
+      item_arr := 0;
+      locked_wpn_map := 0;
+
+      ini_path := INI_PRIMARY;
+      val := get_ini_setting(ini_path + "|General|Enabled");
+      if (val < 0) then begin
+         ini_path := INI_FALLBACK;
+         val := get_ini_setting(ini_path + "|General|Enabled");
+      end
+      if (val >= 0) then cfg_enabled := val; else cfg_enabled := 1;
+      if (cfg_enabled == 0) then return;
+
+      val := get_ini_setting(ini_path + "|General|Hotkey");
+      if (val > 0) then cfg_hotkey := val;
+
+      val := get_ini_setting(ini_path + "|General|LockWeaponInCombat");
+      if (val >= 0) then cfg_lock_combat := val;
+
+      val := get_ini_setting(ini_path + "|General|DebugLog");
+      if (val >= 0) then cfg_debug := val;
+
+      peq_msg_id := add_extra_msg_file("party_equip.msg");
+      call ensure_wpn_map;
+
+      register_hook_proc(HOOK_KEYPRESS, keypress_handler);
+      register_hook_proc_spec(HOOK_BESTWEAPON, bestweapon_lock_handler);
+      register_hook_proc_spec(HOOK_CANUSEWEAPON, canuseweapon_lock_handler);
+      set_global_script_repeat(0);
+   end else if (pending_open != 0) then begin
+      pending_open := 0;
+      set_global_script_repeat(0);
+      if (get_game_mode == 0 and not combat_is_initialized) then begin
+         call open_equip_menu;
+      end
+      pending_target := 0;
+   end
+end

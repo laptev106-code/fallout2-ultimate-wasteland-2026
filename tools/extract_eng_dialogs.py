@@ -2,7 +2,7 @@
 import struct
 import zlib
 
-rpu = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu.dat"
+rpu = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu.dat"
 with open(rpu, "rb") as f:
     f.seek(-8, os.SEEK_END)
     file_size = f.tell() + 8

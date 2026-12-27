@@ -1,0 +1,239 @@
+{
+  "status": "staged_only",
+  "scope": "Turn07 H1/H3/FINDTARGET and associated P/tools INT sync",
+  "writes": [
+    {
+      "scope": "project",
+      "source": "project/mods/qa_medicine_nagor_revive.dat",
+      "path": "mods/qa_medicine_nagor_revive.dat",
+      "destination": "E:\\FALLOUT Ult pjt\\mods\\qa_medicine_nagor_revive.dat",
+      "before": {
+        "size": 50084,
+        "sha256": "355c9e437de04f2902ad766e0cd452236e644397ee270c0dd866e24c62fad1b0"
+      },
+      "after": {
+        "size": 50342,
+        "sha256": "74d2250f4d361b13c4807cd39ab3a0d7adfcf6f667d333892f95d42892b10a18"
+      }
+    },
+    {
+      "scope": "project",
+      "source": "project/tools/_pbs_fork/gl_pbs_healing_skills.ssl",
+      "path": "tools/_pbs_fork/gl_pbs_healing_skills.ssl",
+      "destination": "E:\\FALLOUT Ult pjt\\tools\\_pbs_fork\\gl_pbs_healing_skills.ssl",
+      "before": {
+        "size": 41299,
+        "sha256": "c651ec25a6d84c0466a39d8637f23ac29f9217e2928b675dc4150719381f3b25"
+      },
+      "after": {
+        "size": 41640,
+        "sha256": "3a348c470d4163ed01cb172a11a1eefdab8799e924b30e46b637be2a6ae41dd0"
+      }
+    },
+    {
+      "scope": "project",
+      "source": "project/tools/gl_companion_revive.int",
+      "path": "tools/gl_companion_revive.int",
+      "destination": "E:\\FALLOUT Ult pjt\\tools\\gl_companion_revive.int",
+      "before": {
+        "size": 7032,
+        "sha256": "baa3916d1040d4ce6332fe64578e996ee35ff02cd4ce4d0fb851afb62f0ee7e9"
+      },
+      "after": {
+        "size": 20210,
+        "sha256": "82e01befa3dae8fbbf05db4ae01ef731ec4f7a9904c18f04ae9352e3a5a42b30"
+      }
+    },
+    {
+      "scope": "project",
+      "source": "project/tools/gl_companion_revive.ssl",
+      "path": "tools/gl_companion_revive.ssl",
+      "destination": "E:\\FALLOUT Ult pjt\\tools\\gl_companion_revive.ssl",
+      "before": {
+        "size": 24976,
+        "sha256": "dcdda517796af9088888b7840e344387f7b42bdccfa3da37ced7a0aeb1a10fbd"
+      },
+      "after": {
+        "size": 25102,
+        "sha256": "387eb33bc210d7798f6f7861c920e09f49dd8497971bf4f15715d235c3a0ae8c"
+      }
+    },
+    {
+      "scope": "project",
+      "source": "project/tools/gl_pbs_healing_skills.int",
+      "path": "tools/gl_pbs_healing_skills.int",
+      "destination": "E:\\FALLOUT Ult pjt\\tools\\gl_pbs_healing_skills.int",
+      "before": {
+        "size": 17694,
+        "sha256": "dc0d65ea0d794332cfd25668e97edc67e09bb077f8a1f73e02758fc7c5d084ac"
+      },
+      "after": {
+        "size": 30212,
+        "sha256": "fbe85d3e4bd614137b7f9b6c81bad6275f6247d119760bb7975e898408a49c47"
+      }
+    },
+    {
+      "scope": "project",
+      "source": "project/tools/gl_survival_rest.int",
+      "path": "tools/gl_survival_rest.int",
+      "destination": "E:\\FALLOUT Ult pjt\\tools\\gl_survival_rest.int",
+      "before": {
+        "size": 4126,
+        "sha256": "256f8f8d0b8a382394a580ea984c13e546911b4ae5c791fc8928b538e4d560e0"
+      },
+      "after": {
+        "size": 7282,
+        "sha256": "b7d297ce45f1b8e43effb72e4b4a0e15b8cb9f9689afda38343e37f6d29c6ee5"
+      }
+    },
+    {
+      "scope": "project",
+      "source": "project/tools/kctorr.int",
+      "path": "tools/kctorr.int",
+      "destination": "E:\\FALLOUT Ult pjt\\tools\\kctorr.int",
+      "before": {
+        "size": 15334,
+        "sha256": "4ea29b5b350deb8e3b727914d7cecd59c3b27355fc8e8271a76b7cca2a43677d"
+      },
+      "after": {
+        "size": 16254,
+        "sha256": "7b037a9966f3547f7bf3a404215cccf22e049c224f0f65bd31c7ba921a43ebd9"
+      }
+    },
+    {
+      "scope": "project",
+      "source": "project/tools/pack_qa_medicine_revive.py",
+      "path": "tools/pack_qa_medicine_revive.py",
+      "destination": "E:\\FALLOUT Ult pjt\\tools\\pack_qa_medicine_revive.py",
+      "before": {
+        "size": 15009,
+        "sha256": "a86e167c96b0e5597c11190402f497f4519fb27fd1dc6821a670db2e886b5cca"
+      },
+      "after": {
+        "size": 16454,
+        "sha256": "41ddf74c6a6ccc91b0cec961c8769cd7f23db6ec05530e5c52eae887568941fb"
+      }
+    },
+    {
+      "scope": "Gameplay",
+      "source": "project/mods/qa_medicine_nagor_revive.dat",
+      "path": "mods/qa_medicine_nagor_revive.dat",
+      "destination": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\qa_medicine_nagor_revive.dat",
+      "before": {
+        "size": 50084,
+        "sha256": "355c9e437de04f2902ad766e0cd452236e644397ee270c0dd866e24c62fad1b0"
+      },
+      "after": {
+        "size": 50342,
+        "sha256": "74d2250f4d361b13c4807cd39ab3a0d7adfcf6f667d333892f95d42892b10a18"
+      }
+    }
+  ],
+  "unchanged_donors": {
+    "tools/gl_survival_rest.ssl": {
+      "size": 10826,
+      "sha256": "c26d22fc2eb351dfca36b89dbde8e0ffe5f1ab564882b9d02e174ebebe224b69"
+    },
+    "tools/kctorr.ssl": {
+      "size": 25799,
+      "sha256": "37537b786405386ba603b0f13dfba909dc56229dec899bc63d006998edc7a531"
+    },
+    "tools/compile.exe": {
+      "size": 326144,
+      "sha256": "99c6bc86861a451047ab84a776b918b20e588303b36a98f77f81df3decc7cfcf"
+    },
+    "mods/rpu_russian_uncensored.dat/scripts/kctorr.int": {
+      "size": 16254,
+      "sha256": "7b037a9966f3547f7bf3a404215cccf22e049c224f0f65bd31c7ba921a43ebd9"
+    }
+  },
+  "effective_int": {
+    "scripts/acdog.int": {
+      "before": "b563f8c42db413f71f5314997fb6ee1944c843e2efc53df1046cfe4adfbe071f",
+      "after": "b563f8c42db413f71f5314997fb6ee1944c843e2efc53df1046cfe4adfbe071f",
+      "bytes": 2318,
+      "procedures": 6
+    },
+    "scripts/acnagor.int": {
+      "before": "bddfde790be1f35acddb8047cfcfeacc84324629093442de2bab7b66e69660d7",
+      "after": "bddfde790be1f35acddb8047cfcfeacc84324629093442de2bab7b66e69660d7",
+      "bytes": 19788,
+      "procedures": 41
+    },
+    "scripts/argarden.int": {
+      "before": "a8dca7d55932e666c1cae9ae2ff114940d97d0f92318dc4976490995f9b794ef",
+      "after": "a8dca7d55932e666c1cae9ae2ff114940d97d0f92318dc4976490995f9b794ef",
+      "bytes": 7258,
+      "procedures": 7
+    },
+    "scripts/gl_companion_revive.int": {
+      "before": "4aa27bce46fbe4a3d3695e0f4284335f583fb899b20d616260f492619796512a",
+      "after": "82e01befa3dae8fbbf05db4ae01ef731ec4f7a9904c18f04ae9352e3a5a42b30",
+      "bytes": 20210,
+      "procedures": 38
+    },
+    "scripts/gl_pbs_barter.int": {
+      "before": "eaa68c65c49886efede325169d1aa2a468a86464c33cda750a782a2e09beb2dd",
+      "after": "eaa68c65c49886efede325169d1aa2a468a86464c33cda750a782a2e09beb2dd",
+      "bytes": 11016,
+      "procedures": 18
+    },
+    "scripts/gl_pbs_healing_skills.int": {
+      "before": "907be9ce73b44bb23a93ab3c47992e3a7aa302a10ac89f485bee07b4ec2c348e",
+      "after": "fbe85d3e4bd614137b7f9b6c81bad6275f6247d119760bb7975e898408a49c47",
+      "bytes": 30212,
+      "procedures": 44
+    },
+    "scripts/gl_survival_rest.int": {
+      "before": "b7d297ce45f1b8e43effb72e4b4a0e15b8cb9f9689afda38343e37f6d29c6ee5",
+      "after": "b7d297ce45f1b8e43effb72e4b4a0e15b8cb9f9689afda38343e37f6d29c6ee5",
+      "bytes": 7282,
+      "procedures": 15
+    },
+    "scripts/kcardin.int": {
+      "before": "9e9b1f2b06b8fae265c47a43852e2dc4473ca6e4bc7e7d185d61b001e125c24d",
+      "after": "9e9b1f2b06b8fae265c47a43852e2dc4473ca6e4bc7e7d185d61b001e125c24d",
+      "bytes": 21542,
+      "procedures": 69
+    },
+    "scripts/kcsajag.int": {
+      "before": "8b11eaaa34e38b63c2d1ec2627da4ea2aabaac4fd9826d0a27e45d6daf50f41e",
+      "after": "8b11eaaa34e38b63c2d1ec2627da4ea2aabaac4fd9826d0a27e45d6daf50f41e",
+      "bytes": 15466,
+      "procedures": 53
+    },
+    "scripts/kctorr.int": {
+      "before": "63871723a37c769d1d3da3765727412dad8d2660a417ef75c2cf0957ac14eda5",
+      "after": "eff968a7f0eb615df59626939cf822d7da656fb41791b8abc43d8e006441e565",
+      "bytes": 16254,
+      "procedures": 49
+    },
+    "scripts/rclou.int": {
+      "before": "5ab679e23a7d23f5d68a98230b63bc21d4e3d72357fdd769612f6edae5dd9be6",
+      "after": "5ab679e23a7d23f5d68a98230b63bc21d4e3d72357fdd769612f6edae5dd9be6",
+      "bytes": 17144,
+      "procedures": 48
+    }
+  },
+  "Torr": {
+    "tools/kctorr.int": "byte-identical compile of tools/kctorr.ssl; L38 source donor; NOT the L67 winner",
+    "installed": "L67 scripts/kctorr.int = L38 + one jump at 0x2b5a to 0x2b72; no paid sleep stamp."
+  },
+  "proof": {
+    "findtarget": 1875,
+    "filtered": 544,
+    "all_KO_returns_four_zeros": 80,
+    "guard_cases": 480,
+    "guard_exits": 465,
+    "all_entries": 17,
+    "changed": 3,
+    "unchanged_including_compressed_bytes": 14
+  },
+  "rollback": "Before replacing, require idle Fallout process and match each destination before SHA. Save changed originals only, keyed per path. Use per-file atomic replacement; verify after SHA. On error restore touched files in reverse order from originals and verify before SHA. Never write DATA, HD or save directories.",
+  "manual": [
+    "Torr standard and low INT branches + combat bark",
+    "Repair 75/308 on quest scenery and robot; KO Robodog direct skill versus tool",
+    "ncangbra Doctor success/failure XP and follow-up",
+    "all-KO encounter and mixed living/KO list; no stuck AI"
+  ]
+}

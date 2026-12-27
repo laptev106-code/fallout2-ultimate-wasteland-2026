@@ -134,7 +134,8 @@ procedure is_generic_citizen(variable cr) begin
    if (ai == AI_PEASANT or ai == AI_WIMPY_PEASANT or ai == AI_TOUGH_CITIZEN) then return true;
    if (ai == AI_LONER_CITIZEN or ai == AI_PEASANT_NO_MOVE) then return true;
    if (ai == AI_PRIMITIVE_COWARD or ai == AI_PRIMITIVE_KAMAKAZI) then return true;
-   if (ai == AI_SLAVE or ai == AI_ADDICT or ai == AI_CRAZY_ADDICT) then return true;
+   if (ai == AI_SLAVE or ai == AI_ADDICT or ai == AI_CRAZY_ADDICT or ai == AI_ADDICT_WIMPY or ai == AI_REDDING_ADDICT) then return true;
+   if (ai == AI_GHOUL_PEASANT or ai == AI_PROSTITUTE or ai == AI_PEASANT_KAMAKAZI) then return true;
    if (ai == AI_REDDING_MINER or ai == AI_VAULT_DEATHCLAW) then return true;
 
    return false;
@@ -423,7 +424,7 @@ procedure combatdamage_handler begin
 
    // 2. Спутник совершил сокрушительный критический удар
    if (attacker != 0) then begin
-   if (party_member_obj(obj_pid(attacker)) != 0 and damage >= 25 and (flags bwand DAM_CRITICAL)) then begin
+   if (party_member_obj(obj_pid(attacker)) != 0 and damage >= 25 and (flags_src bwand DAM_CRITICAL)) then begin
       if (random(1, 100) <= cfg_crit_chance) then begin
          shout_id := get_companion_shout_crit(attacker);
          if (shout_id > 0) then begin

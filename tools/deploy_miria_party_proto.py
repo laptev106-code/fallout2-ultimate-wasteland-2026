@@ -24,8 +24,8 @@ def extract_all_matching(dat_path, prefix, out_base):
                 print(f"Extracted: {fname} -> {target} ({len(data)} bytes)")
                 f.seek(cur)
 
-miria_dat = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\DB_Enchanced_Miria.dat"
+miria_dat = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\DB_Enchanced_Miria.dat"
 
-for p in [r"E:\Fallout2_Ultimate\Fallout2_Gameplay", r"E:\Fallout2_Ultimate\Fallout2_HD"]:
+for p in [r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay", r"E:\Games\Fallout2_Ultimate\Fallout2_HD"]:
     out_dir = os.path.join(p, "mods", "rpu_russian_uncensored.dat")
     extract_all_matching(miria_dat, ["data/party.txt", "proto/critters/"], out_dir)

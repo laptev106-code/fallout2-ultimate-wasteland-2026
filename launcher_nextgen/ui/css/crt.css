@@ -318,3 +318,10 @@ body.crt-mode-off.crt-flicker {
 .glow-cyan {
   text-shadow: 0 0 6px rgba(0, 229, 255, 0.5), 0 0 12px var(--cyan-primary);
 }
+
+body.crt-motion-off *, body.crt-motion-off *::before, body.crt-motion-off *::after,
+body.crt-mode-off *, body.crt-mode-off *::before, body.crt-mode-off *::after {
+  animation-duration: .001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0s !important;
+}

@@ -2,7 +2,7 @@ import os, re, sys
 sys.path.append(r'D:\AG games mods\fallout2-ultimate-wasteland-2026\tools')
 from engine_full_audit import read_vfs_text, read_dat2_directory
 
-gp = r'E:\Fallout2_Ultimate\Fallout2_Gameplay'
+gp = r'E:\Games\Fallout2_Ultimate\Fallout2_Gameplay'
 patch_dat = os.path.join(gp, 'mods', 'talking_heads_that_rpu_map_update_patch.dat')
 th_dat = os.path.join(gp, 'mods', 'talking_heads.dat')
 p_entries = read_dat2_directory(patch_dat)

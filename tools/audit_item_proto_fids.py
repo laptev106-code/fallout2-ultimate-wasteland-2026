@@ -2,7 +2,7 @@ import sys, os, struct
 sys.path.insert(0, '.')
 import tools.engine_full_audit as efa
 
-vfs, collisions, order, stats = efa.build_profile_vfs(r'E:\Fallout2_Ultimate\Fallout2_Gameplay')
+vfs, collisions, order, stats = efa.build_profile_vfs(r'E:\Games\Fallout2_Ultimate\Fallout2_Gameplay')
 
 # Read items.lst and inven.lst
 items_lst_info = vfs.get('art\\items\\items.lst')

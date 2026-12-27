@@ -8,7 +8,7 @@ from tools.engine_full_audit import read_dat2_directory, extract_dat2_file
 from tools.pack_dat import pack_to_dat2
 
 PROJ = r"E:\FALLOUT Ult pjt"
-GAMEPLAY = r"E:\Fallout2_Ultimate\Fallout2_Gameplay"
+GAMEPLAY = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay"
 BASE_PRESET = os.path.join(PROJ, "balance_presets", "baseline_verified")
 REWORK_PRESET = os.path.join(PROJ, "balance_presets", "rework_2026")
 STAGING = os.path.join(PROJ, "cache", "staging_ecco_top_run1")

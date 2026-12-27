@@ -1,0 +1,32 @@
+{
+  "files": {
+    "main.py": {
+      "path": "UI/launcher_nextgen/main.py",
+      "sha256": "1f498cedf8c4ff9f360db655687354b2442920068c5d9bdfac4cefeaea37d448"
+    },
+    "ui/js/app.js": {
+      "path": "UI/launcher_nextgen/ui/js/app.js",
+      "sha256": "4713098be8c03f9854aaeb3ed637225b68fa9ac3349168040eb51cd6e7d0244e"
+    },
+    "ui/index.html": {
+      "path": "UI/launcher_nextgen/ui/index.html",
+      "sha256": "e985df3386ad9d707d1dc1b472b7e9cbb35a4a20ade1b59cefe4765090519ca7"
+    },
+    "ui/js/i18n.js": {
+      "path": "UI/launcher_nextgen/ui/js/i18n.js",
+      "sha256": "6ecdf3decde8057cc921d9c353091de685bab7a57b19b15f9fc4f207bc4c21ee"
+    },
+    "updater.py": {
+      "path": "Release/launcher_nextgen/updater.py",
+      "sha256": "f3cb7e9db2b43ab61cd8426ac9467e3d815d2b584cf53546bcef8c940795d7f9"
+    },
+    "update_scope.py": {
+      "path": "Release/launcher_nextgen/update_scope.py",
+      "sha256": "904481a58fdf541daddf2238b6027ef251aa6dda2ca0cc7e4b21c642da8843b7"
+    },
+    "Fallout2_NextGen_Launcher.spec": {
+      "path": "Release/launcher_nextgen/Fallout2_NextGen_Launcher.spec",
+      "sha256": "829885b6f57d1188338864e79ce165f16f1c7f4f0e8a1f690d46d297c49d4fc2"
+    }
+  }
+}

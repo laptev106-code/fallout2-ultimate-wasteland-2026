@@ -2,7 +2,7 @@ import sys, os, re
 sys.path.insert(0, '.')
 import tools.engine_full_audit as efa
 
-vfs, collisions, order, stats = efa.build_profile_vfs(r'E:\Fallout2_Ultimate\Fallout2_Gameplay')
+vfs, collisions, order, stats = efa.build_profile_vfs(r'E:\Games\Fallout2_Ultimate\Fallout2_Gameplay')
 all_msgs = [k for k in vfs if k.startswith('text\\russian\\') and k.endswith('.msg')]
 
 print(f"Verifying syntax across ALL {len(all_msgs)} Russian message files...")

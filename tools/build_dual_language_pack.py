@@ -6,8 +6,8 @@ import re
 
 # Base paths
 TOOLS_DIR = r"D:\AG games mods\fallout2-ultimate-wasteland-2026\tools"
-GP_DIR = r"E:\Fallout2_Ultimate\Fallout2_Gameplay"
-HD_DIR = r"E:\Fallout2_Ultimate\Fallout2_HD"
+GP_DIR = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay"
+HD_DIR = r"E:\Games\Fallout2_Ultimate\Fallout2_HD"
 
 RPU_ENG_DAT = os.path.join(GP_DIR, "mods", "rpu.dat")
 RPU_RUS_DAT = os.path.join(GP_DIR, "mods", "rpu_russian.dat")

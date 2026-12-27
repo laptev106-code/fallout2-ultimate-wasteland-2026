@@ -14,5 +14,5 @@ def list_all(dat_path):
             files.append(name)
         return files
 
-for f in list_all("E:/Fallout2_Ultimate/Fallout2_Gameplay/mods/sfall.dat"):
+for f in list_all("E:/Games/Fallout2_Ultimate/Fallout2_Gameplay/mods/sfall.dat"):
     print(" ", f)

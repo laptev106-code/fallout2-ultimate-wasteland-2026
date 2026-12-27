@@ -25,5 +25,5 @@ def check_configs(pname, pdir):
         for k, v in active_tweaks:
             print(f'  {k} = {v}')
 
-check_configs('Gameplay', r'E:\Fallout2_Ultimate\Fallout2_Gameplay')
-check_configs('HD', r'E:\Fallout2_Ultimate\Fallout2_HD')
+check_configs('Gameplay', r'E:\Games\Fallout2_Ultimate\Fallout2_Gameplay')
+check_configs('HD', r'E:\Games\Fallout2_Ultimate\Fallout2_HD')

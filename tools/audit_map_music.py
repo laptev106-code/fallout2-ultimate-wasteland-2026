@@ -49,5 +49,5 @@ def check_map_music(pname, pdir):
     if missing_tracks:
         print('  Missing tracks:', missing_tracks)
 
-check_map_music('Gameplay', r'E:\Fallout2_Ultimate\Fallout2_Gameplay')
-check_map_music('HD', r'E:\Fallout2_Ultimate\Fallout2_HD')
+check_map_music('Gameplay', r'E:\Games\Fallout2_Ultimate\Fallout2_Gameplay')
+check_map_music('HD', r'E:\Games\Fallout2_Ultimate\Fallout2_HD')

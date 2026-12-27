@@ -29,15 +29,15 @@ sys.path.insert(0, r"E:\FALLOUT Ult pjt")
 from tools.engine_full_audit import read_dat2_directory, extract_dat2_file
 
 FOXX_MASTER = r"E:\Games\Fallout 2 (Expansion Version)\master.dat"
-GAMEPLAY_UNCENSORED = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat"
+GAMEPLAY_UNCENSORED = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat"
 MOD_DIR = r"E:\FALLOUT Ult pjt\standalone_mods\foxx_rebuild_tribute"
 DATA_DIR = os.path.join(MOD_DIR, "data")
 DAT_OUTPUT = os.path.join(MOD_DIR, "foxx_rebuild_tribute.dat")
 
 PROFILES = [
     r"E:\FALLOUT Ult pjt",
-    r"E:\Fallout2_Ultimate\Fallout2_Gameplay",
-    r"E:\Fallout2_Ultimate\Fallout2_HD"
+    r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay",
+    r"E:\Games\Fallout2_Ultimate\Fallout2_HD"
 ]
 
 def pack_to_dat2(source_dir, output_dat_path):

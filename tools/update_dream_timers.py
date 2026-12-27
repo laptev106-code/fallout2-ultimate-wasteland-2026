@@ -2,8 +2,8 @@ import os
 
 targets = [
     r"E:\FALLOUT Ult pjt\ddraw.ini",
-    r"E:\Fallout2_Ultimate\Fallout2_Gameplay\ddraw.ini",
-    r"E:\Fallout2_Ultimate\Fallout2_HD\ddraw.ini"
+    r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\ddraw.ini",
+    r"E:\Games\Fallout2_Ultimate\Fallout2_HD\ddraw.ini"
 ]
 
 replacement_block = """;Uncomment these lines to change the timers of how many days after the game starts Hakunin dream sequences will occur

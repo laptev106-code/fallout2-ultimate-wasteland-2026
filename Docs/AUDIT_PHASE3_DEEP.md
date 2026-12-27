@@ -2,7 +2,7 @@
 
 **Дата:** 4 декабря 2026
 **Режим:** статический аудит + разбор свежего `sfall-log.txt` без запуска игры; правки — только доказанные по логу (F-10).
-**Профили:** `E:\Fallout2_Ultimate\Fallout2_Gameplay` (Ultimate), сверка с `Fallout2_HD` (Canon/Clean) и мастер-репо `E:\FALLOUT Ult pjt`.
+**Профили:** `E:\Games\Fallout2_Ultimate\Fallout2_Gameplay` (Ultimate), сверка с `Fallout2_HD` (Canon/Clean) и мастер-репо `E:\FALLOUT Ult pjt`.
 **Инструменты:** Node 26 (`%TEMP%\f2audit3\*.js`, без зависимостей), полный VFS-merge 32 слоёв, `py tools/engine_full_audit.py`.
 
 ## 1. Охват

@@ -32,5 +32,5 @@ settings = {
     "SkipCompatModeCheck": 1
 }
 
-for root in ["E:/Fallout2_Ultimate/Fallout2_Gameplay", "E:/Fallout2_Ultimate/Fallout2_HD"]:
+for root in ["E:/Games/Fallout2_Ultimate/Fallout2_Gameplay", "E:/Games/Fallout2_Ultimate/Fallout2_HD"]:
     update_ini(os.path.join(root, "ddraw.ini"), settings)

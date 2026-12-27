@@ -1,0 +1,757 @@
+{
+  "scenarios_version": "stage1-controls-v1.1",
+  "target_snapshot_version": "stage0-rc195-v1.0",
+  "seeds": [
+    19501,
+    19502,
+    19503,
+    19504,
+    19505
+  ],
+  "default_difficulty": {
+    "game_difficulty": "normal",
+    "combat_difficulty": "normal",
+    "extreme_checks_separate": [
+      "wimpy",
+      "rough"
+    ]
+  },
+  "monte_carlo_defaults": {
+    "initial_trials_per_disputed_case": 1000,
+    "confidence_interval_pct": 95,
+    "expand_if_ci_crosses_decision_boundary": true
+  },
+  "stages": [
+    {
+      "id": "S1_EARLY",
+      "name": "Этап 1: Арройо — Кламат — Дыра",
+      "level_range": [
+        1,
+        6
+      ],
+      "representative_level": 4,
+      "map_ref": "denbus1.map / kladwtwn.map / random Den_D",
+      "enemy_groups": [
+        {
+          "id": "E1_GECKOS",
+          "name": "Golden Geckos (3x)",
+          "typical_hp": 55,
+          "ac": 10,
+          "dt_dr_normal": [
+            0,
+            0
+          ],
+          "weapon": "Natural claw/bite",
+          "range_hex": 1
+        },
+        {
+          "id": "E1_DEN_THUGS",
+          "name": "Den Slavers / Robbers (3x)",
+          "typical_hp": 45,
+          "ac": 5,
+          "dt_dr_normal": [
+            2,
+            20
+          ],
+          "weapon_pids": [
+            8,
+            9,
+            94
+          ],
+          "range_hex": 10
+        }
+      ],
+      "merchant_ref": {
+        "name": "Flick / Tubby (The Den)",
+        "town_id": 1,
+        "approx_barter_skill": 45,
+        "cap_pool_typical": 1200
+      }
+    },
+    {
+      "id": "S2_MID",
+      "name": "Этап 2: Модок — Город Убежища — Нью-Рино — Реддинг",
+      "level_range": [
+        7,
+        13
+      ],
+      "representative_level": 10,
+      "map_ref": "newr1.map / vctyctyd.map / random DNRV_D",
+      "enemy_groups": [
+        {
+          "id": "E2_RAIDERS",
+          "name": "Vault City Raiders / Mobsters (4x)",
+          "typical_hp": 85,
+          "ac": 10,
+          "dt_dr_normal": [
+            4,
+            25
+          ],
+          "weapon_pids": [
+            23,
+            242,
+            10
+          ],
+          "range_hex": 14
+        },
+        {
+          "id": "E2_WANAMINGO_OR_FIRE_GECKO",
+          "name": "Redding Mine Wanamingos / Fire Geckos (3x)",
+          "typical_hp": 110,
+          "ac": 15,
+          "dt_dr_normal": [
+            5,
+            30
+          ],
+          "weapon": "Melee/Fire",
+          "range_hex": 2
+        }
+      ],
+      "merchant_ref": {
+        "name": "Happy Harry (Vault City) / New Reno Arms",
+        "town_id": 4,
+        "approx_barter_skill": 65,
+        "cap_pool_typical": 3500
+      }
+    },
+    {
+      "id": "S3_LATE",
+      "name": "Этап 3: НКР — Сан-Франциско — Наварро + Контроль финала",
+      "level_range": [
+        14,
+        21
+      ],
+      "representative_level": 18,
+      "map_ref": "navarro.map / sfchina.map / encfite.map (Horrigan control)",
+      "enemy_groups": [
+        {
+          "id": "E3_ENCLAVE_PATROL",
+          "name": "Enclave Patrol (3x APA, Pulse/Plasma/Gauss)",
+          "typical_hp": 150,
+          "ac": 25,
+          "dt_dr_normal": [
+            15,
+            50
+          ],
+          "weapon_pids": [
+            15,
+            392,
+            396
+          ],
+          "range_hex": 18
+        },
+        {
+          "id": "E3_FINAL_CONTROL",
+          "name": "Frank Horrigan + 2 Turrets (Final Control)",
+          "typical_hp": 999,
+          "ac": 40,
+          "dt_dr_normal": [
+            20,
+            60
+          ],
+          "weapon": "End Boss Plasma/Blade",
+          "range_hex": 12
+        }
+      ],
+      "merchant_ref": {
+        "name": "San Francisco Flying Dragon 8 / NCR Buster",
+        "town_id": 14,
+        "approx_barter_skill": 85,
+        "cap_pool_typical": 8000
+      }
+    }
+  ],
+  "archetypes": [
+    {
+      "id": "A1_RIFLEMAN",
+      "name": "Стрелок (универсал Small Guns -> Big/Auto)",
+      "special": {
+        "ST": 6,
+        "PE": 7,
+        "EN": 6,
+        "CH": 4,
+        "IN": 6,
+        "AG": 8,
+        "LK": 6
+      },
+      "traits": [
+        "Gifted",
+        "Small Frame"
+      ],
+      "tags": [
+        "Small Guns",
+        "Lockpick",
+        "Speech"
+      ],
+      "progression": {
+        "S1_EARLY": {
+          "level": 4,
+          "main_skill": 85,
+          "weapons_pid": [
+            8,
+            10,
+            94
+          ],
+          "ammo_pid": [
+            29,
+            34,
+            95
+          ],
+          "armor_pid": 1,
+          "perks": [
+            "Awareness"
+          ],
+          "caps": 450,
+          "stimpaks": 3
+        },
+        "S2_MID": {
+          "level": 10,
+          "main_skill": 125,
+          "weapons_pid": [
+            23,
+            242,
+            10
+          ],
+          "ammo_pid": [
+            35,
+            95,
+            34
+          ],
+          "armor_pid": 2,
+          "perks": [
+            "Awareness",
+            "Quick Pockets",
+            "Better Criticals"
+          ],
+          "caps": 2200,
+          "stimpaks": 6
+        },
+        "S3_LATE": {
+          "level": 18,
+          "main_skill": 160,
+          "weapons_pid": [
+            392,
+            350,
+            242
+          ],
+          "ammo_pid": [
+            610,
+            614,
+            358
+          ],
+          "armor_pid": 3,
+          "perks": [
+            "Awareness",
+            "Quick Pockets",
+            "Better Criticals",
+            "Bonus Rate of Fire",
+            "Action Boy"
+          ],
+          "caps": 8500,
+          "stimpaks": 10
+        }
+      }
+    },
+    {
+      "id": "A2_SNIPER",
+      "name": "Снайпер (прицельные выстрелы, дистанция, криты)",
+      "special": {
+        "ST": 5,
+        "PE": 9,
+        "EN": 5,
+        "CH": 4,
+        "IN": 6,
+        "AG": 9,
+        "LK": 9
+      },
+      "traits": [
+        "Finesse",
+        "Gifted"
+      ],
+      "tags": [
+        "Small Guns",
+        "Sneak",
+        "Outdoorsman"
+      ],
+      "progression": {
+        "S1_EARLY": {
+          "level": 4,
+          "main_skill": 90,
+          "weapons_pid": [
+            10,
+            8
+          ],
+          "ammo_pid": [
+            34,
+            29
+          ],
+          "armor_pid": 1,
+          "perks": [
+            "Awareness"
+          ],
+          "caps": 400,
+          "stimpaks": 2
+        },
+        "S2_MID": {
+          "level": 10,
+          "main_skill": 135,
+          "weapons_pid": [
+            143,
+            10
+          ],
+          "ammo_pid": [
+            34,
+            363
+          ],
+          "armor_pid": 17,
+          "perks": [
+            "Awareness",
+            "Better Criticals",
+            "Sharpshooter"
+          ],
+          "caps": 2500,
+          "stimpaks": 5
+        },
+        "S3_LATE": {
+          "level": 18,
+          "main_skill": 175,
+          "weapons_pid": [
+            392,
+            143
+          ],
+          "ammo_pid": [
+            358,
+            363
+          ],
+          "armor_pid": 3,
+          "perks": [
+            "Awareness",
+            "Better Criticals",
+            "Sharpshooter",
+            "Action Boy",
+            "Sniper"
+          ],
+          "caps": 9000,
+          "stimpaks": 8
+        }
+      }
+    },
+    {
+      "id": "A3_MELEE_UNARMED",
+      "name": "Рукопашник / Ближний бой (сближение, выживаемость, броня)",
+      "special": {
+        "ST": 8,
+        "PE": 5,
+        "EN": 8,
+        "CH": 4,
+        "IN": 5,
+        "AG": 9,
+        "LK": 6
+      },
+      "traits": [
+        "Heavy Handed",
+        "Gifted"
+      ],
+      "tags": [
+        "Melee Weapons",
+        "Unarmed",
+        "First Aid"
+      ],
+      "progression": {
+        "S1_EARLY": {
+          "level": 4,
+          "main_skill": 90,
+          "weapons_pid": [
+            7,
+            234
+          ],
+          "ammo_pid": [],
+          "armor_pid": 1,
+          "perks": [
+            "Toughness"
+          ],
+          "caps": 500,
+          "stimpaks": 4
+        },
+        "S2_MID": {
+          "level": 10,
+          "main_skill": 130,
+          "weapons_pid": [
+            115,
+            235
+          ],
+          "ammo_pid": [
+            38
+          ],
+          "armor_pid": 2,
+          "perks": [
+            "Toughness",
+            "Bonus HtH Attacks",
+            "Bonus Move"
+          ],
+          "caps": 2000,
+          "stimpaks": 7
+        },
+        "S3_LATE": {
+          "level": 18,
+          "main_skill": 170,
+          "weapons_pid": [
+            115,
+            407
+          ],
+          "ammo_pid": [
+            38
+          ],
+          "armor_pid": 3,
+          "perks": [
+            "Toughness",
+            "Bonus HtH Attacks",
+            "Bonus Move",
+            "Better Criticals",
+            "Slayer"
+          ],
+          "caps": 7500,
+          "stimpaks": 12
+        }
+      }
+    },
+    {
+      "id": "A4_MEDIC_ENGINEER",
+      "name": "Медик-инженер (First Aid, Doctor, Repair, Science, крафт)",
+      "special": {
+        "ST": 5,
+        "PE": 7,
+        "EN": 6,
+        "CH": 6,
+        "IN": 9,
+        "AG": 7,
+        "LK": 5
+      },
+      "traits": [
+        "Good Natured",
+        "Gifted"
+      ],
+      "tags": [
+        "Doctor",
+        "Repair",
+        "Science"
+      ],
+      "progression": {
+        "S1_EARLY": {
+          "level": 4,
+          "main_skill": 85,
+          "weapons_pid": [
+            8
+          ],
+          "ammo_pid": [
+            29
+          ],
+          "armor_pid": 1,
+          "perks": [
+            "Healer"
+          ],
+          "caps": 500,
+          "stimpaks": 3,
+          "kits": [
+            "First Aid Kit"
+          ]
+        },
+        "S2_MID": {
+          "level": 10,
+          "main_skill": 120,
+          "weapons_pid": [
+            16,
+            10
+          ],
+          "ammo_pid": [
+            38,
+            34
+          ],
+          "armor_pid": 17,
+          "perks": [
+            "Healer",
+            "Comprehension",
+            "Quick Pockets"
+          ],
+          "caps": 2800,
+          "stimpaks": 4,
+          "kits": [
+            "Doctor's Bag",
+            "Tool"
+          ]
+        },
+        "S3_LATE": {
+          "level": 18,
+          "main_skill": 150,
+          "weapons_pid": [
+            15,
+            396
+          ],
+          "ammo_pid": [
+            39,
+            38
+          ],
+          "armor_pid": 3,
+          "perks": [
+            "Healer",
+            "Comprehension",
+            "Quick Pockets",
+            "Living Anatomy",
+            "Action Boy"
+          ],
+          "caps": 10000,
+          "stimpaks": 6,
+          "kits": [
+            "Paramedic's Bag",
+            "Super Tool Kit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "A5_THIEF",
+      "name": "Вор (Steal, Sneak, Lockpick, Traps, риск наказания)",
+      "special": {
+        "ST": 5,
+        "PE": 7,
+        "EN": 5,
+        "CH": 5,
+        "IN": 7,
+        "AG": 9,
+        "LK": 7
+      },
+      "traits": [
+        "Small Frame",
+        "Gifted"
+      ],
+      "tags": [
+        "Steal",
+        "Sneak",
+        "Lockpick"
+      ],
+      "progression": {
+        "S1_EARLY": {
+          "level": 4,
+          "main_skill": 90,
+          "weapons_pid": [
+            8,
+            4
+          ],
+          "ammo_pid": [
+            29
+          ],
+          "armor_pid": 74,
+          "perks": [
+            "Thief"
+          ],
+          "caps": 600,
+          "stimpaks": 2
+        },
+        "S2_MID": {
+          "level": 10,
+          "main_skill": 125,
+          "weapons_pid": [
+            242,
+            9
+          ],
+          "ammo_pid": [
+            95,
+            29
+          ],
+          "armor_pid": 1,
+          "perks": [
+            "Thief",
+            "Pickpocket",
+            "Ghost"
+          ],
+          "caps": 3200,
+          "stimpaks": 5
+        },
+        "S3_LATE": {
+          "level": 18,
+          "main_skill": 160,
+          "weapons_pid": [
+            394,
+            392
+          ],
+          "ammo_pid": [
+            358
+          ],
+          "armor_pid": 17,
+          "perks": [
+            "Thief",
+            "Pickpocket",
+            "Ghost",
+            "Master Thief",
+            "Silent Death"
+          ],
+          "caps": 12000,
+          "stimpaks": 8
+        }
+      }
+    },
+    {
+      "id": "A6_DIPLOMAT_SCOUT",
+      "name": "Дипломат-скиталец (Speech, Barter, Outdoorsman, напарники)",
+      "special": {
+        "ST": 5,
+        "PE": 7,
+        "EN": 5,
+        "CH": 8,
+        "IN": 8,
+        "AG": 7,
+        "LK": 5
+      },
+      "traits": [
+        "Good Natured",
+        "Gifted"
+      ],
+      "tags": [
+        "Speech",
+        "Barter",
+        "Outdoorsman"
+      ],
+      "progression": {
+        "S1_EARLY": {
+          "level": 4,
+          "main_skill": 90,
+          "weapons_pid": [
+            8
+          ],
+          "ammo_pid": [
+            29
+          ],
+          "armor_pid": 1,
+          "perks": [
+            "Magnetic Personality"
+          ],
+          "caps": 800,
+          "stimpaks": 3
+        },
+        "S2_MID": {
+          "level": 10,
+          "main_skill": 130,
+          "weapons_pid": [
+            10,
+            242
+          ],
+          "ammo_pid": [
+            34,
+            95
+          ],
+          "armor_pid": 17,
+          "perks": [
+            "Magnetic Personality",
+            "Master Trader",
+            "Speaker"
+          ],
+          "caps": 4500,
+          "stimpaks": 6
+        },
+        "S3_LATE": {
+          "level": 18,
+          "main_skill": 160,
+          "weapons_pid": [
+            392,
+            15
+          ],
+          "ammo_pid": [
+            39,
+            358
+          ],
+          "armor_pid": 3,
+          "perks": [
+            "Magnetic Personality",
+            "Master Trader",
+            "Speaker",
+            "Action Boy",
+            "Better Criticals"
+          ],
+          "caps": 15000,
+          "stimpaks": 10
+        }
+      }
+    }
+  ],
+  "mandatory_cross_mechanic_scenarios": [
+    {
+      "id": "M1_PENALTY_STACKING",
+      "name": "Наложение штрафов (1 фактор / пара / совокупность + взаимодействие Y11-Y10-Y01+Y00)",
+      "factors": [
+        "night_darkness",
+        "cover_v2_heavy",
+        "long_distance",
+        "crippled_arm",
+        "aimed_eyes_or_head",
+        "cqb_long_or_heavy_pointblank"
+      ],
+      "distances_hex": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        12,
+        16,
+        20,
+        26
+      ],
+      "compare_player_vs_npc": true
+    },
+    {
+      "id": "M2_SHOTGUN_12GA_BANDS",
+      "name": "Границы 12 калибра (Buckshot PID 95, Slug PID 614, Dragon's Breath PID 641)",
+      "distances_hex": [
+        1,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        16,
+        17,
+        22,
+        23
+      ]
+    },
+    {
+      "id": "M3_COMPANION_SURVIVAL_AND_LOF",
+      "name": "Напарники: соло vs 1 спутник (Сулик/Вик) vs группа (Сулик+Вик+Кэссиди)",
+      "checks": [
+        "1hp_ko_followup_threshold",
+        "repeated_ko",
+        "party_equip_lock_vs_ai_txt",
+        "lof_sidestep_1ap",
+        "night_inactivity"
+      ]
+    },
+    {
+      "id": "M4_ECONOMY_LOOPS",
+      "name": "Экономика прохождения + циклы крафта/разбора (.223, 7.62, стимпаки) + воровство",
+      "routes": [
+        "Den_loot_sell_buy",
+        "VC_NewReno_ammo_craft_loop",
+        "NCR_SF_endgame_supply",
+        "Theft_v1_3_crowd_light_arrest_cost"
+      ]
+    },
+    {
+      "id": "M5_MEDICINE_POVERTY_STRESS",
+      "name": "Раненый персонаж без денег, еды и препаратов (проверка отсутствия тупика и бесплатного эксплойта)",
+      "initial_state": {
+        "hp_pct": 25,
+        "crippled_limbs": 1,
+        "caps": 0,
+        "food": 0,
+        "stimpaks": 0,
+        "first_aid": 45,
+        "doctor": 35
+      }
+    }
+  ],
+  "scope": "Synthetic controls only. No campaign or build legality claims. Common per-weapon test: 1 full magazine and 1 reserve magazine, each compatible ammo separately. No bonus ammo in economy."
+}

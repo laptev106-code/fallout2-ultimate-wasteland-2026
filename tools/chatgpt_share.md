@@ -1,4 +1,4 @@
-﻿Title: Посмотрите этот чат
+Title: Посмотрите этот чат
 
 URL Source: https://chatgpt.com/share/6aff08ae-0eb0-83eb-9a50-7f1071047060
 

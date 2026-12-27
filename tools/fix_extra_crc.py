@@ -19,5 +19,5 @@ def update_extra_crc(file_path):
         f.write(content)
     print(f"Updated ExtraCRC in {file_path}")
 
-for root in ["E:/Fallout2_Ultimate/Fallout2_Gameplay", "E:/Fallout2_Ultimate/Fallout2_HD"]:
+for root in ["E:/Games/Fallout2_Ultimate/Fallout2_Gameplay", "E:/Games/Fallout2_Ultimate/Fallout2_HD"]:
     update_extra_crc(os.path.join(root, "ddraw.ini"))

@@ -15,7 +15,7 @@ for pro_rel, name in target_pids:
     print(f"  New anim byte = {hex(ecco_bytes[0x3c])}")
     
     # Save to both profiles
-    for prof in [r"E:\Fallout2_Ultimate\Fallout2_Gameplay", r"E:\Fallout2_Ultimate\Fallout2_HD"]:
+    for prof in [r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay", r"E:\Games\Fallout2_Ultimate\Fallout2_HD"]:
         out_f = os.path.join(prof, "mods", "rpu_russian_uncensored.dat", pro_rel.replace('/', os.sep))
         os.makedirs(os.path.dirname(out_f), exist_ok=True)
         with open(out_f, "wb") as f:

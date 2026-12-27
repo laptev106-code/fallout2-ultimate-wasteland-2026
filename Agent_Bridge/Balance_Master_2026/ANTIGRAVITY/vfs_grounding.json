@@ -1,0 +1,1314 @@
+{
+  "ini_summary": {
+    "combat_ballistics.ini": {
+      "ShotgunFalloff": {
+        "Enabled": "1",
+        "BuckshotShortPct": "75",
+        "BuckshotMidPct": "45",
+        "BuckshotLongPct": "20",
+        "BuckshotExtremePct": "10",
+        "SlugMidPct": "75",
+        "SlugLongPct": "50",
+        "SlugExtremePct": "25",
+        "DragonMidPct": "50",
+        "DragonLongPct": "15"
+      },
+      "Cover": {
+        "Enabled": "1",
+        "Algorithm": "2",
+        "CoverMaxTargetDist": "1",
+        "CoverTorsoApply": "1",
+        "CoverTorsoMode": "2",
+        "CoverLightPen": "6",
+        "CoverMedPen": "12",
+        "CoverHeavyPen": "15",
+        "CoverLowChanceGuard": "1",
+        "CoverGuardThreshold": "15",
+        "CoverCornerCheck": "0",
+        "CoverBurst": "0",
+        "CoverThrownDirect": "0",
+        "CoverMultihex": "0",
+        "CoverAiPreview": "0",
+        "CoverCompanionStep": "0",
+        "CoverDiagnostics": "0",
+        "MinDistance": "3",
+        "AdjacentCoverAC": "15",
+        "LineObstacleAC": "12"
+      },
+      "Initiative": {
+        "Enabled": "1",
+        "EnemySurpriseBonus": "3",
+        "PlayerWeaponReadyBonus": "2",
+        "PlayerSneakBonus": "4",
+        "ShowMessage": "1",
+        "DebugLog": "0"
+      },
+      "LineOfFire": {
+        "Enabled": "1",
+        "MaxDistFromPlayer": "8",
+        "MinAP": "2",
+        "ShowMessage": "1"
+      },
+      "AimedShots": {
+        "AimedShotsEnabled": "1",
+        "AimedLimbCritTableEnabled": "1",
+        "AimedArmPenaltyEnabled": "1",
+        "AimedMicroEyesEnabled": "0",
+        "AimedConcussionEnabled": "0"
+      },
+      "IncomingLimbs": {
+        "IncomingEnabled": "1",
+        "GuardedCriticalScatter": "1",
+        "ScatterChancePct": "8",
+        "ScatterArmWeight": "55",
+        "ScatterLegWeight": "45",
+        "ScatterHeadWeight": "0",
+        "IncomingRoleAim": "0",
+        "IncomingCalledMult": "0.70",
+        "GroupAimedAttemptLimit": "1",
+        "GroupNewFractureLimit": "1",
+        "MinNetWoundPct": "8",
+        "MinNetWoundHP": "3",
+        "AddedDrop": "0",
+        "AddedKD": "0",
+        "AddedKO": "0",
+        "AddedLoseTurn": "0",
+        "AddedBlind": "0",
+        "ShadowLog": "0"
+      },
+      "LineOfFireV3": {
+        "WarnDirectParty": "1",
+        "WarnBehindTarget": "0",
+        "WarnStableMs": "200",
+        "WarnCooldownMs": "1200",
+        "AllyMaxDist": "12",
+        "EnemyRayMaxDist": "20",
+        "EnemyRayCap": "4",
+        "CandidateCap": "6",
+        "ReserveAP": "2",
+        "PlanRadius": "2",
+        "MoveRadius": "1",
+        "MoveNative": "0",
+        "MoveShadow": "1",
+        "SkipCrippledLeg": "1",
+        "SingleMissDuckShadow": "1",
+        "SingleMissDuckApply": "0",
+        "SingleMissDuckChanceScalePct": "75",
+        "DuckMuzzleExemptHex": "2"
+      },
+      "AimedNormalBonus": {
+        "Enabled": "1",
+        "HeadPct": "30",
+        "HeadMaxBonus": "12",
+        "EyesPct": "45",
+        "EyesMaxBonus": "15"
+      },
+      "CqbPenalty": {
+        "Enabled": "1",
+        "Apply": "1",
+        "ShadowLog": "0",
+        "LongD1": "16",
+        "LongD2": "4",
+        "HeavyD1": "30",
+        "HeavyD2": "14",
+        "NPCLongD1": "11",
+        "NPCLongD2": "3",
+        "NPCHeavyD1": "20",
+        "NPCHeavyD2": "9",
+        "PartyLongD1": "8",
+        "PartyLongD2": "2",
+        "PartyHeavyD1": "15",
+        "PartyHeavyD2": "7",
+        "MinPositiveChanceFloor": "15",
+        "RespectAiMinToHit": "1",
+        "NormalizeEccoPointBlank": "1",
+        "EnableDirectSingle": "1",
+        "EnableDirectBurst": "0",
+        "EnableFlamerStream": "0",
+        "EnableExplosiveLaunchers": "0",
+        "EnableClinch": "0"
+      }
+    },
+    "companion_revive.ini": {
+      "General": {
+        "Enabled": "1"
+      },
+      "Bleedout": {
+        "BaseTurns": "3",
+        "EnDivisor": "2",
+        "OverkillCap": "50",
+        "OverkillMaxHpPct": "50",
+        "ElemFatalMinDepth": "25",
+        "ElemFatalMaxHpPct": "25",
+        "PostCombatBaseSec": "45",
+        "PostCombatPerEnSec": "5"
+      },
+      "Revive": {
+        "LightKoDepth": "15",
+        "DocReviveMinEff": "25",
+        "BaseHealPct": "15"
+      },
+      "Combat": {
+        "RepeatStimApPenalty": "2",
+        "CombatFirstAidAp": "2"
+      },
+      "BleedoutV3": {
+        "Enabled": "1",
+        "CombatWindowPct": "150",
+        "PreferStandingThreat": "1",
+        "LightMaxDepth": "15",
+        "SeriousMaxDepth": "50",
+        "LightTurnsBase": "16",
+        "LightTurnsEnDiv": "2",
+        "SeriousTurnsBase": "9",
+        "SeriousTurnsEnDiv": "2",
+        "CriticalTurnsBase": "5",
+        "CriticalTurnsEnDiv": "3",
+        "LightPostBaseSec": "360",
+        "LightPostPerEnSec": "30",
+        "SeriousPostBaseSec": "150",
+        "SeriousPostPerEnSec": "15",
+        "CriticalPostBaseSec": "50",
+        "CriticalPostPerEnSec": "5",
+        "FatalDepthBase": "80",
+        "FatalDepthMaxHpPct": "25",
+        "FatalDepthMin": "90",
+        "FatalDepthMax": "120",
+        "FatalAdjustBurstOrPlasma": "-5",
+        "FatalAdjustFireOrExplosion": "-10",
+        "NativeFatalPreserve": "1",
+        "MapExitInstantDeath": "0",
+        "FastTimeSecPerGameMin": "1",
+        "TravelCharge": "0",
+        "RecombatRefresh": "0",
+        "FollowupShadow": "1",
+        "FollowupApply": "1",
+        "CombatFirstAidRevives": "0",
+        "CombatDoctorRevives": "0"
+      }
+    },
+    "survival_rest.ini": {
+      "General": {
+        "Enabled": "1"
+      },
+      "Rest": {
+        "FieldCapPct": "25",
+        "MinRestHoursForFieldHeal": "6"
+      },
+      "Food": {
+        "FoodCapPct": "70"
+      },
+      "Stimpaks": {
+        "StimpakCost": "300",
+        "SuperStimpakCost": "550"
+      },
+      "TravelRecovery": {
+        "Enabled": "1",
+        "CapPct": "50",
+        "HoursPerTick": "6",
+        "HpPerTick": "2"
+      }
+    },
+    "dynamic_theft.ini": {
+      "General": {
+        "ArrestDialog": "1",
+        "GuardCallRadius": "12",
+        "ConfiscateStolenOnArrest": "1",
+        "BribeValueMultiplier": "150",
+        "MajorTheftCostThreshold": "400",
+        "EnableExamineStatus": "1",
+        "Enabled": "1",
+        "DebugLog": "0"
+      },
+      "Detection": {
+        "StealScanRadius": "7",
+        "StealCloseQuarterRadius": "3",
+        "CrowdDetectionStep": "6",
+        "CrowdDetectionCap": "24",
+        "StealCrowdMaxPenalty": "45",
+        "ExcludeTargetFromCrowdCount": "1",
+        "UseTileLight": "1",
+        "ScanRadius": "10",
+        "BaseWarningTimer": "4",
+        "NoSneakPenalty": "45",
+        "NoSneakSkillPct": "25",
+        "OnlyPeacefulTowns": "1",
+        "TrackOwnDrops": "1",
+        "MemoryDurationMinutes": "5",
+        "SafeRetreatDistance": "2",
+        "RetreatCalmSeconds": "30"
+      },
+      "EquipmentAndNoise": {
+        "MetalArmorPenalty": "15",
+        "PowerArmorPenalty": "30",
+        "StealthBoyBonus": "40",
+        "LockpickToolsBonus": "15"
+      },
+      "Roleplay": {
+        "LuckSaveEnabled": "1",
+        "LuckThreshold": "6",
+        "LuckCooldownSeconds": "60",
+        "SexAppealBonus": "1"
+      },
+      "Immunity": {
+        "IgnoreChildren": "1",
+        "IgnoreSlaves": "1",
+        "IgnoreAddicts": "1"
+      }
+    },
+    "tactical_encounters.ini": {
+      "General": {
+        "Enabled": "1",
+        "EdgeMinDist": "14",
+        "EdgeMaxDist": "18",
+        "SneakAvoidMin": "40"
+      }
+    },
+    "rpg_balance_2026.ini": {
+      "General": {
+        "Enabled": "1",
+        "ShowMessages": "1"
+      },
+      "CharismaLeadership": {
+        "Enabled": "1",
+        "AuraRange": "12",
+        "HitBonusPerPoint": "2",
+        "LowCharismaPenaltyPerPoint": "3"
+      },
+      "EnduranceResilience": {
+        "Enabled": "1",
+        "MinEnduranceForResist": "6",
+        "StunResistPerPoint": "6"
+      },
+      "BooksLimit": {
+        "Enabled": "1",
+        "MaxBooksPerSkill": "5",
+        "ComprehensionExtraBooks": "2",
+        "MaxBaseSkillCap": "85"
+      }
+    },
+    "party_equip.ini": {
+      "General": {
+        "Enabled": "1",
+        "Hotkey": "18",
+        "LockWeaponInCombat": "1",
+        "DebugLog": "0"
+      }
+    },
+    "laststand.ini": null,
+    "ecco_combat.ini": {
+      "AI": {
+        "called_tweaks": "1",
+        "called_int_req": "6,4,3",
+        "called_freq_mult": "0.7",
+        "bestweapon_tweaks": "1",
+        "bestweapon_ref_armor_pid": "17"
+      },
+      "DAMAGE": {
+        "enabled": "1",
+        "burst_critical_fraction": "0.5",
+        "dt_mode_positive": "0",
+        "dt_mode_negative": "1",
+        "dt_mult_positive": "2",
+        "dt_mult_negative": "1.3",
+        "unarmed_weapon_punch_bonus": "1",
+        "knockback_limit": "8",
+        "knockback_div": "14",
+        "knockback_perk_div": "6",
+        "debug": "0"
+      },
+      "ATTACK_MODES": {
+        "dr_adjust_4": "-20",
+        "dr_adjust_5": "-20"
+      },
+      "DAMAGE_TYPE": {
+        "159": "2",
+        "632": "2",
+        "641": "2"
+      },
+      "CRITICALS": {
+        "enable_tweaks": "1",
+        "drop_flag_fix": "1"
+      },
+      "EXPLOSIVES": {
+        "51": "40,65",
+        "85": "55,100"
+      },
+      "THROWING": {
+        "bonus_crit_chance": "15",
+        "bonus_crit_chance_luck_mult": "2",
+        "no_bonus_weapon_pids": "365,583",
+        "apply_melee_dmg_mult": "0.7",
+        "return_weapon_pids": "637",
+        "return_catch_skill_mod": "-20"
+      },
+      "EXP_FOR_KILL": {
+        "min_exp_mult": "0.60",
+        "falloff_start": "3000",
+        "falloff_end": "6000"
+      },
+      "BONUS_MOVE": {
+        "melee_npc_bonus_ag": "8",
+        "move_points_per_level": "3",
+        "stat_dude": "2",
+        "stat_npc": "5",
+        "stat_shift": "-5",
+        "mult_dude": "0.0",
+        "mult_npc": "0.0"
+      },
+      "STEALTH": {
+        "knockout": "1",
+        "knockout_min_skill": "40",
+        "knockout_max_skill": "80",
+        "sneak_attack": "1",
+        "sneak_attack_min_skill": "40",
+        "sneak_attack_max_skill": "100"
+      },
+      "APCOST": {
+        "inventory_cost_per_action": "1",
+        "unarmed_special_attacks": "1",
+        "reload_cost": "3",
+        "carry_unspent_ap": "2"
+      },
+      "AMMOCOST": {
+        "118": "1",
+        "401": "1",
+        "24": "2",
+        "406": "2",
+        "15": "2",
+        "233": "2",
+        "396": "3",
+        "397": "3",
+        "399": "2",
+        "407": "2",
+        "648": "2"
+      },
+      "EFFECTS": {
+        "emp_effect_armor_pids": "3,232,348,349"
+      },
+      "DEATHANIM": {
+        "duplet_fix_pids": "94,385",
+        "melee_gore_dmg_normal": "15",
+        "melee_gore_dmg_maximum": "40"
+      },
+      "TOHIT": {
+        "melee_range_mod": "-30",
+        "melee_range_mod_npc": "-20",
+        "melee_range_anim_codes": "0x07,0x08,0x09,0x0A,0x0D",
+        "melee_range_exclude_pids": "385,11,400"
+      }
+    },
+    "ecco_barter.ini": {
+      "GENERAL": {
+        "Enabled": "1",
+        "PartyMoneyMult": "0.8"
+      },
+      "SELL": {
+        "Bias": "0.35",
+        "DudeSkillCoef": "0.008",
+        "MerchantSkillCoef": "-0.0015",
+        "PerkCoef": "0.15",
+        "BarterModCoef": "0.0",
+        "MaxPriceCoef": "0.60"
+      },
+      "PRICE_PER_TYPE": {
+        "0": "0.50",
+        "1": "1.0",
+        "2": "0.75",
+        "3": "0.43",
+        "4": "0.90",
+        "5": "1.0",
+        "6": "1.0"
+      },
+      "BUY": {
+        "Formula": "0",
+        "Bias": "0.80",
+        "DifficultyCoef": "0.20",
+        "DudeSkillOffset": "120",
+        "MerchantSkillOffset": "175",
+        "DudeSkillCoef": "-0.54",
+        "MerchantSkillCoef": "0.005",
+        "PerkCoef": "-0.25",
+        "BarterModCoef": "0.005",
+        "ArctanCoef": "0.013",
+        "PartySkillDiffCoef": "0.4",
+        "MinPriceCoef": "0.65"
+      },
+      "TOWNDEMAND": {
+        "1": "276*1.3|277*1.15|533*1.1|92*1.1|591*1.1|623*1.1|259*1.2|124*1.15|125*1.15|40*0.85|29*0.9|34*0.9",
+        "2": "276*1.25|277*1.15|533*1.1|92*1.15|591*1.15|40*0.8|127*0.85|29*0.8|273*0.85",
+        "3": "71*0.75|81*0.8|127*1.2|49*1.2|276*1.2|623*1.25|40*0.9|29*0.9",
+        "4": "40*0.8|144*0.8|49*0.8|48*0.8|109*0.8|277*1.25|533*1.3|542*1.25",
+        "5": "98*0.5|48*0.8|109*0.8|52*0.7|71*1.15|81*1.15",
+        "6": "625*1.25|51*1.2|85*1.2|273*1.15",
+        "7": "259*0.5|110*1.2|87*1.15|542*1.2|622*1.2",
+        "10": "81*0.7|71*0.8|52*1.15|39*1.15|144*1.15",
+        "13": "494*1.5|420*1.5|625*1.1|259*2.2|51*1.2|85*1.2",
+        "14": "625*1.3|624*1.3|622*1.3|52*1.2|39*1.15"
+      },
+      "MISC_ITEM_CHARGES_COST_FRACTION": {
+        "47": "0.8",
+        "91": "0.8",
+        "408": "0.8",
+        "409": "0.8",
+        "52": "0.5",
+        "54": "0.5",
+        "59": "0.5",
+        "618": "1.0",
+        "645": "0.7"
+      }
+    },
+    "ecco_loot.ini": {
+      "CRITTER_LOOT": {
+        "weapon_drop_chance": "30",
+        "weapon_drop_dist": "2",
+        "weapon_drop_dir": "0",
+        "destroy_weapon_percent": "0",
+        "destroy_weapon_spawn_junk_pid": "98",
+        "destroy_weapon_spawn_junk_chance_mult": "5",
+        "destroy_weapon_list": "5,6,8,9,10,11,12,13,15,16,18,22,23,24,28,94,115,116,118,122,143,160,233,235,242,268,283,287,296,299,300,313,332,350,351,352,353,354,355,385,387,388,389,391,392,394,395,396,397,398,399,400,401,402,403,404,405,406,407,500,522,617,629,630,634,638,639,640,643,644,646,647,648",
+        "reduce_ammo_percent": "0,0",
+        "reduce_ammo_to_zero_chance": "0",
+        "reduce_drugs_percent": "65",
+        "reduce_drugs_pids": "40,48,49,53,87,109,110,144,273"
+      },
+      "MONSTER_PARTS": {
+        "enable": "1"
+      },
+      "MAP_LOOT": {
+        "enable_tweaks": "1",
+        "unload_weapons": "1"
+      },
+      "MAP_LOOT_AMMO_QTY": {
+        "29": "16",
+        "30": "12",
+        "31": "8",
+        "111": "8",
+        "32": "6",
+        "382": "6",
+        "34": "22",
+        "615": "20",
+        "35": "30",
+        "36": "30",
+        "38": "10",
+        "39": "20",
+        "121": "20",
+        "360": "20",
+        "357": "15",
+        "359": "40"
+      }
+    },
+    "ecco_misc.ini": {
+      "STEAL": {
+        "pickpocket_crowd_discount": "35",
+        "witness_catch_success_pct": "40",
+        "witness_catch_fail_pct": "100",
+        "enable_tweaks": "1",
+        "chance_steal_count_mod_mult": "-1",
+        "chance_facing_mod": "-25",
+        "chance_size_mod_mult": "-2",
+        "target_agility_mult": "3",
+        "target_agility_offset": "-4",
+        "catch_perception_mult": "3",
+        "sizeless_chance_cost_mod_mult": "-0.02",
+        "town_rep_caught": "-2",
+        "town_rep_steal_price_mult": "-0.0010",
+        "exp_mult": "10",
+        "allow_equipped_steal": "1",
+        "allow_loaded_ammo_steal": "1",
+        "equip_max_size_awake": "5",
+        "equip_min_skill_base": "30",
+        "equip_min_skill_per_size": "15",
+        "equip_steal_penalty_front": "-35",
+        "equip_steal_penalty_behind": "-15",
+        "loaded_ammo_penalty": "-10"
+      },
+      "USEOBJON_SNEAK": {
+        "enable_tweaks": "1",
+        "attack_drug_list": "110,144,259,329,334,612",
+        "warn_drug_list": "124,125,273,310,311,469",
+        "base_skill_mod": "30",
+        "skill_mod_perception_mult": "-6",
+        "facing_skill_mod": "-30"
+      },
+      "ITEM_TWEAKS": {
+        "stimpak_radiation_disable": "0"
+      },
+      "HEALING_DRUGS": {
+        "drug_pids": "273,40",
+        "heal_mult_min": "0.8",
+        "heal_mult_max": "1.30",
+        "skill_max": "125"
+      },
+      "HEALING_SKILLS": {
+        "skill_use_mod": "1",
+        "use_charges": "1",
+        "kit_remove_freq": "10",
+        "skill_uses_per_day": "3",
+        "crit_success_chance_mult": "0.4",
+        "crit_success_mult": "2.5",
+        "crit_fail_chance_mult": "0.15",
+        "crit_fail_max_charges": "3",
+        "first_aid_hp": "8,16",
+        "doctor_hp": "6,12",
+        "healer_perk_hp": "6,12",
+        "skill_bias_6": "0",
+        "skill_bias_7": "-10",
+        "skill_bias_13": "-20",
+        "skill_item_91": "7,10,20,900,10",
+        "skill_item_47": "6,20,0,901,5",
+        "skill_item_409": "7,30,40,910,12",
+        "skill_item_408": "6,30,20,911,8",
+        "skill_item_75": "13,20,20",
+        "skill_item_308": "13,40,40"
+      },
+      "HEALING_REST": {
+        "heal_time_rest": "-1",
+        "heal_time_travel": "-1"
+      },
+      "CAR_TRAVEL": {
+        "enable_tweaks": "1",
+        "speed_mult": "0.75",
+        "fuel_consumption_base": "75",
+        "fuel_cell_regulator_percent": "-30",
+        "car_blower_consumption_percent": "25"
+      },
+      "ENCOUNTERS": {
+        "remember_sneak": "1",
+        "ensure_npcs_ammo": "1"
+      },
+      "DESCRIPTION_EXT": {
+        "critter_info": "2",
+        "weapon_info": "1",
+        "modifier_key": "29"
+      },
+      "TOWN_REP": {
+        "0": "47",
+        "2": "48",
+        "1": "49",
+        "4": "50",
+        "5": "51",
+        "3": "52",
+        "8": "53",
+        "6": "54",
+        "7": "55",
+        "13": "56",
+        "10": "57",
+        "11": "59",
+        "14": "61",
+        "16": "62",
+        "17": "63",
+        "19": "64",
+        "18": "65",
+        "25": "66",
+        "9": "294",
+        "20": "308",
+        "15": "628"
+      }
+    },
+    "sfall_stats.ini": {
+      "Main": {
+        "HPDependOnBonusStats": "1"
+      },
+      "7": {
+        "base": "15",
+        "multi0": "1",
+        "multi2": "2"
+      },
+      "8": {
+        "base": "5",
+        "multi5": "0.5"
+      },
+      "9": {
+        "base": "0",
+        "multi5": "1"
+      },
+      "11": {
+        "base": "0",
+        "min": "1",
+        "shift0": "-5",
+        "multi0": "2"
+      },
+      "12": {
+        "base": "25",
+        "multi0": "25"
+      },
+      "13": {
+        "base": "0",
+        "multi1": "2"
+      },
+      "14": {
+        "base": "0",
+        "min": "1",
+        "shift2": "-1",
+        "multi2": "0.5"
+      },
+      "15": {
+        "base": "0",
+        "multi6": "1"
+      },
+      "31": {
+        "base": "0",
+        "min": "0",
+        "multi2": "3"
+      },
+      "32": {
+        "base": "0",
+        "min": "0",
+        "shift2": "-1",
+        "multi2": "6"
+      }
+    },
+    "sfall_skills.ini": {
+      "skills": {
+        "TagSkillBonus": "20",
+        "TagSkillMode": "0",
+        "BasedOnPoints": "0",
+        "SkillBase0": "0",
+        "Skill1": "a2|s1",
+        "Skill2": "a2|i1",
+        "SkillBase5": "15",
+        "Skill5": "a4|p1",
+        "SkillBase6": "5",
+        "Skill6": "p2|i2",
+        "SkillBase7": "10",
+        "Skill7": "p1|i2",
+        "SkillBase11": "15",
+        "Skill11": "p2|a1",
+        "Skill13": "i5",
+        "SkillBase14": "0",
+        "Skill14": "c6",
+        "SkillBase15": "0",
+        "Skill15": "c5|i1",
+        "SkillBase17": "5",
+        "Skill17": "e3|i2"
+      }
+    },
+    "sfall_books.ini": {
+      "main": {
+        "count": "3",
+        "overrideVanilla": "0"
+      },
+      "1": {
+        "PID": "635",
+        "TextID": "807",
+        "Skill": "11"
+      },
+      "2": {
+        "PID": "636",
+        "TextID": "808",
+        "Skill": "15"
+      },
+      "3": {
+        "PID": "539",
+        "TextID": "809",
+        "Skill": "7"
+      }
+    },
+    "sfall_perks_count": 7,
+    "sfall_perks": {
+      "PerksTweak": {
+        "MasterThiefBonus": "25",
+        "SurvivalistBonus": "30",
+        "MrFixitBonus": "15",
+        "MedicFirstAidBonus": "15",
+        "MedicDoctorBonus": "15",
+        "GhostBonus": "40",
+        "RangerOutdoorsmanBonus": "20",
+        "WeaponScopeRangePenalty": "6",
+        "WeaponScopeRangeBonus": "6",
+        "DemolitionExpertBonus": "20",
+        "HarmlessBonus": "30",
+        "NegotiatorBonus": "15",
+        "PyromaniacBonus": "10",
+        "SalesmanBonus": "30",
+        "CautiousNatureBonus": "5"
+      },
+      "Perks": {
+        "Enable": "1"
+      },
+      "3": {
+        "Level": "3"
+      },
+      "5": {
+        "Level": "999"
+      },
+      "23": {
+        "Type": "1",
+        "Skill2": "4",
+        "Skill2Mag": "80"
+      },
+      "101": {
+        "Type": "1",
+        "Skill2": "5",
+        "Skill2Mag": "75"
+      },
+      "Traits": {
+        "Enable": "0"
+      }
+    }
+  },
+  "build_audit": {
+    "A1_RIFLEMAN": {
+      "name": "Стрелок (универсал Small Guns -> Big/Auto)",
+      "special": {
+        "ST": 6,
+        "PE": 7,
+        "EN": 6,
+        "CH": 4,
+        "IN": 6,
+        "AG": 8,
+        "LK": 6
+      },
+      "special_sum": 43,
+      "legal_special_sum": 48,
+      "special_sum_ok": false,
+      "traits": [
+        "Gifted",
+        "Small Frame"
+      ],
+      "tags": [
+        "Small Guns",
+        "Lockpick",
+        "Speech"
+      ],
+      "sp_per_level_gifted": 12,
+      "stages": {
+        "S1_EARLY": {
+          "level": 4,
+          "sp_per_level": 12,
+          "total_sp_earned_no_books": 36,
+          "perks_listed": [
+            "Awareness"
+          ],
+          "max_legal_perks": 1,
+          "perk_count_ok": true,
+          "main_skill": 85,
+          "skills_extra": {
+            "main_skill": 85
+          }
+        },
+        "S2_MID": {
+          "level": 10,
+          "sp_per_level": 12,
+          "total_sp_earned_no_books": 108,
+          "perks_listed": [
+            "Awareness",
+            "Quick Pockets",
+            "Better Criticals"
+          ],
+          "max_legal_perks": 3,
+          "perk_count_ok": true,
+          "main_skill": 125,
+          "skills_extra": {
+            "main_skill": 125
+          }
+        },
+        "S3_LATE": {
+          "level": 18,
+          "sp_per_level": 12,
+          "total_sp_earned_no_books": 204,
+          "perks_listed": [
+            "Awareness",
+            "Quick Pockets",
+            "Better Criticals",
+            "Bonus Rate of Fire",
+            "Action Boy"
+          ],
+          "max_legal_perks": 6,
+          "perk_count_ok": true,
+          "main_skill": 160,
+          "skills_extra": {
+            "main_skill": 160
+          }
+        }
+      },
+      "non_gifted_control": {
+        "special": {
+          "ST": 6,
+          "PE": 7,
+          "EN": 5,
+          "CH": 3,
+          "IN": 6,
+          "AG": 8,
+          "LK": 6
+        },
+        "special_sum": 41,
+        "traits": [
+          "Small Frame"
+        ],
+        "sp_per_level": 17,
+        "delta_sp_by_L18": 85,
+        "base_skill_bonus_vs_gifted": "+10% on all 18 skills"
+      }
+    },
+    "A2_SNIPER": {
+      "name": "Снайпер (прицельные выстрелы, дистанция, криты)",
+      "special": {
+        "ST": 5,
+        "PE": 9,
+        "EN": 5,
+        "CH": 4,
+        "IN": 6,
+        "AG": 9,
+        "LK": 9
+      },
+      "special_sum": 47,
+      "legal_special_sum": 47,
+      "special_sum_ok": true,
+      "traits": [
+        "Finesse",
+        "Gifted"
+      ],
+      "tags": [
+        "Small Guns",
+        "Sneak",
+        "Outdoorsman"
+      ],
+      "sp_per_level_gifted": 12,
+      "stages": {
+        "S1_EARLY": {
+          "level": 4,
+          "sp_per_level": 12,
+          "total_sp_earned_no_books": 36,
+          "perks_listed": [
+            "Awareness"
+          ],
+          "max_legal_perks": 1,
+          "perk_count_ok": true,
+          "main_skill": 90,
+          "skills_extra": {
+            "main_skill": 90
+          }
+        },
+        "S2_MID": {
+          "level": 10,
+          "sp_per_level": 12,
+          "total_sp_earned_no_books": 108,
+          "perks_listed": [
+            "Awareness",
+            "Better Criticals",
+            "Sharpshooter"
+          ],
+          "max_legal_perks": 3,
+          "perk_count_ok": true,
+          "main_skill": 135,
+          "skills_extra": {
+            "main_skill": 135
+          }
+        },
+        "S3_LATE": {
+          "level": 18,
+          "sp_per_level": 12,
+          "total_sp_earned_no_books": 204,
+          "perks_listed": [
+            "Awareness",
+            "Better Criticals",
+            "Sharpshooter",
+            "Action Boy",
+            "Sniper"
+          ],
+          "max_legal_perks": 6,
+          "perk_count_ok": true,
+          "main_skill": 175,
+          "skills_extra": {
+            "main_skill": 175
+          }
+        }
+      },
+      "non_gifted_control": {
+        "special": {
+          "ST": 4,
+          "PE": 8,
+          "EN": 4,
+          "CH": 3,
+          "IN": 5,
+          "AG": 8,
+          "LK": 8
+        },
+        "special_sum": 40,
+        "traits": [
+          "Finesse"
+        ],
+        "sp_per_level": 15,
+        "delta_sp_by_L18": 51,
+        "base_skill_bonus_vs_gifted": "+10% on all 18 skills"
+      }
+    },
+    "A3_MELEE_UNARMED": {
+      "name": "Рукопашник / Ближний бой (сближение, выживаемость, броня)",
+      "special": {
+        "ST": 8,
+        "PE": 5,
+        "EN": 8,
+        "CH": 4,
+        "IN": 5,
+        "AG": 9,
+        "LK": 6
+      },
+      "special_sum": 45,
+      "legal_special_sum": 47,
+      "special_sum_ok": false,
+      "traits": [
+        "Heavy Handed",
+        "Gifted"
+      ],
+      "tags": [
+        "Melee Weapons",
+        "Unarmed",
+        "First Aid"
+      ],
+      "sp_per_level_gifted": 10,
+      "stages": {
+        "S1_EARLY": {
+          "level": 4,
+          "sp_per_level": 10,
+          "total_sp_earned_no_books": 30,
+          "perks_listed": [
+            "Toughness"
+          ],
+          "max_legal_perks": 1,
+          "perk_count_ok": true,
+          "main_skill": 90,
+          "skills_extra": {
+            "main_skill": 90
+          }
+        },
+        "S2_MID": {
+          "level": 10,
+          "sp_per_level": 10,
+          "total_sp_earned_no_books": 90,
+          "perks_listed": [
+            "Toughness",
+            "Bonus HtH Attacks",
+            "Bonus Move"
+          ],
+          "max_legal_perks": 3,
+          "perk_count_ok": true,
+          "main_skill": 130,
+          "skills_extra": {
+            "main_skill": 130
+          }
+        },
+        "S3_LATE": {
+          "level": 18,
+          "sp_per_level": 10,
+          "total_sp_earned_no_books": 170,
+          "perks_listed": [
+            "Toughness",
+            "Bonus HtH Attacks",
+            "Bonus Move",
+            "Better Criticals",
+            "Slayer"
+          ],
+          "max_legal_perks": 6,
+          "perk_count_ok": true,
+          "main_skill": 170,
+          "skills_extra": {
+            "main_skill": 170
+          }
+        }
+      },
+      "non_gifted_control": {
+        "special": {
+          "ST": 7,
+          "PE": 4,
+          "EN": 7,
+          "CH": 3,
+          "IN": 5,
+          "AG": 9,
+          "LK": 5
+        },
+        "special_sum": 40,
+        "traits": [
+          "Heavy Handed"
+        ],
+        "sp_per_level": 15,
+        "delta_sp_by_L18": 85,
+        "base_skill_bonus_vs_gifted": "+10% on all 18 skills"
+      }
+    },
+    "A4_MEDIC_ENGINEER": {
+      "name": "Медик-инженер (First Aid, Doctor, Repair, Science, крафт)",
+      "special": {
+        "ST": 5,
+        "PE": 7,
+        "EN": 6,
+        "CH": 6,
+        "IN": 9,
+        "AG": 7,
+        "LK": 5
+      },
+      "special_sum": 45,
+      "legal_special_sum": 47,
+      "special_sum_ok": false,
+      "traits": [
+        "Good Natured",
+        "Gifted"
+      ],
+      "tags": [
+        "Doctor",
+        "Repair",
+        "Science"
+      ],
+      "sp_per_level_gifted": 18,
+      "stages": {
+        "S1_EARLY": {
+          "level": 4,
+          "sp_per_level": 18,
+          "total_sp_earned_no_books": 54,
+          "perks_listed": [
+            "Healer"
+          ],
+          "max_legal_perks": 1,
+          "perk_count_ok": true,
+          "main_skill": 85,
+          "skills_extra": {
+            "main_skill": 85
+          }
+        },
+        "S2_MID": {
+          "level": 10,
+          "sp_per_level": 18,
+          "total_sp_earned_no_books": 162,
+          "perks_listed": [
+            "Healer",
+            "Comprehension",
+            "Quick Pockets"
+          ],
+          "max_legal_perks": 3,
+          "perk_count_ok": true,
+          "main_skill": 120,
+          "skills_extra": {
+            "main_skill": 120
+          }
+        },
+        "S3_LATE": {
+          "level": 18,
+          "sp_per_level": 18,
+          "total_sp_earned_no_books": 306,
+          "perks_listed": [
+            "Healer",
+            "Comprehension",
+            "Quick Pockets",
+            "Living Anatomy",
+            "Action Boy"
+          ],
+          "max_legal_perks": 6,
+          "perk_count_ok": true,
+          "main_skill": 150,
+          "skills_extra": {
+            "main_skill": 150
+          }
+        }
+      },
+      "non_gifted_control": {
+        "special": {
+          "ST": 4,
+          "PE": 6,
+          "EN": 5,
+          "CH": 5,
+          "IN": 9,
+          "AG": 7,
+          "LK": 4
+        },
+        "special_sum": 40,
+        "traits": [
+          "Good Natured"
+        ],
+        "sp_per_level": 23,
+        "delta_sp_by_L18": 85,
+        "base_skill_bonus_vs_gifted": "+10% on all 18 skills"
+      }
+    },
+    "A5_THIEF": {
+      "name": "Вор (Steal, Sneak, Lockpick, Traps, риск наказания)",
+      "special": {
+        "ST": 5,
+        "PE": 7,
+        "EN": 5,
+        "CH": 5,
+        "IN": 7,
+        "AG": 9,
+        "LK": 7
+      },
+      "special_sum": 45,
+      "legal_special_sum": 48,
+      "special_sum_ok": false,
+      "traits": [
+        "Small Frame",
+        "Gifted"
+      ],
+      "tags": [
+        "Steal",
+        "Sneak",
+        "Lockpick"
+      ],
+      "sp_per_level_gifted": 14,
+      "stages": {
+        "S1_EARLY": {
+          "level": 4,
+          "sp_per_level": 14,
+          "total_sp_earned_no_books": 42,
+          "perks_listed": [
+            "Thief"
+          ],
+          "max_legal_perks": 1,
+          "perk_count_ok": true,
+          "main_skill": 90,
+          "skills_extra": {
+            "main_skill": 90
+          }
+        },
+        "S2_MID": {
+          "level": 10,
+          "sp_per_level": 14,
+          "total_sp_earned_no_books": 126,
+          "perks_listed": [
+            "Thief",
+            "Pickpocket",
+            "Ghost"
+          ],
+          "max_legal_perks": 3,
+          "perk_count_ok": true,
+          "main_skill": 125,
+          "skills_extra": {
+            "main_skill": 125
+          }
+        },
+        "S3_LATE": {
+          "level": 18,
+          "sp_per_level": 14,
+          "total_sp_earned_no_books": 238,
+          "perks_listed": [
+            "Thief",
+            "Pickpocket",
+            "Ghost",
+            "Master Thief",
+            "Silent Death"
+          ],
+          "max_legal_perks": 6,
+          "perk_count_ok": true,
+          "main_skill": 160,
+          "skills_extra": {
+            "main_skill": 160
+          }
+        }
+      },
+      "non_gifted_control": {
+        "special": {
+          "ST": 4,
+          "PE": 7,
+          "EN": 4,
+          "CH": 4,
+          "IN": 7,
+          "AG": 9,
+          "LK": 6
+        },
+        "special_sum": 41,
+        "traits": [
+          "Small Frame"
+        ],
+        "sp_per_level": 19,
+        "delta_sp_by_L18": 85,
+        "base_skill_bonus_vs_gifted": "+10% on all 18 skills"
+      }
+    },
+    "A6_DIPLOMAT_SCOUT": {
+      "name": "Дипломат-скиталец (Speech, Barter, Outdoorsman, напарники)",
+      "special": {
+        "ST": 5,
+        "PE": 7,
+        "EN": 5,
+        "CH": 8,
+        "IN": 8,
+        "AG": 7,
+        "LK": 5
+      },
+      "special_sum": 45,
+      "legal_special_sum": 47,
+      "special_sum_ok": false,
+      "traits": [
+        "Good Natured",
+        "Gifted"
+      ],
+      "tags": [
+        "Speech",
+        "Barter",
+        "Outdoorsman"
+      ],
+      "sp_per_level_gifted": 16,
+      "stages": {
+        "S1_EARLY": {
+          "level": 4,
+          "sp_per_level": 16,
+          "total_sp_earned_no_books": 48,
+          "perks_listed": [
+            "Magnetic Personality"
+          ],
+          "max_legal_perks": 1,
+          "perk_count_ok": true,
+          "main_skill": 90,
+          "skills_extra": {
+            "main_skill": 90
+          }
+        },
+        "S2_MID": {
+          "level": 10,
+          "sp_per_level": 16,
+          "total_sp_earned_no_books": 144,
+          "perks_listed": [
+            "Magnetic Personality",
+            "Master Trader",
+            "Speaker"
+          ],
+          "max_legal_perks": 3,
+          "perk_count_ok": true,
+          "main_skill": 130,
+          "skills_extra": {
+            "main_skill": 130
+          }
+        },
+        "S3_LATE": {
+          "level": 18,
+          "sp_per_level": 16,
+          "total_sp_earned_no_books": 272,
+          "perks_listed": [
+            "Magnetic Personality",
+            "Master Trader",
+            "Speaker",
+            "Action Boy",
+            "Better Criticals"
+          ],
+          "max_legal_perks": 6,
+          "perk_count_ok": true,
+          "main_skill": 160,
+          "skills_extra": {
+            "main_skill": 160
+          }
+        }
+      },
+      "non_gifted_control": {
+        "special": {
+          "ST": 4,
+          "PE": 6,
+          "EN": 4,
+          "CH": 8,
+          "IN": 8,
+          "AG": 6,
+          "LK": 4
+        },
+        "special_sum": 40,
+        "traits": [
+          "Good Natured"
+        ],
+        "sp_per_level": 21,
+        "delta_sp_by_L18": 85,
+        "base_skill_bonus_vs_gifted": "+10% on all 18 skills"
+      }
+    }
+  },
+  "total_critters_vfs": 553,
+  "pa_and_key_fids": [],
+  "matched_critters_count": 1
+}

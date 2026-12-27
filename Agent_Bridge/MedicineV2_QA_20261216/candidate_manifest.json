@@ -1,0 +1,244 @@
+{
+  "ap_int": {
+    "bytes": 12424,
+    "key": "scripts\\gl_pbs_apcost.int",
+    "sha256": "142b133c2c31aa64734fa9d01d85a97b659224a3ceb6fc26091da72e56d42b9b"
+  },
+  "before": {
+    "companion_revive.ini": {
+      "bytes": 161,
+      "sha256": "fb0e9f470c9fb0d1867072e9bc36e829720b4be70d3989e2b845a8d493de8011"
+    },
+    "qa_ecCo_apcost_fix.dat": {
+      "bytes": 3306,
+      "sha256": "bf632faa0d07ff436a7b29a9f678e3fa33d753c1a36034049b8a3ac571e9ef3a"
+    },
+    "qa_medicine_nagor_revive.dat": {
+      "bytes": 43527,
+      "sha256": "e971e36d08a4106d0bd69b3016c851170ee3923a1cecc9b033be364c0918a0af"
+    }
+  },
+  "candidate": {
+    "companion_revive.ini": {
+      "bytes": 338,
+      "sha256": "56cd63953714d1d712ad584dc18a7f9ab4bd4cbc4d207702e876b2f41e269249"
+    },
+    "qa_ecCo_apcost_fix.dat": {
+      "bytes": 3449,
+      "sha256": "2248796110f9ea68e3ae1ecc98d75661a8dcf40f67a6f47dace7c26eedcd3421"
+    },
+    "qa_medicine_nagor_revive.dat": {
+      "bytes": 50025,
+      "sha256": "3de2c2c86241ac99943379bc0bba58d74a1e72e1d466b90320f30d008128aa46"
+    }
+  },
+  "effective_qa_config": {
+    "KnockoutTime": 35,
+    "SpeedMultiInitial": 200,
+    "carry_unspent_ap": 2,
+    "inventory_cost_per_action": 1,
+    "reload_cost": 3
+  },
+  "ini_sections": {
+    "BaseHealPct": "Revive",
+    "BaseTurns": "Bleedout",
+    "CombatFirstAidAp": "Combat",
+    "DocReviveMinEff": "Revive",
+    "ElemFatalMaxHpPct": "Bleedout",
+    "ElemFatalMinDepth": "Bleedout",
+    "EnDivisor": "Bleedout",
+    "Enabled": "General",
+    "LightKoDepth": "Revive",
+    "OverkillCap": "Bleedout",
+    "OverkillMaxHpPct": "Bleedout",
+    "PostCombatBaseSec": "Bleedout",
+    "PostCombatPerEnSec": "Bleedout",
+    "RepeatStimApPenalty": "Combat"
+  },
+  "medical_members": {
+    "scripts\\acdog.int": {
+      "bytes": 2318,
+      "changed": false,
+      "sha256": "b563f8c42db413f71f5314997fb6ee1944c843e2efc53df1046cfe4adfbe071f"
+    },
+    "scripts\\acnagor.int": {
+      "bytes": 19788,
+      "changed": false,
+      "sha256": "bddfde790be1f35acddb8047cfcfeacc84324629093442de2bab7b66e69660d7"
+    },
+    "scripts\\argarden.int": {
+      "bytes": 7258,
+      "changed": false,
+      "sha256": "a8dca7d55932e666c1cae9ae2ff114940d97d0f92318dc4976490995f9b794ef"
+    },
+    "scripts\\gl_companion_revive.int": {
+      "bytes": 20106,
+      "changed": true,
+      "sha256": "ef13965a5a193a96d9dfff3bec7486d51bce0790761eebddb225d8d015ba8de7"
+    },
+    "scripts\\gl_pbs_barter.int": {
+      "bytes": 11016,
+      "changed": false,
+      "sha256": "eaa68c65c49886efede325169d1aa2a468a86464c33cda750a782a2e09beb2dd"
+    },
+    "scripts\\gl_pbs_healing_skills.int": {
+      "bytes": 29776,
+      "changed": true,
+      "sha256": "2b19a47ec61e09f1fd6658abbaad7e2a9242aa4fea88cfab2fb701e7244002a9"
+    },
+    "scripts\\gl_survival_rest.int": {
+      "bytes": 7282,
+      "changed": true,
+      "sha256": "b7d297ce45f1b8e43effb72e4b4a0e15b8cb9f9689afda38343e37f6d29c6ee5"
+    },
+    "scripts\\kcardin.int": {
+      "bytes": 21542,
+      "changed": true,
+      "sha256": "9e9b1f2b06b8fae265c47a43852e2dc4473ca6e4bc7e7d185d61b001e125c24d"
+    },
+    "scripts\\kcsajag.int": {
+      "bytes": 15466,
+      "changed": true,
+      "sha256": "8b11eaaa34e38b63c2d1ec2627da4ea2aabaac4fd9826d0a27e45d6daf50f41e"
+    },
+    "scripts\\kctorr.int": {
+      "bytes": 15384,
+      "changed": false,
+      "sha256": "63871723a37c769d1d3da3765727412dad8d2660a417ef75c2cf0957ac14eda5"
+    },
+    "scripts\\rclou.int": {
+      "bytes": 17144,
+      "changed": true,
+      "sha256": "5ab679e23a7d23f5d68a98230b63bc21d4e3d72357fdd769612f6edae5dd9be6"
+    },
+    "text\\english\\dialog\\acnagor.msg": {
+      "bytes": 3761,
+      "changed": false,
+      "sha256": "216a9df500db3025490f89f44370b1af1a38883c72055d36c69820017bd08ec0"
+    },
+    "text\\english\\dialog_female\\acnagor.msg": {
+      "bytes": 4273,
+      "changed": false,
+      "sha256": "8ffb27b080863cc703cf76064f68b5b1f12db6aa3e49f66ba4d4625993093cd1"
+    },
+    "text\\english\\game\\survival_rest.msg": {
+      "bytes": 1624,
+      "changed": true,
+      "sha256": "70ac30a0f13051f70922e1aba97eb72daa342bb69030c62a7de1f86584f1663f"
+    },
+    "text\\russian\\dialog\\acnagor.msg": {
+      "bytes": 3561,
+      "changed": false,
+      "sha256": "312487078a8947c5431f99dbf0f54201e2c842212861494568cf63799c561787"
+    },
+    "text\\russian\\dialog_female\\acnagor.msg": {
+      "bytes": 4135,
+      "changed": false,
+      "sha256": "ddbf075bea71c79a0ae70f7d0c2d97368764b583697094afa825dc7fb81f31d6"
+    },
+    "text\\russian\\game\\survival_rest.msg": {
+      "bytes": 1642,
+      "changed": true,
+      "sha256": "560c4cf612cee6a6b048f1cf06d14cfaf3b02f6806b8ab8835b8b2d6a1a0504a"
+    }
+  },
+  "mods_order_providers": {
+    "scripts\\acdog.int": [
+      "rpu.dat",
+      "qa_medicine_nagor_revive.dat"
+    ],
+    "scripts\\acnagor.int": [
+      "rpu.dat",
+      "qa_medicine_nagor_revive.dat"
+    ],
+    "scripts\\argarden.int": [
+      "rpu.dat",
+      "qa_medicine_nagor_revive.dat"
+    ],
+    "scripts\\gl_companion_revive.int": [
+      "qa_medicine_nagor_revive.dat"
+    ],
+    "scripts\\gl_itemapcost.int": [],
+    "scripts\\gl_pbs_apcost.int": [
+      "rpu_y_ecco.dat",
+      "qa_ecCo_apcost_fix.dat"
+    ],
+    "scripts\\gl_pbs_barter.int": [
+      "rpu_y_ecco.dat",
+      "qa_balance_phase3.dat",
+      "qa_medicine_nagor_revive.dat"
+    ],
+    "scripts\\gl_pbs_healing_skills.int": [
+      "rpu_y_ecco.dat",
+      "qa_medicine_nagor_revive.dat"
+    ],
+    "scripts\\gl_survival_rest.int": [
+      "qa_medicine_nagor_revive.dat"
+    ],
+    "scripts\\kcardin.int": [
+      "rpu.dat",
+      "talking_heads.dat",
+      "talking_heads_that_rpu_map_update_patch.dat",
+      "rpu_russian_uncensored.dat",
+      "qa_medicine_nagor_revive.dat"
+    ],
+    "scripts\\kcsajag.int": [
+      "rpu.dat",
+      "talking_heads.dat",
+      "talking_heads_that_rpu_map_update_patch.dat",
+      "qa_medicine_nagor_revive.dat"
+    ],
+    "scripts\\kctorr.int": [
+      "rpu.dat",
+      "talking_heads.dat",
+      "talking_heads_that_rpu_map_update_patch.dat",
+      "rpu_russian_uncensored.dat",
+      "qa_medicine_nagor_revive.dat"
+    ],
+    "scripts\\rclou.int": [
+      "rpu.dat",
+      "talking_heads.dat",
+      "talking_heads_that_rpu_map_update_patch.dat",
+      "qa_medicine_nagor_revive.dat"
+    ],
+    "text\\english\\dialog\\acnagor.msg": [
+      "rpu.dat",
+      "qa_medicine_nagor_revive.dat"
+    ],
+    "text\\english\\dialog_female\\acnagor.msg": [
+      "foxx_rebuild_tribute.dat",
+      "rpu_russian_uncensored.dat",
+      "english_female_dialog_fix.dat",
+      "qa_medicine_nagor_revive.dat"
+    ],
+    "text\\english\\game\\survival_rest.msg": [
+      "qa_medicine_nagor_revive.dat"
+    ],
+    "text\\russian\\dialog\\acnagor.msg": [
+      "rpu_russian.dat",
+      "qa_medicine_nagor_revive.dat"
+    ],
+    "text\\russian\\dialog_female\\acnagor.msg": [
+      "foxx_rebuild_tribute.dat",
+      "rpu_russian_uncensored.dat",
+      "qa_medicine_nagor_revive.dat"
+    ],
+    "text\\russian\\game\\survival_rest.msg": [
+      "qa_medicine_nagor_revive.dat"
+    ]
+  },
+  "note": "Source/evidence only. Retail game, executables, DAT outputs, headers, compilation dependencies, and user saves are intentionally absent. Runtime results are separate.",
+  "runtime": "NOT RUN",
+  "sources": {
+    "QA/mods/companion_revive.ini": "56cd63953714d1d712ad584dc18a7f9ab4bd4cbc4d207702e876b2f41e269249",
+    "RUNTIME_QA_MATRIX.md": "27442a02baf043dbbe5d45daf1eafd3948c095347a8f6e94f64765c4d7902a10",
+    "tools/_pbs_fork/gl_pbs_apcost.ssl": "486ca78087459eb0e8ea2e2cf71511113b95422c8fb4f993e95e73ccf839dea3",
+    "tools/_pbs_fork/gl_pbs_healing_skills.ssl": "048544de60953e3b78a6db38448e6961e16cdfded10a7fd9b7a62f6554977edf",
+    "tools/gl_companion_revive.ssl": "d81225e2b08d662f0f4180e0296a3307ef9a7d788fcd6efdc758d12a2d0feec1",
+    "tools/gl_survival_rest.ssl": "c26d22fc2eb351dfca36b89dbde8e0ffe5f1ab564882b9d02e174ebebe224b69",
+    "tools/medicine_v2_messages.py": "d46106f00d800756eea2e6e5ee07420555c411a3c4a3c18c891184e36ceb96fe",
+    "tools/pack_qa_medicine_revive.py": "4e5e8233000db63d8e43a7c1eef04062f04c9137b378d5671c4e7f5ed67eacdc",
+    "tools/verify_medicine_v2_candidate.py": "57b79308efa639f27cee99e9ba703d46a2cd22b1b7c05e44ae7b998334055992"
+  },
+  "status": "STATIC_PASS"
+}

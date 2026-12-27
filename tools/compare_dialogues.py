@@ -24,8 +24,8 @@ def extract_file_from_dat(dat_path, target_subpath):
     return None
 
 if __name__ == '__main__':
-    dat_patch = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\talking_heads_that_rpu_map_update_patch.dat"
-    dat_rpu_ru = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian.dat"
+    dat_patch = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\talking_heads_that_rpu_map_update_patch.dat"
+    dat_rpu_ru = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian.dat"
     
     test_files = [
         r"text\russian\dialog\DCSmitty.msg",

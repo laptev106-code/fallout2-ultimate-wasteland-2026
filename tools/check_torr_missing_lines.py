@@ -1,6 +1,6 @@
 import re
 
-with open(r"E:\Fallout2_Ultimate\Fallout2_Gameplay\DATA\text\russian\dialog\kctorr.msg", "r", encoding="cp1251") as f:
+with open(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\DATA\text\russian\dialog\kctorr.msg", "r", encoding="cp1251") as f:
     rus_torr = f.read()
 
 entries = re.findall(r"\{(\d+)\}\{[^}]*\}\{([^}]*)\}", rus_torr)

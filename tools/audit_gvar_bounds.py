@@ -2,7 +2,7 @@ import sys, os, struct
 sys.path.insert(0, '.')
 import tools.engine_full_audit as efa
 
-vfs, collisions, order, stats = efa.build_profile_vfs(r'E:\Fallout2_Ultimate\Fallout2_Gameplay')
+vfs, collisions, order, stats = efa.build_profile_vfs(r'E:\Games\Fallout2_Ultimate\Fallout2_Gameplay')
 scripts = [k for k in vfs if k.startswith('scripts\\') and k.endswith('.int')]
 
 # Total GVARs in vault13.gam

@@ -1,0 +1,95 @@
+{
+  "entries": [
+    {
+      "root": "project",
+      "path": "tools/gl_highlighting.ssl",
+      "source": "Highlight/tools/gl_highlighting.ssl",
+      "target_sha256": "feb030f92c32fd614c6edd66052b542fea5452a7cbc61469897178f050714de7",
+      "source_sha256": "836612cc021c0975a7683be5e4ff0c5e69748fc82371ec7783b06e46998a0bb5"
+    },
+    {
+      "root": "project",
+      "path": "tools/gl_highlighting.int",
+      "source": "Highlight/tools/gl_highlighting.int",
+      "target_sha256": "c36b3ade76362b2b8edb5677edf73bbe7ec044346d6fc712dfacfdf8f7b38e74",
+      "source_sha256": "7ffdd9d14b84d15438044da11e29785e235f848f3ac39b76fee17cbcc1b8ce9a"
+    },
+    {
+      "root": "project",
+      "path": "mods/qa_phase4_input.dat",
+      "source": "Highlight/mods/qa_phase4_input.dat",
+      "target_sha256": "d84c441289b8219960663d310a34fc6e4d83c45879bbe7812efe0d67736e22cb",
+      "source_sha256": "f7645709d72beea7904700bb8a57c70a72fe090832273777fb31bbbb56b7a060"
+    },
+    {
+      "root": "installed",
+      "path": "Fallout2_Gameplay/mods/qa_phase4_input.dat",
+      "source": "Highlight/mods/qa_phase4_input.dat",
+      "target_sha256": "d84c441289b8219960663d310a34fc6e4d83c45879bbe7812efe0d67736e22cb",
+      "source_sha256": "f7645709d72beea7904700bb8a57c70a72fe090832273777fb31bbbb56b7a060"
+    },
+    {
+      "root": "project",
+      "path": "mods/turn07_gameplay_fixes.dat",
+      "source": "Dialogue/Neutral/Fallout2_Gameplay/mods/turn07_gameplay_fixes.dat",
+      "target_sha256": "e1fb83081109bec26b55a4644bbe75f05026b7c2e62517e6b7fe0060a3944c78",
+      "source_sha256": "18f50a064286008e41d0e05a2d3425cb1c9d063f03f45a98cfdcedf8400f2cda"
+    },
+    {
+      "root": "installed",
+      "path": "Fallout2_Gameplay/mods/turn07_gameplay_fixes.dat",
+      "source": "Dialogue/Neutral/Fallout2_Gameplay/mods/turn07_gameplay_fixes.dat",
+      "target_sha256": "e1fb83081109bec26b55a4644bbe75f05026b7c2e62517e6b7fe0060a3944c78",
+      "source_sha256": "18f50a064286008e41d0e05a2d3425cb1c9d063f03f45a98cfdcedf8400f2cda"
+    },
+    {
+      "root": "project",
+      "path": "mods/turn07_hd_common_fixes.dat",
+      "source": "Dialogue/Neutral/Fallout2_HD/mods/turn07_hd_common_fixes.dat",
+      "target_sha256": "624b8e09215ad066fd6798c324c8acd7432dff751b92c099dec7e5b36b90ac02",
+      "source_sha256": "101247015c389bf3e1bf53451d9414ad6476cc373d096499ad6178e14bb8e707"
+    },
+    {
+      "root": "installed",
+      "path": "Fallout2_HD/mods/turn07_hd_common_fixes.dat",
+      "source": "Dialogue/Neutral/Fallout2_HD/mods/turn07_hd_common_fixes.dat",
+      "target_sha256": "624b8e09215ad066fd6798c324c8acd7432dff751b92c099dec7e5b36b90ac02",
+      "source_sha256": "101247015c389bf3e1bf53451d9414ad6476cc373d096499ad6178e14bb8e707"
+    },
+    {
+      "root": "project",
+      "path": "launcher_nextgen/checksums.json",
+      "source": "LauncherFinal/checksums.json",
+      "source_sha256": "18f57ad6501923c719936c7a5fc02105d8813feb3f7b1285c958617a4a63ae8e",
+      "target_sha256": "f2490e41b367a1b80ba6356eab7b896a5120de7899ae4ee856738e408c15cf22"
+    },
+    {
+      "root": "installed",
+      "path": "checksums.json",
+      "source": "LauncherFinal/checksums.json",
+      "source_sha256": "18f57ad6501923c719936c7a5fc02105d8813feb3f7b1285c958617a4a63ae8e",
+      "target_sha256": "f2490e41b367a1b80ba6356eab7b896a5120de7899ae4ee856738e408c15cf22"
+    },
+    {
+      "root": "project",
+      "path": "Fallout2_NextGen_Launcher.exe",
+      "source": "LauncherFinal/dist/Fallout2_NextGen_Launcher.exe",
+      "source_sha256": "46c38d247d84bd8c7c2e3bc65dbd22a2623cba5ee73009e744f1fec6bd4b88c5",
+      "target_sha256": "eddb905d9bc4b24eb79aa1029dfa14cbb41bcace8d77b148bb82b2c6d43480e8"
+    },
+    {
+      "root": "project",
+      "path": "dist/Fallout2_NextGen_Launcher.exe",
+      "source": "LauncherFinal/dist/Fallout2_NextGen_Launcher.exe",
+      "source_sha256": "46c38d247d84bd8c7c2e3bc65dbd22a2623cba5ee73009e744f1fec6bd4b88c5",
+      "target_sha256": "eddb905d9bc4b24eb79aa1029dfa14cbb41bcace8d77b148bb82b2c6d43480e8"
+    },
+    {
+      "root": "installed",
+      "path": "Fallout2_NextGen_Launcher.exe",
+      "source": "LauncherFinal/dist/Fallout2_NextGen_Launcher.exe",
+      "source_sha256": "46c38d247d84bd8c7c2e3bc65dbd22a2623cba5ee73009e744f1fec6bd4b88c5",
+      "target_sha256": "eddb905d9bc4b24eb79aa1029dfa14cbb41bcace8d77b148bb82b2c6d43480e8"
+    }
+  ]
+}

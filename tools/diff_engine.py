@@ -5,7 +5,7 @@ FALLOUT 2 MOD COMPARATOR & DIFFERENTIAL EXTRACTION ENGINE (diff_engine.py)
 -------------------------------------------------------------------------
 Automated inspection, extraction, and comparison tool between
 Foxx's Expansion Version (E:\\Games\\Fallout 2 (Expansion Version))
-and Ultimate Wasteland Edition 2026 (E:\\Fallout2_Ultimate & E:\\FALLOUT Ult pjt).
+and Ultimate Wasteland Edition 2026 (E:\\Games\\Fallout2_Ultimate & E:\\FALLOUT Ult pjt).
 Uses verified Big-Endian .PRO layout (Type fields start at 0x39 after SoundID u8@0x38)
 and resolves VFS layers strictly via mods/mods_order.txt (top=lowest, bottom=highest).
 """
@@ -23,8 +23,8 @@ if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 DEFAULT_FOXX_ROOT = r"E:\Games\Fallout 2 (Expansion Version)"
-DEFAULT_OUR_GP = r"E:\Fallout2_Ultimate\Fallout2_Gameplay"
-DEFAULT_OUR_HD = r"E:\Fallout2_Ultimate\Fallout2_HD"
+DEFAULT_OUR_GP = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay"
+DEFAULT_OUR_HD = r"E:\Games\Fallout2_Ultimate\Fallout2_HD"
 DEFAULT_OUR_PJT = r"E:\FALLOUT Ult pjt"
 
 

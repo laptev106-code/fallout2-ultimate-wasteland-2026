@@ -1,0 +1,81 @@
+#pragma sce
+#define SCRIPT_REALNAME "gl_uwe_travel_recovery"
+#include "define.h"
+#include "sfall.h"
+#include "define_extra.h"
+
+variable on := 0, cap := 50, hours := 6, amount := 2;
+variable seen := 0, old_x, old_y, old_time, carried := 0;
+procedure travel_reset;
+procedure travel_mode;
+
+procedure travel_reset begin
+   seen := 0;
+   carried := 0;
+end
+
+procedure travel_mode begin
+   call travel_reset;
+end
+
+procedure start begin
+   variable x,y,t,dt,dx,dy,p,maxhp,hp,limit,award,req,v;
+   if (game_loaded) then begin
+      call travel_reset;
+      on := 0;
+      if (get_ini_setting("mods\\survival_rest.ini|TravelRecovery|Enabled") != 1) then return;
+      if (get_ini_string("ecco_config\\misc.ini|HEALING_REST|heal_time_travel") != "-1") then return;
+      v := get_ini_setting("mods\\survival_rest.ini|TravelRecovery|CapPct");
+      if (v >= 1 and v <= 50) then cap := v;
+      v := get_ini_setting("mods\\survival_rest.ini|TravelRecovery|HoursPerTick");
+      if (v >= 6 and v <= 24) then hours := v;
+      v := get_ini_setting("mods\\survival_rest.ini|TravelRecovery|HpPerTick");
+      if (v >= 1 and v <= 2) then amount := v;
+      on := 1;
+      set_global_script_type(2);
+      set_global_script_repeat(2);
+      register_hook_proc(HOOK_GAMEMODECHANGE,travel_mode);
+      return;
+   end
+   if (not on) then return;
+   if (is_loading_game or not (get_game_mode bwand WORLDMAP) or (get_game_mode bwand (LOADGAME bwor SAVEGAME bwor COMBAT bwor PIPBOY))) then begin
+      call travel_reset;
+      return;
+   end
+   x := get_world_map_x_pos;
+   y := get_world_map_y_pos;
+   t := game_time;
+   if (not seen) then begin
+      seen := 1; old_x := x; old_y := y; old_time := t;
+      return;
+   end
+   dx := abs(x-old_x); dy := abs(y-old_y);
+   dt := t-old_time;
+   old_x := x; old_y := y; old_time := t;
+   if (dt < 0 or dt > 2 * ONE_GAME_HOUR or dx + dy > 24) then begin
+      carried := 0;
+      return;
+   end
+   if (dt == 0 or dx + dy == 0) then return;
+   p := dude_obj;
+   if (p <= 0 or p != real_dude_obj or obj_type(p) != OBJ_TYPE_CRITTER) then return;
+   if (get_object_data(p,OBJ_DATA_DAMAGE_FLAGS) bwand (DAM_DEAD bwor DAM_KNOCKED_OUT)) then begin
+      carried := 0;
+      return;
+   end
+   maxhp := get_critter_stat(p,STAT_max_hp);
+   hp := get_critter_stat(p,STAT_current_hp);
+   limit := (maxhp * cap) / 100;
+   if (hp < 1 or hp >= limit) then begin
+      carried := 0;
+      return;
+   end
+   carried += dt;
+   req := hours * ONE_GAME_HOUR;
+   if (carried < req) then return;
+   carried -= req;
+   award := amount;
+   if (limit - hp < award) then award := limit - hp;
+   if (hp + award >= limit) then carried := 0;
+   if (award > 0) then critter_heal(p,award);
+end

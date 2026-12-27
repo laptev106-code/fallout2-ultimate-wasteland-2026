@@ -22,7 +22,7 @@ def scan_dat(dat_path):
         pass
     return gl_scripts
 
-base = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods"
+base = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods"
 for file in os.listdir(base):
     full = os.path.join(base, file)
     if os.path.isfile(full) and file.lower().endswith(".dat"):

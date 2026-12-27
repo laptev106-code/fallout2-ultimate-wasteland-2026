@@ -51,15 +51,15 @@ def update_file(path, new_block, encoding):
 
 ru_paths = [
     r"E:\FALLOUT Ult pjt\mods\rpu_russian_uncensored.dat\text\russian\dialog\kcdunton.msg",
-    r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat\text\russian\dialog\kcdunton.msg",
-    r"E:\Fallout2_Ultimate\Fallout2_HD\mods\rpu_russian_uncensored.dat\text\russian\dialog\kcdunton.msg",
+    r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat\text\russian\dialog\kcdunton.msg",
+    r"E:\Games\Fallout2_Ultimate\Fallout2_HD\mods\rpu_russian_uncensored.dat\text\russian\dialog\kcdunton.msg",
     r"E:\FALLOUT Ult pjt\tools\kcdunton.msg"
 ]
 
 en_paths = [
     r"E:\FALLOUT Ult pjt\mods\rpu_russian_uncensored.dat\text\english\dialog\kcdunton.msg",
-    r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat\text\english\dialog\kcdunton.msg",
-    r"E:\Fallout2_Ultimate\Fallout2_HD\mods\rpu_russian_uncensored.dat\text\english\dialog\kcdunton.msg"
+    r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat\text\english\dialog\kcdunton.msg",
+    r"E:\Games\Fallout2_Ultimate\Fallout2_HD\mods\rpu_russian_uncensored.dat\text\english\dialog\kcdunton.msg"
 ]
 
 for p in ru_paths:

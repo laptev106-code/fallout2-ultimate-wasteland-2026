@@ -2,7 +2,7 @@ import glob
 import struct
 import os
 
-dats = glob.glob(r"E:\Fallout2_Ultimate\Fallout2_Gameplay\*.dat") + glob.glob(r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\*.dat")
+dats = glob.glob(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\*.dat") + glob.glob(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\*.dat")
 print(f"Scanning {len(dats)} DAT files...")
 
 found = False

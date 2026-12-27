@@ -1,8 +1,8 @@
 import os
 import re
 
-loose_base = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\DATA\text\russian\dialog"
-uncensored_base = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat\text\russian\dialog"
+loose_base = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\DATA\text\russian\dialog"
+uncensored_base = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat\text\russian\dialog"
 
 files = ["kcdunton.msg", "kctorr.msg", "mccornel.msg", "vccasidy.msg", "vcdrtroy.msg", "mcmiria.msg", "door.msg"]
 

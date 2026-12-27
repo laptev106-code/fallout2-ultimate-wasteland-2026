@@ -1,0 +1,59 @@
+// Form reconstructed and checked against the installed gl_keyshelp.int.
+// Only visible strings move to language-resolved text\<language>\game\ukeys.msg.
+#pragma sce
+#include "headers/sfall/sfall.h"
+
+variable msgFile;
+procedure start;
+procedure create;
+procedure close;
+procedure none;
+
+procedure start begin
+   if game_loaded then begin
+      msgFile := add_extra_msg_file("ukeys.msg");
+      if (msgFile >= 0x3000 and msgFile <= 0x3FFF) then register_hook(HOOK_KEYPRESS);
+   end else if (get_sfall_arg == 1 and get_sfall_arg == 37 and get_game_mode == 0) then begin
+      call create;
+   end
+end
+
+#define LINE(id) message_str_game(msgFile, id)
+procedure create begin
+   if game_ui_is_disabled then return;
+   game_ui_disable;
+   createwin("Help_Window", get_screen_width/2 - 300, (get_screen_height - 100)/2 - 150, 600, 300);
+   selectwin("Help_Window");
+   display("PCX/tipwndw.pcx");
+   setfont(3);
+   settextcolor(0.8, 0.8, 0.0);
+   format(LINE(100),39,42,529,10,2);
+   settextcolor(0.0, 0.8, 0.0);
+   format(LINE(101),39,59,529,10,2);
+   settextcolor(0.0, 0.8, 0.8);
+   format(LINE(102),39,76,529,10,0);
+   format(LINE(103),39,86,529,20,0);
+   format(LINE(104),39,96,529,10,0);
+   format(LINE(105),39,106,529,10,0);
+   settextcolor(0.0, 0.8, 0.0);
+   format(LINE(106),39,129,529,10,2);
+   settextcolor(0.0, 0.8, 0.8);
+   format(LINE(107),39,146,529,10,0);
+   format(LINE(108),39,156,529,10,0);
+   format(LINE(109),39,166,529,10,0);
+   format(LINE(110),39,176,529,10,0);
+   format(LINE(111),39,186,529,10,0);
+   addbutton("BTN_close",445,243,135,34);
+   addbuttongfx("BTN_close","PCX/tipcldwn.pcx","PCX/tipclup.pcx","PCX/tipclup.pcx");
+   addbuttonproc("BTN_close",none,none,none,close);
+   mouseshape("PCX/mouse2.pcx",0,0);
+   showwin;
+end
+
+procedure close begin
+   deletewin("Help_Window");
+   game_ui_enable;
+end
+
+procedure none begin
+end

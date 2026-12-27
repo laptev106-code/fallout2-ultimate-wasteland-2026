@@ -1,0 +1,1025 @@
+{
+  "ag01": [
+    {
+      "case": "CH5_EcCo_first_orig",
+      "R": 85,
+      "CH": 5,
+      "A": 0,
+      "after_1": [
+        65,
+        85
+      ],
+      "after_2": [
+        65,
+        85
+      ],
+      "cb_expect": 65,
+      "cb_pass": true,
+      "final": 77
+    },
+    {
+      "case": "CH8_EcCo_first_orig",
+      "R": 85,
+      "CH": 8,
+      "A": 6,
+      "after_1": [
+        65,
+        85
+      ],
+      "after_2": [
+        71,
+        71
+      ],
+      "cb_expect": 51,
+      "cb_pass": false,
+      "final": 71
+    },
+    {
+      "case": "CH8_Aura_first_orig",
+      "R": 85,
+      "CH": 8,
+      "A": 6,
+      "after_1": [
+        91,
+        91
+      ],
+      "after_2": [
+        71,
+        91
+      ],
+      "cb_expect": 71,
+      "cb_pass": true,
+      "final": 83
+    },
+    {
+      "case": "CH8_EcCo_first_patchedE",
+      "R": 85,
+      "CH": 8,
+      "A": 6,
+      "after_1": [
+        65,
+        85
+      ],
+      "after_2": [
+        71,
+        91
+      ],
+      "cb_expect": 71,
+      "cb_pass": true,
+      "final": 83
+    },
+    {
+      "case": "CH8_Aura_first_patchedE",
+      "R": 85,
+      "CH": 8,
+      "A": 6,
+      "after_1": [
+        91,
+        91
+      ],
+      "after_2": [
+        71,
+        91
+      ],
+      "cb_expect": 71,
+      "cb_pass": true,
+      "final": 83
+    },
+    {
+      "case": "CH2_EcCo_first_orig",
+      "R": 85,
+      "CH": 2,
+      "A": -3,
+      "after_1": [
+        65,
+        85
+      ],
+      "after_2": [
+        62,
+        62
+      ],
+      "cb_expect": 42,
+      "cb_pass": false,
+      "final": 62
+    },
+    {
+      "case": "CH2_EcCo_first_patchedE",
+      "R": 85,
+      "CH": 2,
+      "A": -3,
+      "after_1": [
+        65,
+        85
+      ],
+      "after_2": [
+        62,
+        82
+      ],
+      "cb_expect": 62,
+      "cb_pass": true,
+      "final": 74
+    },
+    {
+      "case": "CH8_R105_EcCo_first_orig",
+      "R": 105,
+      "CH": 8,
+      "A": 6,
+      "after_1": [
+        85,
+        105
+      ],
+      "after_2": [
+        91,
+        91
+      ],
+      "cb_expect": 71,
+      "cb_pass": false,
+      "final": 91
+    },
+    {
+      "case": "CH8_R105_EcCo_first_patchedE",
+      "R": 105,
+      "CH": 8,
+      "A": 6,
+      "after_1": [
+        85,
+        105
+      ],
+      "after_2": [
+        91,
+        111
+      ],
+      "cb_expect": 91,
+      "cb_pass": true,
+      "final": 87
+    },
+    {
+      "case": "CH2_R25_EcCo_first_patchedE",
+      "R": 25,
+      "CH": 2,
+      "A": -3,
+      "after_1": [
+        5,
+        25
+      ],
+      "after_2": [
+        5,
+        22
+      ],
+      "cb_expect": 2,
+      "cb_pass": false,
+      "final": 5
+    }
+  ],
+  "ag03": {
+    "pid250_stats": {
+      "idx": 250,
+      "pid": 16777466,
+      "text_id": 25000,
+      "name": "Патруль Анклава",
+      "art": 71,
+      "ai": 22,
+      "team": 1,
+      "bt": 0,
+      "kt": 0,
+      "cr_fl": 0,
+      "xp": 550,
+      "is_f186": true,
+      "ST": 10,
+      "PE": 7,
+      "EN": 8,
+      "CH": 5,
+      "IN": 6,
+      "AG": 8,
+      "LK": 7,
+      "hp_base_stat7": 41,
+      "hp_bonus_stat7": 109,
+      "hp_calc": 150,
+      "ap_calc": 9,
+      "ac": 38,
+      "seq": 14,
+      "dt_n": 15,
+      "dr_n": 55,
+      "dt_p": 15,
+      "dr_p": 60,
+      "dt_l": 12,
+      "dr_l": 75,
+      "dt_e": 20,
+      "dr_e": 65,
+      "sk_sg": 115,
+      "sk_bg": 115,
+      "sk_ew": 146,
+      "sk_ua": 130,
+      "sk_ml": 105,
+      "sk_th": 122,
+      "sk_raw": [
+        83,
+        89,
+        124,
+        64,
+        49,
+        68,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "crit_tables": [
+      {
+        "ammo": "363_762FMJ",
+        "finesse": false,
+        "bc": "BC0",
+        "tables": {
+          "Torso_CE_noBP5": {
+            "exp_dmg": 51.989,
+            "sev2_dmg": 61.974,
+            "sev4_dmg": 92.961,
+            "p_ik_pct": 0.0,
+            "p_cc_pct": 10.0,
+            "p_neut_crit_pct": 10.0,
+            "dmg_per_ap_6vs7": 8.665
+          },
+          "Torso_AG1_withBP5": {
+            "exp_dmg": 51.989,
+            "sev2_dmg": 61.974,
+            "sev4_dmg": 92.961,
+            "p_ik_pct": 0.0,
+            "p_cc_pct": 10.0,
+            "p_neut_crit_pct": 10.0,
+            "dmg_per_ap_6vs7": 8.665
+          },
+          "Head_ModA_live": {
+            "exp_dmg": 19.372,
+            "sev2_dmg": 21.23,
+            "sev4_dmg": 26.538,
+            "p_ik_pct": 0,
+            "p_cc_pct": 26.0,
+            "p_neut_crit_pct": 26.0,
+            "dmg_per_ap_6vs7": 2.767
+          },
+          "Head_ModB_sev3": {
+            "exp_dmg": 32.614,
+            "sev2_dmg": 21.23,
+            "sev4_dmg": 77.468,
+            "p_ik_pct": 0,
+            "p_cc_pct": 26.0,
+            "p_neut_crit_pct": 26.0,
+            "dmg_per_ap_6vs7": 4.659
+          },
+          "Head_ModC_sev2": {
+            "exp_dmg": 42.8,
+            "sev2_dmg": 61.974,
+            "sev4_dmg": 77.468,
+            "p_ik_pct": 0,
+            "p_cc_pct": 26.0,
+            "p_neut_crit_pct": 26.0,
+            "dmg_per_ap_6vs7": 6.114
+          },
+          "Head_Van_CE": {
+            "exp_dmg": 63.896,
+            "sev2_dmg": 77.468,
+            "sev4_dmg": 92.961,
+            "p_ik_pct": 0.0,
+            "p_cc_pct": 37.5,
+            "p_neut_crit_pct": 37.5,
+            "dmg_per_ap_6vs7": 9.128
+          }
+        }
+      },
+      {
+        "ammo": "363_762FMJ",
+        "finesse": false,
+        "bc": "BC20",
+        "tables": {
+          "Torso_CE_noBP5": {
+            "exp_dmg": 55.174,
+            "sev2_dmg": 61.974,
+            "sev4_dmg": 92.961,
+            "p_ik_pct": 20.0,
+            "p_cc_pct": 10.0,
+            "p_neut_crit_pct": 30.0,
+            "dmg_per_ap_6vs7": 9.196
+          },
+          "Torso_AG1_withBP5": {
+            "exp_dmg": 67.397,
+            "sev2_dmg": 61.974,
+            "sev4_dmg": 92.961,
+            "p_ik_pct": 20.0,
+            "p_cc_pct": 10.0,
+            "p_neut_crit_pct": 30.0,
+            "dmg_per_ap_6vs7": 11.233
+          },
+          "Head_ModA_live": {
+            "exp_dmg": 21.495,
+            "sev2_dmg": 21.23,
+            "sev4_dmg": 26.538,
+            "p_ik_pct": 0,
+            "p_cc_pct": 46.0,
+            "p_neut_crit_pct": 46.0,
+            "dmg_per_ap_6vs7": 3.071
+          },
+          "Head_ModB_sev3": {
+            "exp_dmg": 44.923,
+            "sev2_dmg": 21.23,
+            "sev4_dmg": 77.468,
+            "p_ik_pct": 0,
+            "p_cc_pct": 46.0,
+            "p_neut_crit_pct": 46.0,
+            "dmg_per_ap_6vs7": 6.418
+          },
+          "Head_ModC_sev2": {
+            "exp_dmg": 55.109,
+            "sev2_dmg": 61.974,
+            "sev4_dmg": 77.468,
+            "p_ik_pct": 0,
+            "p_cc_pct": 46.0,
+            "p_neut_crit_pct": 46.0,
+            "dmg_per_ap_6vs7": 7.873
+          },
+          "Head_Van_CE": {
+            "exp_dmg": 66.019,
+            "sev2_dmg": 77.468,
+            "sev4_dmg": 92.961,
+            "p_ik_pct": 20.0,
+            "p_cc_pct": 37.5,
+            "p_neut_crit_pct": 57.5,
+            "dmg_per_ap_6vs7": 9.431
+          }
+        }
+      },
+      {
+        "ammo": "363_762FMJ",
+        "finesse": true,
+        "bc": "BC0",
+        "tables": {
+          "Torso_CE_noBP5": {
+            "exp_dmg": 50.252,
+            "sev2_dmg": 61.974,
+            "sev4_dmg": 92.961,
+            "p_ik_pct": 0.0,
+            "p_cc_pct": 10.0,
+            "p_neut_crit_pct": 10.0,
+            "dmg_per_ap_6vs7": 8.375
+          },
+          "Torso_AG1_withBP5": {
+            "exp_dmg": 50.252,
+            "sev2_dmg": 61.974,
+            "sev4_dmg": 92.961,
+            "p_ik_pct": 0.0,
+            "p_cc_pct": 10.0,
+            "p_neut_crit_pct": 10.0,
+            "dmg_per_ap_6vs7": 8.375
+          },
+          "Head_ModA_live": {
+            "exp_dmg": 8.806,
+            "sev2_dmg": 9.65,
+            "sev4_dmg": 12.062,
+            "p_ik_pct": 0,
+            "p_cc_pct": 26.0,
+            "p_neut_crit_pct": 26.0,
+            "dmg_per_ap_6vs7": 1.258
+          },
+          "Head_ModB_sev3": {
+            "exp_dmg": 25.811,
+            "sev2_dmg": 9.65,
+            "sev4_dmg": 77.468,
+            "p_ik_pct": 0,
+            "p_cc_pct": 26.0,
+            "p_neut_crit_pct": 26.0,
+            "dmg_per_ap_6vs7": 3.687
+          },
+          "Head_ModC_sev2": {
+            "exp_dmg": 38.892,
+            "sev2_dmg": 61.974,
+            "sev4_dmg": 77.468,
+            "p_ik_pct": 0,
+            "p_cc_pct": 26.0,
+            "p_neut_crit_pct": 26.0,
+            "dmg_per_ap_6vs7": 5.556
+          },
+          "Head_Van_CE": {
+            "exp_dmg": 61.58,
+            "sev2_dmg": 77.468,
+            "sev4_dmg": 92.961,
+            "p_ik_pct": 0.0,
+            "p_cc_pct": 37.5,
+            "p_neut_crit_pct": 37.5,
+            "dmg_per_ap_6vs7": 8.797
+          }
+        }
+      },
+      {
+        "ammo": "363_762FMJ",
+        "finesse": true,
+        "bc": "BC20",
+        "tables": {
+          "Torso_CE_noBP5": {
+            "exp_dmg": 51.7,
+            "sev2_dmg": 61.974,
+            "sev4_dmg": 92.961,
+            "p_ik_pct": 20.0,
+            "p_cc_pct": 10.0,
+            "p_neut_crit_pct": 30.0,
+            "dmg_per_ap_6vs7": 8.617
+          },
+          "Torso_AG1_withBP5": {
+            "exp_dmg": 67.397,
+            "sev2_dmg": 61.974,
+            "sev4_dmg": 92.961,
+            "p_ik_pct": 20.0,
+            "p_cc_pct": 10.0,
+            "p_neut_crit_pct": 30.0,
+            "dmg_per_ap_6vs7": 11.233
+          },
+          "Head_ModA_live": {
+            "exp_dmg": 9.771,
+            "sev2_dmg": 9.65,
+            "sev4_dmg": 12.062,
+            "p_ik_pct": 0,
+            "p_cc_pct": 46.0,
+            "p_neut_crit_pct": 46.0,
+            "dmg_per_ap_6vs7": 1.396
+          },
+          "Head_ModB_sev3": {
+            "exp_dmg": 39.857,
+            "sev2_dmg": 9.65,
+            "sev4_dmg": 77.468,
+            "p_ik_pct": 0,
+            "p_cc_pct": 46.0,
+            "p_neut_crit_pct": 46.0,
+            "dmg_per_ap_6vs7": 5.694
+          },
+          "Head_ModC_sev2": {
+            "exp_dmg": 52.938,
+            "sev2_dmg": 61.974,
+            "sev4_dmg": 77.468,
+            "p_ik_pct": 0,
+            "p_cc_pct": 46.0,
+            "p_neut_crit_pct": 46.0,
+            "dmg_per_ap_6vs7": 7.563
+          },
+          "Head_Van_CE": {
+            "exp_dmg": 62.545,
+            "sev2_dmg": 77.468,
+            "sev4_dmg": 92.961,
+            "p_ik_pct": 20.0,
+            "p_cc_pct": 37.5,
+            "p_neut_crit_pct": 57.5,
+            "dmg_per_ap_6vs7": 8.935
+          }
+        }
+      },
+      {
+        "ammo": "642_762AP",
+        "finesse": false,
+        "bc": "BC0",
+        "tables": {
+          "Torso_CE_noBP5": {
+            "exp_dmg": 47.166,
+            "sev2_dmg": 52.8,
+            "sev4_dmg": 79.2,
+            "p_ik_pct": 0.0,
+            "p_cc_pct": 10.0,
+            "p_neut_crit_pct": 10.0,
+            "dmg_per_ap_6vs7": 7.861
+          },
+          "Torso_AG1_withBP5": {
+            "exp_dmg": 47.166,
+            "sev2_dmg": 52.8,
+            "sev4_dmg": 79.2,
+            "p_ik_pct": 0.0,
+            "p_cc_pct": 10.0,
+            "p_neut_crit_pct": 10.0,
+            "dmg_per_ap_6vs7": 7.861
+          },
+          "Head_ModA_live": {
+            "exp_dmg": 33.982,
+            "sev2_dmg": 37.24,
+            "sev4_dmg": 46.55,
+            "p_ik_pct": 0,
+            "p_cc_pct": 26.0,
+            "p_neut_crit_pct": 26.0,
+            "dmg_per_ap_6vs7": 4.855
+          },
+          "Head_ModB_sev3": {
+            "exp_dmg": 39.039,
+            "sev2_dmg": 37.24,
+            "sev4_dmg": 66.0,
+            "p_ik_pct": 0,
+            "p_cc_pct": 26.0,
+            "p_neut_crit_pct": 26.0,
+            "dmg_per_ap_6vs7": 5.577
+          },
+          "Head_ModC_sev2": {
+            "exp_dmg": 42.929,
+            "sev2_dmg": 52.8,
+            "sev4_dmg": 66.0,
+            "p_ik_pct": 0,
+            "p_cc_pct": 26.0,
+            "p_neut_crit_pct": 26.0,
+            "dmg_per_ap_6vs7": 6.133
+          },
+          "Head_Van_CE": {
+            "exp_dmg": 58.268,
+            "sev2_dmg": 66.0,
+            "sev4_dmg": 79.2,
+            "p_ik_pct": 0.0,
+            "p_cc_pct": 37.5,
+            "p_neut_crit_pct": 37.5,
+            "dmg_per_ap_6vs7": 8.324
+          }
+        }
+      },
+      {
+        "ammo": "642_762AP",
+        "finesse": false,
+        "bc": "BC20",
+        "tables": {
+          "Torso_CE_noBP5": {
+            "exp_dmg": 52.752,
+            "sev2_dmg": 52.8,
+            "sev4_dmg": 79.2,
+            "p_ik_pct": 20.0,
+            "p_cc_pct": 10.0,
+            "p_neut_crit_pct": 30.0,
+            "dmg_per_ap_6vs7": 8.792
+          },
+          "Torso_AG1_withBP5": {
+            "exp_dmg": 57.42,
+            "sev2_dmg": 52.8,
+            "sev4_dmg": 79.2,
+            "p_ik_pct": 20.0,
+            "p_cc_pct": 10.0,
+            "p_neut_crit_pct": 30.0,
+            "dmg_per_ap_6vs7": 9.57
+          },
+          "Head_ModA_live": {
+            "exp_dmg": 37.706,
+            "sev2_dmg": 37.24,
+            "sev4_dmg": 46.55,
+            "p_ik_pct": 0,
+            "p_cc_pct": 46.0,
+            "p_neut_crit_pct": 46.0,
+            "dmg_per_ap_6vs7": 5.386
+          },
+          "Head_ModB_sev3": {
+            "exp_dmg": 46.653,
+            "sev2_dmg": 37.24,
+            "sev4_dmg": 66.0,
+            "p_ik_pct": 0,
+            "p_cc_pct": 46.0,
+            "p_neut_crit_pct": 46.0,
+            "dmg_per_ap_6vs7": 6.665
+          },
+          "Head_ModC_sev2": {
+            "exp_dmg": 50.543,
+            "sev2_dmg": 52.8,
+            "sev4_dmg": 66.0,
+            "p_ik_pct": 0,
+            "p_cc_pct": 46.0,
+            "p_neut_crit_pct": 46.0,
+            "dmg_per_ap_6vs7": 7.22
+          },
+          "Head_Van_CE": {
+            "exp_dmg": 61.992,
+            "sev2_dmg": 66.0,
+            "sev4_dmg": 79.2,
+            "p_ik_pct": 20.0,
+            "p_cc_pct": 37.5,
+            "p_neut_crit_pct": 57.5,
+            "dmg_per_ap_6vs7": 8.856
+          }
+        }
+      },
+      {
+        "ammo": "642_762AP",
+        "finesse": true,
+        "bc": "BC0",
+        "tables": {
+          "Torso_CE_noBP5": {
+            "exp_dmg": 45.402,
+            "sev2_dmg": 52.8,
+            "sev4_dmg": 79.2,
+            "p_ik_pct": 0.0,
+            "p_cc_pct": 10.0,
+            "p_neut_crit_pct": 10.0,
+            "dmg_per_ap_6vs7": 7.567
+          },
+          "Torso_AG1_withBP5": {
+            "exp_dmg": 45.402,
+            "sev2_dmg": 52.8,
+            "sev4_dmg": 79.2,
+            "p_ik_pct": 0.0,
+            "p_cc_pct": 10.0,
+            "p_neut_crit_pct": 10.0,
+            "dmg_per_ap_6vs7": 7.567
+          },
+          "Head_ModA_live": {
+            "exp_dmg": 23.251,
+            "sev2_dmg": 25.48,
+            "sev4_dmg": 31.85,
+            "p_ik_pct": 0,
+            "p_cc_pct": 26.0,
+            "p_neut_crit_pct": 26.0,
+            "dmg_per_ap_6vs7": 3.322
+          },
+          "Head_ModB_sev3": {
+            "exp_dmg": 32.13,
+            "sev2_dmg": 25.48,
+            "sev4_dmg": 66.0,
+            "p_ik_pct": 0,
+            "p_cc_pct": 26.0,
+            "p_neut_crit_pct": 26.0,
+            "dmg_per_ap_6vs7": 4.59
+          },
+          "Head_ModC_sev2": {
+            "exp_dmg": 38.96,
+            "sev2_dmg": 52.8,
+            "sev4_dmg": 66.0,
+            "p_ik_pct": 0,
+            "p_cc_pct": 26.0,
+            "p_neut_crit_pct": 26.0,
+            "dmg_per_ap_6vs7": 5.566
+          },
+          "Head_Van_CE": {
+            "exp_dmg": 55.916,
+            "sev2_dmg": 66.0,
+            "sev4_dmg": 79.2,
+            "p_ik_pct": 0.0,
+            "p_cc_pct": 37.5,
+            "p_neut_crit_pct": 37.5,
+            "dmg_per_ap_6vs7": 7.988
+          }
+        }
+      },
+      {
+        "ammo": "642_762AP",
+        "finesse": true,
+        "bc": "BC20",
+        "tables": {
+          "Torso_CE_noBP5": {
+            "exp_dmg": 49.224,
+            "sev2_dmg": 52.8,
+            "sev4_dmg": 79.2,
+            "p_ik_pct": 20.0,
+            "p_cc_pct": 10.0,
+            "p_neut_crit_pct": 30.0,
+            "dmg_per_ap_6vs7": 8.204
+          },
+          "Torso_AG1_withBP5": {
+            "exp_dmg": 57.42,
+            "sev2_dmg": 52.8,
+            "sev4_dmg": 79.2,
+            "p_ik_pct": 20.0,
+            "p_cc_pct": 10.0,
+            "p_neut_crit_pct": 30.0,
+            "dmg_per_ap_6vs7": 9.57
+          },
+          "Head_ModA_live": {
+            "exp_dmg": 25.799,
+            "sev2_dmg": 25.48,
+            "sev4_dmg": 31.85,
+            "p_ik_pct": 0,
+            "p_cc_pct": 46.0,
+            "p_neut_crit_pct": 46.0,
+            "dmg_per_ap_6vs7": 3.686
+          },
+          "Head_ModB_sev3": {
+            "exp_dmg": 41.508,
+            "sev2_dmg": 25.48,
+            "sev4_dmg": 66.0,
+            "p_ik_pct": 0,
+            "p_cc_pct": 46.0,
+            "p_neut_crit_pct": 46.0,
+            "dmg_per_ap_6vs7": 5.93
+          },
+          "Head_ModC_sev2": {
+            "exp_dmg": 48.338,
+            "sev2_dmg": 52.8,
+            "sev4_dmg": 66.0,
+            "p_ik_pct": 0,
+            "p_cc_pct": 46.0,
+            "p_neut_crit_pct": 46.0,
+            "dmg_per_ap_6vs7": 6.905
+          },
+          "Head_Van_CE": {
+            "exp_dmg": 58.464,
+            "sev2_dmg": 66.0,
+            "sev4_dmg": 79.2,
+            "p_ik_pct": 20.0,
+            "p_cc_pct": 37.5,
+            "p_neut_crit_pct": 57.5,
+            "dmg_per_ap_6vs7": 8.352
+          }
+        }
+      }
+    ],
+    "per_shot_and_turn": [
+      {
+        "ammo": "363_762FMJ",
+        "finesse": false,
+        "stage": "L18_noSniper",
+        "Torso_CE_6AP": {
+          "ed_per_shot": 13.89,
+          "ed_per_ap": 2.32,
+          "p_ik_shot_pct": 1.7,
+          "p_cc_shot_pct": 0.9,
+          "p_neut_shot_pct": 2.6,
+          "ed_10ap_1p5t": 20.84
+        },
+        "Head_ModA_7AP": {
+          "ed_per_shot": 15.38,
+          "ed_per_ap": 2.2,
+          "p_ik_shot_pct": 0.0,
+          "p_cc_shot_pct": 19.8,
+          "p_neut_shot_pct": 19.8,
+          "ed_10ap_1p5t": 15.38
+        },
+        "Head_ModB_7AP": {
+          "ed_per_shot": 25.48,
+          "ed_per_ap": 3.64,
+          "p_ik_shot_pct": 0.0,
+          "p_cc_shot_pct": 19.8,
+          "p_neut_shot_pct": 19.8,
+          "ed_10ap_1p5t": 25.48
+        },
+        "Head_ModC_7AP": {
+          "ed_per_shot": 29.87,
+          "ed_per_ap": 4.27,
+          "p_ik_shot_pct": 0.0,
+          "p_cc_shot_pct": 19.8,
+          "p_neut_shot_pct": 19.8,
+          "ed_10ap_1p5t": 29.87
+        }
+      },
+      {
+        "ammo": "363_762FMJ",
+        "finesse": false,
+        "stage": "L24_Sniper",
+        "Torso_CE_6AP": {
+          "ed_per_shot": 48.56,
+          "ed_per_ap": 8.09,
+          "p_ik_shot_pct": 17.3,
+          "p_cc_shot_pct": 8.6,
+          "p_neut_shot_pct": 25.9,
+          "ed_10ap_1p5t": 72.84
+        },
+        "Head_ModA_7AP": {
+          "ed_per_shot": 18.56,
+          "ed_per_ap": 2.65,
+          "p_ik_shot_pct": 0.0,
+          "p_cc_shot_pct": 38.4,
+          "p_neut_shot_pct": 38.4,
+          "ed_10ap_1p5t": 18.56
+        },
+        "Head_ModB_7AP": {
+          "ed_per_shot": 38.13,
+          "ed_per_ap": 5.45,
+          "p_ik_shot_pct": 0.0,
+          "p_cc_shot_pct": 38.4,
+          "p_neut_shot_pct": 38.4,
+          "ed_10ap_1p5t": 38.13
+        },
+        "Head_ModC_7AP": {
+          "ed_per_shot": 46.63,
+          "ed_per_ap": 6.66,
+          "p_ik_shot_pct": 0.0,
+          "p_cc_shot_pct": 38.4,
+          "p_neut_shot_pct": 38.4,
+          "ed_10ap_1p5t": 46.63
+        }
+      },
+      {
+        "ammo": "363_762FMJ",
+        "finesse": true,
+        "stage": "L18_noSniper",
+        "Torso_CE_6AP": {
+          "ed_per_shot": 13.04,
+          "ed_per_ap": 2.17,
+          "p_ik_shot_pct": 3.6,
+          "p_cc_shot_pct": 1.8,
+          "p_neut_shot_pct": 5.4,
+          "ed_10ap_1p5t": 19.57
+        },
+        "Head_ModA_7AP": {
+          "ed_per_shot": 7.17,
+          "ed_per_ap": 1.02,
+          "p_ik_shot_pct": 0.0,
+          "p_cc_shot_pct": 23.9,
+          "p_neut_shot_pct": 23.9,
+          "ed_10ap_1p5t": 7.17
+        },
+        "Head_ModB_7AP": {
+          "ed_per_shot": 22.8,
+          "ed_per_ap": 3.26,
+          "p_ik_shot_pct": 0.0,
+          "p_cc_shot_pct": 23.9,
+          "p_neut_shot_pct": 23.9,
+          "ed_10ap_1p5t": 22.8
+        },
+        "Head_ModC_7AP": {
+          "ed_per_shot": 29.59,
+          "ed_per_ap": 4.23,
+          "p_ik_shot_pct": 0.0,
+          "p_cc_shot_pct": 23.9,
+          "p_neut_shot_pct": 23.9,
+          "ed_10ap_1p5t": 29.59
+        }
+      },
+      {
+        "ammo": "363_762FMJ",
+        "finesse": true,
+        "stage": "L24_Sniper",
+        "Torso_CE_6AP": {
+          "ed_per_shot": 45.51,
+          "ed_per_ap": 7.58,
+          "p_ik_shot_pct": 17.5,
+          "p_cc_shot_pct": 8.7,
+          "p_neut_shot_pct": 26.2,
+          "ed_10ap_1p5t": 68.26
+        },
+        "Head_ModA_7AP": {
+          "ed_per_shot": 8.46,
+          "ed_per_ap": 1.21,
+          "p_ik_shot_pct": 0.0,
+          "p_cc_shot_pct": 38.8,
+          "p_neut_shot_pct": 38.8,
+          "ed_10ap_1p5t": 8.46
+        },
+        "Head_ModB_7AP": {
+          "ed_per_shot": 33.85,
+          "ed_per_ap": 4.84,
+          "p_ik_shot_pct": 0.0,
+          "p_cc_shot_pct": 38.8,
+          "p_neut_shot_pct": 38.8,
+          "ed_10ap_1p5t": 33.85
+        },
+        "Head_ModC_7AP": {
+          "ed_per_shot": 44.89,
+          "ed_per_ap": 6.41,
+          "p_ik_shot_pct": 0.0,
+          "p_cc_shot_pct": 38.8,
+          "p_neut_shot_pct": 38.8,
+          "ed_10ap_1p5t": 44.89
+        }
+      },
+      {
+        "ammo": "642_762AP",
+        "finesse": false,
+        "stage": "L18_noSniper",
+        "Torso_CE_6AP": {
+          "ed_per_shot": 20.61,
+          "ed_per_ap": 3.43,
+          "p_ik_shot_pct": 1.7,
+          "p_cc_shot_pct": 0.9,
+          "p_neut_shot_pct": 2.6,
+          "ed_10ap_1p5t": 30.91
+        },
+        "Head_ModA_7AP": {
+          "ed_per_shot": 27.31,
+          "ed_per_ap": 3.9,
+          "p_ik_shot_pct": 0.0,
+          "p_cc_shot_pct": 19.8,
+          "p_neut_shot_pct": 19.8,
+          "ed_10ap_1p5t": 27.31
+        },
+        "Head_ModB_7AP": {
+          "ed_per_shot": 31.17,
+          "ed_per_ap": 4.45,
+          "p_ik_shot_pct": 0.0,
+          "p_cc_shot_pct": 19.8,
+          "p_neut_shot_pct": 19.8,
+          "ed_10ap_1p5t": 31.17
+        },
+        "Head_ModC_7AP": {
+          "ed_per_shot": 32.84,
+          "ed_per_ap": 4.69,
+          "p_ik_shot_pct": 0.0,
+          "p_cc_shot_pct": 19.8,
+          "p_neut_shot_pct": 19.8,
+          "ed_10ap_1p5t": 32.84
+        }
+      },
+      {
+        "ammo": "642_762AP",
+        "finesse": false,
+        "stage": "L24_Sniper",
+        "Torso_CE_6AP": {
+          "ed_per_shot": 47.16,
+          "ed_per_ap": 7.86,
+          "p_ik_shot_pct": 17.3,
+          "p_cc_shot_pct": 8.6,
+          "p_neut_shot_pct": 25.9,
+          "ed_10ap_1p5t": 70.75
+        },
+        "Head_ModA_7AP": {
+          "ed_per_shot": 32.59,
+          "ed_per_ap": 4.66,
+          "p_ik_shot_pct": 0.0,
+          "p_cc_shot_pct": 38.4,
+          "p_neut_shot_pct": 38.4,
+          "ed_10ap_1p5t": 32.59
+        },
+        "Head_ModB_7AP": {
+          "ed_per_shot": 40.07,
+          "ed_per_ap": 5.72,
+          "p_ik_shot_pct": 0.0,
+          "p_cc_shot_pct": 38.4,
+          "p_neut_shot_pct": 38.4,
+          "ed_10ap_1p5t": 40.07
+        },
+        "Head_ModC_7AP": {
+          "ed_per_shot": 43.31,
+          "ed_per_ap": 6.19,
+          "p_ik_shot_pct": 0.0,
+          "p_cc_shot_pct": 38.4,
+          "p_neut_shot_pct": 38.4,
+          "ed_10ap_1p5t": 43.31
+        }
+      },
+      {
+        "ammo": "642_762AP",
+        "finesse": true,
+        "stage": "L18_noSniper",
+        "Torso_CE_6AP": {
+          "ed_per_shot": 18.69,
+          "ed_per_ap": 3.11,
+          "p_ik_shot_pct": 3.6,
+          "p_cc_shot_pct": 1.8,
+          "p_neut_shot_pct": 5.4,
+          "ed_10ap_1p5t": 28.03
+        },
+        "Head_ModA_7AP": {
+          "ed_per_shot": 19.43,
+          "ed_per_ap": 2.78,
+          "p_ik_shot_pct": 0.0,
+          "p_cc_shot_pct": 23.9,
+          "p_neut_shot_pct": 23.9,
+          "ed_10ap_1p5t": 19.43
+        },
+        "Head_ModB_7AP": {
+          "ed_per_shot": 27.59,
+          "ed_per_ap": 3.94,
+          "p_ik_shot_pct": 0.0,
+          "p_cc_shot_pct": 23.9,
+          "p_neut_shot_pct": 23.9,
+          "ed_10ap_1p5t": 27.59
+        },
+        "Head_ModC_7AP": {
+          "ed_per_shot": 31.14,
+          "ed_per_ap": 4.45,
+          "p_ik_shot_pct": 0.0,
+          "p_cc_shot_pct": 23.9,
+          "p_neut_shot_pct": 23.9,
+          "ed_10ap_1p5t": 31.14
+        }
+      },
+      {
+        "ammo": "642_762AP",
+        "finesse": true,
+        "stage": "L24_Sniper",
+        "Torso_CE_6AP": {
+          "ed_per_shot": 43.96,
+          "ed_per_ap": 7.33,
+          "p_ik_shot_pct": 17.5,
+          "p_cc_shot_pct": 8.7,
+          "p_neut_shot_pct": 26.2,
+          "ed_10ap_1p5t": 65.93
+        },
+        "Head_ModA_7AP": {
+          "ed_per_shot": 22.38,
+          "ed_per_ap": 3.2,
+          "p_ik_shot_pct": 0.0,
+          "p_cc_shot_pct": 38.8,
+          "p_neut_shot_pct": 38.8,
+          "ed_10ap_1p5t": 22.38
+        },
+        "Head_ModB_7AP": {
+          "ed_per_shot": 35.63,
+          "ed_per_ap": 5.09,
+          "p_ik_shot_pct": 0.0,
+          "p_cc_shot_pct": 38.8,
+          "p_neut_shot_pct": 38.8,
+          "ed_10ap_1p5t": 35.63
+        },
+        "Head_ModC_7AP": {
+          "ed_per_shot": 41.4,
+          "ed_per_ap": 5.91,
+          "p_ik_shot_pct": 0.0,
+          "p_cc_shot_pct": 38.8,
+          "p_neut_shot_pct": 38.8,
+          "ed_10ap_1p5t": 41.4
+        }
+      }
+    ]
+  }
+}

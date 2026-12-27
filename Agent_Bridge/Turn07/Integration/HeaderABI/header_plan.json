@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "root": "project",
+      "path": "tools/headers/sfall.h",
+      "source": "Integration/HeaderABI/tools_headers_sfall.h",
+      "source_sha256": "04396c2f80be319c98be360024e271835ca96fc5ec10c3326f866f2273c590d6",
+      "target_sha256": "ec427be2612cb36a9c4626234115de9b92b3f3b1b3996f3adb7c978d4b47686b"
+    },
+    {
+      "root": "project",
+      "path": "tools/headers/sfall/sfall.h",
+      "source": "Integration/HeaderABI/tools_headers_sfall_sfall.h",
+      "source_sha256": "04396c2f80be319c98be360024e271835ca96fc5ec10c3326f866f2273c590d6",
+      "target_sha256": "ec427be2612cb36a9c4626234115de9b92b3f3b1b3996f3adb7c978d4b47686b"
+    }
+  ]
+}

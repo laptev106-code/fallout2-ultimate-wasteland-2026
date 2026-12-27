@@ -33,7 +33,7 @@ def main():
     foxx_dat = FastDat(r'E:\Games\Fallout 2 (Expansion Version)\master.dat')
     print(f"Indexed {len(foxx_dat.files)} files in Foxx master.dat")
 
-    our_root = r'E:\Fallout2_Ultimate\Fallout2_Gameplay'
+    our_root = r'E:\Games\Fallout2_Ultimate\Fallout2_Gameplay'
     dats_to_check = [
         os.path.join(our_root, 'mods', 'rpu_russian_uncensored.dat'),
         os.path.join(our_root, 'mods', 'foxx_rebuild_tribute.dat'),

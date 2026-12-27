@@ -3,9 +3,9 @@ import zlib
 import os
 
 # 1. Extract original door.msg from rpu_russian.dat
-dat_path = r'E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian.dat'
-out_path_gameplay = r'E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat\text\russian\dialog\door.msg'
-out_path_hd = r'E:\Fallout2_Ultimate\Fallout2_HD\mods\rpu_russian_uncensored.dat\text\russian\dialog\door.msg'
+dat_path = r'E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian.dat'
+out_path_gameplay = r'E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_russian_uncensored.dat\text\russian\dialog\door.msg'
+out_path_hd = r'E:\Games\Fallout2_Ultimate\Fallout2_HD\mods\rpu_russian_uncensored.dat\text\russian\dialog\door.msg'
 
 with open(dat_path, 'rb') as f:
     f.seek(-8, os.SEEK_END)

@@ -16,8 +16,8 @@ def parse_msg_full(text):
         order.append(num)
     return entries, order
 
-ecco_files = efa.read_dat2_directory(r'E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_y_ecco.dat')
-vfs, collisions, order, stats = efa.build_profile_vfs(r'E:\Fallout2_Ultimate\Fallout2_Gameplay')
+ecco_files = efa.read_dat2_directory(r'E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_y_ecco.dat')
+vfs, collisions, order, stats = efa.build_profile_vfs(r'E:\Games\Fallout2_Ultimate\Fallout2_Gameplay')
 
 ru_dialogs = [k for k in ecco_files if k.startswith('text\\russian\\dialog\\') and k.endswith('.msg')]
 

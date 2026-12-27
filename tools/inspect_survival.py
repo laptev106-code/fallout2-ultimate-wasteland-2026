@@ -1,7 +1,7 @@
 import configparser
 import os
 
-gameplay_mods = "E:/Fallout2_Ultimate/Fallout2_Gameplay/mods"
+gameplay_mods = "E:/Games/Fallout2_Ultimate/Fallout2_Gameplay/mods"
 for f in ["fo2tweaks.ini", "F2MechanicsMiniRework.ini", "sfall-mods.ini", "rpu.ini"]:
     p = os.path.join(gameplay_mods, f)
     if os.path.exists(p):

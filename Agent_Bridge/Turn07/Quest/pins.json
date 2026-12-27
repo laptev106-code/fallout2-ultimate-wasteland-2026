@@ -1,0 +1,394 @@
+{
+  "art\\heads\\heads.lst": [
+    "qa_phase4_fidgets.dat",
+    "a6fd287ef85e6182673ad78000ac544ac59750ad89f685a76f7cd7cb98449206"
+  ],
+  "data\\maps.txt": [
+    "rpu_y_ecco.dat",
+    "39bbb757f33a444d6f6dbb82b9d73ce6fc3fd8832573421df87028bb180decce"
+  ],
+  "fallout2.exe": "b3b100fd6fe447bd187604ebb516edfbde767340c3695d22327227d33cac80ae",
+  "maps\\epasl.map": [
+    "rpu.dat",
+    "c73778ca2704f1b1747375dd25cbf042534fe51356733138cb8986cbe0d4abbc"
+  ],
+  "scripts\\animfrvr.int": [
+    "rpu.dat",
+    "7e8b7e0ddca94af502b22ee3e1fe639ce357bfa5d9aacfc61b46e5b44505ea7e"
+  ],
+  "scripts\\eastereg.int": [
+    "rpu.dat",
+    "164e32e0426837cd120af856c402d741532ea1d609f6e46925458f41a2839bfa"
+  ],
+  "scripts\\ncalgern.int": [
+    "rpu_y_ecco.dat",
+    "abed8cd863720d43d647d3d20ed84c9d2fe42d377de0f59bad61e56e670da913"
+  ],
+  "scripts\\nibasdor.int": [
+    "ecco_top_compat.dat",
+    "ce83a2da729c933183368f4159f94b1bcf80691e6ef45e87a7738677c2743953"
+  ],
+  "scripts\\scripts.lst": [
+    "rpu.dat",
+    "49cc9c1e23301a88d4cd4f545e8b4cd66c91fb7932866f49069cd18440b6c67b"
+  ],
+  "scripts\\scwestin.int": [
+    "talking_heads_that_rpu_map_update_patch.dat",
+    "ecfc979f2ef6baf3e51a2a735b382b96f2293bad707a2539005175082229343b"
+  ],
+  "source/animfrvr.ssl": "4f9400c1a6a23db206d6aba6dbc388f86975e97661b67fffaaeef0556ea8d490",
+  "source/f7quest.ssl.in": "924937a4d4498013ef952a6097c911bc05a58a4fa63e21b7eed64e7a3779f46e",
+  "text\\english\\dialog\\acklint.msg": [
+    "rpu.dat",
+    "b13cc31b32281a39e336926782379fb833ce98334498fb4b164c643e37a3d66c"
+  ],
+  "text\\english\\dialog\\fcronmey.msg": [
+    "rpu.dat",
+    "d4581f9e18716217e570a11c821f0f213a1e53143b4b46353a4ee9e729e14b32"
+  ],
+  "text\\english\\dialog\\hcjacob.msg": [
+    "rpu.dat",
+    "9a9ea1396d9589f9c9443d3618c15226f4112230f2efaf8f9a37fa683e6e0b60"
+  ],
+  "text\\english\\dialog\\hcsteve.msg": [
+    "rpu.dat",
+    "0d8f1157bdfe83eba387ad17ee13dadd1382a368e633c209a0beabce4389957f"
+  ],
+  "text\\english\\dialog\\mcmiria.msg": [
+    "rpu_russian_uncensored.dat",
+    "741d6624f308fa813963db78c4d40b73293f8b614dcd96ae090cf9233a6c1a45"
+  ],
+  "text\\english\\dialog\\ncftully.msg": [
+    "rpu.dat",
+    "c07e800c73c8c85f0839732fccdabfe2a90f9d41ff8a35eac84e77a4549cdb9c"
+  ],
+  "text\\english\\dialog\\nckitty.msg": [
+    "rpu.dat",
+    "01e41967e3b4c583c3d0b4f460251309b28a80e36412266795f9eaf00ebf1b60"
+  ],
+  "text\\english\\dialog\\ncliljes.msg": [
+    "rpu.dat",
+    "f7d838335b3d32ab27aea693959ce2c10d0908cecfcb3cc16a6025d7abc8b390"
+  ],
+  "text\\english\\dialog\\ncmason.msg": [
+    "rpu.dat",
+    "cef9a816c2f01ffce82f301e64f183a1b82a126433ec5c4058294ec0c02be85d"
+  ],
+  "text\\english\\dialog\\ncrenesc.msg": [
+    "rpu.dat",
+    "0c6c316fa69eb2945fce0472a4f9fad50c1d3f9f5765cea1a4510e96108f576a"
+  ],
+  "text\\english\\dialog\\ncsalvat.msg": [
+    "rpu.dat",
+    "93912da23ab87c11f578818693b158f537551a366d5568fcfc5bf4ebac79a3be"
+  ],
+  "text\\english\\dialog\\ncstulit.msg": [
+    "rpu.dat",
+    "efae18722e582d8cc6176eb511199fdc5fabf45a42d4dd2f9c43e2a5aa9ca1d0"
+  ],
+  "text\\english\\dialog\\scwestin.msg": [
+    "rpu.dat",
+    "4840dd5520607eb73d9443f9f9463e3065be0a0a66f3f4f35901d56f14efabb2"
+  ],
+  "text\\english\\dialog\\vcbarkus.msg": [
+    "rpu.dat",
+    "c1688e044bd7f713292566aaf2685b2e530069ef7e117641b467491cf4598d53"
+  ],
+  "text\\english\\dialog\\vcconnar.msg": [
+    "rpu_y_ecco.dat",
+    "4b30905a0045990462b7a3ea2cd370f4dcadd747691aed971788453d9cf9ee43"
+  ],
+  "text\\english\\dialog\\vcdrtroy.msg": [
+    "ecco_top_compat.dat",
+    "466d9efe6d3ba9f5225fd7fd5b0fb68d12676a1b924cc053e824f641e0fc7aa3"
+  ],
+  "text\\english\\dialog\\vcgreg.msg": [
+    "rpu.dat",
+    "a6956e1ebc79cf4ddb2b3a1211dcec5b5b57e47df9c9fc62ca08381fb49b17f2"
+  ],
+  "text\\english\\dialog\\vcstark.msg": [
+    "rpu_y_ecco.dat",
+    "8460426db747b3a8231a267984ebc70ed0a58c3de58dee84e8939021ded49935"
+  ],
+  "text\\english\\dialog\\vcwalace.msg": [
+    "rpu.dat",
+    "6f3d00f7b3cfb197bcc0c5d29fcdb0ddb5119675fe39652ebfe72413103fa996"
+  ],
+  "text\\english\\dialog_female\\acklint.msg": [
+    "english_female_dialog_fix.dat",
+    "0c9ab1b359f6b7da996f9f2960b5e0b08f4b8903a86ee7e53138eb675b779ce4"
+  ],
+  "text\\english\\dialog_female\\fcronmey.msg": [
+    "english_female_dialog_fix.dat",
+    "bfd1cdb46ab122b22a8934e1aa8e11aa3be176f40cc1c8d74d614accd70723da"
+  ],
+  "text\\english\\dialog_female\\hcjacob.msg": [
+    "english_female_dialog_fix.dat",
+    "a14d149ae720ad9e9c2463a5f3a22e54a15acba4a6bfba14482136d17e492769"
+  ],
+  "text\\english\\dialog_female\\hcsteve.msg": [
+    "english_female_dialog_fix.dat",
+    "e09e8b9747b7a2fd63fa9fd7355ed5c9bd8fb119967246e1a404336c09cbf3e1"
+  ],
+  "text\\english\\dialog_female\\mcmiria.msg": [
+    "english_female_dialog_fix.dat",
+    "7f73f3a6595e70ab1be5cea9db0b1c1e70fce3f2408cd2cba96aff12bc07918d"
+  ],
+  "text\\english\\dialog_female\\ncftully.msg": [
+    "english_female_dialog_fix.dat",
+    "590845a0bb23cb629902cb9c59a1691cc53ba4c1e4382e8696c0ca6394851fd7"
+  ],
+  "text\\english\\dialog_female\\nckitty.msg": [
+    "english_female_dialog_fix.dat",
+    "86ff219730ec8b23b129343dc99b3b05a2372df0f26ad7bae34daad32afc11c6"
+  ],
+  "text\\english\\dialog_female\\ncliljes.msg": [
+    "english_female_dialog_fix.dat",
+    "d166fcfdd3f8fc1409648ea06463b8b5bf3b6e0442286f6350931d2820fff2b7"
+  ],
+  "text\\english\\dialog_female\\ncmason.msg": [
+    "english_female_dialog_fix.dat",
+    "a7716729f946027d6305ba7d4496599f6adf0c3f57b2829fd9c53d25cfab9f0e"
+  ],
+  "text\\english\\dialog_female\\ncrenesc.msg": [
+    "english_female_dialog_fix.dat",
+    "1c4cf0989788fde53846d812906942258d61f1e6b23570bb749e692117144b90"
+  ],
+  "text\\english\\dialog_female\\ncsalvat.msg": [
+    "english_female_dialog_fix.dat",
+    "0cb35c343651dc7be38996d03f45ae02a2e28a680fadabd892fbd90da546c182"
+  ],
+  "text\\english\\dialog_female\\ncstulit.msg": [
+    "english_female_dialog_fix.dat",
+    "0297015343f2a6c62601ab22530426055e113531a71662f1d2345a656397bf9b"
+  ],
+  "text\\english\\dialog_female\\scwestin.msg": [
+    "english_female_dialog_fix.dat",
+    "311c9b443c31a77f38bebdc8532b17030343f203d77c2627d0ef1b9008476842"
+  ],
+  "text\\english\\dialog_female\\vcbarkus.msg": [
+    "english_female_dialog_fix.dat",
+    "e10fa77464908364658d28618f1d8a736119306b26988be4ed0ad2c2e90d5fd2"
+  ],
+  "text\\english\\dialog_female\\vcconnar.msg": [
+    "english_female_dialog_fix.dat",
+    "e4dd5c039aa9ce131d40649418b3bba8b9bd911b3a169aba5d40d3503367a3e8"
+  ],
+  "text\\english\\dialog_female\\vcdrtroy.msg": [
+    "english_female_dialog_fix.dat",
+    "7c2e12bdb91a8e92400643330fd801d204d95154afbf2aa9208ced0fb1dfc472"
+  ],
+  "text\\english\\dialog_female\\vcgreg.msg": [
+    "english_female_dialog_fix.dat",
+    "3d03b1aa2478a36942334ff2635ea2eb643f79ee482f71feaeb1ad42a171132e"
+  ],
+  "text\\english\\dialog_female\\vcstark.msg": [
+    "english_female_dialog_fix.dat",
+    "899004707cca9c1c5375c4f562542d4d7ebab0a366bb27be249bbf65d8bca68f"
+  ],
+  "text\\english\\dialog_female\\vcwalace.msg": [
+    "english_female_dialog_fix.dat",
+    "f83df32804b626977d5e1a072d23cc3bef7fa098feebdf7c34d1a49ae224b1f9"
+  ],
+  "text\\russian\\dialog\\acklint.msg": [
+    "rpu_russian_uncensored.dat",
+    "26ccee27b1cad9f7288699552b13de6ffcfc46d4a401184653e11419d7c83ae1"
+  ],
+  "text\\russian\\dialog\\dcvic.msg": [
+    "rpu_russian_uncensored.dat",
+    "22350a1c49211a31883a70ed87d9d94b3e6ffeddea139bcd6986a75f1794940d"
+  ],
+  "text\\russian\\dialog\\fcronmey.msg": [
+    "rpu_russian_uncensored.dat",
+    "9f6216a81a9237c19bc57715a470cce6818cdc48ddcbac8fa76e093620309fff"
+  ],
+  "text\\russian\\dialog\\hcjacob.msg": [
+    "rpu_russian_uncensored.dat",
+    "81e6e8cf4064a56d4bddf6428ebba91941e21ed7984f303ea0f1549ffa734dc9"
+  ],
+  "text\\russian\\dialog\\hcsteve.msg": [
+    "rpu_russian_uncensored.dat",
+    "c97b15a484534209688ccbf00e074e8cd4d6726ac5451892cc0a721e6031a7d1"
+  ],
+  "text\\russian\\dialog\\hczaius.msg": [
+    "rpu_russian.dat",
+    "e2632ebb31209963bcbabe865bd47f6f6adb0e1c3cf173eaa84c9663174fa52c"
+  ],
+  "text\\russian\\dialog\\mcmiria.msg": [
+    "rpu_russian_uncensored.dat",
+    "0b34ad9ba15f2bea8d3c1026db5a9f09f03f8d287a379acab4a35af4530a9ccd"
+  ],
+  "text\\russian\\dialog\\ncalgern.msg": [
+    "rpu_russian_uncensored.dat",
+    "b73b72ee2014605a9b91be40c80c9565381a0264a5e52b268c02ecc66f6442e5"
+  ],
+  "text\\russian\\dialog\\ncftully.msg": [
+    "rpu_russian_uncensored.dat",
+    "3d7c34c08f17b477fe139592a53b42f691abbc6ee49feff0f6d36acce5cc7f09"
+  ],
+  "text\\russian\\dialog\\nckitty.msg": [
+    "rpu_russian_uncensored.dat",
+    "f2d8909600e4ba6eb55095a052bc27d7feb545ff3be94c6b34b94bf23740b4b5"
+  ],
+  "text\\russian\\dialog\\ncliljes.msg": [
+    "rpu_russian_uncensored.dat",
+    "838f1b9550fa14950d15850556f8ffeda3f4b9d636e2f754370916eb7dffee7a"
+  ],
+  "text\\russian\\dialog\\ncmason.msg": [
+    "rpu_russian_uncensored.dat",
+    "573b283cc62cf4d437983b4f1b84e1aca3e156d02a4a1f887b329ca083387c44"
+  ],
+  "text\\russian\\dialog\\ncrenesc.msg": [
+    "rpu_russian_uncensored.dat",
+    "9ff9824a779c7071d9037c6a296d6a6e58f51a1405d8455e5bf87fb3cc4174a9"
+  ],
+  "text\\russian\\dialog\\ncsalvat.msg": [
+    "rpu_russian_uncensored.dat",
+    "ba211246c33dff9b2d3a44de39babf84fdd483e0f35e35698ef74ff4cbdfeb54"
+  ],
+  "text\\russian\\dialog\\ncstulit.msg": [
+    "rpu_russian_uncensored.dat",
+    "6cbaa048d7a454fa3a5dae913c3a34319230eaad56976df40d7d7fa1ee27a9e2"
+  ],
+  "text\\russian\\dialog\\ncwritee.msg": [
+    "rpu_russian.dat",
+    "af1f9174573995417e9b7fb140fdfb438d92ed054bd1a872f3b984e8fc76387c"
+  ],
+  "text\\russian\\dialog\\rcascgrd.msg": [
+    "rpu_russian.dat",
+    "e7b4341ce29eb8822dd2f1df6a66e8e2b00d5637b10298e7d65187c55854b977"
+  ],
+  "text\\russian\\dialog\\scwestin.msg": [
+    "rpu_russian_uncensored.dat",
+    "11d9ed1d80a76e5ee39380d47f6b9d26b653800a6da15b92f2beced148dde53f"
+  ],
+  "text\\russian\\dialog\\vcbarkus.msg": [
+    "rpu_russian_uncensored.dat",
+    "3b45f950a889255d9f363408e89f89f34d32539487309e114e8c5f3ec4101e77"
+  ],
+  "text\\russian\\dialog\\vcconnar.msg": [
+    "rpu_russian_uncensored.dat",
+    "a39ed7c395cef6dc21db8ed8ca5a53dfdf5d9ee4b3bbf4716b350b12c9858d91"
+  ],
+  "text\\russian\\dialog\\vcdrtroy.msg": [
+    "rpu_russian_uncensored.dat",
+    "30076824426003c8d1cb5ac62a649c8c8c7865170abcdb34e8083b5958879172"
+  ],
+  "text\\russian\\dialog\\vcgreg.msg": [
+    "rpu_russian_uncensored.dat",
+    "613bd21affdf303312a459afe2ab92c0d7bbf1d9c14c5ab5cd7cc9e0e3c75337"
+  ],
+  "text\\russian\\dialog\\vcrandal.msg": [
+    "rpu_russian.dat",
+    "81a3d96e457d6ef4f415a04148c392f1f8fa831fcfcd17d62e74fb0df16efb0d"
+  ],
+  "text\\russian\\dialog\\vcstark.msg": [
+    "rpu_russian_uncensored.dat",
+    "36c328b63229428dce078f63fac2807d86606ee4017d161ebd3d59be7b59928f"
+  ],
+  "text\\russian\\dialog\\vcwalace.msg": [
+    "rpu_russian_uncensored.dat",
+    "e795d940962078ba54a32426f98e7def095170ddb1de7db7d48975ed84636143"
+  ],
+  "text\\russian\\dialog_female\\acklint.msg": [
+    "rpu_russian_uncensored.dat",
+    "a0df40bb0ec40b1a3da1fa0c92d0806015e8cf0c7d4ed6d2e82d21fe47460a08"
+  ],
+  "text\\russian\\dialog_female\\dcvic.msg": [
+    "rpu_russian_uncensored.dat",
+    "85dfa6a2bdefe7666dc08ff455a7c65a883b663d9d891a235424f40b785c0778"
+  ],
+  "text\\russian\\dialog_female\\fcronmey.msg": [
+    "rpu_russian_uncensored.dat",
+    "5bf3e030ad8b57e1385d30b7b5ebf02ba5624771ffbadbb4c540dbc721f39968"
+  ],
+  "text\\russian\\dialog_female\\hcjacob.msg": [
+    "rpu_russian_uncensored.dat",
+    "04ceee1f028a2078e045bbbd3e8cf2e6564f3169ccdd4bd22f12916df74d01e2"
+  ],
+  "text\\russian\\dialog_female\\hcsteve.msg": [
+    "rpu_russian_uncensored.dat",
+    "ca271b0f97b8e1eff313ae597bbad979c246643943a01d07cbacec25fcfbe60b"
+  ],
+  "text\\russian\\dialog_female\\hczaius.msg": [
+    "rpu_russian_uncensored.dat",
+    "20e4a107a02176731ecaaaf7281d60c1d31264606a1323e1dfcf536d56ecdbca"
+  ],
+  "text\\russian\\dialog_female\\mcmiria.msg": [
+    "rpu_russian_uncensored.dat",
+    "f0baab7a1a5e3ba2d0b3d4c383cf03ed6933670f29a15b2cd1cb34e9801e5680"
+  ],
+  "text\\russian\\dialog_female\\ncalgern.msg": [
+    "rpu_russian_uncensored.dat",
+    "f6c6892c2af60f4051ca8458782be7c6863d69391e6d986e32faed73ccc72869"
+  ],
+  "text\\russian\\dialog_female\\ncftully.msg": [
+    "rpu_russian_uncensored.dat",
+    "9ac64d908e6be5872634a80162ff01cca6ac685dd9519061cc59d62114a97d2b"
+  ],
+  "text\\russian\\dialog_female\\nckitty.msg": [
+    "rpu_russian_uncensored.dat",
+    "a87a8b83fc0cfff8a346e019cde7b7dfeadd667fae011ef5550f57aea5f3c321"
+  ],
+  "text\\russian\\dialog_female\\ncliljes.msg": [
+    "rpu_russian_uncensored.dat",
+    "5ead5561765e45dccec78486037648055bef5345fa4194d835b3569732606447"
+  ],
+  "text\\russian\\dialog_female\\ncmason.msg": [
+    "rpu_russian_uncensored.dat",
+    "5dc40fdbfc401c96f423a244bf1aa15b9cb31f7d557a9b42c48fcefcb1b4a1ec"
+  ],
+  "text\\russian\\dialog_female\\ncrenesc.msg": [
+    "rpu_russian_uncensored.dat",
+    "b7795bb90b7d581c48215c29853e29ff976687046b91c69721da66b388097b09"
+  ],
+  "text\\russian\\dialog_female\\ncsalvat.msg": [
+    "rpu_russian_uncensored.dat",
+    "89ad049e73af2e1ccec4ec44143fe732eb277e5505fc39202b1aeb8b3bdafdc4"
+  ],
+  "text\\russian\\dialog_female\\ncstulit.msg": [
+    "rpu_russian_uncensored.dat",
+    "80fc12953ffd1c0abd271d382151fd6150e2339e3a570ae2468e8ba5bf71445c"
+  ],
+  "text\\russian\\dialog_female\\ncwritee.msg": [
+    "rpu_russian_uncensored.dat",
+    "127a0b579642c98217b2de9abda7b014177a857fefaa4439aab3ce57482e0797"
+  ],
+  "text\\russian\\dialog_female\\rcascgrd.msg": [
+    "rpu_russian_uncensored.dat",
+    "a1db70f48c288884c619c344c0bb7ac3acaebff1455f684bcbf6b5402d8734f1"
+  ],
+  "text\\russian\\dialog_female\\scwestin.msg": [
+    "rpu_russian_uncensored.dat",
+    "55cdba5348937bd30579f0b9fa812ec102a4bbdb85372594e9df6b2b0cbfa2b4"
+  ],
+  "text\\russian\\dialog_female\\vcbarkus.msg": [
+    "rpu_russian_uncensored.dat",
+    "5f37ac42a202ff90e8ae10461128c0f1d4d6c39126af5e564c7da4f7ff5a1ebe"
+  ],
+  "text\\russian\\dialog_female\\vcconnar.msg": [
+    "rpu_russian_uncensored.dat",
+    "b4fa6450d0b0c50a895cb0ee1fdd52f2bf393b2d12463a0e4cd7f17d59b73bce"
+  ],
+  "text\\russian\\dialog_female\\vcdrtroy.msg": [
+    "rpu_russian_uncensored.dat",
+    "e57cc937d1fcf256140eb6bcc3aba41459b1faaa53258f6979942372bf388f80"
+  ],
+  "text\\russian\\dialog_female\\vcgreg.msg": [
+    "rpu_russian_uncensored.dat",
+    "21ee8a626ac4d9b7a56422a31593992f5765fe87b157c6de0d4c79002d556704"
+  ],
+  "text\\russian\\dialog_female\\vcrandal.msg": [
+    "rpu_russian_uncensored.dat",
+    "87f7685c85a076d6f4a6c3b84a5b56c3d26e3f76c7b130aa22052bc5462ba3f8"
+  ],
+  "text\\russian\\dialog_female\\vcstark.msg": [
+    "rpu_russian_uncensored.dat",
+    "e73b52e1e09d0c08f9e13ce9f8c8c152a1c0ce7fe5655f288df71e1672516f68"
+  ],
+  "text\\russian\\dialog_female\\vcwalace.msg": [
+    "rpu_russian_uncensored.dat",
+    "6aad9aa19ce7c93053e976cc1e245befb378e4b3083d50c231ccaffedda1feda"
+  ],
+  "tools/compile.exe": "99c6bc86861a451047ab84a776b918b20e588303b36a98f77f81df3decc7cfcf"
+}

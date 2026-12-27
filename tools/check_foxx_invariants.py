@@ -1,6 +1,6 @@
 import os
 
-base_game = "E:/Fallout2_Ultimate/Fallout2_Gameplay"
+base_game = "E:/Games/Fallout2_Ultimate/Fallout2_Gameplay"
 mods_dir = os.path.join(base_game, "mods")
 
 print("Checking mods directory:")

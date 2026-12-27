@@ -1,9 +1,17 @@
+// sFall 5.1.5.1 (91419ca), scripting/HookScripts.md
+// USESKILLON(user,target,skill): ret0 -1 cancels, 0 default, otherwise actor.
+// USEOBJON(target,user,item): ret0 0 keeps item, 1 consumes it.
+// DESCRIPTIONOBJ(object): no original description argument.
+// KEYPRESS(pressed,scan,vk): -1 cancels. COMBATTURN(event,critter,...).
+// obj_under_cursor(type,includeDude): -1 any, 0 item, 1 critter.
+// Lists: use lib.arrays.h array_push, set_array cannot extend a list.
 #ifndef SFALL_H
 #define SFALL_H
 
 // Recognised modes for set_shader_mode and get_game_mode
 #define WORLDMAP    (0x1)
-#define LOCALMAP    (0x2) //No point hooking this: would always be 1 at any point at which scripts are running
+#define SFALL_MOVIE (0x2)
+#define LOCALMAP    (0x0) // sFall 5.1.5.1: normal local play
 #define DIALOG      (0x4)
 #define ESCMENU     (0x8)
 #define SAVEGAME    (0x10)
@@ -367,7 +375,7 @@
 #define metarule_exist(metaruleName)                            sfall_func1("metarule_exist", metaruleName)
 #define npc_engine_level_up(toggle)                             sfall_func1("npc_engine_level_up", toggle)
 #define obj_is_openable(obj)                                    sfall_func1("obj_is_openable", obj)
-#define obj_under_cursor(onlyCritter, includeDude)              sfall_func2("obj_under_cursor", onlyCritter, includeDude)
+#define obj_under_cursor(objType, includeDude)              sfall_func2("obj_under_cursor", objType, includeDude)
 #define objects_in_radius(tile, radius, elev, type)             sfall_func4("objects_in_radius", tile, radius, elev, type)
 #define opcode_exists(opcodeNum)                                sfall_func1("opcode_exists", opcodeNum)
 #define outlined_object                                         sfall_func0("outlined_object")

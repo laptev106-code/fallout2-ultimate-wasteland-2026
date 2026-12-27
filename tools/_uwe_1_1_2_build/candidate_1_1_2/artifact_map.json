@@ -1,0 +1,85 @@
+{
+  "candidate_version": "UWE 1.1.2 (FIX-195 pass 3)",
+  "target_profile": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay",
+  "release_status": "CANDIDATE_NOT_FOR_RELEASE (B4 unverified live; D:/RC195 unchanged)",
+  "frozen_release_baseline_A": {
+    "path": "E:\\FALLOUT Ult pjt\\standalone_mods\\combat_ballistics\\dist\\combat_ballistics.dat",
+    "sha256": "5b3062fd8d4656203bc31824890aad0e2bfb25b335ec1e0d06bc87232fe78429",
+    "note": "Clean RC195 Model A kept untouched so B4 cannot leak into releases."
+  },
+  "isolated_qa_medicine_note": {
+    "E_active_with_AG09_AG15_exp": {
+      "path": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\qa_medicine_nagor_revive.dat",
+      "sha256": "9ed82557a2592a8003c606ad39aa5506c1ca9cb225f23e2f196d9b9bcdc973a7"
+    },
+    "D_RC195_clean_base": {
+      "path": "D:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\qa_medicine_nagor_revive.dat",
+      "sha256": "2d45959e70267da0efcd9d75010b9ad352f127c957f5477f0333f86a186c7644"
+    },
+    "note": "Not modified or auto-captured into 1.1.2 clean candidate."
+  },
+  "artifacts": [
+    {
+      "id": "AG-01",
+      "source_ssl": "E:\\FALLOUT Ult pjt\\tools\\gl_rpg26.ssl",
+      "source_sha256": "d697620afe4f597447bb8e6f01e2433ee1ff81c8a61bde4d37d89e032d1d133b",
+      "compiled_int": "E:\\FALLOUT Ult pjt\\tools\\gl_rpg26.int",
+      "work_int": "E:\\FALLOUT Ult pjt\\tools\\_uwe_1_1_2_build\\gl_rpg26.int",
+      "int_sha256": "f1415f2fa6c1dd512fdd05a04aeba8c933a83c4904b9fd5eec334d501d76ed33",
+      "candidate_dat": "E:\\FALLOUT Ult pjt\\tools\\_uwe_1_1_2_build\\candidate_1_1_2\\ecco_top_compat.dat",
+      "active_dat_E": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\ecco_top_compat.dat",
+      "dat_sha256": "2f0440523b2eae8c1f3252ee0430981e92163db82c31712e3f046679fa3c2f98",
+      "changed_entries": [
+        "scripts\\gl_rpg26.int"
+      ],
+      "vfs_winner": "scripts\\gl_rpg26.int <- ecco_top_compat.dat"
+    },
+    {
+      "id": "G03",
+      "source_ssl": "E:\\FALLOUT Ult pjt\\standalone_mods\\party_equip\\scripts\\gl_party_equip.ssl",
+      "source_sha256": "ff9a16b53e986f1883b22f28bbc6d74725bc178d7b95376c3b882ad7dd6faa6b",
+      "compiled_int": "E:\\FALLOUT Ult pjt\\standalone_mods\\party_equip\\scripts\\gl_party_equip.int",
+      "work_int": "E:\\FALLOUT Ult pjt\\tools\\_uwe_1_1_2_build\\gl_party_equip.int",
+      "int_sha256": "5b4d180a71b99d9d542710fb81093e9501cba327f27834caf7e3fc6507600d50",
+      "dist_dat_mirror": "E:\\FALLOUT Ult pjt\\standalone_mods\\party_equip\\dist\\party_equip.dat",
+      "candidate_dat": "E:\\FALLOUT Ult pjt\\tools\\_uwe_1_1_2_build\\candidate_1_1_2\\party_equip.dat",
+      "active_dat_E": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\party_equip.dat",
+      "dat_sha256": "96b5fb5f991f4eb14f7a0015325ac1a513e87ef728f447c09de892aaffcaf31e",
+      "changed_entries": [
+        "scripts\\gl_party_equip.int"
+      ],
+      "vfs_winner": "scripts\\gl_party_equip.int <- party_equip.dat"
+    },
+    {
+      "id": "AG-16 + AG-02_revert + B4_candidate",
+      "sources": [
+        {
+          "ssl": "E:\\FALLOUT Ult pjt\\standalone_mods\\combat_ballistics\\scripts\\gl_combat_ballistics.ssl",
+          "sha256": "194b0e61d7121e3b93005e0584491009974ff72abd3fc89a499a1c7368cab791",
+          "int": "E:\\FALLOUT Ult pjt\\standalone_mods\\combat_ballistics\\scripts\\gl_combat_ballistics.int",
+          "work_int": "E:\\FALLOUT Ult pjt\\tools\\_uwe_1_1_2_build\\gl_combat_ballistics.int",
+          "int_sha256": "05c28f976c37ce45fd5a7a1bd605073d27e6dcf4652b3e40994dcb5c4afa9c39"
+        },
+        {
+          "ssl": "E:\\FALLOUT Ult pjt\\standalone_mods\\combat_ballistics\\scripts\\gl_pbs_critical_table.ssl",
+          "sha256": "26bb3adc481a555606d1b7cd1f94370d4c49d1df011c871dc9acc3ee4a7893c9",
+          "int": "E:\\FALLOUT Ult pjt\\standalone_mods\\combat_ballistics\\scripts\\gl_pbs_critical_table.int",
+          "work_int": "E:\\FALLOUT Ult pjt\\tools\\_uwe_1_1_2_build\\gl_pbs_critical_table.int",
+          "int_sha256": "a712e20f00edfee195ecd70c36de2faf5b011b97621cfef56729f9ddc980e662"
+        }
+      ],
+      "candidate_dat": "E:\\FALLOUT Ult pjt\\tools\\_uwe_1_1_2_build\\candidate_1_1_2\\combat_ballistics.dat",
+      "active_dat_E": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\combat_ballistics.dat",
+      "dat_sha256": "239980cc42e8873ddf9babcbd7d32af6a1e911f8ebde3fedc20319b7c8b2887a",
+      "changed_entries": [
+        "scripts\\gl_combat_ballistics.int",
+        "scripts\\gl_pbs_critical_table.int"
+      ],
+      "vfs_winners": [
+        "scripts\\gl_combat_ballistics.int <- combat_ballistics.dat",
+        "scripts\\gl_pbs_critical_table.int <- combat_ballistics.dat"
+      ],
+      "release_guard": "B4 is candidate-only; standalone_mods/combat_ballistics/dist/combat_ballistics.dat remains clean RC195 Model A."
+    }
+  ]
+}

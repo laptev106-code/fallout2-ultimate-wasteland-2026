@@ -6,8 +6,8 @@ import struct
 TOOLS_DIR = r"e:\FALLOUT Ult pjt\tools"
 COMPILER = os.path.join(TOOLS_DIR, "compile.exe")
 
-GP_DIR = r"E:\Fallout2_Ultimate\Fallout2_Gameplay"
-HD_DIR = r"E:\Fallout2_Ultimate\Fallout2_HD"
+GP_DIR = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay"
+HD_DIR = r"E:\Games\Fallout2_Ultimate\Fallout2_HD"
 REPO_DIR = r"e:\FALLOUT Ult pjt"
 
 ssl_source = """/*

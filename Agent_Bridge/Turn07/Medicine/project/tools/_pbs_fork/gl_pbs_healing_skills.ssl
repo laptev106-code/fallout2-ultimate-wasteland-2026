@@ -1,0 +1,1042 @@
+/*
+   First Aid/Doctor/Repair healing tweaks:
+   - Fixes several vanilla bugs and inconsistent behavior around healing crippled limbs and HP at the same time
+   - Moved some variables and usable kit items to ini for tweaking
+   - Kits: added charges-based system as alternative to random chance item removal
+   - V2: 24h history limits XP only; separate Doctor HP procedures per rested medic
+   - Critical success multiplier for HP restored (with custom critical chances multipliers)
+*/
+#define SCRIPT_REALNAME             "pbs_healing_skills"
+
+#include "../sfall/sfall.h"
+#include "../sfall/lib.arrays.h"
+#include "../sfall/lib.math.h"
+//#include "../sfall/lib.obj.h"
+#include "../sfall/define_lite.h"
+#include "../sfall/define_extra.h"
+
+#include "../headers/itempid.h"
+
+#include "../_pbs_headers/engine_funcs.h"
+#include "../_pbs_headers/math_ext.h"
+#include "../_pbs_headers/ecco_ids.h"
+#include "../_pbs_headers/ecco_ini.h"
+#include "../_pbs_headers/ecco_log.h"
+#include "../_pbs_headers/ecco_msg.h"
+
+#define COMBAT_STATE_FLEEING     (4)
+
+#define SKILL_ITEM_SKILL         (0)
+#define SKILL_ITEM_SKILL_MOD     (1)
+#define SKILL_ITEM_CRIT_MOD      (2)
+#define SKILL_ITEM_DEPLETEMSG    (3)
+#define SKILL_ITEM_CHARGES       (4)
+#define SKILL_ITEM_COUNT         (5)
+
+#define obj_is_critter(obj)      (obj_type(obj) == OBJ_TYPE_CRITTER)
+#define critter_max_hp(cr)       get_critter_stat(cr, STAT_max_hit_points)
+#define critter_dmg_flags(cr)    get_object_data(cr, OBJ_DATA_DAMAGE_FLAGS)
+#define critter_combat_flags(cr) get_object_data(cr, OBJ_DATA_COMBAT_STATE)
+#define QA_COMBAT_FA_AP          (2)
+
+#define clear_critter_flag(cr, offset, flag)  set_object_data(cr, offset, get_object_data(cr, offset) bwand bwnot(flag))
+#define clear_critter_dmg_flag(cr, flag)      clear_critter_flag(cr, OBJ_DATA_DAMAGE_FLAGS, flag)
+#define clear_critter_combat_flag(cr, flag)   clear_critter_flag(cr, OBJ_DATA_COMBAT_STATE, flag)
+
+variable begin
+   ini_use_charges;
+   ini_skill_use_mod;
+   ini_kit_remove_freq;
+   ini_skill_uses_per_day;
+   ini_first_aid_hp;
+   ini_doctor_hp;
+   ini_healer_perk_hp;
+   ini_crit_success_chance_mult;
+   ini_crit_success_mult;
+   ini_crit_fail_chance_mult;
+   ini_crit_fail_max_charges;
+   ini_skill_biases;
+   ini_skill_items;
+   skill_boosters;
+   healable_damage_flags;
+   surv_msg_id;
+   combat_fa_user;
+   combat_fa_target;
+   qa_desert_kit_done;
+   combat_fa_ap := QA_COMBAT_FA_AP;
+end
+
+procedure get_surv_msg(variable num) begin
+   if (surv_msg_id <= 0) then
+      surv_msg_id := add_extra_msg_file("survival_rest.msg");
+   if (surv_msg_id >= 0) then
+      return message_str_game(surv_msg_id, num);
+   return "";
+end
+
+procedure get_skill_daily_limit(variable user, variable skill) begin
+   variable en;
+   if (user == 0) then user := dude_obj;
+   en := get_critter_stat(user, STAT_en);
+   if (skill == SKILL_FIRST_AID) then begin
+      if (en >= 8) then return 5;
+      if (en >= 5) then return 4;
+      return 3;
+   end
+   if (skill == SKILL_DOCTOR) then begin
+      if (en >= 8) then return 4;
+      if (en >= 5) then return 3;
+      return 2;
+   end
+   return ini_skill_uses_per_day;
+end
+
+// Raw 0 is exhausted, not a bare-hands sentinel. Negative counts are the
+// old pre-charge sentinel for newly found kits. Do not refill exhausted kits.
+procedure healing_skill_item_charges(variable item) begin
+   variable charges := get_weapon_ammo_count(item);
+   variable maxCharges := get_proto_data(obj_pid(item), PROTO_MI_CHARGES);
+   if (charges < 0) then return maxCharges;
+   return math_min(charges, maxCharges);
+end
+
+procedure healing_skill_item_fix_charges(variable obj) begin
+   variable curCharges := healing_skill_item_charges(obj);
+   if (get_weapon_ammo_count(obj) != curCharges) then set_weapon_ammo_count(obj, curCharges);
+   return curCharges;
+end
+
+procedure kit_pid_is_limited_use(variable pid) begin
+   variable itemData := ini_skill_items[pid];
+   if (not itemData) then return 0;
+   return itemData[SKILL_ITEM_DEPLETEMSG] > 0;
+end
+
+// Read legacy successful-use timestamps. Never consult the old attempt lock.
+procedure qa_history(variable skill, variable add_entry) begin
+   variable key := "med4.v1." + skill + ".0";
+   variable history := load_array(key);
+   variable limit := get_skill_daily_limit(dude_obj, skill);
+   variable i, n := 0, stamp;
+   if (not history) then begin
+      history := create_array_list(0);
+      save_array(key, history);
+   end
+   for (i := 0; i < len_array(history); i++) begin
+      stamp := history[i];
+      if (stamp <= game_time and game_time - stamp < 24 * ONE_GAME_HOUR) then begin
+         history[n] := stamp;
+         n += 1;
+      end
+   end
+   resize_array(history, n);
+   if (n >= limit) then return -1;
+   if (add_entry) then begin
+      resize_array(history, n + 1);
+      history[n] := game_time;
+   end
+   return n;
+end
+
+procedure qa_award_once(variable user, variable skill) begin
+   if (user == dude_obj) then begin
+      if (qa_history(skill,1) != -1) then call show_skill_use_messages(skill);
+   end
+end
+
+procedure qa_owned(variable target) begin
+   variable states := load_array("med4.down.v1");
+   if (not states or not target) then return 0;
+   return states[get_object_data(target, OBJ_DATA_ID)] != 0;
+end
+
+// Usage is separate from the sliding XP history; read the sleep marker once per doctor.
+procedure qa_doc_left(variable user, variable spend) begin
+   variable used := load_array("med4.doc.v1"), slept := load_array("med4.slept.v1");
+   variable id := get_object_data(user, OBJ_DATA_ID);
+   variable stamp := get_sfall_global_int("M4_DSLP1");
+   variable hotelStamp := get_sfall_global_int(": 410169");
+   variable seen := 0, n := 0;
+   if (stamp > game_time) then stamp := 0;
+   if (hotelStamp > stamp and hotelStamp <= game_time) then stamp := hotelStamp;
+   if (slept) then seen := slept[id];
+   if (used and stamp <= seen) then n := used[id];
+   if (spend) then begin
+      n += 1;
+      if (not used) then begin
+         used := create_array_map;
+         save_array("med4.doc.v1", used);
+      end
+      if (not slept) then begin
+         slept := create_array_map;
+         save_array("med4.slept.v1", slept);
+      end
+      used[id] := n;
+      if (stamp > seen) then slept[id] := stamp;
+   end
+   return math_max(0, get_skill_daily_limit(user, SKILL_DOCTOR) - n);
+end
+
+procedure qa_doc_message(variable left) begin
+   if (left == 0) then display_msg(get_surv_msg(130));
+   else if (left == 1) then display_msg(get_surv_msg(131));
+   else display_msg(get_surv_msg(132));
+end
+
+procedure qa_near(variable user, variable target) begin
+   variable blocker, max_dist := 1;
+   if (not user or not target) then return 0;
+   if (tile_num(user) < 0 or tile_num(target) < 0) then return 0;
+   if (get_flags(user) bwand FLAG_MULTIHEX) then max_dist += 1;
+   if (get_flags(target) bwand FLAG_MULTIHEX) then max_dist += 1;
+   if (elevation(user) != elevation(target) or tile_distance_objs(user,target) > max_dist) then return 0;
+   if (user == target or tile_num(user) == tile_num(target)) then return 1;
+   blocker := obj_blocking_line(user, tile_num(target), BLOCKING_TYPE_BLOCK);
+   return blocker == 0 or blocker == target;
+end
+
+procedure qa_bare_cap_pct(variable eff) begin
+   if (eff >= 90) then return 75;
+   if (eff >= 50) then return 65;
+   return 50;
+end
+
+procedure calc_hp_to_heal(variable user, variable skill, variable eff, variable isCritical, variable inCombat) begin
+   variable healMin, healMax, healerRank, mult, tier := 0;
+   if (eff >= 125) then tier := 4;
+   else if (eff >= 100) then tier := 3;
+   else if (eff >= 75) then tier := 2;
+   else if (eff >= 50) then tier := 1;
+   if (skill == SKILL_FIRST_AID) then begin
+      healMin := 6 + tier * 4;
+      healMax := 10 + tier * 6;
+      if (tier == 3) then healMax := 26;
+      if (tier == 4) then healMax := 32;
+   end else if (skill == SKILL_DOCTOR) then begin
+      healMin := 3 + tier * 2;
+      healMax := 5 + tier * 3;
+      if (tier == 3) then healMax := 13;
+      if (tier == 4) then healMax := 16;
+   end else begin
+      healMin := ini_doctor_hp[0];
+      healMax := ini_doctor_hp[1];
+   end
+   if (isCritical) then begin
+      mult := 1.5 if inCombat else ini_crit_success_mult;
+      healMin := floor(healMin * mult);
+      healMax := ceil(healMax * mult);
+   end
+   if (user == dude_obj and (skill == SKILL_FIRST_AID or skill == SKILL_DOCTOR)) then begin
+      healerRank := has_trait(TRAIT_PERK, user, PERK_healer);
+      healMin += ini_healer_perk_hp[0] * healerRank;
+      healMax += ini_healer_perk_hp[1] * healerRank;
+   end
+   return random(healMin, healMax);
+end
+
+/**
+ * Similar to roll_check, but allows to customize critical success/failure delta multipliers (in vanilla it is always 1/10).
+ * @arg {int} rollMod
+ * @arg {int} critChance
+ * @arg {int} successMult
+ * @arg {int} failMult
+ * @ret {int}
+ */
+procedure roll_check_ext(variable rollMod, variable critChance, variable successMult, variable failMult) begin
+   variable
+      delta := rollMod - random(1, 100),
+      roll;
+
+   if (delta < 0) then begin
+      return ROLL_CRITICAL_FAILURE if (random(1, 100) <= -delta*failMult) else ROLL_FAILURE;
+   end
+   return ROLL_CRITICAL_SUCCESS if (random(1, 100) <= delta*successMult + critChance) else ROLL_SUCCESS;
+end
+
+// 530: damaged eye
+// 531: crippled left arm
+// 532: crippled right arm
+// 533: crippled right leg
+// 534: crippled left leg
+#define display_uncrippled_msg(dmgFlagIdx, prefixMsgId)     display_msg(sprintf(mstr_skill(prefixMsgId), mstr_skill(530 + dmgFlagIdx)))
+
+// Return -1 for refusal, 0 for an attempted miss without spent charges, and
+// a positive count for successfully used supplies (including critical failures).
+// Combat AP is committed HERE, never inferred by callers from the charge count.
+procedure use_healing_skill(variable user, variable target, variable skill, variable skillBonus, variable critChanceBonus := 0, variable item := 0, variable maxAttempts := -1) begin
+   variable inCombat := combat_is_initialized;
+   variable isFirstAid := skill == SKILL_FIRST_AID;
+   variable isDoctor := skill == SKILL_DOCTOR;
+   variable isRepair := skill == SKILL_REPAIR;
+   variable curHp, maxHp, capPct, hpLimit, eff, hpChance, critChance, critFailMult;
+   variable injuries, canFix, limbMask, i, need, ap, doHP, docLeft, roll, amount, beforeHp, gained;
+   variable tries := 0, spent := 0;
+
+   if (not user or not target) then return -1;
+   if (not obj_is_critter(user) or not obj_is_critter(target)) then begin
+      if (user == dude_obj) then display_msg(mstr_skill(503));
+      return -1;
+   end
+   if (critter_is_dead(user)) then return -1;
+   if (critter_is_dead(target)) then begin
+      if (user == dude_obj) then display_msg(mstr_skill(512 + random(0, 2)));
+      return -1;
+   end
+   if (critter_dmg_flags(user) bwand DAM_KNOCKED_OUT) then return -1;
+   if (inCombat and (not isFirstAid or item)) then begin
+      if (user == dude_obj) then display_msg(mstr_proto(902));
+      return -1;
+   end
+   if (inCombat and ((critter_dmg_flags(target) bwand DAM_KNOCKED_OUT) or qa_owned(target))) then begin
+      if (user == dude_obj) then display_msg(get_surv_msg(121));
+      return -1;
+   end
+   if (isRepair != (critter_body_type(target) == CR_BODY_ROBOTIC)) then begin
+      if (user == dude_obj) then display_msg(mstr_skill(553 if isRepair else 503));
+      return -1;
+   end
+   if (not qa_near(user,target)) then begin
+      if (user == dude_obj) then display_msg(get_surv_msg(126));
+      return -1;
+   end
+   if (item and maxAttempts == 0) then begin
+      if (user == dude_obj) then display_msg(get_surv_msg(129));
+      return -1;
+   end
+
+   curHp := critter_cur_hp(target);
+   maxHp := critter_max_hp(target);
+   eff := has_skill(user, skill) + ini_skill_biases[skill] + skillBonus;
+   hpLimit := maxHp;
+   if (isFirstAid and not item) then begin
+      capPct := qa_bare_cap_pct(eff);
+      hpLimit := math_max(1, maxHp * capPct / 100);
+   end
+
+   limbMask := DAM_CRIP_ARM_LEFT bwor DAM_CRIP_ARM_RIGHT bwor DAM_CRIP_LEG_LEFT bwor DAM_CRIP_LEG_RIGHT;
+   injuries := critter_dmg_flags(target) bwand (limbMask bwor DAM_BLIND);
+   if (not isFirstAid and injuries) then begin
+      if (eff >= 50) then canFix := canFix bwor (injuries bwand limbMask);
+      if (eff >= 65) then canFix := canFix bwor (injuries bwand DAM_BLIND);
+      if (isDoctor and not canFix) then begin
+         need := 50 if (injuries bwand limbMask) else 65;
+         if (user == dude_obj) then display_msg(string_format2(get_surv_msg(111), eff, need));
+         return -1;
+      end
+      if (isDoctor and canFix and (injuries bwand DAM_BLIND) and eff < 65 and user == dude_obj) then
+         display_msg(string_format2(get_surv_msg(111), eff, 65));
+   end
+
+   doHP := curHp < hpLimit;
+   if (isDoctor and doHP) then begin
+      docLeft := qa_doc_left(user,0);
+      if (docLeft == 0) then begin
+         if (user == dude_obj) then call qa_doc_message(0);
+         doHP := 0;
+         if (not canFix) then return -1;
+      end
+   end
+   if (not doHP and not canFix) then begin
+      if (user == dude_obj) then begin
+         if (capPct and curHp < maxHp) then display_msg(string_format1(get_surv_msg(110), capPct));
+         else display_msg(mstr_skill(501) if (target == dude_obj) else sprintf(mstr_skill(502), obj_name(target)));
+      end
+      return -1;
+   end
+
+   // This is the only commit for a valid combat Skilldex attempt. Even a miss
+   // spends 2 AP; UI queries and preflight refusals cannot reach this point.
+   if (inCombat) then begin
+      ap := get_critter_current_ap(user);
+      if (ap < combat_fa_ap) then begin
+         if (user == dude_obj) then display_msg(get_surv_msg(127));
+         return -1;
+      end
+      set_critter_current_ap(user, ap - combat_fa_ap);
+   end else fade_out;
+
+   if (canFix) then begin
+      if (not healable_damage_flags) then
+         healable_damage_flags := array_fixed([
+            DAM_BLIND,
+            DAM_CRIP_ARM_LEFT,
+            DAM_CRIP_ARM_RIGHT,
+            DAM_CRIP_LEG_RIGHT,
+            DAM_CRIP_LEG_LEFT
+         ]);
+      for (i := 0; i < len_array(healable_damage_flags); i++) begin
+         if (not (canFix bwand healable_damage_flags[i])) then continue;
+         if (maxAttempts >= 0 and spent >= maxAttempts) then break;
+         clear_critter_dmg_flag(target, healable_damage_flags[i]);
+         clear_critter_combat_flag(target, COMBAT_STATE_FLEEING);
+         if (user == dude_obj) then display_uncrippled_msg(i, 520 if (target == dude_obj) else 521);
+         tries += 1;
+         spent += 1;
+         if (maxAttempts < 0) then call qa_award_once(user,skill);
+      end
+   end
+
+   if (doHP and (maxAttempts < 0 or spent < maxAttempts)) then begin
+      tries += 1;
+      hpChance := eff;
+      if (isFirstAid or isDoctor) then begin
+         hpChance += (get_critter_stat(user, STAT_lu) - 5) * 3;
+         if (not inCombat) then hpChance := math_max(hpChance,15);
+      end
+      critChance := get_critter_stat(user, STAT_crit_chance) + critChanceBonus;
+      critFailMult := (difficulty_level + 1) * ini_crit_fail_chance_mult;
+      roll := roll_check_ext(hpChance, critChance, ini_crit_success_chance_mult, critFailMult);
+      if (is_success(roll)) then begin
+         beforeHp := critter_cur_hp(target);
+         amount := math_min(math_max(0,hpLimit - beforeHp),calc_hp_to_heal(user,skill,eff,is_critical(roll),inCombat));
+         if (amount > 0) then critter_heal(target,amount);
+         gained := math_max(0,critter_cur_hp(target)-beforeHp);
+         if (gained > 0) then begin
+            clear_critter_combat_flag(target, COMBAT_STATE_FLEEING);
+            spent += 1;
+            if (maxAttempts < 0) then call qa_award_once(user,skill);
+            if (isDoctor) then docLeft := qa_doc_left(user,1);
+            if (user == dude_obj) then begin
+               display_msg(sprintf(mstr_skill(500), gained));
+               if (isDoctor) then call qa_doc_message(docLeft);
+            end
+         end
+      end else begin
+         if (user == dude_obj) then display_msg(mstr_skill(503));
+         if (is_critical(roll)) then begin
+            if (isFirstAid and not item) then begin
+               amount := math_min(random(1,3),math_max(0,critter_cur_hp(target)-1));
+               if (amount > 0 and not critter_is_dead(target)) then begin
+                  beforeHp := critter_cur_hp(target);
+                  critter_heal(target,0-amount);
+                  amount := math_max(0,beforeHp-critter_cur_hp(target));
+                  if (user == dude_obj and amount > 0) then display_msg(string_format1(get_surv_msg(128),amount));
+               end
+            end else if (item and maxAttempts > spent and ini_crit_fail_max_charges > 0) then begin
+               spent += random(1,math_min(ini_crit_fail_max_charges,maxAttempts-spent));
+            end
+         end
+      end
+   end
+
+   if (not inCombat) then begin
+      // One Doctor invocation is one procedure in time, even if it repairs
+      // more than one eligible limb and optionally also restores health.
+      if (user == dude_obj and tries > 0) then
+         game_time_advance(ONE_GAME_HOUR if isDoctor else (30 * ONE_GAME_MINUTE * tries));
+      fade_in;
+   end else intface_redraw;
+   return spent;
+end
+
+/**
+ * Use healing skill booster item's supplies. Returns true when supplies run out.
+ * @arg {ObjectPtr} item - First Aid Kit, Doctor's Bag, etc.
+ * @arg {int} numUses - how many supplies to remove
+ * @ret {bool}
+ */
+procedure use_item_supplies(variable item, variable numUses) begin
+   //display_msg("use_supplies " + ini_use_charges + ", " +  healing_skill_item_charges(item));
+   if (ini_use_charges) then begin
+      variable curCharges := healing_skill_item_charges(item);
+      if (curCharges <= numUses) then
+         return true;
+
+      set_weapon_ammo_count(item, curCharges - numUses);
+   end else
+      return random(1, ini_kit_remove_freq) == 1;
+end
+
+/**
+ * A partial copy of engine's protinst_use_item_on with code pertinent to healing skills. Returns value for set_sfall_return in useobjon_hook.
+ * @arg {ObjectPtr} user - item user
+ * @arg {ObjectPtr} target - target
+ * @arg {ObjectPtr} item - item
+ * @ret {bool}
+ */
+procedure protinst_use_item_on(variable user, variable target, variable item) begin
+   variable begin
+      depletedMsgId;
+      skillBonus := 0;
+      critChanceBonus := 0;
+      skill := -1;
+      maxAttempts;
+      actualAttempts;
+      skillItem;
+   end
+   // -1 delegates to the engine: non-critter quest scripts own their tools.
+   if (not item or not target or not user) then return -1;
+   if (not obj_is_critter(target) or not obj_is_critter(user)) then return -1;
+   skillItem := ini_skill_items[obj_pid(item)];
+   if (skillItem) then begin
+      skill := skillItem[SKILL_ITEM_SKILL];
+      skillBonus := skillItem[SKILL_ITEM_SKILL_MOD];
+      critChanceBonus := skillItem[SKILL_ITEM_CRIT_MOD];
+      depletedMsgId = skillItem[SKILL_ITEM_DEPLETEMSG];
+   end
+   if (skill == -1 or (skill != SKILL_FIRST_AID and skill != SKILL_DOCTOR and skill != SKILL_REPAIR)) then
+      return -1; // use engine handler
+   
+   if (combat_is_initialized) then begin
+      // You cannot do that in combat.
+      if (user == dude_obj) then
+         display_msg(mstr_proto(902));
+      return 0;
+   end
+
+   maxAttempts := healing_skill_item_charges(item)
+      if (depletedMsgId and ini_use_charges)
+      else -1;
+   actualAttempts := use_healing_skill(user, target, skill, skillBonus, critChanceBonus, item, maxAttempts);
+   if (actualAttempts <= 0) then
+      return 0;
+
+   if (not depletedMsgId or not use_item_supplies(item, actualAttempts)) then
+      return 0;
+
+   if (user == dude_obj) then
+      display_msg(mstr_proto(depletedMsgId));
+
+   return 1; // remove the item
+end
+
+/*
+Runs when:
+
+a critter uses an object on another critter. (Or themselves)
+a critter uses an object from inventory screen AND this object does not have "Use" action flag set and it's not active flare or explosive.
+player or AI uses any drug
+This is fired before the object is used, and the relevant use_obj_on script procedures are run. You can disable default item behavior.
+
+NOTE: You can't remove and/or destroy this object during the hookscript (game will crash otherwise). To remove it, return 1.
+
+Critter arg0 - The target
+Critter arg1 - The user
+int     arg2 - The object used
+
+int     ret0 - overrides hard-coded handler and selects what should happen with the item (0 - place it back, 1 - remove it, -1 - use engine handler)
+*/
+procedure useobjon_hook begin
+   variable
+      target := get_sfall_arg,
+      user := get_sfall_arg,
+      item := get_sfall_arg,
+      useItemResult;
+   if (sfall_func0("get_sfall_return") > 0) then begin
+      if (sfall_func1("get_sfall_return",0) >= 0) then return;
+   end
+   // Leave the return chain untouched for scenery, including tools 75/308.
+   if (not item or not target or not user) then return;
+   if (not obj_is_critter(target) or not obj_is_critter(user)) then return;
+
+   // Known kits are denied on critters (including KO targets) in combat.
+   if (combat_is_initialized and ini_skill_items[obj_pid(item)]) then begin
+      if (user == dude_obj) then display_msg(mstr_proto(902));
+      set_sfall_return(0);
+      return;
+   end
+   if (qa_owned(target)) then return;
+   useItemResult := protinst_use_item_on(user, target, item);
+   if (useItemResult != -1) then begin
+      intface_redraw;
+      set_sfall_return(useItemResult);
+   end
+end
+
+/*
+Runs when using any skill on any object.
+
+This is fired before the default handlers are called, which you can override. In this case you should write your own skill use handler entirely, or otherwise nothing will happen (this includes fade in/fade out, time lapsing and messages - all of this can be scripted; to get vanilla text messages - use message_str_game along with sprintf). Suggested use - override First Aid/Doctor skills to buff/nerf them, override Steal skill to disallow observing NPCs inventories in some cases.
+
+Does not run if the script of the object calls script_overrides for using the skill.
+
+Critter arg0 - The user critter
+Critter arg1 - the target object
+int     arg2 - skill being used
+int     arg3 - skill bonus from items such as first aid kits
+Item    arg4 - the used item, or 0 for bare skills (TeamX 5.1.5.1)
+
+int     ret0 - overrides hard-coded handler (-1 - use engine handler, any other value - override; if it is 0, there will be a 10% chance of removing the used medical item)
+*/
+procedure useskillon_hook begin
+   variable user := get_sfall_arg;
+   variable target := get_sfall_arg;
+   variable skill := get_sfall_arg;
+   variable priorUser := 0;
+   if (skill != SKILL_FIRST_AID and skill != SKILL_DOCTOR and skill != SKILL_REPAIR) then return;
+   combat_fa_user := 0;
+   combat_fa_target := 0;
+   if (not combat_is_initialized) then return;
+   if (sfall_func0("get_sfall_return") > 0) then begin
+      priorUser := sfall_func1("get_sfall_return",0);
+      if (priorUser == -1) then return;
+      if (priorUser) then user := priorUser;
+   end
+   if (skill != SKILL_FIRST_AID) then begin
+      if (user == dude_obj) then display_msg(mstr_proto(902));
+      set_sfall_return(-1);
+      return;
+   end
+   if (not target or not user) then begin
+      set_sfall_return(-1);
+      return;
+   end
+   if (not obj_is_critter(target) or not obj_is_critter(user)) then begin
+      if (user == dude_obj) then display_msg(mstr_skill(503));
+      set_sfall_return(-1);
+      return;
+   end
+   if (qa_owned(target) or (critter_dmg_flags(target) bwand DAM_KNOCKED_OUT)) then begin
+      if (user == dude_obj) then display_msg(get_surv_msg(121));
+      set_sfall_return(-1);
+      return;
+   end
+   if (not qa_near(user,target)) then begin
+      if (user == dude_obj) then display_msg(get_surv_msg(126));
+      set_sfall_return(-1);
+      return;
+   end
+   combat_fa_user := user;
+   combat_fa_target := target;
+   set_sfall_return(priorUser);
+   set_sfall_return(1);
+end
+
+procedure useskill_hook begin
+   variable user := get_sfall_arg;
+   variable target := get_sfall_arg;
+   variable skill := get_sfall_arg;
+   variable skillBonus := get_sfall_arg;
+   variable item := get_sfall_arg;
+   variable permitted, result;
+
+   if (skill != SKILL_FIRST_AID and skill != SKILL_DOCTOR and skill != SKILL_REPAIR) then return;
+   permitted := user == combat_fa_user and target == combat_fa_target;
+   combat_fa_user := 0;
+   combat_fa_target := 0;
+   if (sfall_func0("get_sfall_return") > 0) then begin
+      if (sfall_func1("get_sfall_return",0) >= 0) then return;
+   end
+   if (qa_owned(target)) then return;
+   if (combat_is_initialized and (not permitted or skill != SKILL_FIRST_AID or item)) then begin
+      if (user == dude_obj and (skill != SKILL_FIRST_AID or item)) then display_msg(mstr_proto(902));
+      set_sfall_return(1);
+      return;
+   end
+   // Item attempts belong to USEOBJON. This bypass guard also prevents the
+   // native USESKILL ret0=0 from removing a charge kit a second time.
+   if (item) then begin
+      set_sfall_return(1);
+      return;
+   end
+   result := use_healing_skill(user, target, skill, skillBonus);
+   set_sfall_return(0 if result > 0 else 1);
+end
+
+/*
+Runs when using the examine action icon to display the description of an object. You can override the description text. An example usage would be to add an additional description to the item based on player's stats/skills.
+
+Does not run if the script of the object overrides the description.
+
+NOTE: Returning a pointer to the new text received from the get_string_pointer function is still valid, but the method is DEPRECATED and is left for backward compatibility only.
+
+Obj     arg0 - the object
+
+String  ret0 - the new description text to use
+*/
+procedure descriptionobj_hook begin
+   variable
+      obj := get_sfall_arg,
+      objPid := obj_pid(obj),
+      str, curCharges, maxCharges;
+
+   if (not ini_use_charges or (obj_type(obj) != OBJ_TYPE_ITEM) or (not kit_pid_is_limited_use(objPid))) then return;
+
+   str := string_format(mstr_ecco_combat(310), healing_skill_item_fix_charges(obj), get_proto_data(objPid, PROTO_MI_CHARGES));
+   set_sfall_return(proto_data(objPid, it_description) + str);
+end
+
+procedure inventorymove_hook begin
+   variable
+      slot := get_sfall_arg,
+      item := get_sfall_arg,
+      pid := obj_pid(item);
+
+   // Only real limited-use kits can be normalized; never modify weapon ammo.
+   if ((slot == 1 or slot == 2) and kit_pid_is_limited_use(pid)) then begin
+      call healing_skill_item_fix_charges(item);
+   end
+end
+
+#define _varstr(var)    ("; "#var" = " + ini_##var)
+#define _rngstr(var)    ("; "#var" = " + debug_array_str(ini_##var))
+
+#define INI_FILE          INI_MISC
+#define INI_SECTION       "HEALING_SKILLS"
+#define INI_SECTION_REST  "HEALING_REST"
+
+procedure apply_rest_heal_time_tweaks begin
+   variable
+      healRest := get_ini_value_def(INI_FILE, INI_SECTION_REST, "heal_time_rest", 180),
+      healTravel := get_ini_value_def(INI_FILE, INI_SECTION_REST, "heal_time_travel", 0);
+
+   if (healRest > 0) then set_rest_heal_time(healRest);
+   set_worldmap_heal_time(healTravel);
+   debug_log_fmt("Passive healing times set: rest = %d, worldmap = %d", healRest, healTravel);
+end
+
+procedure load_skill_items begin
+   variable k, v, arr, prefix := "skill_item_",
+      sect := get_ini_section(INI_FILE, INI_SECTION);
+
+   ini_skill_items := create_array_map;
+   foreach k: v in sect begin
+      if (string_starts_with(k, prefix)) then begin
+         variable pid := atoi(substr(k, strlen(prefix), 0));
+         arr := array_fixed(string_split_ints(v, ","));
+         resize_array(arr, SKILL_ITEM_COUNT);
+         ini_skill_items[pid] := arr;
+      end
+   end
+end
+
+procedure apply_kit_charges_to_proto(variable skipLog := false) begin
+   variable pid, v, n, charges;
+   foreach pid: v in ini_skill_items begin
+      charges := v[SKILL_ITEM_CHARGES];
+      if (charges != 0) then begin
+         //if (not skipLog) then
+         //   debug_log_fmt("set_proto_data(%d, charges, %d)", pid, charges);
+
+         set_proto_data(pid, PROTO_MI_CHARGES, charges);
+         n += 1;
+      end
+   end
+   if (not skipLog) then
+      debug_log_fmt("Applied max charges setting for %d heal items.", n);
+end
+
+// QA-only compatibility: complete, strict recursive VFS parse identified these
+// authored kit instances with zero serialized charges. Vanilla creates several
+// misc kit prototypes with q=0, then EcCo raises the proto charge defaults.
+// Match only immutable origination on a fresh map, not a carried kit or save scan.
+// Never refill zero in a use hook or infer an uninitialized kit from q=0 alone.
+procedure qa_authored_object_at(variable pid, variable id, variable tile, variable elev) begin
+   variable obj, found := 0, objs := tile_get_objs(tile,elev);
+   if (not objs) then return 0;
+   foreach obj in objs begin
+      if (not obj) then continue;
+      if (obj_pid(obj) != pid or get_object_data(obj, OBJ_DATA_ID) != id) then continue;
+      if (tile_num(obj) != tile or elevation(obj) != elev) then continue;
+      if (found) then return 0; // an ambiguous authored match is not proof
+      found := obj;
+   end
+   return found;
+end
+
+procedure qa_authored_kit_in(variable owner, variable pid, variable id, variable qty) begin
+   variable i, ob, found := 0;
+   if (not owner or owner == dude_obj) then return 0;
+   if (obj_type(owner) != OBJ_TYPE_CRITTER) then begin
+      if (obj_type(owner) != OBJ_TYPE_ITEM) then return 0;
+      if (obj_item_subtype(owner) != item_type_container) then return 0;
+   end
+   for (i := 0; i < 1024; i++) begin
+      ob := inven_ptr(owner,i);
+      if (not ob or ob == -1) then return found;
+      if (obj_pid(ob) != pid or get_object_data(ob, OBJ_DATA_ID) != id) then continue;
+      if (found or obj_is_carrying_obj(owner,ob) != qty or get_object_data(ob, OBJ_DATA_TILENUM) != -1) then return 0;
+      found := ob;
+   end
+   return 0;
+end
+
+procedure qa_init_authored_kit(variable parentPid, variable parentId, variable tile, variable elev, variable pid, variable id, variable qty) begin
+   variable done := load_array("med4.authkit.v1");
+   variable key := cur_map_index + ":" + tile + ":" + elev + ":" + parentPid + ":" + parentId + ":" + pid + ":" + id;
+   variable kit, owner, maxCharges;
+   // desert7 alone is a non-persistent encounter; subsequent visits generate
+   // a fresh stock object. Guard repeat callbacks within that load, not forever.
+   if (cur_map_index == 84) then begin
+      if (qa_desert_kit_done) then return;
+   end else if (done) then begin
+      if (done[key]) then return;
+   end
+   if (parentPid) then begin
+      owner := qa_authored_object_at(parentPid,parentId,tile,elev);
+      kit := qa_authored_kit_in(owner,pid,id,qty);
+   end else kit := qa_authored_object_at(pid,id,tile,elev);
+   if (not kit or not kit_pid_is_limited_use(pid)) then return;
+   if (get_weapon_ammo_count(kit) == 0) then begin
+      maxCharges := get_proto_data(pid,PROTO_MI_CHARGES);
+      if (maxCharges <= 0) then return;
+      set_weapon_ammo_count(kit,maxCharges);
+      if (get_weapon_ammo_count(kit) != maxCharges) then return;
+      debug_msg("pbs_healing_skills: initialized authored map kit " + key + "; charges=" + maxCharges);
+   end
+   if (cur_map_index == 84) then begin
+      qa_desert_kit_done := 1;
+   end else begin
+      if (not done) then begin
+         done := create_array_map;
+         save_array("med4.authkit.v1",done);
+      end
+      done[key] := 1;
+   end
+end
+
+procedure qa_init_map_kit_charges begin
+   if (not map_first_run) then return;
+   switch (cur_map_index) begin
+      case 6: begin
+         // denbus1.map (rpu.dat), authored count at byte 533308
+         call qa_init_authored_kit(135, 0, 24683, 2, 47, 60, 1);
+         return;
+      end
+      case 15: begin
+         // vctyctyd.map (rpu.dat), authored count at byte 265344
+         call qa_init_authored_kit(132, 30, 22883, 0, 47, 266, 1);
+         return;
+      end
+      case 16: begin
+         // vctydwtn.map (rpu.dat), authored count at byte 376444
+         call qa_init_authored_kit(135, 24, 31297, 0, 47, 198, 1);
+         return;
+      end
+      case 27: begin
+         // depolv1.map (rpu.dat), authored count at byte 181228
+         call qa_init_authored_kit(158, 78, 16863, 0, 47, 58, 1);
+         return;
+      end
+      case 28: begin
+         // depolva.map (rpu.dat), authored count at byte 283972
+         call qa_init_authored_kit(134, 536, 28085, 0, 91, 1720, 1);
+         return;
+      end
+      case 29: begin
+         // depolvb.map (rpu.dat), authored count at byte 83708
+         call qa_init_authored_kit(187, 196, 14713, 0, 47, 2801, 1);
+         return;
+      end
+      case 30: begin
+         // vctyvlt.map (rpu.dat), authored count at byte 135156
+         call qa_init_authored_kit(16777304, 562, 13084, 0, 47, 590, 1);
+         // vctyvlt.map (rpu.dat), authored count at byte 168600
+         call qa_init_authored_kit(137, 886, 16892, 0, 47, 28, 1);
+         // vctyvlt.map (rpu.dat), authored count at byte 409104
+         call qa_init_authored_kit(132, 2070, 20501, 2, 47, 32, 1);
+         return;
+      end
+      case 37: begin
+         // v15ent.map (rpu.dat), authored count at byte 264668
+         call qa_init_authored_kit(128, 1156, 18083, 1, 47, 1170, 1);
+         return;
+      end
+      case 40: begin
+         // vault13.map (rpu.dat), authored count at byte 411016
+         call qa_init_authored_kit(132, 338, 20497, 2, 47, 1764, 1);
+         // vault13.map (rpu.dat), authored count at byte 411204
+         call qa_init_authored_kit(132, 338, 20497, 2, 91, 1964, 1);
+         return;
+      end
+      case 42: begin
+         // ncr1.map (rpu.dat), authored count at byte 377200
+         call qa_init_authored_kit(63, 799, 22323, 0, 47, 22, 1);
+         // ncr1.map (rpu.dat), authored count at byte 377296
+         call qa_init_authored_kit(63, 799, 22323, 0, 91, 30, 1);
+         // ncr1.map (rpu.dat), authored count at byte 452260
+         call qa_init_authored_kit(16777304, 26, 26928, 0, 47, 32, 2);
+         // ncr1.map (rpu.dat), authored count at byte 691132
+         call qa_init_authored_kit(135, 0, 21707, 1, 47, 2953, 1);
+         return;
+      end
+      case 49: begin
+         // mbase12.map (rpu.dat), authored count at byte 438368
+         call qa_init_authored_kit(189, 852, 18465, 1, 91, 540, 1);
+         return;
+      end
+      case 54: begin
+         // newr1.map (rpu.dat), authored count at byte 580560
+         call qa_init_authored_kit(44, 191, 13055, 2, 47, 202, 1);
+         return;
+      end
+      case 55: begin
+         // newr2.map (rpu.dat), authored count at byte 377444
+         call qa_init_authored_kit(188, 94, 22490, 0, 47, 228, 1);
+         // newr2.map (rpu.dat), authored count at byte 657864
+         call qa_init_authored_kit(60, 278, 25712, 1, 47, 396, 1);
+         // newr2.map (rpu.dat), authored count at byte 668904
+         call qa_init_authored_kit(131, 63, 27105, 1, 47, 52, 1);
+         return;
+      end
+      case 56: begin
+         // newr3.map (rpu.dat), authored count at byte 94004
+         call qa_init_authored_kit(128, 24, 9241, 0, 47, 74, 1);
+         return;
+      end
+      case 57: begin
+         // newr4.map (rpu.dat), authored count at byte 253796
+         call qa_init_authored_kit(63, 1540, 19917, 0, 47, 269, 1);
+         // newr4.map (rpu.dat), authored count at byte 286260
+         call qa_init_authored_kit(145, 24, 21707, 0, 47, 224, 1);
+         // newr4.map (rpu.dat), authored count at byte 304024
+         call qa_init_authored_kit(501, 32, 22879, 0, 47, 327, 1);
+         return;
+      end
+      case 59: begin
+         // newrgo.map (rpu.dat), authored count at byte 353436
+         call qa_init_authored_kit(376, 57, 27688, 0, 91, 160, 1);
+         return;
+      end
+      case 61: begin
+         // newrba.map (rpu.dat), authored count at byte 77260
+         call qa_init_authored_kit(189, 2799, 18709, 0, 47, 20, 1);
+         return;
+      end
+      case 64: begin
+         // reddown.map (rpu.dat), authored count at byte 266004
+         call qa_init_authored_kit(152, 1628, 20525, 0, 91, 156, 1);
+         // reddown.map (rpu.dat), authored count at byte 306416
+         call qa_init_authored_kit(147, 1672, 22331, 0, 47, 294, 1);
+         return;
+      end
+      case 78: begin
+         // broken1.map (rpu.dat), authored count at byte 454916
+         call qa_init_authored_kit(16777666, 32, 25892, 0, 91, 101, 1);
+         return;
+      end
+      case 79: begin
+         // broken2.map (rpu.dat), authored count at byte 403836
+         call qa_init_authored_kit(16777304, 48, 24667, 0, 47, 232, 1);
+         return;
+      end
+      case 84: begin
+         // desert7.map (rpu.dat), authored count at byte 182144
+         call qa_init_authored_kit(0, 0, 20117, 0, 91, 0, 1);
+         return;
+      end
+      case 93: begin
+         // raiders2.map (rpu_y_ecco.dat), authored count at byte 426172
+         call qa_init_authored_kit(502, 388, 11889, 2, 47, 332, 1);
+         return;
+      end
+      case 105: begin
+         // rndforvr.map (rpu.dat), authored count at byte 218624
+         call qa_init_authored_kit(132, 2070, 20501, 1, 47, 44, 1);
+         return;
+      end
+      case 109: begin
+         // navarro.map (rpu.dat), authored count at byte 922496
+         call qa_init_authored_kit(134, 4564, 13311, 2, 47, 9104, 1);
+         // navarro.map (rpu.dat), authored count at byte 1113636
+         call qa_init_authored_kit(130, 2182, 25275, 2, 47, 2206, 1);
+         return;
+      end
+      case 131: begin
+         // encgd.map (rpu.dat), authored count at byte 178056
+         call qa_init_authored_kit(198, 260, 19342, 0, 47, 380, 2);
+         return;
+      end
+      case 134: begin
+         // enctrp.map (rpu.dat), authored count at byte 86596
+         call qa_init_authored_kit(133, 712, 18076, 0, 47, 756, 2);
+         return;
+      end
+      case 137: begin
+         // sfchina.map (rpu.dat), authored count at byte 246476
+         call qa_init_authored_kit(180, 4677, 14941, 0, 47, 4683, 1);
+         return;
+      end
+      case 148: begin
+         // sfchina2.map (rpu.dat), authored count at byte 432728
+         call qa_init_authored_kit(132, 756, 12528, 1, 47, 750, 1);
+         // sfchina2.map (rpu.dat), authored count at byte 493260
+         call qa_init_authored_kit(132, 172, 12528, 2, 47, 184, 1);
+         return;
+      end
+      case 157: begin
+         // epax.map (rpu.dat), authored count at byte 380384
+         call qa_init_authored_kit(157, 594, 10908, 1, 47, 4788, 1);
+         return;
+      end
+      case 163: begin
+         // safehs1.map (rpu.dat), authored count at byte 112612
+         call qa_init_authored_kit(189, 0, 19883, 0, 47, 0, 1);
+         return;
+      end
+      case 168: begin
+         // vilmerch.map (rpu.dat), authored count at byte 82840
+         call qa_init_authored_kit(16777283, 1175, 18892, 0, 47, 1119, 1);
+         return;
+      end
+      case 169: begin
+         // sfsub.map (rpu.dat), authored count at byte 108508
+         call qa_init_authored_kit(578, 64, 14704, 1, 47, 44, 1);
+         return;
+      end
+      case 170: begin
+         // epamain1.map (foxx_rebuild_tribute.dat), authored count at byte 289300
+         call qa_init_authored_kit(137, 38, 28864, 0, 47, 226, 1);
+         // epamain1.map (foxx_rebuild_tribute.dat), authored count at byte 345044
+         call qa_init_authored_kit(133, 366, 15685, 1, 47, 684, 1);
+         return;
+      end
+   end
+end
+
+procedure start begin
+   if (game_loaded) then begin
+      load_bool_from_ini(skill_use_mod, false);
+      load_bool_from_ini(use_charges, false);
+      call load_skill_items;
+      if (ini_skill_use_mod and ini_use_charges) then
+         call apply_kit_charges_to_proto;
+
+       if (not ini_skill_use_mod) then return;
+       combat_fa_user := 0;
+       combat_fa_target := 0;
+       qa_desert_kit_done := 0;
+       combat_fa_ap := get_ini_setting("mods\\companion_revive.ini|Combat|CombatFirstAidAp");
+       if (combat_fa_ap != QA_COMBAT_FA_AP) then combat_fa_ap := QA_COMBAT_FA_AP;
+
+      load_num_from_ini(kit_remove_freq, 10, 1, 10000);
+      load_num_from_ini(skill_uses_per_day, 3, 1, 10);
+      load_num_from_ini(crit_success_chance_mult, 0.1, 0.0, 1.0);
+      load_num_from_ini(crit_success_mult, 1.0, 1.0, 1000.0);
+      load_num_from_ini(crit_fail_chance_mult, 0.1, 0.0, 1.0);
+      load_num_from_ini(crit_fail_max_charges, 3, 1, 100);
+      load_range_from_ini(first_aid_hp,   1,  5, 0, 10000);
+      load_range_from_ini(doctor_hp,      4, 10, 0, 10000);
+      load_range_from_ini(healer_perk_hp, 4, 10, 0, 10000);
+
+      ini_skill_biases := create_array_map;
+#define _load_bias(sk)    set_array(ini_skill_biases, sk, get_ini_value_def(INI_FILE, INI_SECTION, "skill_bias_"+sk, 0))
+      _load_bias(SKILL_FIRST_AID);
+      _load_bias(SKILL_DOCTOR);
+      _load_bias(SKILL_REPAIR);
+#undef _load_bias
+
+      //display_msg("Loaded: "+_varstr(use_charges)+_varstr(kit_uses)+_varstr(skill_uses_per_day)+_varstr(crit_success_mult)+_rngstr(first_aid_hp)+_rngstr(doctor_hp)+_rngstr(healer_perk_hp));
+
+      register_hook_proc(HOOK_USEOBJON, useobjon_hook);
+       register_hook_proc(HOOK_USESKILL, useskill_hook);
+       register_hook_proc(HOOK_USESKILLON, useskillon_hook);
+      register_hook_proc(HOOK_DESCRIPTIONOBJ, descriptionobj_hook);
+      register_hook_proc(HOOK_INVENTORYMOVE, inventorymove_hook);
+
+      debug_log_fmt("Healing Skill mod enabled. Loaded %d skill items.", len_array(ini_skill_items));
+
+      call apply_rest_heal_time_tweaks;
+   end
+end
+
+procedure map_enter_p_proc begin
+   if (ini_skill_use_mod and ini_use_charges) then begin
+      call apply_kit_charges_to_proto(true);
+      call qa_init_map_kit_charges;
+   end
+end
+
+procedure map_exit_p_proc begin
+   qa_desert_kit_done := 0;
+end

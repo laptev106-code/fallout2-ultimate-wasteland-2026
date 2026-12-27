@@ -1,0 +1,227 @@
+// Fallout 2 UWE: source-aligned SSL translation of FO2tweaks
+// source/gl_g_grenades_anywhere.tssl (Mr.Stalin, BGforge) + used fo2tweaks.ts helpers.
+// The installed content is verified by binary comparison before changing behavior.
+#pragma sce
+#include "headers/sfall/sfall.h"
+#include "headers/sfall/define_lite.h"
+#include "headers/sfall/define_extra.h"
+#include "headers/sfall/command_lite.h"
+#undef temp_array_list
+#undef is_in_array
+#undef party_member_list_critters
+#define TARGET_PID (0x500000C)
+#define FO2INI "mods\\fo2tweaks.ini"
+#define ndebug(msg) debug_msg("gl_g_grenades_anywhere" + ": " + msg)
+procedure temp_array_list(variable size) begin
+   return temp_array(size,0);
+end
+procedure is_in_array(variable what, variable arr) begin
+   return scan_array(arr,what) != -1;
+end
+procedure party_member_list_critters begin
+   return party_member_list(0);
+end
+procedure string_split_ints(variable str, variable split) begin
+   variable list, result, n, total, j, val;
+   if (str == "") then
+      return temp_array_list(0);
+   list := string_split(str, split);
+   result := temp_array_list(0);
+   total := len_array(list);
+   while (j < total) do begin
+      val := list[j];
+      if (val != "") then begin
+         resize_array(result, n + 1);
+         result[n] := atoi(val);
+         n++;
+      end
+      j++;
+   end
+   return result;
+end
+
+procedure fo2tweaks_setting(variable section, variable setting) begin
+   return get_ini_setting(FO2INI + "|" + section + "|" + setting);
+end
+procedure is_weapon(variable item) begin
+   return obj_item_subtype(item) == item_type_weapon;
+end
+procedure get_active_weapon(variable attacker) begin
+   variable item;
+   if (attacker == dude_obj and active_hand == 0) then
+      item := critter_inven_obj2(attacker, INVEN_TYPE_LEFT_HAND);
+   else
+      item := critter_inven_obj2(attacker, INVEN_TYPE_RIGHT_HAND);
+   if (item and is_weapon(item)) then return item;
+   return 0;
+end
+procedure get_active_weapon_pid(variable attacker) begin
+   variable weapon := get_active_weapon(attacker);
+   if (weapon) then return obj_pid(weapon);
+   return 0;
+end
+procedure get_active_ammo_pid(variable attacker) begin
+   variable weapon := get_active_weapon(attacker), ammo_pid;
+   if (not weapon) then return 0;
+   ammo_pid := get_weapon_ammo_pid(weapon);
+   if (ammo_pid == -1) then return 0;
+   return ammo_pid;
+end
+procedure in_party(variable obj) begin
+   if (is_in_array(obj,party_member_list_critters)) then return true;
+   return false;
+end
+procedure load_comsep_ini_setting(variable file, variable section, variable setting) begin
+   variable str := get_ini_string(file + "|" + section + "|" + setting);
+   return string_split_ints(str,",");
+end
+procedure fo2tweaks_comsep_setting(variable section, variable setting) begin
+   return load_comsep_ini_setting(FO2INI,section,setting);
+end
+
+procedure start;
+procedure target_object_handler;
+procedure explosion_handler;
+procedure gamemode_handler;
+procedure destroy_target;
+procedure record_hit;
+procedure discard_hits;
+procedure settle_hits;
+procedure map_exit_p_proc;
+variable target, only_once, explosive_weapon_pids, explosive_ammo_pids;
+variable checked_extra, pending_hp, pending_pid, pending_owner;
+
+procedure start begin
+   variable enabled;
+   if (game_loaded) then begin
+      enabled := fo2tweaks_setting("main","improved_grenades");
+      if (enabled == 1) then begin
+         explosive_weapon_pids := fo2tweaks_comsep_setting("improved_grenades","weapons");
+         fix_array(explosive_weapon_pids);
+         explosive_ammo_pids := fo2tweaks_comsep_setting("improved_grenades","ammo");
+         fix_array(explosive_ammo_pids);
+         register_hook_proc(HOOK_TARGETOBJECT,target_object_handler);
+         register_hook_proc(HOOK_ONEXPLOSION,explosion_handler);
+         register_hook_proc(HOOK_GAMEMODECHANGE,gamemode_handler);
+         register_hook_proc(HOOK_COMBATDAMAGE,record_hit);
+         register_hook_proc(HOOK_COMBATTURN,settle_hits);
+         ndebug("enabled");
+      end
+   end
+end
+procedure target_object_handler begin
+   variable weapon_pid, ammo_pid, tile;
+   if (get_cursor_mode != CURSOR_TARGETING) then begin
+      call destroy_target;
+      return;
+   end
+   if (get_sfall_arg != 0) then begin
+      call settle_hits;
+      if (target and get_sfall_arg_at(2) == target) then only_once := 1;
+      return;
+   end
+   if (get_sfall_arg) then begin
+      call destroy_target;
+      return;
+   end
+   weapon_pid := get_active_weapon_pid(dude_obj);
+   ndebug("weapon pid = " + weapon_pid);
+   if (not weapon_pid) then begin
+      call destroy_target;
+      return;
+   end
+   ammo_pid := get_active_ammo_pid(dude_obj);
+   ndebug("ammo pid = " + ammo_pid);
+   if (not is_in_array(weapon_pid, explosive_weapon_pids) and not (ammo_pid and is_in_array(ammo_pid, explosive_ammo_pids))) then begin
+      call destroy_target;
+      return;
+   end
+   tile := tile_under_cursor;
+   if (tile == dude_tile or tile == -1) then return;
+   if (target) then begin
+      ndebug("move throwing target to: " + tile);
+      move_to(target,tile,dude_elevation);
+   end else begin
+      ndebug("create throwing target at: " + tile);
+      target := create_object_sid(TARGET_PID,tile,dude_elevation,-1);
+      if (not target) then return;
+      set_flags(target, get_flags(target) bwor 8);
+   end
+   set_sfall_arg(1,1);
+   set_sfall_arg(2,target);
+   set_sfall_return(target);
+end
+// TURN07: HOOK_ONEXPLOSION is an object query, *not* proof of a hit.
+// Keep only the object currently being tested in this real proxy throw.
+// The engine rejects blocked tiles before calculating splash damage.
+procedure explosion_handler begin
+   checked_extra := 0;
+   if (not only_once or not target) then return;
+   if (get_sfall_arg_at(0) != 0 or not get_sfall_arg_at(6)) then return;
+   if (get_sfall_arg_at(1) != dude_obj) then return;
+   checked_extra := get_sfall_arg_at(4);
+end
+
+// Positive damage from the matching query is provisional, since another
+// script may still reduce or cancel it. No ret0, no damage/stat edits.
+procedure record_hit begin
+   variable victim := checked_extra;
+   checked_extra := 0;
+   if (not victim or not only_once) then return;
+   if (get_sfall_arg_at(0) != victim or get_sfall_arg_at(1) != dude_obj or get_sfall_arg_at(2) <= 0) then return;
+   if (victim == dude_obj or obj_type(victim) != 1 or in_party(victim)) then return;
+   if (not pending_hp) then begin
+      pending_hp := create_array(-1, 0);
+      pending_pid := create_array(-1, 0);
+      pending_owner := dude_obj;
+   end
+   if (pending_owner != dude_obj) then return;
+   pending_hp[victim] := get_critter_stat(victim, STAT_current_hp);
+   pending_pid[victim] := obj_pid(victim);
+end
+
+procedure discard_hits begin
+   only_once := 0;
+   checked_extra := 0;
+   if (pending_hp) then free_array(pending_hp);
+   if (pending_pid) then free_array(pending_pid);
+   pending_owner := 0;
+   pending_hp := 0;
+   pending_pid := 0;
+end
+
+// Observe HP after application, at the turn boundary or next actual action.
+// Never dereference a cached target. Only currently enumerated critters with
+// identical pointer, PID and a real loss of HP qualify. No persistent state.
+procedure settle_hits begin
+   variable victim, before;
+   if (pending_hp and pending_owner and pending_owner == dude_obj) then begin
+      foreach (victim in list_as_array(LIST_CRITTERS)) begin
+         if (victim and victim != dude_obj) then begin
+            before := pending_hp[victim];
+            if (before > 0 and pending_pid[victim] == obj_pid(victim) and not in_party(victim) and not is_critter_dead(victim)) then begin
+               if (get_critter_stat(victim, STAT_current_hp) < before) then begin
+                  set_object_data(victim, OBJ_DATA_WHO_HIT_ME, dude_obj);
+               end
+            end
+         end
+      end
+   end
+   call discard_hits;
+end
+
+procedure map_exit_p_proc begin
+   call discard_hits;
+end
+
+procedure gamemode_handler begin
+   if (get_game_mode != PCOMBAT) then call destroy_target;
+end
+procedure destroy_target begin
+   only_once := 0;
+   checked_extra := 0;
+   if (not target) then return;
+   ndebug("destroy throwing target");
+   destroy_object(target);
+   target := 0;
+end

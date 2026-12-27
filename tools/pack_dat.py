@@ -10,6 +10,7 @@ def pack_to_dat2(source_dir, output_dat_path):
             rel_path = os.path.relpath(full_path, source_dir).replace('/', '\\')
             files_to_pack.append((rel_path, full_path))
 
+    files_to_pack.sort(key=lambda pair: (pair[0].lower(), pair[0]))
     print(f"Packing {len(files_to_pack)} files to {output_dat_path}...")
     
     file_records = []
@@ -41,11 +42,6 @@ def pack_to_dat2(source_dir, output_dat_path):
 
     print(f"Packed successfully! Total DAT size: {os.path.getsize(output_dat_path)} bytes")
 
-if __name__ == '__main__':
-    src = r'D:\AG games mods\downloads\resurrection_interface'
-    dsts = [
-        r'E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\resurrection_interface.dat',
-        r'E:\Fallout2_Ultimate\Fallout2_HD\mods\resurrection_interface.dat'
-    ]
-    for dst in dsts:
-        pack_to_dat2(src, dst)
+# LEGACY: former deployment wrote directly into both profiles. No CLI deployment.
+if __name__ == "__main__":
+    raise SystemExit("Disabled legacy deployment. Use a staged, profile-specific build; live profiles were not modified.")

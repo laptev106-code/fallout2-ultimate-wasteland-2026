@@ -1,7 +1,7 @@
 ﻿import os
 import struct
 
-dat = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_y_ecco.dat"
+dat = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu_y_ecco.dat"
 with open(dat, "rb") as f:
     f.seek(-8, os.SEEK_END)
     file_size = f.tell() + 8

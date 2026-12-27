@@ -28,6 +28,11 @@ variable cfg_take_all_close := 1;
 variable cfg_space_combat_toggle := 1;
 variable loot_had_items_mouse := 0;
 variable loot_had_items_key := 0;
+variable space_owned := 0;
+// Only these exact modes are legal; reject INPUT, PAUSEWIN, HEROWIN,
+// dialogue, combat, counters, barter and unknown nested windows.
+#define QOL_LOOT(mode) (((mode) == INTFACELOOT) or ((mode) == (INVENTORY bwor INTFACELOOT)))
+procedure reset_loot_state;
 
 procedure start;
 procedure load_config;
@@ -73,14 +78,21 @@ procedure start begin
       cfg_loaded := 0;
       call load_config;
       register_hook_proc(HOOK_MOUSECLICK, mouseclick_handler);
+      space_owned := 0;
       register_hook_proc(HOOK_KEYPRESS, keypress_handler);
+      register_hook_proc(HOOK_GAMEMODECHANGE, reset_loot_state);
    end
+end
+
+procedure reset_loot_state begin
+   loot_had_items_key := 0;
+   loot_had_items_mouse := 0;
 end
 
 procedure mouseclick_handler begin
    variable pressed, button, mx, my, wx, wy, ww, wh, gmode;
    variable eff_ww, eff_wh, min_safe_x, max_safe_x, min_safe_y, max_safe_y;
-   variable l_obj;
+   variable l_obj, prior_loot;
 
    pressed := get_sfall_arg;
    button  := get_sfall_arg;
@@ -95,8 +107,14 @@ procedure mouseclick_handler begin
    if (gmode bwand (BARTER bwor DIALOG bwor COMBAT bwor PCOMBAT bwor COUNTERWIN bwor INTFACEUSE)) then return;
 
    // 2. Only operate during standard Inventory or Container Loot screens
-   if ((gmode bwand (INVENTORY bwor INTFACELOOT)) == 0) then return;
-   if (not intface_is_shown(WINTYPE_INV)) then return;
+   if (gmode != INVENTORY and not QOL_LOOT(gmode)) then begin
+      loot_had_items_mouse := 0;
+      return;
+   end
+   if (not intface_is_shown(WINTYPE_INV)) then begin
+      loot_had_items_mouse := 0;
+      return;
+   end
 
    call load_config;
 
@@ -120,11 +138,12 @@ procedure mouseclick_handler begin
    // When mouse button is RELEASED (pressed == 0) in container/corpse loot:
    // Auto-close ONLY if the container/corpse was non-empty on click AND is now empty (never Steal or pre-empty storage!)
    if (pressed == 0 and (gmode bwand INTFACELOOT)) then begin
-      if (loot_had_items_mouse and (cfg_auto_close_empty or cfg_take_all_close)) then begin
+      if (loot_had_items_mouse and cfg_auto_close_empty) then begin
+         prior_loot := loot_had_items_mouse;
          loot_had_items_mouse := 0;
          if (mx >= wx and mx <= (wx + eff_ww) and my >= wy and my <= (wy + eff_wh)) then begin
             l_obj := loot_obj;
-            if (is_lootable_container_or_corpse(l_obj)) then begin
+            if (prior_loot == l_obj andAlso is_lootable_container_or_corpse(l_obj)) then begin
                if (inven_ptr(l_obj, 0) == 0) then begin
                   tap_key(1); // Close newly emptied container/corpse
                   return;
@@ -140,7 +159,8 @@ procedure mouseclick_handler begin
 
    if (gmode bwand INTFACELOOT) then begin
       l_obj := loot_obj;
-      loot_had_items_mouse := (is_lootable_container_or_corpse(l_obj) and inven_ptr(l_obj, 0) != 0);
+      loot_had_items_mouse := 0;
+      if (is_lootable_container_or_corpse(l_obj) andAlso inven_ptr(l_obj, 0) != 0) then loot_had_items_mouse := l_obj;
    end else begin
       loot_had_items_mouse := 0;
    end
@@ -160,7 +180,7 @@ procedure mouseclick_handler begin
       // Only close when click is strictly OUTSIDE the interface and all its tabs/panels
       if (mx < min_safe_x or mx > max_safe_x or my < min_safe_y or my > max_safe_y) then begin
          tap_key(1); // Simulate ESC
-         set_sfall_return(0);
+         // HOOK_MOUSECLICK is notification-only in 5.1.5.1.
          return;
       end
    end
@@ -170,14 +190,14 @@ procedure mouseclick_handler begin
    if (cfg_expanded_done) then begin
       if (mx >= (wx + eff_ww - 140) and mx <= (wx + eff_ww - 36) and my >= (wy + eff_wh - 48) and my <= (wy + eff_wh - 6)) then begin
          tap_key(1); // Simulate ESC / Done
-         set_sfall_return(0);
+         // HOOK_MOUSECLICK is notification-only in 5.1.5.1.
          return;
       end
    end
 end
 
 procedure keypress_handler begin
-   variable pressed, scancode, gmode, l_obj;
+   variable pressed, scancode, gmode, l_obj, prior_loot;
    pressed  := get_sfall_arg;
    scancode := get_sfall_arg;
 
@@ -185,14 +205,20 @@ procedure keypress_handler begin
    gmode := get_game_mode;
 
    // 1. Hotkey 'A' (scancode 30): Take All in Container/Corpse Loot screen ('D'/32 is InvenFilter DropAllButtonKey)
-   if (scancode == 30 and (gmode bwand INTFACELOOT)) then begin
-      if (cfg_auto_close_empty or cfg_take_all_close) then begin
+   if (scancode == 30) then begin
+      if (not QOL_LOOT(gmode) or not intface_is_shown(WINTYPE_INV)) then begin
+         loot_had_items_key := 0;
+         return;
+      end
+      if (cfg_take_all_close) then begin
          l_obj := loot_obj;
          if (pressed == 1) then begin
-            loot_had_items_key := (is_lootable_container_or_corpse(l_obj) and inven_ptr(l_obj, 0) != 0);
-         end else if (pressed == 0 and loot_had_items_key) then begin
             loot_had_items_key := 0;
-            if (is_lootable_container_or_corpse(l_obj) and inven_ptr(l_obj, 0) == 0) then begin
+            if (is_lootable_container_or_corpse(l_obj) andAlso inven_ptr(l_obj, 0) != 0) then loot_had_items_key := l_obj;
+         end else if (pressed == 0 and loot_had_items_key) then begin
+            prior_loot := loot_had_items_key;
+            loot_had_items_key := 0;
+            if (prior_loot == l_obj andAlso is_lootable_container_or_corpse(l_obj) andAlso inven_ptr(l_obj, 0) == 0) then begin
                tap_key(1); // Close container/corpse right after Take All empties it
             end
          end else begin
@@ -202,6 +228,14 @@ procedure keypress_handler begin
       return;
    end
 
+   // Own only the matching release of a Space press intercepted here.
+   if (scancode == 57 and pressed == 0) then begin
+      if (space_owned) then begin
+         space_owned := 0;
+         set_sfall_return(-1);
+      end
+      return;
+   end
    if (pressed != 1) then return;
 
    // 2. Spacebar (scancode 57):
@@ -217,8 +251,9 @@ procedure keypress_handler begin
          if (intface_is_shown(WINTYPE_INV)) then return;
 
          // Out of combat peaceful exploration -> initiate combat by simulating 'A' (scancode 30)
-         tap_key(30);
-         set_sfall_return(0); // Intercept spacebar so it doesn't double-trigger
+         if (not space_owned) then tap_key(30);
+         space_owned := 1;
+         set_sfall_return(-1); // Intercept spacebar so it doesn't double-trigger
          return;
       end
    end

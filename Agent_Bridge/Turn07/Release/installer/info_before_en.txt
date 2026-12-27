@@ -1,0 +1,57 @@
+﻿FALLOUT 2: ULTIMATE WASTELAND EDITION (2026)
+Release v1.1.0  ·  RU / EN
+================================================================
+
+THIS IS A FULLY STANDALONE DISTRIBUTION OF A COMPLETE GAME
+
+You do NOT need an installed copy of Fallout 2, Steam or GOG.
+The distribution already contains two complete, independent game
+profiles and the unified Pip-Boy 2000 Plus launcher. Install it
+and play right away: no existing Fallout 2 installation is used
+or modified.
+
+TWO SEPARATE EDITIONS INSIDE
+
+[MAIN EDITION — RECOMMENDED]
+Ultimate / Expanded  (folder Fallout2_Gameplay)
+The primary handcrafted profile this build was made for.
+RPU v28 + sFall 5.1.5.1 + EcCo tactical balance: honest AP/JHP
+ballistics, 44 crafting recipes, living demand in 10 towns,
+7 expanded quest branches, 248 talking 3D heads, bilingual
+uncensored translation and RU/EN voice-over, Wasteland Voices,
+Dynamic Theft, Last Stand AI and quality-of-life improvements.
+
+[CLASSIC OPTION]
+Canon / Clean  (folder Fallout2_HD)
+For those who want pure RPU v28 and the original 1998 balance —
+without EcCo, crafting or author gameplay mechanics. A cleaned-up
+classic with critical bug fixes, 248 talking heads, 44.1 kHz
+sound, RU/EN text and voice-over, plus a main-screen launcher
+switch between Dustlight CE (dynamic lighting, soft shadows and
+darker nights by default) and Classic sFall 5.1.5.1 (all QoL scripts).
+
+WHAT TO CHOOSE
+
+* Full installation (recommended) — both editions at once.
+  You can switch profiles in the launcher with one click.
+* Main game only — Ultimate / Expanded (Fallout2_Gameplay).
+* Classic only — Canon / Clean (Fallout2_HD).
+* Custom installation — pick the components manually.
+
+Remember: the MAIN profile is Fallout2_Gameplay
+(Ultimate / Expanded). Fallout2_HD is the additional classic
+variant without the reworked gameplay.
+
+STATUS AND TERMS
+
+Current release: v1.1.0.
+It is provided "AS IS", without any warranty, on a free
+non-commercial fan-made basis, and is still actively developed:
+bugs, balance issues and mechanic changes between versions are
+possible.
+
+Close Fallout 2 and the launcher before installing, if they are
+running. Keep important saves backed up: each profile uses its
+own DATA\SAVEGAME folder.
+
+Thank you for playing in the Wasteland. See you in New Reno.

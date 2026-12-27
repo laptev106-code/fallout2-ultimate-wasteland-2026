@@ -24,8 +24,8 @@ def extract_heads_lst(dat_path):
     return None
 
 if __name__ == '__main__':
-    rpu_dat = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu.dat"
-    th_dat = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods\talking_heads.dat"
+    rpu_dat = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\rpu.dat"
+    th_dat = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\talking_heads.dat"
     
     lst_rpu = extract_heads_lst(rpu_dat)
     lst_th = extract_heads_lst(th_dat)

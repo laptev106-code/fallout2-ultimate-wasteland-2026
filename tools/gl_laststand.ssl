@@ -15,7 +15,9 @@
 #include "headers/aipacket.h"
 
 #define INI_FILE "mods\\gl_laststand.ini"
-#define SAVED_ESCAPED_LIST "ls_esc"
+#define SAVED_ESCAPED_LIST "ls_esc2"
+#define SAVED_PAID "ls_paid"
+variable paid_list;
 
 variable enraged_list;
 variable surrendered_list;
@@ -44,6 +46,8 @@ procedure combatturn_handler;
 procedure trigger_last_stand(variable cr);
 procedure trigger_surrender(variable cr);
 procedure trigger_map_escape(variable cr);
+procedure critical_wound(variable hp, variable cap);
+procedure escape_reward_eligible(variable cr);
 procedure get_last_stand_phrase;
 procedure get_surrender_phrase;
 procedure get_closest_player_target(variable cr);
@@ -96,8 +100,8 @@ end
 procedure map_enter_p_proc begin
    variable who;
    if (escaped_list != 0 and not combat_is_initialized) then begin
-      foreach (who in escaped_list) begin
-         if (who != 0 and obj_type(who) == OBJ_TYPE_CRITTER) then set_obj_visibility(who, 0);
+    foreach who in list_as_array(LIST_CRITTERS) begin
+        if (get_array(escaped_list, get_object_data(who, OBJ_DATA_ID))) then set_obj_visibility(who, 0);
       end
       unsave_array(escaped_list);
       free_array(escaped_list);
@@ -108,8 +112,8 @@ end
 procedure map_exit_p_proc begin
    variable who;
    if (escaped_list != 0) then begin
-      foreach (who in escaped_list) begin
-         if (who != 0 and obj_type(who) == OBJ_TYPE_CRITTER) then set_obj_visibility(who, 0);
+    foreach who in list_as_array(LIST_CRITTERS) begin
+        if (get_array(escaped_list, get_object_data(who, OBJ_DATA_ID))) then set_obj_visibility(who, 0);
       end
       unsave_array(escaped_list);
       free_array(escaped_list);
@@ -125,6 +129,11 @@ procedure start begin
       surrender_rolled_list := 0;
       laststand_rolled_list := 0;
       escaped_list := load_array(SAVED_ESCAPED_LIST);
+        paid_list := load_array(SAVED_PAID);
+        if (paid_list == 0) then begin
+            paid_list := create_array(-1, 0);
+            save_array(SAVED_PAID, paid_list);
+        end
       cfg_loaded := 0;
       call load_config;
       if (cfg_enabled == 0) then return;
@@ -277,12 +286,48 @@ procedure trigger_surrender(variable cr) begin
    end
 end
 
+// Exact integer comparisons avoid flooring 22.9 to 22 and 30.9 to 30.
+procedure critical_wound(variable hp, variable cap) begin
+   if (cap <= 0 or hp <= 0) then return false;
+   return ((hp * 100 <= cap * 22) or ((hp <= 15) and (hp * 100 <= cap * 30)));
+end
+
+// Reward and physical escape are independent. Treat ambiguous encounters conservatively.
+// WHO_HIT_ME is the current adversary, not a damage log. Never dereference a stale target.
+procedure escape_reward_eligible(variable cr) begin
+   variable area, team, opponent, allies, unit;
+   area := cur_town;
+   if (area < AREA_RND_DESERT or area > AREA_RND_COAST) then return false;
+   if (is_civilian_or_coward(cr) or is_fanatic_or_boss(cr)) then return false;
+   if (surrendered_list != 0 andAlso is_in_array(cr, surrendered_list)) then return false;
+   if (get_critter_stat(cr, STAT_current_hp) >= get_critter_stat(cr, STAT_max_hp)) then return false;
+   team := has_trait(TRAIT_OBJECT, cr, OBJECT_TEAM_NUM);
+   if (team == TEAM_PLAYER) then return false;
+   opponent := get_object_data(cr, OBJ_DATA_WHO_HIT_ME);
+   if (opponent == 0) then return false;
+   allies := party_member_list_critters;
+   if (opponent != dude_obj) then begin
+      if (allies == 0 orElse not is_in_array(opponent, allies)) then return false;
+   end
+   // No spectator payouts, even if one of two fighting teams is now dead.
+   foreach unit in list_as_array(LIST_CRITTERS) begin
+      if (unit == cr or unit == dude_obj) then continue;
+      if (allies != 0 andAlso is_in_array(unit, allies)) then continue;
+      if (has_trait(TRAIT_OBJECT, unit, OBJECT_TEAM_NUM) == TEAM_PLAYER) then continue;
+      if (has_trait(TRAIT_OBJECT, unit, OBJECT_TEAM_NUM) != team) then return false;
+   end
+   return true;
+end
+
 procedure trigger_map_escape(variable cr) begin
-   variable xp;
-   xp := get_proto_data(obj_pid(cr), PROTO_CR_KILL_EXP);
+    variable xp, uid;
+    uid := set_unique_id(cr);
+   xp := 0;
+   if (escape_reward_eligible(cr)) then xp := get_proto_data(obj_pid(cr), PROTO_CR_KILL_EXP);
    if (xp > 0) then begin
       xp := xp / 2;
-      if (xp > 0) then begin
+        if (xp > 0 and uid > 0 and not get_array(paid_list, uid)) then begin
+            set_array(paid_list, uid, 1);
          give_exp_points(xp);
          if (is_english) then
             display_msg("An enemy fled into the wastes (+" + xp + " XP).");
@@ -296,7 +341,7 @@ procedure trigger_map_escape(variable cr) begin
 end
 
 procedure combatturn_handler begin
-   variable event_type, cr, ktype, cur_hp, max_hp, hp_percent, dist, roll, chance, target, c_state, cr_tile, tx, ty, who;
+   variable event_type, cr, ktype, cur_hp, max_hp, dist, roll, chance, target, c_state, cr_tile, tx, ty, who;
    variable is_load;
    event_type := get_sfall_arg;
    cr := get_sfall_arg;
@@ -306,8 +351,8 @@ procedure combatturn_handler begin
    if (event_type < 0) then begin
       if (escaped_list != 0) then begin
          if (is_load == 0 and (get_game_mode bwand LOADGAME) == 0) then begin
-            foreach (who in escaped_list) begin
-               if (who != 0 and obj_type(who) == OBJ_TYPE_CRITTER) then set_obj_visibility(who, 0);
+    foreach who in list_as_array(LIST_CRITTERS) begin
+        if (get_array(escaped_list, get_object_data(who, OBJ_DATA_ID))) then set_obj_visibility(who, 0);
             end
             unsave_array(escaped_list);
          end
@@ -338,25 +383,14 @@ procedure combatturn_handler begin
 
    // Skip turn cleanly for enemies that already escaped off the map edge
    if (escaped_list != 0) then begin
-      if (scan_array(escaped_list, cr) != -1) then begin
+        if (get_array(escaped_list, get_object_data(cr, OBJ_DATA_ID))) then begin
          set_sfall_return(1);
          return;
       end
    end
 
-   if (party_member_obj(obj_pid(cr)) != 0) then begin
-      if (critter_is_fleeing(cr)) then begin
-         cur_hp := get_critter_stat(cr, STAT_current_hp);
-         max_hp := get_critter_stat(cr, STAT_max_hp);
-         c_state := critter_state(cr);
-         if (max_hp > 0 and ((cur_hp * 100) / max_hp) > 30) then begin
-            if ((c_state bwand DAM_BLIND) == 0) then begin
-               critter_set_flee_state(cr, 0);
-            end
-         end
-      end
-      return;
-   end
+   // [“≈—“»–”≈“—ﬂ] Companion AI owns its retreat, injuries and manual orders.
+   if (party_member_obj(obj_pid(cr)) == cr) then return;
 
    call load_config;
 
@@ -384,8 +418,8 @@ procedure combatturn_handler begin
             tx := cr_tile % 200;
             ty := cr_tile / 200;
             if (tx <= cfg_edge_dist or tx >= (199 - cfg_edge_dist) or ty <= cfg_edge_dist or ty >= (199 - cfg_edge_dist)) then begin
-               if (escaped_list == 0) then begin escaped_list := create_array(0, 0); save_array(SAVED_ESCAPED_LIST, escaped_list); end
-               call array_push(escaped_list, cr);
+               if (escaped_list == 0) then begin escaped_list := create_array(-1, 0); save_array(SAVED_ESCAPED_LIST, escaped_list); end
+                set_array(escaped_list, set_unique_id(cr), 1);
                call trigger_map_escape(cr);
                set_sfall_return(1);
                return;
@@ -407,9 +441,7 @@ procedure combatturn_handler begin
       cur_hp := get_critter_stat(cr, STAT_current_hp);
       max_hp := get_critter_stat(cr, STAT_max_hp);
       if (max_hp <= 0) then return;
-      hp_percent := (cur_hp * 100) / max_hp;
-
-      if (hp_percent <= 22 or cur_hp <= 15) then begin
+      if (critical_wound(cur_hp, max_hp)) then begin
          // SURRENDER: wounded fleeing non-fanatics with intact legs can drop weapon & flee
          if (cfg_enable_surrender and is_random_encounter_map and critter_is_fleeing(cr) and critter_is_armed(cr) and (not is_fanatic_or_boss(cr))) then begin
             if ((c_state bwand (DAM_CRIP_LEG_LEFT bwor DAM_CRIP_LEG_RIGHT)) == 0) then begin

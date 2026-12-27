@@ -9,8 +9,8 @@ FIX-38: Dialogue Syntax Sanitization & Grammar Polishing:
 import os
 import re
 
-GAMEPLAY_DIR = r"E:\Fallout2_Ultimate\Fallout2_Gameplay"
-HD_DIR = r"E:\Fallout2_Ultimate\Fallout2_HD"
+GAMEPLAY_DIR = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay"
+HD_DIR = r"E:\Games\Fallout2_Ultimate\Fallout2_HD"
 WORKSPACE_DIR = r"E:\FALLOUT Ult pjt"
 TARGET_DAT_FOLDER = "rpu_russian_uncensored.dat"
 

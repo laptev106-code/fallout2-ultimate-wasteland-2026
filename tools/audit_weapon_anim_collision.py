@@ -18,7 +18,7 @@ def extract_file(dat_path, inner_name):
                 return zlib.decompress(data) if is_compressed else data
     return None
 
-base = r"E:\Fallout2_Ultimate\Fallout2_Gameplay\mods"
+base = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods"
 pids = [
     ("proto/items/00000011.pro", "Hunting Rifle"),
     ("proto/items/00000143.pro", "Sniper Rifle"),

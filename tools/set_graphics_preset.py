@@ -1,6 +1,6 @@
 ﻿import sys, re, os
 
-GAME_DIR = r"E:\Fallout2_Ultimate\Fallout2_Gameplay"
+GAME_DIR = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay"
 DDRAW_PATH = os.path.join(GAME_DIR, "ddraw.ini")
 F2RES_PATH = os.path.join(GAME_DIR, "f2_res.ini")
 

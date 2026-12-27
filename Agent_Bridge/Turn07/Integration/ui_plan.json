@@ -1,0 +1,60 @@
+{
+  "entries": [
+    {
+      "root": "project",
+      "path": "launcher_nextgen/main.py",
+      "source": "UI/launcher_nextgen/main.py",
+      "source_sha256": "1f498cedf8c4ff9f360db655687354b2442920068c5d9bdfac4cefeaea37d448",
+      "target_sha256": "47d7f444f0115b9c6b05d1ec2660f0cc55b6615f1e0286468b839d0603266d45"
+    },
+    {
+      "root": "installed",
+      "path": "launcher_nextgen/main.py",
+      "source": "UI/launcher_nextgen/main.py",
+      "source_sha256": "1f498cedf8c4ff9f360db655687354b2442920068c5d9bdfac4cefeaea37d448",
+      "target_sha256": "47d7f444f0115b9c6b05d1ec2660f0cc55b6615f1e0286468b839d0603266d45"
+    },
+    {
+      "root": "project",
+      "path": "launcher_nextgen/ui/js/app.js",
+      "source": "UI/launcher_nextgen/ui/js/app.js",
+      "source_sha256": "4713098be8c03f9854aaeb3ed637225b68fa9ac3349168040eb51cd6e7d0244e",
+      "target_sha256": "c0653cf0b0debba6891670c052a6aab41857c1c3b64c25bdce6c10b08a234d4f"
+    },
+    {
+      "root": "installed",
+      "path": "launcher_nextgen/ui/js/app.js",
+      "source": "UI/launcher_nextgen/ui/js/app.js",
+      "source_sha256": "4713098be8c03f9854aaeb3ed637225b68fa9ac3349168040eb51cd6e7d0244e",
+      "target_sha256": "c0653cf0b0debba6891670c052a6aab41857c1c3b64c25bdce6c10b08a234d4f"
+    },
+    {
+      "root": "project",
+      "path": "launcher_nextgen/ui/index.html",
+      "source": "UI/launcher_nextgen/ui/index.html",
+      "source_sha256": "e985df3386ad9d707d1dc1b472b7e9cbb35a4a20ade1b59cefe4765090519ca7",
+      "target_sha256": "2e0bc39354158f643eab2bb0a950d42c77051a4c203b4f14dca68950a5309df1"
+    },
+    {
+      "root": "installed",
+      "path": "launcher_nextgen/ui/index.html",
+      "source": "UI/launcher_nextgen/ui/index.html",
+      "source_sha256": "e985df3386ad9d707d1dc1b472b7e9cbb35a4a20ade1b59cefe4765090519ca7",
+      "target_sha256": "2e0bc39354158f643eab2bb0a950d42c77051a4c203b4f14dca68950a5309df1"
+    },
+    {
+      "root": "project",
+      "path": "launcher_nextgen/ui/js/i18n.js",
+      "source": "UI/launcher_nextgen/ui/js/i18n.js",
+      "source_sha256": "6ecdf3decde8057cc921d9c353091de685bab7a57b19b15f9fc4f207bc4c21ee",
+      "target_sha256": "b82280e0ad737e84459df593592fe41b515258c3fc909e1f1caf5fcd21e35a34"
+    },
+    {
+      "root": "installed",
+      "path": "launcher_nextgen/ui/js/i18n.js",
+      "source": "UI/launcher_nextgen/ui/js/i18n.js",
+      "source_sha256": "6ecdf3decde8057cc921d9c353091de685bab7a57b19b15f9fc4f207bc4c21ee",
+      "target_sha256": "b82280e0ad737e84459df593592fe41b515258c3fc909e1f1caf5fcd21e35a34"
+    }
+  ]
+}
