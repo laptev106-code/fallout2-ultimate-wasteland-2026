@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UWE 1.1.2 · Дистанции и прицел</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px;max-width:1170px;background:#111b20;color:#e6eeed;font:15px/1.5 "Segoe UI",sans-serif}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(26px,4vw,40px);letter-spacing:-.03em}h2{font-size:21px}h3{margin-top:20px}p,small,label{color:#bbced1}a,b,.brand{color:#8ce4c5}.brand{font-size:12px;letter-spacing:.14em;font-weight:700}section,details{background:#19292f;padding:20px;border:1px solid #30434b;border-radius:12px;margin:16px 0}.ctrl{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}label{flex:1;font-size:13px}label:first-child{flex:3;min-width:min(100%,300px)}select,button{display:block;color:white;background:#0e1c21;padding:9px;border:1px solid #45616a;border-radius:6px;max-width:100%;font-size:15px}select{width:100%;min-width:76px;margin-top:3px}button,summary{cursor:pointer;font-weight:600}button{background:#90e6c6;color:#102521;border:0}summary{font-size:18px}summary+*{margin-top:15px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}td,th{padding:7px 10px;border-bottom:1px solid #35474e}th{color:#b4c6cc;font-size:13px}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:#19292f}tr.sel td{color:#91f9d1;background:#213e3c;font-weight:700}tr:hover td{background:#243a40}td.dim{color:#839499}svg{width:100%;min-width:540px;display:block}.legend{display:flex;gap:22px;flex-wrap:wrap;font-size:14px}.legend span:before{content:'● ';}code{color:#ffdc9e}li{margin:6px 0}.intro{max-width:960px}.call{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}#meta{color:#ffc977} @media(max-width:640px){body{padding:12px}section,details{padding:12px}td,th{padding:6px}}@media print{body{padding:0}*{print-color-adjust:exact}section,details{break-inside:avoid}button{display:none}}
+nav{margin:12px 0}pre{overflow:auto;background:#101b20;padding:14px;color:#c6eee1;font-size:13px}h2{scroll-margin:20px}@media print{pre{white-space:pre-wrap}table{font-size:10px}td,th{padding:3px}.scroll{overflow:visible}}</style>
+<div class="brand">FALLOUT 2 &nbsp; / &nbsp; ULTIMATE WASTELAND EDITION &nbsp; • &nbsp; 1.1.2</div>
+<h1>Дистанция и прицельный выстрел</h1><p class="brand">ДЛЯ ANTIGRAVITY &nbsp; / &nbsp; ИНЖЕНЕРНЫЙ ОТЧЁТ &nbsp; / &nbsp; 27.12.2026</p>
+<nav><a href="#audit">Разбор</a> · <a href="#roles">Классы</a> · <a href="#numbers">Расчёты</a> · <a href="#ap">ОД</a> · <a href="#calc">Калькулятор</a> · <a href="#port">Интеграция и SSL</a></nav>
+<section><h2>Решение для сравнительного теста</h2>
+<p>Профиль Fallout2_Gameplay, RPU 2.4.34, EcCo, sFall 5.1.5.1. База сравнения — локальный ручной хотфикс FIX-195/196 с B4. Это кандидат на испытание для 1.1.2. Игровые файлы не менялись. Код приложения не компилировался в INT, живой бой не проводился.</p>
+<p><b>Предлагаю заменить ступени линейной интерполяцией, сохранить единый минимум 2% и разделить KD и KO.</b> В клинче штраф оптики по корпусу ограничен 4 п. п., по прицельным зонам 16. Максимум точности глаз расположен на 13–17 гексах. Очереди и крупные существа проверять отдельными переключателями.</p>
+<p>Критерии выбора — преимущество короткого оружия вблизи, винтовки на средней дистанции и оптики вдали, отсутствие резкого перехода 7→8, целевые 15–20% при S=90 на d=8, сохранение полезности второго ствола. Коэффициенты являются проектным выбором. Для окончательного решения нужны данные об уроне, контроле и затратах ОД в игре.</p></section>
+<section id="audit"><h2>01 · Почему одной правки cb_eye_limit недостаточно</h2>
+<p>В исходнике main, строки 303–313, ранний выход при d&gt;3 закрывает все классы. На меньших расстояниях нет веток оптики, прямого броска и тяжёлого оружия. LONG получает 52 только в контакте. В текущем FIX-196 стоящая человеческая цель для оптики даёт 5/5/5/2/2/2/2/2 на контрольных дистанциях. Для LONG при S=130 и PE=8 первая цифра 36 из-за вычета 16 после потолка.</p>
+<p>Строки 1383–1423 дополнительно вычитают 4(d−1) из глаз. На 8, 16 и 22 гексах это 28, 60 и 84 п. п. поверх двигателя. На новой ветке удалить этот вычет и старое aa. Старую ветку оставить доступной для контрольного прогона. Цена такого решения — исчезновение отдельной поправки разницы AG в новой модели. Сетку считали при равных AG, поэтому отдельно проверить быстрых и медленных противников.</p>
+<h3>Два разных черновика</h3><p>Первый вариант передан владельцем в сообщении. Второй взят из §9 ветки docs/v1-1-2-release-plan-2026-12-27. В таблице базовые потолки до мастерства, штрафов и сырого шанса. В калькуляторе ниже можно сравнить обе версии для выбранного ствола.</p>
+<div class="scroll"><table><tr><th>Вариант</th><th>Переход</th><th>До</th><th>После</th><th>Изменение, п. п.</th></tr><tr><td>Сообщение · пистолет</td><td>4→5</td><td>40</td><td>22</td><td>−18</td></tr><tr><td>Сообщение · ПП</td><td>4→5</td><td>36</td><td>18</td><td>−18</td></tr><tr><td>Сообщение · картечь</td><td>4→5</td><td>32</td><td>12</td><td>−20</td></tr><tr><td>Сообщение · оптика</td><td>14→15</td><td>44</td><td>24</td><td>−20</td></tr><tr><td>§9 · SHORT</td><td>3→4</td><td>30</td><td>14</td><td>−16</td></tr><tr><td>§9 · 12GA</td><td>2→3</td><td>40</td><td>22</td><td>−18</td></tr><tr><td>§9 · оптика</td><td>14→15</td><td>38</td><td>26</td><td>−12</td></tr></table></div>
+<p>Клинч допускает дополнительное неудобство длинного оружия. Шаг на границе 14 и 15 гексов не объясняет почти двукратную потерю точности. Прямой мастер-бонус +8 при S≥220 поднимает 44 до 52, но дальние 2 до 10, то есть в пять раз. Вместо него Q масштабирует потолок. При PE 8 на навыках 80/130/190 коэффициент составляет 45/70/100%. Выше этой точки навык продолжает компенсировать потери сырого шанса.</p>
+<h3>Контроль оптики</h3><p>При PE 8 родной вклад Scope Range меняется с −60 до +64 между 7 и 8 гексами. Простое добавление −2 за гекс из §9 оставляет почти весь скачок. Нужно удалить старый дистанционный вклад из arg7 и добавить новый во всех зонах. На d=7/8 он становится +50/+51. При S=90 итог глаз меняется с 16 до 18% при PE 7 и с 17 до 19% при PE 8. При S=80 и PE 7 на d=1 корпус 143 меняется с 15 до 91%. Это крупное усиление, его обязательно проверить отдельно по темпу боя.</p></section>
+<section id="roles"><h2>02 · Роли оружия и исключения</h2><div class="scroll"><table><tr><th>Группа</th><th>Решение</th></tr><tr><td>Удар, нож, копьё</td><td>Ближний профиль. Копьё 7 до 2 гексов ударом и до 8 броском.</td></tr><tr><td>Прямой бросок</td><td>Полная цена зоны. Дальность ограничивают PRO и 3 × эффективная ST.</td></tr><tr><td>Пистолет и револьвер</td><td>Основное короткое оружие для точного выстрела.</td></tr><tr><td>ПП 9, 296, 332, 629, 644 и 283</td><td>Tommy Gun перевести в ПП. Одиночный и очередь разделять по режиму.</td></tr><tr><td>12GA 94, 242, 268, 354, 385</td><td>95 для ближнего урона, 614 для прицела. Сохранить падение урона.</td></tr><tr><td>Винтовки, штурмовые, энерго</td><td>Общий LONG. Разницу дают PRO, патроны, урон и расход заряда.</td></tr><tr><td>M72 392</td><td>LONG. Уже есть Long Range и AC −20 у 358.</td></tr><tr><td>FN FAL 403</td><td>LONG. Night Sight компенсирует освещение.</td></tr><tr><td>Pipe Rifle 299 и Cowboy 643</td><td>LONG. У 299 один патрон, у 643 Accurate +20.</td></tr><tr><td>143, 287</td><td>Оптика. Учесть фактическое наличие Scope Range.</td></tr><tr><td>Bozar 350</td><td>Одиночный, Scope Range, 5 патронов, 40 гексов, 6 ОД. Тяжёлая оптика.</td></tr><tr><td>355 и 387</td><td>Тяжёлый одиночный и отдельная очередь.</td></tr><tr><td>12, 28, 389, 395</td><td>Только очередь. В тесте штраф 12/9/6/3/0.</td></tr><tr><td>11, 400, 646</td><td>Без нового штрафа. У 646 проверить старый EcCo, он вне исключений.</td></tr><tr><td>Гранаты, 13, 630, 634</td><td>Сохранить FO2Tweaks и взрыв. Без прицела в конечность.</td></tr></table></div>
+<p>При AC 15 патроны 95 и 358 снижают эффективный AC до нуля. Жекан 614 сохраняет AC 15. Текущий урон 95 по диапазонам ≤4 / 5–8 / 9–12 / 13–16 / 17+ составляет 100/75/45/20/10%. Для 614 на ≤10 / 11–16 / 17–22 / 23+ он составляет 100/75/50/25%. Изменение точности не должно второй раз масштабировать урон.</p>
+<p>EnableDirectBurst пока оставить 0. EcCo всё ещё может вычитать 30 по анимации до ограничения 95. При S=80, PE 7, d=1 замена старой логики предлагаемым штрафом меняет Minigun 12 с 91 до 83%, а Vindicator 395 с 71 до 83%. Для проверки нужны попадания пуль по основной и соседним целям, расход патронов и урон на ОД.</p></section>
+<section id="numbers"><h2>03 · Контрольные расчёты</h2><p>Глаза, S=130, PE 8. В ячейках стоит / KD / KO. ST 8, AC 15 до боеприпаса, одинаковая AG, свет, без укрытия и перков героя. Дистанция в гексах.</p><div class="scroll"><table><tr><th>Оружие · PID</th><th>1</th><th>2</th><th>3</th><th>5</th><th>8</th><th>12</th><th>16</th><th>22</th></tr><tr><td>4 · Нож</td><td>47/55/69</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>45 · Метательный нож</td><td>29/37/51</td><td>28/36/50</td><td>25/33/47</td><td>22/30/43</td><td>14/19/27</td><td>6/8/12</td><td>2/2/4</td><td>2/2/2</td></tr><tr><td>7 · Копье</td><td>29/37/51</td><td>28/36/50</td><td>25/33/47</td><td>22/30/43</td><td>14/19/27</td><td>—</td><td>—</td><td>—</td></tr><tr><td>8 · Пистолет 10 мм</td><td>42/50/64</td><td>38/46/60</td><td>35/43/57</td><td>28/36/50</td><td>19/26/37</td><td>10/13/20</td><td>5/7/10</td><td>—</td></tr><tr><td>9 · Пистолет-пулемет 10 мм</td><td>36/44/58</td><td>33/41/55</td><td>30/38/52</td><td>25/33/47</td><td>16/22/32</td><td>9/12/17</td><td>4/5/8</td><td>2/2/4</td></tr><tr><td>242 · Боевой дробовик / 95</td><td>28/36/50</td><td>25/33/47</td><td>22/30/43</td><td>16/22/32</td><td>8/11/16</td><td>2/3/4</td><td>2/2/2</td><td>2/2/2</td></tr><tr><td>242 · Боевой дробовик / 614</td><td>32/40/54</td><td>31/39/53</td><td>30/38/52</td><td>28/36/50</td><td>23/31/45</td><td>16/21/31</td><td>9/12/18</td><td>4/5/8</td></tr><tr><td>10 · Охотничье ружье</td><td>16/22/32</td><td>19/26/37</td><td>22/30/43</td><td>28/36/50</td><td>30/38/52</td><td>28/36/50</td><td>22/30/43</td><td>14/19/27</td></tr><tr><td>392 · Гаусс-винтовка M72</td><td>16/22/32</td><td>19/26/37</td><td>22/30/43</td><td>28/36/50</td><td>30/38/52</td><td>28/36/50</td><td>22/30/43</td><td>14/19/27</td></tr><tr><td>143 · Снайперская винтовка</td><td>5/7/10</td><td>8/11/16</td><td>11/15/21</td><td>16/22/32</td><td>27/35/49</td><td>37/45/59</td><td>39/47/61</td><td>32/40/54</td></tr><tr><td>350 · Бозар</td><td>5/7/10</td><td>7/9/14</td><td>9/12/18</td><td>14/19/27</td><td>22/30/43</td><td>31/39/53</td><td>33/41/55</td><td>26/34/48</td></tr><tr><td>355 · Легкий пулемет</td><td>11/15/21</td><td>13/17/25</td><td>15/20/29</td><td>19/26/37</td><td>23/31/45</td><td>21/28/41</td><td>16/22/32</td><td>10/13/20</td></tr></table></div><h3>Снайперская винтовка 143 · все 18 сочетаний</h3><div class="scroll"><table><tr><th>Состояние</th><th>S</th><th>PE</th><th>1</th><th>2</th><th>3</th><th>5</th><th>8</th><th>12</th><th>16</th><th>22</th></tr><tr><td>Стоит</td><td>80</td><td>7</td><td>3</td><td>5</td><td>6</td><td>10</td><td>16</td><td>22</td><td>24</td><td>17</td></tr><tr><td>Стоит</td><td>130</td><td>7</td><td>5</td><td>8</td><td>10</td><td>16</td><td>26</td><td>36</td><td>38</td><td>31</td></tr><tr><td>Стоит</td><td>190</td><td>7</td><td>7</td><td>11</td><td>15</td><td>23</td><td>38</td><td>51</td><td>54</td><td>45</td></tr><tr><td>Стоит</td><td>80</td><td>8</td><td>3</td><td>5</td><td>7</td><td>10</td><td>17</td><td>23</td><td>25</td><td>20</td></tr><tr><td>Стоит</td><td>130</td><td>8</td><td>5</td><td>8</td><td>11</td><td>16</td><td>27</td><td>37</td><td>39</td><td>32</td></tr><tr><td>Стоит</td><td>190</td><td>8</td><td>8</td><td>12</td><td>16</td><td>24</td><td>39</td><td>53</td><td>56</td><td>46</td></tr><tr><td>Сбит с ног · KD</td><td>80</td><td>7</td><td>5</td><td>8</td><td>10</td><td>16</td><td>24</td><td>30</td><td>32</td><td>27</td></tr><tr><td>Сбит с ног · KD</td><td>130</td><td>7</td><td>7</td><td>11</td><td>14</td><td>22</td><td>34</td><td>44</td><td>46</td><td>39</td></tr><tr><td>Сбит с ног · KD</td><td>190</td><td>7</td><td>9</td><td>14</td><td>19</td><td>29</td><td>46</td><td>59</td><td>62</td><td>53</td></tr><tr><td>Сбит с ног · KD</td><td>80</td><td>8</td><td>5</td><td>8</td><td>11</td><td>16</td><td>25</td><td>31</td><td>33</td><td>28</td></tr><tr><td>Сбит с ног · KD</td><td>130</td><td>8</td><td>7</td><td>11</td><td>15</td><td>22</td><td>35</td><td>45</td><td>47</td><td>40</td></tr><tr><td>Сбит с ног · KD</td><td>190</td><td>8</td><td>10</td><td>15</td><td>20</td><td>30</td><td>47</td><td>61</td><td>64</td><td>54</td></tr><tr><td>Без сознания · KO</td><td>80</td><td>7</td><td>8</td><td>13</td><td>16</td><td>26</td><td>38</td><td>44</td><td>46</td><td>41</td></tr><tr><td>Без сознания · KO</td><td>130</td><td>7</td><td>10</td><td>16</td><td>20</td><td>32</td><td>48</td><td>58</td><td>60</td><td>53</td></tr><tr><td>Без сознания · KO</td><td>190</td><td>7</td><td>12</td><td>19</td><td>25</td><td>39</td><td>60</td><td>73</td><td>76</td><td>67</td></tr><tr><td>Без сознания · KO</td><td>80</td><td>8</td><td>8</td><td>13</td><td>17</td><td>26</td><td>39</td><td>45</td><td>47</td><td>42</td></tr><tr><td>Без сознания · KO</td><td>130</td><td>8</td><td>10</td><td>16</td><td>21</td><td>32</td><td>49</td><td>59</td><td>61</td><td>54</td></tr><tr><td>Без сознания · KO</td><td>190</td><td>8</td><td>13</td><td>20</td><td>26</td><td>40</td><td>61</td><td>75</td><td>78</td><td>68</td></tr></table></div>
+<h3>Состояние и минимальный шанс</h3><p>Проверять KO раньше KD. Движок уже начисляет 40 при любом из этих флагов. В прицельной ветке для KD вычесть 24, для KO оставить исходное значение. В §9 прибавка +40 вблизи без нормализации могла бы дать +80. Отдельно поднимается только допустимый потолок. Для торса сохраняется исходное +40. Одинаковое положение в анимации само по себе бонус не создаёт.</p>
+<p>Вероятность одного или более успехов за n независимых попыток равна 1−(1−p)ⁿ. Это иллюстрация цены постоянного минимума при неизменных условиях.</p><div class="scroll"><table><tr><th>Минимум</th><th>5 попыток</th><th>10</th><th>20</th></tr><tr><td>2%</td><td>9,6%</td><td>18,3%</td><td>33,2%</td></tr><tr><td>3%</td><td>14,1%</td><td>26,3%</td><td>45,6%</td></tr><tr><td>5%</td><td>22,6%</td><td>40,1%</td><td>64,2%</td></tr></table></div>
+<p>Выбор — 2% после укрытия только для допустимого выстрела игрока в глаза. В текущей версии глобальная подмена EyeMinClose не устраняет ошибку потолков. При сравнительном тесте использовать отдельную настройку новой ветки.</p></section>
+<section id="ap"><h2>04 · Экономика второго оружия</h2><p>По коду смена уже экипированных рук не списывает ОД. Вход в инвентарь бесплатный, действие со снаряжением стоит 2 ОД или 1 с Quick Pockets. Перезарядка 3, при Fast Reload 1. Перенос до 2 ОД сохранить. Ниже примеры без движения и перков при 10 ОД.</p><div class="scroll"><table><tr><th>Последовательность</th><th>ОД</th></tr><tr><td>143 в глаза → нож обычным ударом</td><td>7 + 3 = 10</td></tr><tr><td>143 навскидку → 8 навскидку</td><td>6 + 4 = 10</td></tr><tr><td>287 в глаза → 8 навскидку</td><td>6 + 4 = 10</td></tr><tr><td>Дважды 8 в глаза</td><td>5 + 5 = 10</td></tr><tr><td>143 в глаза → перезарядка</td><td>7 + 3 = 10</td></tr><tr><td>242 навскидку → 8 в глаза</td><td>5 + 5 = 10</td></tr></table></div>
+<p>При S=130, PE 8 и неизменной цели два выстрела из 8 дают хотя бы одно попадание в глаза с вероятностью 66,36% на d=1 и 9,75% на d=16. Для одного выстрела 143 соответственно 5 и 39%. Результат не учитывает изменение состояния после первого попадания, урон и крит. Любая плата за переключение ломает часть сочетаний на 10 ОД. В бою проверить клавиши B и СКМ отдельно от перетаскивания через инвентарь.</p></section>
+<h2 id="calc">05 · Интерактивная сверка и экспорт всей сетки</h2>
+<p class="intro">Расчёт для игрока по живой органической цели. Версия для сравнения с FIX-196. Шансы указаны в процентах. Тире означает, что режим или дистанция недоступны. Выбор оружия обновляет график и все таблицы.</p>
+<section>
+<div class="ctrl"><label>Оружие · PID и режим<select id="gun"></select></label><label>Зона<select id="zone"></select></label><label>Навык<select id="sk"></select></label><label>PE<select id="pe"></select></label><label>Цель<select id="state"></select></label></div>
+<p id="meta"></p><div id="chart" class="scroll"></div><div class="legend"><span style="color:#80edc3">Предложение</span><span style="color:#ffbe72">FIX-196</span><span style="color:#b9c9e6" id="ceiling">Базовый потолок E</span></div>
+<div class="scroll" id="compare"></div><small id="foot"></small>
+</section>
+<section>
+<div class="call"><h2>Все 18 сочетаний для выбранной зоны</h2><button id="save">Скачать все режимы · CSV</button></div>
+<p>Строки сгруппированы по положению цели. Выделена текущая комбинация, если она входит в основную сетку. В CSV включены обе модели и все зоны.</p>
+<div id="all" class="scroll"></div></section>
+<section><h2>Сравнение оружия при тех же условиях</h2><p id="cond"></p><div class="scroll" id="groups"></div></section>
+<details open><summary>Крупные цели · проверка на Когте Смерти</summary>
+<p>Отдельный пример с пистолетом PID 8 при d=8 от края цели, AC 15 и без укрытия. Учитывается выбранный выше навык и PE. Цель стоит. У Когтя 245 в PRO установлен MULTIHEX, тип убийств 13 и тип тела 1. Человеческий фильтр cb_organic его отсекает. У малого Когтя 244 в PRO нет MULTIHEX. Хорриган 483 исключён явно, в его PRO также нет флага размера. Для конкретного объекта на карте проверять get_flags.</p>
+<div class="scroll" id="large"></div>
+<p>Первая строка показывает голую формулу движка для сравнения размера. Вторая соответствует стоящему Когтю в этом примере. Третья изолирует риск механического вычитания 10 из всех прицельных зон. Четвёртая демонстрирует отдельный эксперимент только для глаз Когтя с MULTIHEX. Уже учтены +15 движка, вычет 10 из сырого шанса глаз и потолок новой модели. Голова, лапы и корпус сохраняют исходную точность Когтя. Наличие зоны в интерфейсе и результат крита проверяются отдельно.</p>
+<p>Не расширять cb_organic для всего мода. Отдельный разрешающий фильтр по виду, наличию зоны и флагу размера нужен только при эксперименте. Хорриган, роботы и неуязвимые цели остаются вне него. У PID 13 тип атаки SINGLE при взрывном уроне. Отдельного прицела по ноге нет. Взрыв у ног и попадание в выбранную конечность имеют разные правила.</p>
+</details>
+<details open><summary>Чем различаются два черновика и предложение</summary>
+<p>Потолки глаз по стоящей цели до проверки фактического шанса и вычетов за близость. В обоих черновиках учтён мастер-бонус. В новой строке учтён коэффициент навыка. Для ПП и жекана в §9 взяты общие SHORT и 12GA. Пустые позиции в черновиках не достраивались. Для 283 показана категория ПП по предложенной роли.</p>
+<div class="scroll" id="drafts"></div></details>
+<details open><summary>Таблица для переноса в SSL</summary><p>Два первых столбца после класса задают штраф на d=1. Остальные задают E, базовый потолок для глаз. Между узлами линейная интерполяция с округлением ближайшего целого вверх при равенстве. После d=41 держится последний узел. Дальность режима имеет приоритет.</p><div id="table" class="scroll"></div>
+<h3>Как воспроизвести результат</h3>
+<ol>
+<li>Игрок, AC 15 до патрона, ST 8, одинаковая AG, одна клетка на цель, свет, чистая линия, исправные руки, достаточно боеприпасов. Нет особых черт и перков героя. Без движения, укрытия и штрафа за недостаток силы. Навык S относится к выбранному режиму. В списке стандартный боеприпас из PRO, у 12-го калибра добавлены варианты. Для 641 использована кривая картечи при доступном одиночном прицеле. Это проектное допущение.</li>
+<li>Для дальнего боя и бросков <code>R = min(8PE, 4[m(PE−2)−d])</code>. Множитель 2 по умолчанию, 4 для Long Range. Для Scope Range в FIX-196 при d&lt;8 берётся −4(d+8), далее m=5. В предложении для 143, 287 и 350 во всех зонах <code>R = min(8PE, 8(PE−2)−4d + min(5(d−1), 12 max(0,PE−2)))</code>. Для ударов R=0. Лучевые мечи 574/576 отмечены звёздочкой, в PRO код SINGLE и полный штраф зоны, профиль потолка ближний.</li>
+<li><code>Raw = S + R + Accurate − max(0,15+ACmod) − зона + состояние</code>. Accurate даёт 20. Зоны в порядке списка вычитают 60, 40, 30, 20, 30 и 0. Для ближнего боя половина. Прямые прицельные атаки получают суммарно 0/16/40 за стоя, KD, KO. Торс, очередь, струя и площадь сохраняют 0/40/40 движка. FO2Tweaks компенсирует AC для перечисленных гранат и ракеты 14. Без подмены шанса на попадание уроном от взрыва.</li>
+<li>Вычесть из ограниченного 0…95 шанса <code>H = H₁ × max(0,5−d)/4</code> и ограничить снизу нулём. Две колонки H₁ относятся к корпусу и остальным зонам. У прямой очереди только корпус. Новые значения очередей показаны как тест после замены старой ветки. Для огня и взрывов сохранён исходный EcCo при d=1 для анимаций 7, 8, 9, 10, 13, кроме PID 385, 11, 400. В этом случае −30 применяется до ограничения 95. Показан входной ToHit по цели, а не вероятность хотя бы одного попадания, поджога или урона по площади.</li>
+<li><code>Q = clamp(⌊(S+10)/2⌋ + 2(PE−8),40,100)</code>. При ударе поправки за PE в Q нет. Надбавка к потолку B равна 0 стоя, <code>min(8,⌊E/4⌋)</code> при KD, <code>min(22,⌊2E/3⌋)</code> при KO. Глаза ограничены <code>⌊E×Q/100⌋+B</code>. Для головы, руки, ноги и паха взять <code>⌊2E/3⌋+B</code> плюс 42, 50, 54 или 38 и ограничить сверху 90, 93, 95 или 88 соответственно. Торс не получает потолка зоны. Сначала берётся минимум расчёта и потолка. После укрытия минимум 2% только для разрешённых глаз у игрока. При нулевом сыром шансе это сознательное исключение, иногда выше нуля в голову.</li>
+<li>Для старой версии повторены ветки игрока при равной AG, в том числе <code>aa−4(d−1)</code>, ограничение FIX-193 при 15 и поднятие потолка FIX-196. KD и KO предполагают сработавший prone. В новой версии нет повторного −4 за гекс, aa, старого бонуса prone или старого ограничения 15 для игрока. Поправки на разбитую руку, других стрелков и нестандартную анатомию в эту сетку не входят.</li></ol></details>
+<details open><summary>Проверка источников и границы расчёта</summary>
+<p>Офлайн-расчёт, без запуска игры. Профиль Fallout2_Gameplay, sFall 5.1.5.1, combat_ballistics.dat 62d321bac98f, gl_combat_ballistics.int cb2e57227369, gl_pbs_critical_table.int a712e20f00ed (B4), INI 8e6bf2678471. Данные PRO прочитаны по mods_order.txt. Есть представительные режимы всех запрошенных классов. Специальные виды атак без оружия, встроенные атаки боссов, неиспользуемые режимы и нештатные боеприпасы в список не добавлялись. В игре возможны дополнительные модификаторы. Цифры не предсказывают частоту критов или урон.</p>
+<p>Проверены <a href="https://github.com/laptev106-code/fallout2-ultimate-wasteland-2026/blob/main/standalone_mods/combat_ballistics/scripts/gl_combat_ballistics.ssl#L1253-L1554">обработчик UWE</a>, <a href="https://github.com/laptev106-code/fallout2-ultimate-wasteland-2026/blob/docs/v1-1-2-release-plan-2026-12-27/Docs/PATCH_1_1_2_PLAN.md">§9 плана</a>, <a href="https://github.com/alexbatalov/fallout2-ce/blob/main/src/combat.cc#L4135-L4305">референс движка CE</a>, <a href="https://github.com/alexbatalov/fallout2-ce/blob/main/src/item.cc#L1499-L1524">дальность</a> и <a href="https://github.com/sfall-team/sfall/blob/master/artifacts/scripting/hooks.yml#L8-L23">HOOK_TOHIT</a>. Первая версия черновика взята из присланного текста. Эталон CE не гарантирует идентичность EXE.</p>
+</details>
+<section id="port"><h2>06 · Порядок интеграции и приёмка</h2>
+<ol><li>Добавить переключатель экспериментальной ветки с выключенным значением по умолчанию. Сохранить исходные cb_eye_limit, f193_weapon и выбор зоны ИИ #55. В строке 827 доступность бонуса урона FIX-193 зависит от старого потолка. Глобальная замена может открыть оптике на d=1 дополнительные 45% некритического урона до +15 HP.</li>
+<li>В tohit_cover_handler сохранить проверки arg6, объектов, высоты, исходного тайла, дальности, режима, боеприпаса и предыдущего возврата. Учитывать cb_distance один раз. Ветку прямого прицела вводить после проверки контракта EcCo около строк 1339–1354. Ограничить игроком, cb_organic и Algorithm=2. Для неизвестных комбинаций оставить штатную обработку.</li>
+<li>Взять arg7 до потолка. EcCo изменяет arg0, поэтому возврат 30 в arg7 даст двойную компенсацию. Внести uw_scope_delta при подтверждённом перке с эффективным PE, один раз вычесть arm_mod. Передать в uw_quote исходный лимит травмы 75 или 95, тип зоны и cover_pen. Функция уже вызывает cv2_chance. Синхронизировать ret0 и arg0, держать arg7 сырым согласно контракту. Завершить ветку до старых FIX-193/196.</li>
+<li>Очереди проходят раньше, около строк 1296–1302. Для отдельного теста обработать их после собственной проверки EcCo и до раннего выхода. Не направлять через cb_skill одиночного режима. Не менять глобально EnableDirectBurst. Учитывать, что в исходнике CQB ограничен d≤2, а новая формула действует до d=4.</li>
+<li>Отдельно испытать крупных Когтей. Раздел выше показывает вариант для глаз. В ядро эта экспериментальная ветка не включена. Сохранить исключения для Хорригана, роботов и сюжетных объектов.</li></ol>
+<h3>Проверки перед решением о релизе</h3><p>Сначала сравнить FIX-196 и новую точность при одинаковой таблице критов. Затем сравнить A и B4 при неизменной точности. Зафиксировать броню, перки, уровень и патрон. Проверить лёгкую, среднюю и силовую броню, L18/L24, 363 и 642, день и ночь, травму руки, укрытия, Sharpshooter, границы 1–5 и 7–9, KD, KO и оба флага одновременно. Проверить совпадение предпросмотра и броска, неизменность ИИ и отсутствие оплаты ОД при просмотре. При выключенной ветке требовать совпадения с базой.</p>
+<p>Проверить сборку compile.exe, verify_1_1_2.py, engine_full_audit.py и deep_balance_audit.py, затем живой бой. Сравнить урон на ОД, число потерянных ходов цели, расход боеприпасов и частоту выбора головы вместо торса. Не выпускать комбинацию, при которой голова вытесняет торс по урону и контролю во всех диапазонах.</p>
+<p>Выполнены офлайн-проверки модели и интерфейса. Для 174 вариантов на навыках 80/90/130/190/250 и PE 7/8 максимальный шаг прямых атак по глазам составил 8 п. п., по торсу 4. Независимая арифметическая сверка основной сетки охватила 117 936 позиций с учётом недоступных дистанций. Это не проверка скомпилированного мода.</p>
+<h3>Источники проекта</h3><p><a href="https://github.com/laptev106-code/fallout2-ultimate-wasteland-2026/blob/main/standalone_mods/combat_ballistics/scripts/gl_combat_ballistics.ssl">SSL</a> · <a href="https://github.com/laptev106-code/fallout2-ultimate-wasteland-2026/blob/main/standalone_mods/combat_ballistics/combat_ballistics.ini">Настройки</a> · <a href="https://github.com/laptev106-code/fallout2-ultimate-wasteland-2026/blob/main/ecco_config/combat.ini">EcCo</a> · <a href="https://github.com/laptev106-code/fallout2-ultimate-wasteland-2026/blob/main/Agent_Bridge/Balance_Master_2026/06_FINAL_BALANCE_ARBITRATION.md">Арбитраж A/B4</a> · <a href="https://github.com/laptev106-code/fallout2-ultimate-wasteland-2026/blob/main/PATCHES_REGISTRY.md">Реестр</a></p><p>Исходник main, Git blob 7aab091bb75e5f0759b62bf2ba5c2eaefb91bcb6. План §9, Git blob 9442bf287276b80c1506ee4169384a4033598015. Внешние ссылки нужны только для сверки.</p></section>
+<details open><summary>Приложение · uwe_aim_math.h · расчётные процедуры SSL</summary><p>Фрагмент для интеграции. Не устанавливать как самостоятельный скрипт. Вызов, проверки и публикация результата остаются в основном обработчике.</p><pre id="ssl">// UWE Gameplay / optional player math only. NOT a standalone script.
+// Include after cb_clip, cb_class and cv2_chance. No registration or I/O.
+// Keep the original cb_eye_limit for #55, NPCs and f193_weapon (damage).
+// Caller owns legality, target, ray, correct hit mode, skill, perk and hook guards.
+// Skip unsupported profiles, dead targets, unknown previous returns and non-V2 cover.
+// Pass the verified arg7, NOT arg0. EcCo changes arg0, so do not refund it on arg7.
+// Do not chain the old aa/delta, f193_hit or f196 bonus on this path.
+// No automatic switch for bursts. Their proposed H is for a separate opt-in test.
+#define UW_MELEE 1
+#define UW_THROW 2
+#define UW_HAND 3
+#define UW_SMG 4
+#define UW_BUCK 5
+#define UW_SLUG 6
+#define UW_LONG 7
+#define UW_SCOPE 8
+#define UW_HEAVY 9
+#define UW_BOZAR 10
+procedure uw_min2(variable a, variable b) begin
+   if (a &lt; b) then return a;
+   return b;
+end
+
+// Call only for a valid player attack. p is the PID of cb_hand or 0 for bare hands.
+// mode is the decoded weapon_attack_mode, not ATKTYPE. Use 0 for bare hands.
+// cls is the original cb_class. For single direct guns keep the stock allowlist.
+procedure uw_profile(variable cls, variable p, variable mode, variable ammo, variable test_burst) begin
+   if (mode == ATTACK_MODE_BURST) then begin
+      if (not test_burst) then return 0;
+      if (p == 12 or p == 28 or p == 355 or p == 387 or p == 389 or p == 395) then return UW_HEAVY;
+      if (p == 23 or p == 351 or p == 352 or p == 353 or p == 391 or p == 403 or p == 405 or p == 500) then return UW_LONG;
+      if (p == 9 or p == 283 or p == 296 or p == 332 or p == 629 or p == 644) then return UW_SMG;
+      if (p == 242 or p == 268 or p == 354 or p == 385) then return UW_BUCK;
+      return 0;
+   end
+   if (not cls) then return 0;
+   if (cls == CB_C_MELEE) then return UW_MELEE;
+   if (cls == CB_C_THROW) then return UW_THROW;
+   if (mode != ATTACK_MODE_SINGLE) then return 0;
+   if (p == 350) then begin
+      if (get_proto_data(p,PROTO_WP_PERK) == PERK_weapon_scope_range) then return UW_BOZAR;
+      return UW_HEAVY;
+   end
+   if (cls == CB_C_SCOPE) then return UW_SCOPE;
+   if (cls == CB_C_12GA) then begin
+      if (ammo == 614) then return UW_SLUG;
+      if (ammo == 95 or ammo == 641) then return UW_BUCK;
+      return 0;
+   end
+   if (p == 9 or p == 283 or p == 296 or p == 332 or p == 629 or p == 644) then return UW_SMG;
+   if (cls == CB_C_SHORT) then return UW_HAND;
+   if (cls == CB_C_LONG) then return UW_LONG;
+   if (cls == CB_C_HEAVY) then return UW_HEAVY;
+   return 0;
+end
+
+procedure uw_lerp(variable x, variable a, variable b, variable l, variable r) begin
+   return (l*(b-x) + r*(x-a) + (b-a)/2)/(b-a);
+end
+
+procedure uw_curve(variable d, variable a, variable b, variable c, variable e, variable f, variable g, variable h) begin
+   if (d &lt;= 5) then return uw_lerp(d,1,5,a,b);
+   if (d &lt;= 9) then return uw_lerp(d,5,9,b,c);
+   if (d &lt;= 13) then return uw_lerp(d,9,13,c,e);
+   if (d &lt;= 17) then return uw_lerp(d,13,17,e,f);
+   if (d &lt;= 25) then return uw_lerp(d,17,25,f,g);
+   if (d &lt;= 41) then return uw_lerp(d,25,41,g,h);
+   return h;
+end
+
+procedure uw_e(variable role, variable d) begin
+   if (role == UW_MELEE) then return uw_curve(d,68,48,28,8,2,2,2);
+   if (role == UW_THROW) then return uw_curve(d,42,32,16,6,2,2,2);
+   if (role == UW_HAND) then return uw_curve(d,60,40,24,12,6,2,2);
+   if (role == UW_SMG) then return uw_curve(d,52,36,20,10,5,2,2);
+   if (role == UW_BUCK) then return uw_curve(d,40,24,8,3,2,2,2);
+   if (role == UW_SLUG) then return uw_curve(d,46,40,30,20,12,4,2);
+   if (role == UW_LONG) then return uw_curve(d,24,40,44,38,30,14,2);
+   if (role == UW_SCOPE) then return uw_curve(d,8,24,44,56,56,40,8);
+   if (role == UW_HEAVY) then return uw_curve(d,16,28,34,30,22,10,2);
+   if (role == UW_BOZAR) then return uw_curve(d,8,20,36,48,48,32,6);
+   return 0;
+end
+
+// The caller passes the PE used by the engine (including Sharpshooter).
+// For a blinded shooter preserve the engine&#x27;s *3 on NEGATIVE range modifiers only.
+// Use only if the scope perk and the original range calculation are verified.
+procedure uw_scope_delta(variable d, variable peff, variable blind) begin
+   variable native_r, ramp, smooth_r;
+   if (d &lt; 8) then native_r := -4*(d+8);
+   else native_r := uw_min2(8*peff,4*(5*(peff-2)-d));
+   ramp := 12*(peff-2);
+   if (ramp &lt; 0) then ramp := 0;
+   smooth_r := uw_min2(8*peff,8*(peff-2)-4*d+uw_min2(5*(d-1),ramp));
+   if (blind) then begin
+      if (native_r &lt; 0) then native_r := native_r*3;
+      if (smooth_r &lt; 0) then smooth_r := smooth_r*3;
+   end
+   return smooth_r-native_r;
+end
+
+// Tier 0 standing, 1 KD, 2 KO. Read OBJ_DATA_DAMAGE_FLAGS once on a live critter.
+procedure uw_tier(variable fl) begin
+   if (fl bwand DAM_KNOCKED_OUT) then return 2;
+   if (fl bwand DAM_KNOCKED_DOWN) then return 1;
+   return 0;
+end
+
+// Call for a known role, legal player attack and organic target only.
+// raw = verified arg7 + scope_delta (if scoped) - cb_arm_penalty (once).
+// armcap = 75 when the original injury cap applies, otherwise 95.
+// Before calling, restrict burst to torso/uncalled. pe is the actual PE for Q.
+// sk is unused for torso. Pass cover_pen from the original cover dispatcher.
+procedure uw_quote(variable role, variable d, variable sk, variable pe, variable tier, variable zone, variable raw, variable armcap, variable cover_pen) begin
+   variable torso, handling := 0, e, q, extra := 0, cap := 95, base, result;
+   torso := (zone == BODY_UNCALLED or zone == BODY_HIT_TORSO);
+   if (role == UW_LONG) then handling := 4 if torso else 8;
+   if (role == UW_SCOPE) then handling := 4 if torso else 16;
+   if (role == UW_HEAVY or role == UW_BOZAR) then handling := 12 if torso else 24;
+   handling := handling*cb_clip(5-d,0,4)/4;
+   if (not torso) then begin
+      if (tier == 1) then raw := raw-24;
+      e := uw_e(role,d);
+      q := (sk+10)/2;
+      if (role != UW_MELEE) then q := q+2*(pe-8);
+      q := cb_clip(q,40,100);
+      if (tier == 1) then extra := uw_min2(8,e/4);
+      if (tier == 2) then extra := uw_min2(22,2*e/3);
+      if (zone == BODY_HIT_EYES) then cap := e*q/100+extra;
+      else begin
+         base := 2*e/3+extra;
+         if (zone == BODY_HIT_HEAD) then cap := uw_min2(90,42+base);
+         else if (zone == BODY_HIT_LEFT_ARM or zone == BODY_HIT_RIGHT_ARM) then cap := uw_min2(93,50+base);
+         else if (zone == BODY_HIT_LEFT_LEG or zone == BODY_HIT_RIGHT_LEG) then cap := uw_min2(95,54+base);
+         else if (zone == BODY_HIT_GROIN) then cap := uw_min2(88,38+base);
+      end
+   end
+   result := cb_clip(cb_clip(raw,0,95)-handling,0,uw_min2(cap,armcap));
+   result := cv2_chance(result,cover_pen,zone);
+   if (zone == BODY_HIT_EYES and result &lt; 2) then return 2;
+   return result;
+end
+
+</pre></details><script>
+const weapons=[{"i":0,"name":"Кулак","c":"melee","t":"Удар","r":1,"ap":3,"k":-1,"a":0,"ac":0,"an":0,"old":"melee","m":0},{"i":4,"name":"Нож","c":"melee","t":"Взмах","r":1,"ap":3,"k":-1,"a":0,"ac":0,"an":1,"old":"melee","m":3},{"i":4,"name":"Нож","c":"melee","t":"Укол","r":1,"ap":4,"k":-1,"a":0,"ac":0,"an":1,"old":"melee","m":4},{"i":5,"name":"Дубинка","c":"melee","t":"Взмах","r":1,"ap":3,"k":-1,"a":0,"ac":0,"an":2,"old":"melee","m":3},{"i":6,"name":"Кувалда","c":"melee","t":"Взмах","r":2,"ap":4,"k":61,"a":0,"ac":0,"an":3,"old":"melee","m":3},{"i":6,"name":"Кувалда","c":"melee","t":"Укол","r":2,"ap":5,"k":61,"a":0,"ac":0,"an":3,"old":"melee","m":4},{"i":7,"name":"Копье","c":"melee","t":"Укол","r":2,"ap":4,"k":-1,"a":0,"ac":0,"an":4,"old":"melee","m":4},{"i":7,"name":"Копье","c":"throw","t":"Бросок","r":8,"ap":5,"k":-1,"a":0,"ac":0,"an":4,"old":"throw","m":5},{"i":8,"name":"Пистолет 10 мм","c":"hand","t":"Одиночный","r":18,"ap":4,"k":-1,"a":29,"ac":0,"an":5,"old":"hand","m":6},{"i":9,"name":"Пистолет-пулемет 10 мм","c":"smg","t":"Одиночный","r":25,"ap":5,"k":-1,"a":29,"ac":0,"an":6,"old":"hand","m":6},{"i":9,"name":"Пистолет-пулемет 10 мм","c":"smg","t":"Очередь","r":15,"ap":6,"k":-1,"a":29,"ac":0,"an":6,"old":"hand","m":7},{"i":10,"name":"Охотничье ружье","c":"long","t":"Одиночный","r":40,"ap":5,"k":58,"a":34,"ac":0,"an":13,"old":"long","m":6},{"i":11,"name":"Огнемет","c":"area","t":"Струя","r":5,"ap":6,"k":-1,"a":32,"ac":-25,"an":8,"old":"area","m":8},{"i":12,"name":"Миниган","c":"heavy","t":"Очередь","r":35,"ap":6,"k":58,"a":35,"ac":0,"an":9,"old":"heavy","m":7},{"i":13,"name":"Гранатомет","c":"area","t":"Одиночный","r":40,"ap":5,"k":58,"a":14,"ac":-15,"an":10,"old":"area","m":6},{"i":15,"name":"Плазменное ружье","c":"long","t":"Одиночный","r":25,"ap":5,"k":58,"a":39,"ac":0,"an":8,"old":"long","m":6},{"i":16,"name":"Лазерный пистолет","c":"hand","t":"Одиночный","r":30,"ap":4,"k":59,"a":38,"ac":0,"an":5,"old":"hand","m":6},{"i":18,"name":"Пустынный орел","c":"hand","t":"Одиночный","r":22,"ap":4,"k":-1,"a":31,"ac":0,"an":5,"old":"hand","m":6},{"i":19,"name":"Камень","c":"throw","t":"Бросок","r":15,"ap":4,"k":-1,"a":0,"ac":0,"an":0,"old":"throw","m":5},{"i":19,"name":"Камень","c":"melee","t":"Удар","r":1,"ap":3,"k":-1,"a":0,"ac":0,"an":0,"old":"melee","m":1},{"i":20,"name":"Монтировка","c":"melee","t":"Взмах","r":1,"ap":4,"k":-1,"a":0,"ac":0,"an":2,"old":"melee","m":3},{"i":21,"name":"Кастет","c":"melee","t":"Удар","r":1,"ap":3,"k":-1,"a":0,"ac":0,"an":0,"old":"melee","m":1},{"i":22,"name":"Пистолет 14 мм","c":"hand","t":"Одиночный","r":20,"ap":5,"k":-1,"a":33,"ac":0,"an":6,"old":"hand","m":6},{"i":23,"name":"Штурмовая винтовка","c":"long","t":"Одиночный","r":40,"ap":5,"k":58,"a":35,"ac":0,"an":7,"old":"long","m":6},{"i":23,"name":"Штурмовая винтовка","c":"long","t":"Очередь","r":35,"ap":6,"k":58,"a":35,"ac":0,"an":7,"old":"long","m":7},{"i":24,"name":"Плазменный пистолет","c":"hand","t":"Одиночный","r":15,"ap":4,"k":-1,"a":38,"ac":0,"an":5,"old":"hand","m":6},{"i":25,"name":"Осколочная граната","c":"area","t":"Бросок","r":24,"ap":4,"k":59,"a":0,"ac":-15,"an":0,"old":"area","m":5},{"i":26,"name":"Плазменная граната","c":"area","t":"Бросок","r":24,"ap":4,"k":59,"a":0,"ac":-15,"an":0,"old":"area","m":5},{"i":27,"name":"Импульсная граната","c":"area","t":"Бросок","r":24,"ap":4,"k":59,"a":0,"ac":-15,"an":0,"old":"area","m":5},{"i":28,"name":"Гатлинг-лазер","c":"heavy","t":"Очередь","r":40,"ap":6,"k":58,"a":39,"ac":0,"an":9,"old":"heavy","m":7},{"i":45,"name":"Метательный нож","c":"throw","t":"Бросок","r":22,"ap":5,"k":-1,"a":0,"ac":0,"an":1,"old":"throw","m":5},{"i":94,"name":"Дробовик","c":"buck","t":"Одиночный","r":24,"ap":5,"k":-1,"a":95,"ac":-20,"an":7,"old":"buck","m":6},{"i":94,"name":"Дробовик","c":"slug","t":"Одиночный","r":24,"ap":5,"k":-1,"a":614,"ac":0,"an":7,"old":"buck","m":6},{"i":94,"name":"Дробовик","c":"buck","t":"Одиночный","r":24,"ap":5,"k":-1,"a":641,"ac":-15,"an":7,"old":"buck","m":6},{"i":115,"name":"Суперкувалда","c":"melee","t":"Взмах","r":2,"ap":4,"k":61,"a":0,"ac":0,"an":3,"old":"melee","m":3},{"i":115,"name":"Суперкувалда","c":"melee","t":"Укол","r":2,"ap":5,"k":61,"a":0,"ac":0,"an":3,"old":"melee","m":4},{"i":116,"name":"Потрошитель","c":"melee","t":"Взмах","r":1,"ap":4,"k":60,"a":38,"ac":0,"an":1,"old":"melee","m":3},{"i":116,"name":"Потрошитель","c":"melee","t":"Укол","r":1,"ap":4,"k":60,"a":38,"ac":0,"an":1,"old":"melee","m":4},{"i":118,"name":"Лазерное ружье","c":"long","t":"Одиночный","r":45,"ap":5,"k":58,"a":39,"ac":0,"an":8,"old":"long","m":6},{"i":120,"name":"Бластер пришельцев","c":"hand","t":"Одиночный","r":10,"ap":4,"k":59,"a":38,"ac":0,"an":5,"old":"hand","m":6},{"i":122,"name":"9 мм Маузер","c":"hand","t":"Одиночный","r":25,"ap":4,"k":59,"a":360,"ac":0,"an":5,"old":"hand","m":6},{"i":143,"name":"Снайперская винтовка","c":"scope","t":"Одиночный","r":50,"ap":6,"k":64,"a":363,"ac":0,"an":13,"old":"scope","m":6},{"i":159,"name":"Коктейль Молотова","c":"area","t":"Бросок","r":18,"ap":5,"k":67,"a":0,"ac":-15,"an":0,"old":"area","m":5},{"i":160,"name":"Электрокнут","c":"melee","t":"Взмах","r":1,"ap":4,"k":59,"a":38,"ac":0,"an":2,"old":"melee","m":3},{"i":160,"name":"Электрокнут","c":"melee","t":"Укол","r":1,"ap":4,"k":59,"a":38,"ac":0,"an":2,"old":"melee","m":4},{"i":161,"name":"Пневматическое ружье Ред Райдер","c":"long","t":"Одиночный","r":22,"ap":5,"k":-1,"a":163,"ac":0,"an":7,"old":"long","m":6},{"i":162,"name":"Эксклюзивное пневморужье Ред Райдер SE","c":"long","t":"Одиночный","r":32,"ap":5,"k":58,"a":163,"ac":0,"an":7,"old":"long","m":6},{"i":233,"name":"Турбоплазменная винтовка","c":"long","t":"Одиночный","r":35,"ap":4,"k":58,"a":39,"ac":0,"an":8,"old":"long","m":6},{"i":234,"name":"Шипованный кастет","c":"melee","t":"Удар","r":1,"ap":3,"k":-1,"a":0,"ac":0,"an":0,"old":"melee","m":1},{"i":235,"name":"Силовой кастет","c":"melee","t":"Удар","r":1,"ap":3,"k":60,"a":38,"ac":0,"an":0,"old":"melee","m":1},{"i":236,"name":"Боевой нож","c":"melee","t":"Взмах","r":1,"ap":3,"k":-1,"a":0,"ac":0,"an":1,"old":"melee","m":3},{"i":236,"name":"Боевой нож","c":"melee","t":"Укол","r":1,"ap":4,"k":-1,"a":0,"ac":0,"an":1,"old":"melee","m":4},{"i":241,"name":"Пистолет калибра 5,56х45 мм","c":"hand","t":"Одиночный","r":25,"ap":5,"k":60,"a":34,"ac":0,"an":6,"old":"hand","m":6},{"i":242,"name":"Боевой дробовик","c":"buck","t":"Одиночный","r":26,"ap":5,"k":-1,"a":95,"ac":-20,"an":7,"old":"buck","m":6},{"i":242,"name":"Боевой дробовик","c":"slug","t":"Одиночный","r":26,"ap":5,"k":-1,"a":614,"ac":0,"an":7,"old":"buck","m":6},{"i":242,"name":"Боевой дробовик","c":"buck","t":"Одиночный","r":26,"ap":5,"k":-1,"a":641,"ac":-15,"an":7,"old":"buck","m":6},{"i":242,"name":"Боевой дробовик","c":"buck","t":"Очередь","r":18,"ap":6,"k":-1,"a":95,"ac":-20,"an":7,"old":"buck","m":7},{"i":242,"name":"Боевой дробовик","c":"slug","t":"Очередь","r":18,"ap":6,"k":-1,"a":614,"ac":0,"an":7,"old":"buck","m":7},{"i":242,"name":"Боевой дробовик","c":"buck","t":"Очередь","r":18,"ap":6,"k":-1,"a":641,"ac":-15,"an":7,"old":"buck","m":7},{"i":261,"name":"Пневматическое ружье Джонни","c":"long","t":"Одиночный","r":22,"ap":5,"k":-1,"a":163,"ac":0,"an":7,"old":"long","m":6},{"i":268,"name":"H&K ШОББ","c":"buck","t":"Одиночный","r":28,"ap":5,"k":-1,"a":95,"ac":-20,"an":7,"old":"buck","m":6},{"i":268,"name":"H&K ШОББ","c":"slug","t":"Одиночный","r":28,"ap":5,"k":-1,"a":614,"ac":0,"an":7,"old":"buck","m":6},{"i":268,"name":"H&K ШОББ","c":"buck","t":"Одиночный","r":28,"ap":5,"k":-1,"a":641,"ac":-15,"an":7,"old":"buck","m":6},{"i":268,"name":"H&K ШОББ","c":"buck","t":"Очередь","r":20,"ap":6,"k":-1,"a":95,"ac":-20,"an":7,"old":"buck","m":7},{"i":268,"name":"H&K ШОББ","c":"slug","t":"Очередь","r":20,"ap":6,"k":-1,"a":614,"ac":0,"an":7,"old":"buck","m":7},{"i":268,"name":"H&K ШОББ","c":"buck","t":"Очередь","r":20,"ap":6,"k":-1,"a":641,"ac":-15,"an":7,"old":"buck","m":7},{"i":280,"name":"Заточенное копье","c":"melee","t":"Укол","r":2,"ap":4,"k":-1,"a":0,"ac":0,"an":4,"old":"melee","m":4},{"i":280,"name":"Заточенное копье","c":"throw","t":"Бросок","r":8,"ap":5,"k":-1,"a":0,"ac":0,"an":4,"old":"throw","m":5},{"i":283,"name":"Томмиган","c":"smg","t":"Одиночный","r":32,"ap":5,"k":-1,"a":357,"ac":0,"an":7,"old":"long","m":6},{"i":283,"name":"Томмиган","c":"smg","t":"Очередь","r":16,"ap":6,"k":-1,"a":357,"ac":0,"an":7,"old":"long","m":7},{"i":287,"name":"Охотничье ружье с опт. прицелом","c":"scope","t":"Одиночный","r":40,"ap":5,"k":64,"a":34,"ac":0,"an":13,"old":"scope","m":6},{"i":292,"name":"Боксерские перчатки","c":"melee","t":"Удар","r":1,"ap":3,"k":61,"a":0,"ac":0,"an":0,"old":"melee","m":1},{"i":293,"name":"Перчатки с утяжелителем","c":"melee","t":"Удар","r":1,"ap":3,"k":61,"a":0,"ac":0,"an":0,"old":"melee","m":1},{"i":296,"name":"HK P90c","c":"smg","t":"Одиночный","r":30,"ap":4,"k":-1,"a":30,"ac":0,"an":6,"old":"hand","m":6},{"i":296,"name":"HK P90c","c":"smg","t":"Очередь","r":25,"ap":5,"k":-1,"a":30,"ac":0,"an":6,"old":"hand","m":7},{"i":299,"name":"Самопал-винтовка","c":"long","t":"Одиночный","r":25,"ap":5,"k":65,"a":29,"ac":0,"an":7,"old":"long","m":6},{"i":300,"name":"Самопал-пистолет","c":"hand","t":"Одиночный","r":15,"ap":4,"k":65,"a":29,"ac":0,"an":5,"old":"hand","m":6},{"i":313,"name":"Револьвер Магнум 0,44","c":"hand","t":"Одиночный","r":16,"ap":4,"k":-1,"a":31,"ac":0,"an":5,"old":"hand","m":6},{"i":319,"name":"Выкидной нож","c":"melee","t":"Взмах","r":1,"ap":3,"k":-1,"a":0,"ac":0,"an":1,"old":"melee","m":3},{"i":319,"name":"Выкидной нож","c":"melee","t":"Укол","r":1,"ap":3,"k":-1,"a":0,"ac":0,"an":1,"old":"melee","m":4},{"i":320,"name":"Кол","c":"melee","t":"Укол","r":2,"ap":4,"k":-1,"a":0,"ac":0,"an":4,"old":"melee","m":4},{"i":320,"name":"Кол","c":"throw","t":"Бросок","r":8,"ap":6,"k":-1,"a":0,"ac":0,"an":4,"old":"throw","m":5},{"i":332,"name":"ПП М3А1 \"Гриз Ган\"","c":"smg","t":"Одиночный","r":20,"ap":5,"k":-1,"a":357,"ac":0,"an":6,"old":"hand","m":6},{"i":332,"name":"ПП М3А1 \"Гриз Ган\"","c":"smg","t":"Очередь","r":15,"ap":6,"k":-1,"a":357,"ac":0,"an":6,"old":"hand","m":7},{"i":350,"name":"Бозар","c":"bozar","t":"Одиночный","r":40,"ap":6,"k":64,"a":610,"ac":-10,"an":13,"old":"heavy","m":6},{"i":351,"name":"FN FAL","c":"long","t":"Одиночный","r":40,"ap":5,"k":-1,"a":363,"ac":0,"an":13,"old":"long","m":6},{"i":351,"name":"FN FAL","c":"long","t":"Очередь","r":30,"ap":6,"k":-1,"a":363,"ac":0,"an":13,"old":"long","m":7},{"i":352,"name":"H&K G11","c":"long","t":"Одиночный","r":35,"ap":5,"k":-1,"a":359,"ac":0,"an":6,"old":"long","m":6},{"i":352,"name":"H&K G11","c":"long","t":"Очередь","r":30,"ap":6,"k":-1,"a":359,"ac":0,"an":6,"old":"long","m":7},{"i":353,"name":"XL70E3","c":"long","t":"Одиночный","r":40,"ap":4,"k":58,"a":615,"ac":0,"an":13,"old":"long","m":6},{"i":353,"name":"XL70E3","c":"long","t":"Очередь","r":30,"ap":6,"k":58,"a":615,"ac":0,"an":13,"old":"long","m":7},{"i":354,"name":"Панкор Джекхаммер","c":"buck","t":"Одиночный","r":24,"ap":5,"k":61,"a":95,"ac":-20,"an":7,"old":"buck","m":6},{"i":354,"name":"Панкор Джекхаммер","c":"slug","t":"Одиночный","r":24,"ap":5,"k":61,"a":614,"ac":0,"an":7,"old":"buck","m":6},{"i":354,"name":"Панкор Джекхаммер","c":"buck","t":"Одиночный","r":24,"ap":5,"k":61,"a":641,"ac":-15,"an":7,"old":"buck","m":6},{"i":354,"name":"Панкор Джекхаммер","c":"buck","t":"Очередь","r":18,"ap":6,"k":61,"a":95,"ac":-20,"an":7,"old":"buck","m":7},{"i":354,"name":"Панкор Джекхаммер","c":"slug","t":"Очередь","r":18,"ap":6,"k":61,"a":614,"ac":0,"an":7,"old":"buck","m":7},{"i":354,"name":"Панкор Джекхаммер","c":"buck","t":"Очередь","r":18,"ap":6,"k":61,"a":641,"ac":-15,"an":7,"old":"buck","m":7},{"i":355,"name":"Легкий пулемет","c":"heavy","t":"Одиночный","r":40,"ap":5,"k":58,"a":34,"ac":0,"an":8,"old":"heavy","m":6},{"i":355,"name":"Легкий пулемет","c":"heavy","t":"Очередь","r":40,"ap":6,"k":58,"a":34,"ac":0,"an":8,"old":"heavy","m":7},{"i":383,"name":"Шило","c":"melee","t":"Взмах","r":1,"ap":3,"k":-1,"a":0,"ac":0,"an":1,"old":"melee","m":3},{"i":383,"name":"Шило","c":"melee","t":"Укол","r":1,"ap":3,"k":-1,"a":0,"ac":0,"an":1,"old":"melee","m":4},{"i":384,"name":"Гаечный ключ","c":"melee","t":"Взмах","r":1,"ap":3,"k":-1,"a":0,"ac":0,"an":2,"old":"melee","m":3},{"i":385,"name":"Обрез","c":"buck","t":"Одиночный","r":16,"ap":5,"k":61,"a":95,"ac":-20,"an":7,"old":"buck","m":6},{"i":385,"name":"Обрез","c":"slug","t":"Одиночный","r":16,"ap":5,"k":61,"a":614,"ac":0,"an":7,"old":"buck","m":6},{"i":385,"name":"Обрез","c":"buck","t":"Одиночный","r":16,"ap":5,"k":61,"a":641,"ac":-15,"an":7,"old":"buck","m":6},{"i":385,"name":"Обрез","c":"buck","t":"Очередь","r":12,"ap":6,"k":61,"a":95,"ac":-20,"an":7,"old":"buck","m":7},{"i":385,"name":"Обрез","c":"slug","t":"Очередь","r":12,"ap":6,"k":61,"a":614,"ac":0,"an":7,"old":"buck","m":7},{"i":385,"name":"Обрез","c":"buck","t":"Очередь","r":12,"ap":6,"k":61,"a":641,"ac":-15,"an":7,"old":"buck","m":7},{"i":386,"name":"Луисвилльская бита","c":"melee","t":"Взмах","r":1,"ap":3,"k":61,"a":0,"ac":0,"an":2,"old":"melee","m":3},{"i":387,"name":"М60","c":"heavy","t":"Одиночный","r":40,"ap":5,"k":-1,"a":363,"ac":0,"an":8,"old":"heavy","m":6},{"i":387,"name":"М60","c":"heavy","t":"Очередь","r":40,"ap":6,"k":-1,"a":363,"ac":0,"an":8,"old":"heavy","m":7},{"i":388,"name":"Пистолет-инъектор","c":"hand","t":"Одиночный","r":20,"ap":4,"k":60,"a":361,"ac":-10,"an":5,"old":"hand","m":6},{"i":389,"name":"Миниган \"Мститель\"","c":"heavy","t":"Очередь","r":40,"ap":6,"k":58,"a":35,"ac":0,"an":9,"old":"heavy","m":7},{"i":390,"name":"Солнечный скорчер","c":"area","t":"Одиночный","r":20,"ap":4,"k":-1,"a":0,"ac":0,"an":5,"old":"area","m":6},{"i":391,"name":"H&K G11E","c":"long","t":"Одиночный","r":40,"ap":5,"k":66,"a":359,"ac":0,"an":6,"old":"long","m":6},{"i":391,"name":"H&K G11E","c":"long","t":"Очередь","r":35,"ap":6,"k":66,"a":359,"ac":0,"an":6,"old":"long","m":7},{"i":392,"name":"Гаусс-винтовка M72","c":"long","t":"Одиночный","r":50,"ap":5,"k":58,"a":358,"ac":-20,"an":7,"old":"long","m":6},{"i":393,"name":"Фазер","c":"hand","t":"Одиночный","r":25,"ap":4,"k":59,"a":38,"ac":0,"an":5,"old":"hand","m":6},{"i":394,"name":"Гаусс-пистолет PPK12","c":"hand","t":"Одиночный","r":30,"ap":4,"k":-1,"a":358,"ac":-20,"an":5,"old":"hand","m":6},{"i":395,"name":"Миниган \"Виндикатор\"","c":"heavy","t":"Очередь","r":30,"ap":6,"k":-1,"a":359,"ac":0,"an":9,"old":"heavy","m":7},{"i":396,"name":"Импульсный пистолет YK32","c":"hand","t":"Одиночный","r":15,"ap":4,"k":60,"a":38,"ac":0,"an":5,"old":"hand","m":6},{"i":397,"name":"Импульсное ружье YK42B","c":"long","t":"Одиночный","r":23,"ap":5,"k":60,"a":39,"ac":0,"an":8,"old":"long","m":6},{"i":398,"name":"Магнум 0,44 (ускоритель перезарядки)","c":"hand","t":"Одиночный","r":16,"ap":4,"k":65,"a":31,"ac":0,"an":5,"old":"hand","m":6},{"i":399,"name":"Суперэлектрокнут","c":"melee","t":"Взмах","r":1,"ap":4,"k":59,"a":38,"ac":0,"an":2,"old":"melee","m":3},{"i":399,"name":"Суперэлектрокнут","c":"melee","t":"Укол","r":1,"ap":4,"k":59,"a":38,"ac":0,"an":2,"old":"melee","m":4},{"i":400,"name":"Усовершенствованный огнемет","c":"area","t":"Струя","r":7,"ap":6,"k":67,"a":382,"ac":-25,"an":8,"old":"area","m":8},{"i":401,"name":"Лазерное ружье (увел. магазин)","c":"long","t":"Одиночный","r":45,"ap":5,"k":58,"a":39,"ac":0,"an":8,"old":"long","m":6},{"i":402,"name":"Магнито-лазерный пистолет","c":"hand","t":"Одиночный","r":30,"ap":4,"k":60,"a":38,"ac":0,"an":5,"old":"hand","m":6},{"i":403,"name":"FN FAL (с ПНВ)","c":"long","t":"Одиночный","r":40,"ap":5,"k":66,"a":363,"ac":0,"an":13,"old":"long","m":6},{"i":403,"name":"FN FAL (с ПНВ)","c":"long","t":"Очередь","r":30,"ap":6,"k":66,"a":363,"ac":0,"an":13,"old":"long","m":7},{"i":404,"name":"Дезерт Игл (увел. магазин.)","c":"hand","t":"Одиночный","r":22,"ap":4,"k":-1,"a":31,"ac":0,"an":5,"old":"hand","m":6},{"i":405,"name":"Штурмовая винтовка (увел. магазин)","c":"long","t":"Одиночный","r":40,"ap":5,"k":58,"a":35,"ac":0,"an":7,"old":"long","m":6},{"i":405,"name":"Штурмовая винтовка (увел. магазин)","c":"long","t":"Очередь","r":35,"ap":6,"k":58,"a":35,"ac":0,"an":7,"old":"long","m":7},{"i":406,"name":"Плазменный пистолет (увел. магазин)","c":"hand","t":"Одиночный","r":15,"ap":4,"k":-1,"a":38,"ac":0,"an":5,"old":"hand","m":6},{"i":407,"name":"Силовой суперкастет","c":"melee","t":"Удар","r":1,"ap":3,"k":60,"a":38,"ac":0,"an":0,"old":"melee","m":1},{"i":421,"name":"Святая граната","c":"area","t":"Бросок","r":24,"ap":4,"k":60,"a":0,"ac":-15,"an":0,"old":"area","m":5},{"i":423,"name":"Золотой самородок","c":"throw","t":"Бросок","r":10,"ap":4,"k":-1,"a":0,"ac":0,"an":0,"old":"throw","m":5},{"i":423,"name":"Золотой самородок","c":"melee","t":"Удар","r":1,"ap":3,"k":-1,"a":0,"ac":0,"an":0,"old":"melee","m":1},{"i":426,"name":"Урановая руда","c":"throw","t":"Бросок","r":10,"ap":4,"k":-1,"a":0,"ac":0,"an":0,"old":"throw","m":5},{"i":426,"name":"Урановая руда","c":"melee","t":"Удар","r":1,"ap":3,"k":-1,"a":0,"ac":0,"an":0,"old":"melee","m":1},{"i":486,"name":"Обогащенная урановая руда","c":"throw","t":"Бросок","r":10,"ap":4,"k":-1,"a":0,"ac":0,"an":0,"old":"throw","m":5},{"i":486,"name":"Обогащенная урановая руда","c":"melee","t":"Удар","r":1,"ap":3,"k":-1,"a":0,"ac":0,"an":0,"old":"melee","m":1},{"i":489,"name":"Особое оружие боксера","c":"melee","t":"Взмах","r":1,"ap":3,"k":-1,"a":0,"ac":0,"an":2,"old":"melee","m":3},{"i":489,"name":"Особое оружие боксера","c":"melee","t":"Укол","r":1,"ap":3,"k":-1,"a":0,"ac":0,"an":2,"old":"melee","m":4},{"i":496,"name":"Боксерские перчатки","c":"melee","t":"Удар","r":1,"ap":3,"k":-1,"a":0,"ac":0,"an":0,"old":"melee","m":1},{"i":497,"name":"Перчатки с утяжелителем","c":"melee","t":"Удар","r":1,"ap":3,"k":-1,"a":0,"ac":0,"an":0,"old":"melee","m":1},{"i":500,"name":"FN FAL HPFA","c":"long","t":"Одиночный","r":35,"ap":5,"k":-1,"a":363,"ac":0,"an":13,"old":"long","m":6},{"i":500,"name":"FN FAL HPFA","c":"long","t":"Очередь","r":30,"ap":6,"k":-1,"a":363,"ac":0,"an":13,"old":"long","m":7},{"i":517,"name":"\"Хесусик\"","c":"melee","t":"Взмах","r":1,"ap":3,"k":60,"a":0,"ac":0,"an":1,"old":"melee","m":3},{"i":517,"name":"\"Хесусик\"","c":"melee","t":"Укол","r":1,"ap":3,"k":60,"a":0,"ac":0,"an":1,"old":"melee","m":4},{"i":522,"name":"Вакидзаси","c":"melee","t":"Взмах","r":1,"ap":3,"k":60,"a":0,"ac":0,"an":14,"old":"melee","m":3},{"i":522,"name":"Вакидзаси","c":"melee","t":"Укол","r":1,"ap":4,"k":60,"a":0,"ac":0,"an":14,"old":"melee","m":4},{"i":574,"name":"Лучевой меч","c":"melee","t":"Удар*","r":1,"ap":3,"k":60,"a":0,"ac":0,"an":12,"old":"melee","m":6},{"i":575,"name":"Бластер","c":"hand","t":"Одиночный","r":24,"ap":3,"k":-1,"a":38,"ac":0,"an":5,"old":"hand","m":6},{"i":576,"name":"Лучевой меч","c":"melee","t":"Удар*","r":1,"ap":3,"k":60,"a":0,"ac":0,"an":11,"old":"melee","m":6},{"i":611,"name":"Топорик","c":"throw","t":"Бросок","r":12,"ap":5,"k":61,"a":0,"ac":0,"an":1,"old":"throw","m":5},{"i":611,"name":"Топорик","c":"melee","t":"Взмах","r":1,"ap":4,"k":61,"a":0,"ac":0,"an":1,"old":"melee","m":3},{"i":613,"name":"Самодельная граната","c":"area","t":"Бросок","r":15,"ap":4,"k":-1,"a":0,"ac":-15,"an":0,"old":"area","m":5},{"i":617,"name":"Тейзер","c":"hand","t":"Одиночный","r":8,"ap":4,"k":-1,"a":38,"ac":0,"an":5,"old":"hand","m":6},{"i":629,"name":"9мм ПП","c":"smg","t":"Одиночный","r":20,"ap":5,"k":-1,"a":121,"ac":0,"an":6,"old":"hand","m":6},{"i":629,"name":"9мм ПП","c":"smg","t":"Очередь","r":12,"ap":6,"k":-1,"a":121,"ac":0,"an":6,"old":"hand","m":7},{"i":630,"name":"Гранатомет","c":"area","t":"Одиночный","r":30,"ap":4,"k":-1,"a":631,"ac":-15,"an":7,"old":"area","m":6},{"i":634,"name":"Гранатомет MGL","c":"area","t":"Одиночный","r":40,"ap":4,"k":-1,"a":631,"ac":-15,"an":8,"old":"area","m":6},{"i":637,"name":"Бумеранг","c":"throw","t":"Бросок","r":24,"ap":5,"k":-1,"a":0,"ac":0,"an":1,"old":"throw","m":5},{"i":638,"name":"Шипованная Кувалда","c":"melee","t":"Взмах","r":2,"ap":4,"k":61,"a":0,"ac":0,"an":3,"old":"melee","m":3},{"i":638,"name":"Шипованная Кувалда","c":"melee","t":"Укол","r":2,"ap":5,"k":61,"a":0,"ac":0,"an":3,"old":"melee","m":4},{"i":639,"name":"Пневмокопье","c":"melee","t":"Укол","r":2,"ap":5,"k":60,"a":0,"ac":0,"an":4,"old":"melee","m":4},{"i":640,"name":"Перчатка Смерти","c":"melee","t":"Удар","r":1,"ap":3,"k":60,"a":0,"ac":0,"an":0,"old":"melee","m":1},{"i":643,"name":"Винтовка калибра .44 Magnum","c":"long","t":"Одиночный","r":30,"ap":5,"k":59,"a":111,"ac":0,"an":7,"old":"long","m":6},{"i":644,"name":"Пистолет-пулемет 14 мм","c":"smg","t":"Одиночный","r":22,"ap":5,"k":-1,"a":33,"ac":0,"an":6,"old":"hand","m":6},{"i":644,"name":"Пистолет-пулемет 14 мм","c":"smg","t":"Очередь","r":14,"ap":6,"k":-1,"a":33,"ac":0,"an":6,"old":"hand","m":7},{"i":646,"name":"Сжигатель","c":"area","t":"Струя","r":3,"ap":6,"k":-1,"a":32,"ac":-25,"an":8,"old":"area","m":8},{"i":647,"name":"Лазерный самопал","c":"hand","t":"Одиночный","r":18,"ap":5,"k":59,"a":38,"ac":0,"an":5,"old":"hand","m":6},{"i":648,"name":"Плазменное Копьё","c":"melee","t":"Укол","r":3,"ap":4,"k":60,"a":39,"ac":0,"an":4,"old":"melee","m":4}], C={"melee":["Ближний бой",0,0,68,48,28,8,2,2,2],"throw":["Прямой бросок",0,0,42,32,16,6,2,2,2],"hand":["Пистолет",0,0,60,40,24,12,6,2,2],"smg":["ПП",0,0,52,36,20,10,5,2,2],"buck":["Картечь",0,0,40,24,8,3,2,2,2],"slug":["Жекан",0,0,46,40,30,20,12,4,2],"long":["Винтовка",4,8,24,40,44,38,30,14,2],"scope":["Оптика",4,16,8,24,44,56,56,40,8],"heavy":["Пулемёт",12,24,16,28,34,30,22,10,2],"bozar":["Бозар",12,24,8,20,36,48,48,32,6]};
+const D=[1,2,3,5,8,12,16,22], anchors=[1,5,9,13,17,25,41], states=['Стоит','Сбит с ног · KD','Без сознания · KO'], zones=['Глаза','Голова','Рука','Нога','Пах','Торс / навскидку'];
+const {min,max,floor,trunc}=Math, clip=(x,l=0,h=95)=>min(h,max(l,x)), aim=w=>w.c!='area' && w.m!=7;
+function E(c,d){
+ let v=C[c].slice(3);
+ for(let i=1;i<anchors.length;i++) if(d<=anchors[i]){
+   let a=anchors[i-1],b=anchors[i];
+   return floor((v[i-1]*(b-d)+v[i]*(d-a)+(b-a)/2)/(b-a));
+ }
+ return v[6]
+}
+function rangeMod(w,d,p,newer){
+ if(w.m<=4)return 0;
+ if(w.k==64){
+  if(newer)return min(8*p,8*(p-2)-4*d+min(5*(d-1),12*max(0,p-2)));
+  if(d<8)return -4*(d+8);
+ }
+ return min(8*p,4*((w.k==64?5:w.k==58?4:2)*(p-2)-d))
+}
+function hit(w,d,s,p,t,z,old=false){
+ if(d>w.r||(!aim(w)&&z!=5))return null;
+ let c=old?w.old:w.c,eye=z==0,tor=z==5,melee=c=='melee';
+ let native=s+rangeMod(w,d,p,!old)+(w.k==59?20:0)-max(0,15+w.ac)-[60,40,30,20,30,0][z]/(w.m<=4?2:1)+(t?40:0);
+ let near=d==1&&[7,8,9,10,13].includes(w.an)&&![385,11,400].includes(w.i)?-30:0;
+ if(c=='area'||(old&&w.m==7))return clip(native+near);
+ if(old){
+  let aa=clip(trunc((s-100)/25),-2,4)+p-6;
+  let [k,b]={hand:[8,2],buck:[6,3],scope:[22,1],heavy:[18,1],long:[16,1],throw:[7,3],melee:[2,0]}[c], e=max(0,(d-k)*b), j=floor(e/2);
+  let cap=[melee?([0,72,55][d]||0):c=='hand'&&d<=3?52-12*(d-1):c=='buck'&&d<=2?52-12*(d-1):c=='long'&&d==1?52:0,
+    max(32,(c=='scope'?88:c=='heavy'?82:84)-j),max(40,88-j),max(48,92-j),max(18,76-e),95][z];
+  let delta=[aa-4*(d-1),aa-e,6+aa-e,8+aa-e,4+aa-2*e,0][z];
+  let lo=eye?(d<=3||melee?5:2):0;
+  if(t){
+   let [bon,mn,ec]=melee?(d==1?[35,25,90]:d==2?[25,15,75]:[0,0,0]):c=='throw'?(d<=3?[20,10,50]:[10,0,10]):
+    d<=3?[25,[0,20,15,10][d],[0,75,65,50][d]]:d<=10?[15,5,d<=6?25:15]:[10,eye?3:0,d<=16?10:5];
+   delta+=bon;lo=max(lo,mn);
+   cap=max(cap,eye?ec:!bon?0:!melee&&c!='throw'&&z==1&&d>3?(d<=10?90:88):c=='throw'&&d>3?0:95)
+  }
+  let x=clip(min(native+delta,max(lo,cap)));
+  let pen=(c=='heavy'?[0,30,14]:['long','scope'].includes(c)?[0,16,4]:[])[d]||0;
+  return max(lo,x<=15?x:max(15,x-pen));
+ }
+ let h=C[c][tor?1:2]*max(0,5-d)/4;
+ let base=max(0,clip(native-(!tor&&t==1?24:0))-h);
+ if(tor)return base;
+ let e=E(c,d),q=clip(floor((s+10)/2)+(melee?0:2*(p-8)),40,100);
+ let bonus=t==2?min(22,floor(2*e/3)):t==1?min(8,floor(e/4)):0;
+ let cap=eye?floor(e*q/100)+bonus:min([0,90,93,95,88][z],[0,42,50,54,38][z]+floor(2*e/3)+bonus);
+ return max(eye?2:0,min(base,cap))
+}
+function draft(w,d,s,plan){
+ let c=w.c;
+ if(!aim(w)||d>w.r)return null;
+ if(c=='bozar'||c=='heavy')return null;
+ let v=plan?{hand:[55,42,30,14,6,6,2,2,2],smg:[55,42,30,14,6,6,2,2,2],buck:[52,40,22,8,3,3,2,2,2],slug:[52,40,22,8,3,3,2,2,2],long:[38,44,40,28,16,16,8,8,3],scope:[16,24,30,36,42,38,38,26,16,8]}[c]:
+ {melee:[70,55],throw:[35,25,12,5,2,2],hand:[55,40,22,10,3,2],smg:[48,36,18,8,2,2],buck:[50,32,12,3,2,2],slug:[50,32,20,3,2,2],long:[40,44,34,22,10,3],scope:[20,30,40,44,24,12]}[c];
+ if(!v)return null; if(plan&&v.length==9)v.push(v[8]);
+ let k=(plan?[1,2,3,6,10,12,14,18,22,99]:c=='melee'?[1,2]:[1,4,8,14,22,99]).findIndex(x=>d<=x);
+ return v[k]==null?null:v[k]+clip(floor((s-100)/15),0,8);
+}
+
+
+const $=id=>document.getElementById(id);
+const desc=w=>(w.i||'—')+' · '+w.name+' / '+w.t+([95,614,641].includes(w.a)?' · '+w.a:'');
+function options(id,items,sel){$(id).innerHTML=items.map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('');$(id).selectedIndex=sel}
+const skills=[80,90,130,190,250];
+options('gun',weapons.map(desc),weapons.findIndex(w=>w.i==143));options('zone',zones,0);options('sk',skills,2);options('pe',[7,8],1);options('state',states,0);
+function table(id,headers,rows){
+ $(id).innerHTML='<table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([on,...cells])=>'<tr class="'+(on?'sel':'')+'">'+cells.map(x=>'<td class="'+(x==null?'dim':'')+'">'+(x??'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+table('table',['Класс','Торс','Прицел',...anchors.map(x=>'d='+x)],Object.values(C).map(x=>[false,...x]));
+const labels=d=>d.map(x=>'d='+x);
+function refresh(){
+ let w=weapons[+$('gun').value],s=skills[+$('sk').value],p=7+(+$('pe').value),t=+$('state').value;
+ for(let o of $('zone').options)o.disabled=(!aim(w)&&o.value!=5);
+ if(!aim(w))$('zone').value=5;
+ let z=+$('zone').value,live=d=>hit(w,d,s,p,t,z),old=d=>hit(w,d,s,p,t,z,true);
+ $('meta').textContent=(C[w.c]?.[0]||'Огонь / площадь')+' · дальность '+w.r+' · '+(w.ap+(z==5?0:1))+' ОД'+(w.a?' · патрон '+w.a:'')+' · эффективный AC '+max(0,15+w.ac)+' · '+({58:'Long Range',59:'Accurate',64:'Scope Range',66:'Night Sight'}[w.k]||'без бонуса к точности');
+ let n=Math.max(8,w.r),x=i=>42+(i-1)*935/(n-1),y=j=>224-2*j,arr=Array.from({length:w.r},(_,i)=>i+1),svg='<svg viewBox="0 0 1000 260" role="img" aria-label="Шанс попадания по дистанции в гексах">';
+ for(let k=0;k<=100;k+=20)svg+='<path d="M42 '+y(k)+'h935" stroke="#364b53"/><text x="0" y="'+(y(k)+5)+'" fill="#bed0d4" font-size="14">'+k+'%</text>';
+ for(let k of Array.from(new Set([1,...Array.from({length:Math.floor(n/(n>30?5:2))},(_,i)=>(i+1)*(n>30?5:2))])))svg+='<text x="'+x(k)+'" y="247" text-anchor="middle" fill="#bed0d4" font-size="15">'+k+'</text>';
+ function line(fn,color,dash){
+ svg+='<polyline stroke="'+color+'" stroke-width="3" stroke-dasharray="'+dash+'" fill="none" points="'+arr.map(d=>x(d)+','+y(fn(d))).join(' ')+'"/>';
+ for(let d of arr)svg+='<circle cx="'+x(d)+'" cy="'+y(fn(d))+'" r="3.5" fill="'+color+'"><title>'+d+' гекс. · '+fn(d)+'%</title></circle>';
+ }
+ $('ceiling').hidden=z!=0;if(z==0)line(d=>E(w.c,d),'#b9c9e6','3 5');line(old,'#ffbe72','7 4');line(live,'#80edc3','none');$('chart').innerHTML=svg+'</svg>';
+ let ds=[1,2,3,5,7,8,12,16,22];table('compare',['Шанс, %',...labels(ds)],[[true,'Предложение',...ds.map(live)],[false,'FIX-196',...ds.map(old)],[false,'Разница, п. п.',...ds.map(d=>live(d)==null?null:live(d)-old(d))]]);
+ $('foot').textContent=aim(w)?'Цена торса указана для выстрела навскидку. При явном выборе торса в окне прицела добавь 1 ОД.':'Для этого режима указан только входной ToHit. Прицеливание в отдельные зоны не моделируется.';
+ const rows=[];for(let u of [0,1,2])for(let q of [7,8])for(let a of [80,130,190])rows.push([t==u&&p==q&&a==s,states[u],q,a,...D.map(d=>hit(w,d,a,q,u,z))]);
+ table('all',['Цель','PE','Навык',...labels(D)],rows);
+ $('cond').textContent=zones[z]+' · '+s+'% · PE '+p+' · '+states[t];
+ let pistol=weapons.find(v=>v.i===8),raw=s+rangeMod(pistol,8,p,false),lim=floor(E('hand',8)*clip(floor((s+10)/2)+2*(p-8),40,100)/100);
+ let sample=(size,tax)=>[60,40,30,20,30,0].map((v,j)=>clip(raw-15+size-v-(j<5?tax:0)));
+ let opt=sample(15,0);opt[0]=max(2,min(lim,raw-70));
+ table('large',['Навык '+s+' · PE '+p,...zones],[[false,'Без MULTIHEX, движок',...sample(0,0)],[false,'Коготь 245, сейчас',...sample(15,0)],[false,'Если вычесть 10 везде, кроме торса',...sample(15,10)],[true,'Тест только для глаз',...opt]]);
+ table('groups',['Оружие',...labels(D)],weapons.filter(v=>[0,4,7,45,25,8,9,242,10,23,15,392,403,283,299,143,287,350,355,387,12,28,11,400,13].includes(v.i)&&v.a!=641&&(z==5||aim(v))).map(v=>[v==w,desc(v),...D.map(d=>hit(v,d,s,p,t,z))]));
+ let dd=[1,2,3,4,5,7,8,9,12,14,15,16,18,19,22,23];
+ table('drafts',['Потолок, %',...dd],[[false,'Из сообщения',...dd.map(d=>draft(w,d,s,false))],[false,'План §9',...dd.map(d=>draft(w,d,s,true))],[true,'Предложение',...dd.map(d=>d>w.r||!aim(w)?null:max(2,floor(E(w.c,d)*clip(floor((s+10)/2)+(w.c=='melee'?0:2*(p-8)),40,100)/100)))]]);
+}
+for(let id of ['gun','zone','sk','pe','state'])$(id).onchange=refresh;
+$('save').onclick=()=>{
+let lines=[['PID','Оружие','Режим','Боеприпас','Дальность','Зона','Цель','PE','Навык','Вариант',...labels(D)]];
+for(let w of weapons)for(let z=0;z<6;z++)if(z==5||aim(w))for(let t of [0,1,2])for(let p of [7,8])for(let s of [80,130,190])for(let b of [false,true])lines.push([w.i,w.name,w.t,w.a,w.r,zones[z],states[t],p,s,b?'FIX-196':'Предложение',...D.map(d=>hit(w,d,s,p,t,z,b))]);
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.map(r=>r.join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='UWE-grid.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+};refresh();
+</script></html>
