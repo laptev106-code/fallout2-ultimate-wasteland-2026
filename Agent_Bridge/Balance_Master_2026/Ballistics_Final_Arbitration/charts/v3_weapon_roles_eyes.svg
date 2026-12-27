@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="420" viewBox="0 0 860 420" style="background:#0f1419;font-family:Segoe UI,Arial,sans-serif">
+<text x="62" y="30" fill="#e6edf3" font-size="16" font-weight="600">UWE-Bal-V3 · Роли оружия в глаза (Стоит, SK=130%, PE=8, AC=15)</text>
+<line x1="62" y1="372.0" x2="650" y2="372.0" stroke="#27313d" stroke-width="1"/>
+<text x="52" y="376.0" fill="#8b949e" font-size="11" text-anchor="end">0%</text>
+<line x1="62" y1="308.0" x2="650" y2="308.0" stroke="#27313d" stroke-width="1"/>
+<text x="52" y="312.0" fill="#8b949e" font-size="11" text-anchor="end">20%</text>
+<line x1="62" y1="244.0" x2="650" y2="244.0" stroke="#27313d" stroke-width="1"/>
+<text x="52" y="248.0" fill="#8b949e" font-size="11" text-anchor="end">40%</text>
+<line x1="62" y1="180.0" x2="650" y2="180.0" stroke="#27313d" stroke-width="1"/>
+<text x="52" y="184.0" fill="#8b949e" font-size="11" text-anchor="end">60%</text>
+<line x1="62" y1="116.0" x2="650" y2="116.0" stroke="#27313d" stroke-width="1"/>
+<text x="52" y="120.0" fill="#8b949e" font-size="11" text-anchor="end">80%</text>
+<line x1="62" y1="52.0" x2="650" y2="52.0" stroke="#27313d" stroke-width="1"/>
+<text x="52" y="56.0" fill="#8b949e" font-size="11" text-anchor="end">100%</text>
+<line x1="62.0" y1="52" x2="62.0" y2="372" stroke="#1c242d" stroke-width="1"/>
+<text x="62.0" y="390" fill="#8b949e" font-size="11" text-anchor="middle">d=1</text>
+<line x1="160.0" y1="52" x2="160.0" y2="372" stroke="#1c242d" stroke-width="1"/>
+<text x="160.0" y="390" fill="#8b949e" font-size="11" text-anchor="middle">d=5</text>
+<line x1="233.5" y1="52" x2="233.5" y2="372" stroke="#1c242d" stroke-width="1"/>
+<text x="233.5" y="390" fill="#8b949e" font-size="11" text-anchor="middle">d=8</text>
+<line x1="331.5" y1="52" x2="331.5" y2="372" stroke="#1c242d" stroke-width="1"/>
+<text x="331.5" y="390" fill="#8b949e" font-size="11" text-anchor="middle">d=12</text>
+<line x1="429.5" y1="52" x2="429.5" y2="372" stroke="#1c242d" stroke-width="1"/>
+<text x="429.5" y="390" fill="#8b949e" font-size="11" text-anchor="middle">d=16</text>
+<line x1="527.5" y1="52" x2="527.5" y2="372" stroke="#1c242d" stroke-width="1"/>
+<text x="527.5" y="390" fill="#8b949e" font-size="11" text-anchor="middle">d=20</text>
+<line x1="650.0" y1="52" x2="650.0" y2="372" stroke="#1c242d" stroke-width="1"/>
+<text x="650.0" y="390" fill="#8b949e" font-size="11" text-anchor="middle">d=25</text>
+<text x="356.0" y="410" fill="#8b949e" font-size="12" text-anchor="middle">Дистанция (гексы)</text>
+<polyline fill="none" stroke="#d29922" stroke-width="2.4" points="62.0,250.4 86.5,260.0 111.0,269.6 135.5,279.2 160.0,288.8 184.5,298.4 209.0,304.8 233.5,314.4 258.0,324.0 282.5,330.4 307.0,336.8 331.5,343.2 356.0,349.6 380.5,349.6 405.0,356.0 429.5,356.0 454.0,362.4 478.5,362.4"/>
+<line x1="666" y1="66" x2="688" y2="66" stroke="#d29922" stroke-width="2.6"/>
+<text x="696" y="70" fill="#c9d1d9" font-size="12">Пистолет 10мм</text>
+<polyline fill="none" stroke="#f85149" stroke-width="2.4" points="62.0,288.8 86.5,298.4 111.0,304.8 135.5,314.4 160.0,324.0 184.5,330.4 209.0,336.8 233.5,346.4 258.0,356.0 282.5,356.0 307.0,362.4 331.5,362.4 356.0,365.6 380.5,365.6 405.0,365.6 429.5,365.6 454.0,365.6 478.5,365.6 503.0,365.6 527.5,365.6 552.0,365.6 576.5,365.6 601.0,365.6 625.5,365.6"/>
+<line x1="666" y1="88" x2="688" y2="88" stroke="#f85149" stroke-width="2.6"/>
+<text x="696" y="92" fill="#c9d1d9" font-size="12">Картечь 95</text>
+<polyline fill="none" stroke="#db61a2" stroke-width="2.4" points="62.0,276.0 86.5,279.2 111.0,285.6 135.5,288.8 160.0,292.0 184.5,298.4 209.0,304.8 233.5,308.0 258.0,314.4 282.5,317.6 307.0,324.0 331.5,330.4 356.0,333.6 380.5,336.8 405.0,343.2 429.5,346.4 454.0,349.6 478.5,352.8 503.0,356.0 527.5,356.0 552.0,356.0 576.5,359.2 601.0,362.4 625.5,362.4"/>
+<line x1="666" y1="110" x2="688" y2="110" stroke="#db61a2" stroke-width="2.6"/>
+<text x="696" y="114" fill="#c9d1d9" font-size="12">Жекан 614</text>
+<polyline fill="none" stroke="#a371f7" stroke-width="2.4" points="62.0,314.4 86.5,308.0 111.0,301.6 135.5,295.2 160.0,288.8 184.5,285.6 209.0,285.6 233.5,285.6 258.0,285.6 282.5,285.6 307.0,288.8 331.5,292.0 356.0,295.2 380.5,298.4 405.0,304.8 429.5,308.0 454.0,311.2 478.5,317.6 503.0,320.8 527.5,324.0 552.0,327.2 576.5,330.4 601.0,336.8 625.5,340.0 650.0,343.2"/>
+<line x1="666" y1="132" x2="688" y2="132" stroke="#a371f7" stroke-width="2.6"/>
+<text x="696" y="136" fill="#c9d1d9" font-size="12">Hunting Rifle</text>
+<polyline fill="none" stroke="#3fb950" stroke-width="2.4" points="62.0,343.2 86.5,336.8 111.0,330.4 135.5,320.8 160.0,314.4 184.5,304.8 209.0,298.4 233.5,292.0 258.0,285.6 282.5,279.2 307.0,279.2 331.5,272.8 356.0,272.8 380.5,272.8 405.0,272.8 429.5,272.8 454.0,272.8 478.5,272.8 503.0,279.2 527.5,279.2 552.0,285.6 576.5,285.6 601.0,292.0 625.5,292.0 650.0,298.4"/>
+<line x1="666" y1="154" x2="688" y2="154" stroke="#3fb950" stroke-width="2.6"/>
+<text x="696" y="158" fill="#c9d1d9" font-size="12">Sniper 143</text>
+<polyline fill="none" stroke="#58a6ff" stroke-width="2.4" points="62.0,352.8 86.5,346.4 111.0,340.0 135.5,333.6 160.0,327.2 184.5,320.8 209.0,314.4 233.5,308.0 258.0,301.6 282.5,298.4 307.0,292.0 331.5,288.8 356.0,285.6 380.5,285.6 405.0,285.6 429.5,285.6 454.0,285.6 478.5,288.8 503.0,292.0 527.5,295.2 552.0,298.4 576.5,304.8 601.0,304.8 625.5,311.2 650.0,314.4"/>
+<line x1="666" y1="176" x2="688" y2="176" stroke="#58a6ff" stroke-width="2.6"/>
+<text x="696" y="180" fill="#c9d1d9" font-size="12">Bozar 350</text>
+</svg>
