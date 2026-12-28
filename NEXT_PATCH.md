@@ -22,14 +22,19 @@ UPDATED_BY: GPT-Dots
 |---|---|---|---|
 | BASE | READY | Antigravity | Накопленные изменения до 1.1.2. Проверить перенос в оба канала при сборке. |
 | FIX-197 | TESTING | Antigravity | NPC Variety v2.0 установлен. Проверить города и гулей в Гекко. |
-| FIX-198-R2 | TESTING | Codex | Установлено в Gameplay. Независимая проверка Antigravity и бой на сохранении владельца ещё нужны. |
-| FIX-198-NIGHT | TESTING | GPT-Dots | Gameplay DAT 359e63b29ff2; overlay/live 44/44, balance PASS, 10,751,512 model checks; Antigravity review and playtest pending. |
+| FIX-198-R2 | TESTING | Codex | Установлено; независимое офлайн-ревью PASS. Владелец начал живую проверку, KD/KO по всем зонам требует разбора. |
+| FIX-198-NIGHT | TESTING | GPT-Dots | Gameplay DAT 359e63b29ff2; overlay/live 44/44, balance PASS, 10,751,512 model checks; Antigravity offline review complete; confirmed P2 hook conflict needs resolution; runtime test open. |
+| FIX-198-P2 | TESTING | Antigravity | Изолированный P2-кандидат не внедрён; подтвердить порядок HOOK_TOHIT и закрыть cap-неоднозначность. |
+| FIX-198-KD-REVIEW | PLANNED | UNASSIGNED | Фидбэк владельца: голова 60→68, глаза около 35 после падения. Проверить KD/KO по зонам до READY R2; не вносить правки без доказательств. |
+| COMPANION-AI | PLANNED | UNASSIGNED | Сулик/Вик: выбор дистанции, перемещения, трата ОД. Отдельная ветка вне 1.1.3 без согласования. |
 | DELIVERY | TESTING | UNASSIGNED | Назначить одного сборщика. Пересобрать метаданные, лаунчер, stage и оба пакета после приёмки. |
 | SKILLS | PLANNED | UNASSIGNED | Навыки, перки, BleedoutV3 + Doctor. Вне состава 1.1.3. |
 
 **FIX-198-R2**. [Эталон и результаты](Agent_Bridge/Balance_Master_2026/GPT/V32_Rev2/RESULTS_RU.md) и [задание на проверку](Agent_Bridge/Balance_Master_2026/GPT/V32_Rev2/ANTIGRAVITY.md). Gameplay DAT 9a226f3fbd79, внешние checksums.json 4cd1783dc15d. INI без новых ключей. До пересборки проверка --stage должна показать расхождение.
 
-**FIX-198-NIGHT**: [candidate and audit](Agent_Bridge/Balance_Master_2026/GPT/V32_Night_Dot/). R2 is the historical baseline (DAT 9a226f3fbd79); current Gameplay DAT 359e63b29ff2, INT ea90c925449f, INI 6fd292e8a45c, checksums 821e33565052. Stage/ZIP/EXE remain stale. R2 acceptance is a required dependency, not automatically closed when ownership moves to NIGHT. TESTING: offline gates passed; see [RESULTS_RU.md](Agent_Bridge/Balance_Master_2026/GPT/V32_Night_Dot/RESULTS_RU.md), [independent review assignment](Agent_Bridge/Balance_Master_2026/GPT/V32_Night_Dot/ANTIGRAVITY.md) and [reproducible model](Agent_Bridge/Balance_Master_2026/GPT/V32_Night_Dot/independent_model.py). Antigravity review and in-game verification pending.
+**FIX-198-NIGHT**: [candidate and audit](Agent_Bridge/Balance_Master_2026/GPT/V32_Night_Dot/). R2 is the historical baseline (DAT 9a226f3fbd79); current Gameplay DAT 359e63b29ff2, INT ea90c925449f, INI 6fd292e8a45c, checksums 821e33565052. Stage/ZIP/EXE remain stale. R2 acceptance is a required dependency, not automatically closed when ownership moves to NIGHT. TESTING: offline gates passed; see [RESULTS_RU.md](Agent_Bridge/Balance_Master_2026/GPT/V32_Night_Dot/RESULTS_RU.md), [independent review assignment](Agent_Bridge/Balance_Master_2026/GPT/V32_Night_Dot/ANTIGRAVITY.md) and [reproducible model](Agent_Bridge/Balance_Master_2026/GPT/V32_Night_Dot/independent_model.py). Antigravity offline review completed; see [REVIEW_ANTIGRAVITY.md](Agent_Bridge/Balance_Master_2026/GPT/V32_Night_Dot/REVIEW_ANTIGRAVITY.md). P2 not deployed; in-game verification still open.
+
+**Новая передача 28.12.2026:** [единый отчёт и задание для Astra / Antigravity](Docs/PLAYTEST_20261228_HANDOFF.md). Сохранять текущую оптику по решению владельца. KD/KO и companion AI — отдельные наблюдения игрока, не подтверждённые дефекты. HOLD=YES.
 
 ## 2. Правила работы из нескольких чатов
 

@@ -1,0 +1,68 @@
+--- candidate/gl_combat_ballistics.ssl
++++ candidate_antigravity_p2/gl_combat_ballistics.ssl
+@@ -135,7 +135,7 @@
+ variable cfg_sneak_bonus := 4;
+ variable cfg_show_msg := 1;
+ variable cfg_debug := 0;
+-variable night_on := 0, night_quote_pen := 0;
++variable night_on := 0, night_quote_pen := 0, night_grn_on := 0, night_grn_wpns := 0, night_grn_ammo := 0;
+ procedure night_penalty(variable attacker, variable target, variable w, variable atk_type);
+ 
+ // Companion LOF sidestep config
+@@ -1394,12 +1394,46 @@
+ end
+ 
+ // FIX-198-NIGHT: add only the missing NPC light component; never alter hero R2.
++procedure night_ini_ints(variable key) begin
++   variable txt, fields, el, n := 0, vals := temp_array_list(0);
++   txt := get_ini_string(key);
++   if (typeof(txt) != VALTYPE_STR or txt == "") then return vals;
++   fields := string_split(txt, ",");
++   foreach el in fields begin
++      if (el != "") then begin
++         resize_array(vals, n + 1);
++         vals[n] := atoi(el);
++         n++;
++      end
++   end
++   return vals;
++end
++
++procedure night_grenade_override(variable w) begin
++   variable ammo_pid;
++   if (not night_grn_on or w <= 0 or obj_type(w) != OBJ_TYPE_ITEM or obj_item_subtype(w) != item_type_weapon) then return 0;
++   if (night_grn_wpns and is_in_array(obj_pid(w), night_grn_wpns)) then return 1;
++   ammo_pid := get_weapon_ammo_pid(w);
++   if (ammo_pid > 0 and night_grn_ammo and is_in_array(ammo_pid, night_grn_ammo)) then return 1;
++   return 0;
++end
++
+ procedure night_init begin
+    night_on := 0;
++   night_grn_on := 0;
++   if (night_grn_wpns) then begin free_array(night_grn_wpns); night_grn_wpns := 0; end
++   if (night_grn_ammo) then begin free_array(night_grn_ammo); night_grn_ammo := 0; end
+    if (cb_ini("NightFairness|Enabled") != 1) then return;
+    if (read_int(0x47A9C4) != 0x1F7CC085 or read_int(0x47A9CF) != 0xFA81167C or read_int(0x47A9DF) != 0x9490848B) then begin
+       if (cfg_debug) then debug_msg("FIX-198-NIGHT: unknown executable, disabled");
+       return;
++   end
++   night_grn_on := (get_ini_setting("mods\\fo2tweaks.ini|main|improved_grenades") == 1);
++   if (night_grn_on) then begin
++      night_grn_wpns := night_ini_ints("mods\\fo2tweaks.ini|improved_grenades|weapons");
++      fix_array(night_grn_wpns);
++      night_grn_ammo := night_ini_ints("mods\\fo2tweaks.ini|improved_grenades|ammo");
++      fix_array(night_grn_ammo);
+    end
+    night_on := 1;
+ end
+@@ -1789,6 +1823,9 @@
+       // light component without new aimed curves. Unknown upstream falls through.
+       if (night_pen > 0 and bodypart >= 0 and bodypart <= BODY_UNCALLED and attacker != target) then begin
+          night_n := night_near(attacker,target,w);
++         // P2 fix: fo2tweaks gl_g_grenades_tohit overwrites arg0+arg7 from arg7,
++         // wiping EcCo near_mod on PID 13(ammo 14)/270/630/634 at d<=1.
++         if (not night_contract(capped_hit,raw_hit,night_n) and night_n != 0 and night_grenade_override(w) and night_contract(capped_hit,raw_hit,0)) then night_n := 0;
+          if (night_contract(capped_hit,raw_hit,night_n)) then begin
+             night_base := raw_hit + night_n - night_pen;
+             new_hit := cb_clip(night_base,-100,95) if night_n else v32_min(night_base,95);
