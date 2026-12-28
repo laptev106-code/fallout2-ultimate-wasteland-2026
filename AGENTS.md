@@ -7,9 +7,10 @@
 The Product Owner works in parallel across **Antigravity** and **ChatGPT / Codex / Dots**. To prevent drift, duplicate work, or overwritten files:
 
 ### 1. Before Starting Any Task
-1. Read [`Fallout.md`](Fallout.md) **Section 0 (`Live Sync Log`, lines 1–65 only — never bulk-read the whole file)**.
-2. Grep [`PATCHES_REGISTRY.md`](PATCHES_REGISTRY.md) for relevant `FIX-XX` IDs (never read in full).
-3. Check `git status` and timestamps of target files before editing.
+1. Read NEXT_PATCH.md and Fallout.md §0 before edits. Follow NEXT_PATCH.md §§1-3 for ownership, Git sync, review and release. Update only your task and reviewed Docs/PATCH_INPUTS.json entries. Never overwrite another chat's edits. Run py -B tools/check_patch_board.py after coordination changes. For staging add --stage, before release require --release success plus independent release tests. Building does not authorize signing or publishing. Do not start a game, launcher or verify_engine_launch.py without explicit permission. Do not push unrelated changes. Archive delivered channels before rotating a RELEASED board.
+2. Read [`Fallout.md`](Fallout.md) **Section 0 (`Live Sync Log`, lines 1–65 only — never bulk-read the whole file)**.
+3. Grep [`PATCHES_REGISTRY.md`](PATCHES_REGISTRY.md) for relevant `FIX-XX` IDs (never read in full).
+4. Check `git status` and timestamps of target files before editing.
 
 ### 2. After Finishing Any Meaningful Change, Fix, Build, or Packaging Step
 1. **Prepend one concise dated entry** at the top of `Fallout.md` **Section 0 (`### Журнал обмена статусами (Live Sync Log):`)**:
