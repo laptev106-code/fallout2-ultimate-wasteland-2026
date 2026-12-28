@@ -131,12 +131,12 @@
       null
     ],
     "Fallout2_Gameplay/mods/combat_ballistics.dat": [
-      "FIX-198-R2",
-      "9ebc7075e1b70b40c9c3e89f30687428b0e6b58793ea299522182cbe82d1c71f"
+      "FIX-198-NIGHT",
+      "359e63b29ff2cd0c43a39a4446f8005a1b21031ba572372caecb66d6dbe0e7ab"
     ],
     "Fallout2_Gameplay/mods/combat_ballistics.ini": [
-      "FIX-198-R2",
-      "4b9a016f39cfa7370a270e0f38dd41453fa81f32419af227f7f211e35548aec0"
+      "FIX-198-NIGHT",
+      "6fd292e8a45ceec54652c0b3d75da857d022d554000d370eabbc2c139780609d"
     ],
     "Fallout2_Gameplay/mods/companion_revive.ini": [
       "BASE",
@@ -220,7 +220,7 @@
     ],
     "MASTER_CHANGELOG.md": [
       "DELIVERY",
-      "f3aeddfdc17d9774116904d7eff63b408449ca25775ef7ebf92a735b4ad6ac46"
+      "33dee4f35538dc099ceda7d65615c0d7809e9abb5fbfaa06bc102918d0d9f587"
     ],
     "balance_presets/rework_2026/ecco_config/misc.ini": [
       "BASE",
@@ -236,7 +236,7 @@
     ],
     "checksums.json": [
       "DELIVERY",
-      "3009f939913db8dec28c547f1262455f4515e8f631ea86d82313ad012aa0ddc4"
+      "821e33565052a6d87a24758849fcbf3084cc4426ea5ea18d59272128b3827456"
     ],
     "launcher_nextgen/ui/assets/posters/combat_ballistics.png": [
       "DELIVERY",

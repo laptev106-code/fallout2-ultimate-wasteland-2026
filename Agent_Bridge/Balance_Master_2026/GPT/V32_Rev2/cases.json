@@ -1,0 +1,234 @@
+{
+ "0_0": {
+  "pid": 0,
+  "melee": true,
+  "perk": -1,
+  "ac": 0,
+  "st": 0,
+  "role": "melee"
+ },
+ "4_0": {
+  "pid": 4,
+  "melee": true,
+  "perk": -1,
+  "ac": 0,
+  "st": 2,
+  "role": "melee"
+ },
+ "7_0": {
+  "pid": 7,
+  "melee": true,
+  "perk": -1,
+  "ac": 0,
+  "st": 4,
+  "role": "melee"
+ },
+ "45_0": {
+  "pid": 45,
+  "melee": false,
+  "perk": -1,
+  "ac": 0,
+  "st": 3,
+  "role": "throw"
+ },
+ "8_29": {
+  "pid": 8,
+  "melee": false,
+  "perk": -1,
+  "ac": 0,
+  "st": 3,
+  "role": "hand"
+ },
+ "241_34": {
+  "pid": 241,
+  "melee": false,
+  "perk": 60,
+  "ac": 0,
+  "st": 5,
+  "role": "hand"
+ },
+ "394_358": {
+  "pid": 394,
+  "melee": false,
+  "perk": -1,
+  "ac": -20,
+  "st": 4,
+  "role": "hand"
+ },
+ "16_38": {
+  "pid": 16,
+  "melee": false,
+  "perk": 59,
+  "ac": 0,
+  "st": 3,
+  "role": "hand"
+ },
+ "9_29": {
+  "pid": 9,
+  "melee": false,
+  "perk": -1,
+  "ac": 0,
+  "st": 4,
+  "role": "smg"
+ },
+ "283_357": {
+  "pid": 283,
+  "melee": false,
+  "perk": -1,
+  "ac": 0,
+  "st": 6,
+  "role": "smg"
+ },
+ "94_95": {
+  "pid": 94,
+  "melee": false,
+  "perk": -1,
+  "ac": -20,
+  "st": 4,
+  "role": "buck"
+ },
+ "94_614": {
+  "pid": 94,
+  "melee": false,
+  "perk": -1,
+  "ac": 0,
+  "st": 4,
+  "role": "slug"
+ },
+ "242_95": {
+  "pid": 242,
+  "melee": false,
+  "perk": -1,
+  "ac": -20,
+  "st": 5,
+  "role": "buck"
+ },
+ "268_614": {
+  "pid": 268,
+  "melee": false,
+  "perk": -1,
+  "ac": 0,
+  "st": 6,
+  "role": "slug"
+ },
+ "10_34": {
+  "pid": 10,
+  "melee": false,
+  "perk": 58,
+  "ac": 0,
+  "st": 5,
+  "role": "long"
+ },
+ "23_35": {
+  "pid": 23,
+  "melee": false,
+  "perk": 58,
+  "ac": 0,
+  "st": 5,
+  "role": "long"
+ },
+ "351_363": {
+  "pid": 351,
+  "melee": false,
+  "perk": -1,
+  "ac": 0,
+  "st": 5,
+  "role": "long"
+ },
+ "403_363": {
+  "pid": 403,
+  "melee": false,
+  "perk": 66,
+  "ac": 0,
+  "st": 5,
+  "role": "long"
+ },
+ "118_39": {
+  "pid": 118,
+  "melee": false,
+  "perk": 58,
+  "ac": 0,
+  "st": 5,
+  "role": "long"
+ },
+ "233_39": {
+  "pid": 233,
+  "melee": false,
+  "perk": 58,
+  "ac": 0,
+  "st": 6,
+  "role": "long"
+ },
+ "392_358": {
+  "pid": 392,
+  "melee": false,
+  "perk": 58,
+  "ac": -20,
+  "st": 6,
+  "role": "long"
+ },
+ "643_111": {
+  "pid": 643,
+  "melee": false,
+  "perk": 59,
+  "ac": 0,
+  "st": 4,
+  "role": "long"
+ },
+ "287_34": {
+  "pid": 287,
+  "melee": false,
+  "perk": 64,
+  "ac": 0,
+  "st": 5,
+  "role": "scope"
+ },
+ "143_363": {
+  "pid": 143,
+  "melee": false,
+  "perk": 64,
+  "ac": 0,
+  "st": 5,
+  "role": "scope"
+ },
+ "350_610": {
+  "pid": 350,
+  "melee": false,
+  "perk": 64,
+  "ac": -10,
+  "st": 7,
+  "role": "bozar"
+ },
+ "355_34": {
+  "pid": 355,
+  "melee": false,
+  "perk": 58,
+  "ac": 0,
+  "st": 6,
+  "role": "heavy"
+ },
+ "387_363": {
+  "pid": 387,
+  "melee": false,
+  "perk": -1,
+  "ac": 0,
+  "st": 7,
+  "role": "heavy"
+ },
+ "352_359": {
+  "pid": 352,
+  "melee": false,
+  "perk": -1,
+  "ac": 0,
+  "st": 5,
+  "role": "smg"
+ },
+ "391_359": {
+  "pid": 391,
+  "melee": false,
+  "perk": 66,
+  "ac": 0,
+  "st": 6,
+  "role": "smg"
+ }
+}

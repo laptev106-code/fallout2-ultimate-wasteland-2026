@@ -71,7 +71,8 @@ def check(root, stage=False, release=False):
             require(not diff, f"{label} drift ({len(diff)}): {diff[:8]}")
         require(hashlib.sha256((root / lock).read_bytes()).hexdigest() == manifest["allowlist_sha256"], "Stale stage lock")
 
-    blocked = [key for key in sorted(used) if tasks[key][0] != "READY" or tasks[key][1] == "UNASSIGNED"]
+    required = used | {key for key, (state, _) in tasks.items() if state in ("IMPLEMENTING", "TESTING")}
+    blocked = [key for key in sorted(required) if tasks[key][0] != "READY" or tasks[key][1] == "UNASSIGNED"]
     if config["RELEASE_HOLD"] != "NO":
         blocked.append("HOLD")
     if config["RELEASE_OWNER"].strip() in ("", "UNASSIGNED"):
