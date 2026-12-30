@@ -161,3 +161,16 @@ e4d56b4787ce78ba256097684f1fc7f326f70271c71b1c1c3ce794951067550c  109887652   ma
 - **Логи плейтеста `UWE_Analytics`:** `Agent_Bridge/Work_Sync_20261230/UWE_Analytics/{local.ini,p1.ini,p2.ini}` (`16` атак, `A#1..A#16`). При переносе домой не затереть свои старые страницы `p1/p2` без бэкапа.
 - **Только локально (`.dat` вне Git, пересобрать дома):** `npc_variety.dat`, `qa_medicine_nagor_revive.dat`, `ecco_top_compat.dat`, `combat_ballistics.dat`, `patch099.dat` (`tools/uwe_analytics/build.py`), `patch098.dat`.
 - **Важно про приватность:** репозиторий `laptev106-code/fallout2-ultimate-wasteland-2026` имеет видимость `PUBLIC`; в `SLOT00` и `p1/p2.ini` только игровое состояние без паролей/ключей/путей ОС.
+
+### 10. Финальная синхронизация конца дня с рабочего ПК (30.12.2026 18:50 UTC / 21:50 МСК)
+- **Свежие сейвы (`Agent_Bridge/Work_Sync_20261230/SAVEGAME/`):**
+  - `SLOT00` (`21:45:18`, `38` файлов, `283 856` Б, `RSnich`, Арройо).
+  - `SLOT01` (`21:49:24`, `39` файлов, `358 444` Б, `RSnich`, Арройо - самый свежий).
+  - `slotdat.ini` (`ListNum=1`, `PageOffset=0`).
+- **Все логи плейтеста (`Agent_Bridge/Work_Sync_20261230/UWE_Analytics/`):** `local.ini` + `p1.ini .. p8.ini` (`9` файлов, `76 976` Б).
+- **Новые материалы, добавленные после коммита `4b2ec26`:**
+  - `Agent_Bridge/THROWING_PROBLEM_REPORT_20261230_RU.md` (полный разбор метания `RPU/EcCo/UWE/MR` + `p1+p2.ini`).
+  - `Agent_Bridge/PROMPT_GPT_DOT_THROWING_BALANCE_20261230_RU.md` (детальный промт на 8 блоков для GPT/AI Dot -> ответ в `THROWING_BALANCE_SOLUTION_DOT_RU.md`).
+  - `IDEAS_BACKLOG.md`: добавлены `IDEA-003` (оружие `MR v1.0.2`, позже `Sonora`/`Nevada`), `IDEA-004` (дополнение к «Закону Пустоши» / `FIX-214`), `IDEA-005` (карма/репутация `Q-REP-KARMA`).
+  - `Docs/PLAYTEST_FIX_QUEUE_20261230_RU.md`: доведены до готовых техспек `FIX-210..215`, `STATS-V5.1`, `BAL-THROW-CRIT`, `WAKIZASHI-PRO-REVERT`, `INI-MODS-PREFIX`, `AREA-LOOT-CORPSES`, `Q-REP-KARMA`, `Q-OWNER-1-COMPAT`, `HEX-ZIGZAG`.
+- **Корень бага маленькой глобальной карты (`FIX-215`):** `ddraw.ini` НЕ сброшен (`ExpandWorldMap=1`, `WideWorldMap=1`). В живом `f2_res.ini:28-29` стоит `SCR_WIDTH=960, SCR_HEIGHT=540`, а рамки `.frm` имеют размер `890x720` (`worldmap.frm`) и `1280x720` (`worldmap_wide/ws.frm`). Вернуть `1280x720` в `f2_res.ini` и убрать `960x540` из пресета лаунчера для `Fallout2_Gameplay`.
