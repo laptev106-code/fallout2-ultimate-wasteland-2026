@@ -99,10 +99,8 @@ def source(project, installed, rel):
         raise ValueError(f"Forbidden release destination: {rel}")
     base = Path(project).absolute()
     name = rel
-    if scope.personalized(rel) or rel in PRESET_RATES:
+    if scope.personalized(rel) or scope.is_mutable_order(rel) or scope.is_migrated_config(rel) or rel in PRESET_RATES:
         name = "installer/release_defaults/" + rel
-    elif rel == "Fallout2_Gameplay/mods/combat_ballistics.dat" and (base / "mods/combat_ballistics.dat").is_file():
-        name = "mods/combat_ballistics.dat"
     elif scope.lane(rel) != "launcher":
         base = Path(installed).absolute()
     elif rel == EXE:
@@ -193,6 +191,17 @@ def check_payload(sources, files):
         real = indexed.get(key)
         if not real or real["size"] != entry["size"] or real["sha256"] != entry["sha256"]:
             raise ValueError(f"Integrity mismatch: {rel}")
+        if "order_variants" in entry:
+            if not isinstance(entry["order_variants"], list) or not entry["order_variants"]:
+                raise ValueError(f"Invalid order_variants: {rel}")
+            for var in entry["order_variants"]:
+                if (not isinstance(var, dict) or var.get("mode") not in scope.BALANCE_MODES
+                        or var.get("voice") not in ("russian", "english")
+                        or not re.fullmatch("[0-9a-f]{64}", str(var.get("sha256", "")))
+                        or not isinstance(var.get("size"), int) or var["size"] <= 0):
+                    raise ValueError(f"Invalid order_variants entry: {rel}")
+            if scope.is_mutable_order(rel) and "fallout2_gameplay/mods/combat_ballistics.dat" not in indexed:
+                raise ValueError("Missing combat_ballistics.dat required for balance switcher")
     version = read(sources["version.json"])
     for key in ("game_version", "launcher_version"):
         if not re.fullmatch(r"\d+\.\d+\.\d+", version[key]):
@@ -206,7 +215,7 @@ def inno_files(sources, files):
         dest = Path(rel)
         folder = "{app}" + (("\\" + str(dest.parent).replace("/", "\\")) if dest.parent != Path(".") else "")
         flags = "ignoreversion"
-        if scope.personalized(rel):
+        if scope.personalized(rel) or scope.is_mutable_order(rel) or scope.is_migrated_config(rel):
             flags += " onlyifdoesntexist uninsneveruninstall"
         lines.append(f'Source: "{sources[rel]}"; DestDir: "{folder}"; DestName: "{dest.name}"; '
                      f'Hash: "{files[rel]["sha256"]}"; Flags: {flags}; Components: {component(rel)}')

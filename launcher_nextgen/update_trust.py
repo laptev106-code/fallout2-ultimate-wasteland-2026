@@ -5,7 +5,7 @@ import hashlib
 # An empty table disables network updates but not local play.
 TEST_ONLY = False
 PUBLIC_KEYS_HEX = (
-    "aa048e5c815caf17a14a0a199518ba1752faa1b3c28533fcb1167d9f434411c6",
+    "e85e53e133b46a47cf524407f13728e00a21bccbee709bb17368e9f77d91dbf7",
 )
 PINNED_KEYS = {
     hashlib.sha256(bytes.fromhex(value)).hexdigest(): bytes.fromhex(value)

@@ -54,6 +54,9 @@ class LauncherBridge:
         self._updated = "--updated" in sys.argv and (Path(root_dir)/"_update_staging/transaction.json").exists()
         self._commit_pending = False
         self._last_drs = None
+        self._migration_status = None
+        self._migration_blocked = False
+        self._migration_block_reason = ""
         if updater.is_game_running():
             # Read-only launcher while any supported engine is active. No INI recovery or DRS.
             if self._updated:
@@ -61,15 +64,41 @@ class LauncherBridge:
             return
         if self._updated:
             updater.enlist_config(Path(root_dir))
-        updater.migrate_gameplay(root_dir)
+        ini_mig = updater.migrate_gameplay(root_dir)
+        if isinstance(ini_mig, dict) and ini_mig.get("conflicts") and self._updated:
+            stage = Path(self.root_dir) / "_update_staging"
+            if stage.is_dir():
+                try:
+                    with (stage / "update_error.log").open("a", encoding="utf-8") as f:
+                        for c_msg in ini_mig["conflicts"]:
+                            print(datetime.now().isoformat(), f"migrate_gameplay conflict: {c_msg}", file=f)
+                except OSError:
+                    pass
+        mig = updater.migrate_gameplay_order(root_dir)
+        self._migration_status = mig
+        if isinstance(mig, dict) and mig.get("status") == "blocked":
+            self._migration_blocked = True
+            self._migration_block_reason = str(mig.get("reason") or "migrate_gameplay_order_blocked")
+            if self._updated:
+                stage = Path(self.root_dir) / "_update_staging"
+                if stage.is_dir():
+                    try:
+                        with (stage / "update_error.log").open("a", encoding="utf-8") as f:
+                            print(datetime.now().isoformat(), f"migrate_gameplay_order blocked: {self._migration_block_reason}", file=f)
+                    except OSError:
+                        pass
         # The updater merges missing keys. Do not replay global preferences over per-profile INIs.
-        for _, profile in self._installed_components():
+        for label, profile in self._installed_components():
+            if label == "Gameplay" and self._migration_blocked:
+                continue
             self._enforce_hardware_thermal_guards(profile)
         if not self._updated and self._installed_components() and not updater.is_game_running():
             self._sync_saved_drs()
 
     def confirm_ui_ready(self):
         with self.updater.gate:
+            if self._migration_blocked or updater.read_balance_recovery_marker(self.root_dir) is not None:
+                return False
             if not self._updated or self._commit_pending:
                 return True
             root = Path(self.root_dir)
@@ -358,56 +387,340 @@ class LauncherBridge:
         }
 
     def _sync_language_voice_mods(self, target_dir: str, voice_lang: str):
-        """Переключает архивы озвучки (RU / EN) в mods_order.txt."""
+        """Переключает архивы озвучки (RU / EN) через единый чистый рендерер mods_order.txt."""
+        import update_scope
         mods_dir = os.path.join(target_dir, "mods")
         order_path = os.path.join(mods_dir, "mods_order.txt")
         if not os.path.isfile(order_path):
             return
+        if os.path.isfile(os.path.join(mods_dir, "mods_order.ini")):
+            return
+        raw = Path(order_path).read_bytes()
+        avail = {name for name in os.listdir(mods_dir)} if os.path.isdir(mods_dir) else set()
+        try:
+            updated = update_scope.render_mods_order(raw, voice=voice_lang, balance=None, available_files=avail)
+        except ValueError:
+            # Не перезаписываем пользовательский или повреждённый список.
+            return
+        if updated != raw:
+            tmp_p = order_path + ".tmp"
+            with open(tmp_p, "wb") as f:
+                f.write(updated)
+            os.replace(tmp_p, order_path)
 
-        is_en = (str(voice_lang).lower() == "english")
-        has_en_main = os.path.isfile(os.path.join(mods_dir, "en_Voice.dat"))
-        has_ru_main = os.path.isfile(os.path.join(mods_dir, "upu_russian_sound.dat"))
-        if is_en and not has_en_main and has_ru_main:
-            is_en = False
-        elif (not is_en) and not has_ru_main and has_en_main:
-            is_en = True
-        en_mods = {"en_voice.dat", "en_cassidy_voice.dat"}
-        ru_mods = {"upu_russian_sound.dat", "cassidy_voice_joey_bracken_hq.dat"}
+    def _has_patchfile_conflict(self, target_dir: str, dat_name: str) -> str:
+        ddraw_path = os.path.join(target_dir, "ddraw.ini")
+        if not os.path.isfile(ddraw_path):
+            return ""
+        raw = Path(ddraw_path).read_bytes()
+        for line in raw.splitlines():
+            s = line.strip()
+            if not s or s.startswith((b";", b"#")) or b"=" not in s:
+                continue
+            k, v = s.split(b"=", 1)
+            kl = k.strip().lower()
+            if kl.startswith(b"patchfile") and dat_name.encode("ascii") in v.strip().lower():
+                return k.strip().decode("latin1", errors="ignore")
+        return ""
+
+    def _gameplay_balance_state(self) -> dict:
+        """Read effective and persisted Gameplay balance mode directly from disk."""
+        import update_scope
+        labels = {label for label, _ in self._installed_components()}
+        if "Gameplay" not in labels:
+            return {
+                "available": False,
+                "mode": "hd_canon",
+                "persistedMode": "hd_canon",
+                "effectiveMode": "hd_canon",
+                "voice": "unknown",
+                "reason": "hd_only",
+            }
+        gp_dir = self.gameplay_dir
+        mods_dir = os.path.join(gp_dir, "mods")
+        order_path = os.path.join(mods_dir, "mods_order.txt")
+        ini_path = os.path.join(mods_dir, "rpg_balance_2026.ini")
+        try:
+            prefs = self._preferences()
+        except Exception:
+            prefs = {}
+        persisted_raw = str(prefs.get("gameplayBalance", "")).strip().lower()
+        persisted = persisted_raw if persisted_raw in update_scope.BALANCE_MODES else "uwe"
+
+        recovery = updater.read_balance_recovery_marker(self.root_dir)
+        if recovery is not None:
+            failed_list = recovery.get("rollback_failed") or []
+            failed_txt = ", ".join(str(x) for x in failed_list) if failed_list else str(recovery.get("reason") or "неполный откат")
+            return {
+                "available": False,
+                "mode": "blocked",
+                "persistedMode": persisted,
+                "effectiveMode": "blocked",
+                "voice": "unknown",
+                "recoveryRequired": True,
+                "recoveryMarker": updater.BALANCE_RECOVERY_REL,
+                "reason": f"Требуется восстановление после неполного отката баланса ({failed_txt}). Сверьте файлы с Backups/balance_switch_last/.",
+            }
+        if getattr(self, "_migration_blocked", False):
+            return {
+                "available": False,
+                "mode": "blocked",
+                "persistedMode": persisted,
+                "effectiveMode": "blocked",
+                "voice": "unknown",
+                "migrationBlocked": True,
+                "reason": f"Миграция порядка модов заблокирована: {self._migration_block_reason}",
+            }
+
+        if os.path.isfile(os.path.join(mods_dir, "mods_order.ini")):
+            return {"available": False, "mode": "custom", "persistedMode": persisted, "effectiveMode": "custom",
+                    "voice": "unknown", "reason": "Обнаружен конкурирующий файл mods_order.ini."}
+        patch_conflict = self._has_patchfile_conflict(gp_dir, update_scope.BALANCE_DAT)
+        if patch_conflict:
+            return {"available": False, "mode": "custom", "persistedMode": persisted, "effectiveMode": "custom",
+                    "voice": "unknown", "reason": f"Конфликт в ddraw.ini: активный ключ {patch_conflict} ссылается на {update_scope.BALANCE_DAT}."}
+        required_active = ("rpu.dat", "rpu_y_ecco.dat", "ecco_top_compat.dat", "qa_medicine_nagor_revive.dat")
+        for req in (update_scope.BALANCE_DAT, *required_active):
+            if not os.path.exists(os.path.join(mods_dir, req)):
+                return {"available": False, "mode": "custom", "persistedMode": persisted, "effectiveMode": "custom",
+                        "voice": "unknown", "reason": f"Отсутствует обязательный модуль {req}."}
+        if not os.path.isfile(order_path):
+            return {"available": False, "mode": "custom", "persistedMode": persisted, "effectiveMode": "custom",
+                    "voice": "unknown", "reason": "Не найден файл mods/mods_order.txt."}
+        try:
+            raw_order = Path(order_path).read_bytes()
+        except OSError as exc:
+            return {"available": False, "mode": "custom", "persistedMode": persisted, "effectiveMode": "custom",
+                    "voice": "unknown", "reason": f"Не удалось прочитать mods_order.txt: {exc}"}
+
+        st = update_scope.detect_order_state(raw_order)
+        if not st["valid"] or st["balance"] not in update_scope.BALANCE_MODES:
+            return {"available": False, "mode": "custom", "persistedMode": persisted, "effectiveMode": "custom",
+                    "voice": st["voice"], "reason": st["reason"] or "Нестандартный порядок модов."}
+        parsed_order = update_scope.parse_mods_order(raw_order)
+        by_key = parsed_order["by_key"]
+        for req in required_active:
+            entry = by_key.get(req.casefold())
+            if entry is None:
+                return {"available": False, "mode": "custom", "persistedMode": persisted, "effectiveMode": "custom",
+                        "voice": st["voice"], "reason": f"Обязательный модуль {req} отсутствует в mods_order.txt."}
+            if entry[2]:
+                return {"available": False, "mode": "custom", "persistedMode": persisted, "effectiveMode": "custom",
+                        "voice": st["voice"], "reason": f"Обязательный модуль {req} отключён в mods_order.txt."}
+        if not (by_key["rpu.dat"][0] < by_key["rpu_y_ecco.dat"][0] < by_key["ecco_top_compat.dat"][0] < by_key[update_scope.BALANCE_DAT][0]):
+            return {"available": False, "mode": "custom", "persistedMode": persisted, "effectiveMode": "custom",
+                    "voice": st["voice"], "reason": "Нарушен порядок загрузки обязательных слоёв Gameplay в mods_order.txt."}
+
+        ini_mode = "uwe"
+        if os.path.isfile(ini_path):
+            try:
+                raw_ini = Path(ini_path).read_bytes()
+                cc_raw = update_scope.read_ini_key_bytes(raw_ini, "BalanceMode", "ClassicCombat", None)
+                if cc_raw is None:
+                    ini_mode = "uwe"
+                else:
+                    cc_str = str(cc_raw).strip()
+                    if cc_str not in ("0", "1"):
+                        return {
+                            "available": False,
+                            "mode": "blocked",
+                            "persistedMode": persisted,
+                            "effectiveMode": st["balance"],
+                            "iniMode": "invalid",
+                            "voice": st["voice"],
+                            "reason": f"Некорректное значение [BalanceMode] ClassicCombat={cc_str!r} в rpg_balance_2026.ini (допустимо 0 или 1).",
+                        }
+                    ini_mode = "classic_ecco" if cc_str == "1" else "uwe"
+            except Exception as exc:
+                return {"available": False, "mode": "custom", "persistedMode": persisted, "effectiveMode": st["balance"],
+                        "voice": st["voice"], "reason": f"Не удалось прочитать rpg_balance_2026.ini: {exc}"}
+
+        effective = st["balance"]
+        if effective != ini_mode:
+            return {
+                "available": True,
+                "mode": "custom",
+                "persistedMode": persisted,
+                "effectiveMode": effective,
+                "iniMode": ini_mode,
+                "voice": st["voice"],
+                "reason": "Порядок модов и rpg_balance_2026.ini расходятся. Выберите режим повторно для синхронизации.",
+            }
+        # Only report persisted default "uwe" cleanly when key is absent on canonical order.
+        if persisted_raw not in update_scope.BALANCE_MODES:
+            persisted = effective
+        return {
+            "available": True,
+            "mode": effective,
+            "persistedMode": persisted,
+            "effectiveMode": effective,
+            "iniMode": ini_mode,
+            "voice": st["voice"],
+            "reason": "",
+        }
+
+    def get_gameplay_balance(self) -> dict:
+        """Public read-only API returning Gameplay balance mode status."""
+        return self._gameplay_balance_state()
+
+    def set_gameplay_balance(self, mode: str) -> dict:
+        """Atomically switch Gameplay combat balance between 'uwe' and 'classic_ecco'."""
+        return self._when_idle(self._set_gameplay_balance_locked, mode)
+
+    def _set_gameplay_balance_locked(self, mode: str) -> dict:
+        import hashlib
+        import msvcrt
+        import tempfile
+        import update_scope
+
+        target_mode = str(mode or "").strip().lower()
+        if target_mode not in update_scope.BALANCE_MODES:
+            return {"status": "error", "message": f"Недопустимый режим баланса: {mode}"}
+
+        labels = {label for label, _ in self._installed_components()}
+        if "Gameplay" not in labels:
+            return {"status": "error", "message": "Профиль Gameplay не установлен."}
+
+        lock_path = Path(self.root_dir) / ".balance_switch.lock"
+        lock_fd = None
+        try:
+            lock_fd = open(lock_path, "a+b")
+            lock_fd.seek(0)
+            msvcrt.locking(lock_fd.fileno(), msvcrt.LK_NBLCK, 1)
+        except OSError:
+            if lock_fd is not None:
+                lock_fd.close()
+            return {"status": "error", "message": "Переключение уже выполняется в другом окне лаунчера."}
 
         try:
-            with open(order_path, "r", encoding="utf-8-sig", errors="ignore") as f:
-                lines = f.readlines()
+            cur = self._gameplay_balance_state()
+            if not cur.get("available"):
+                return {"status": "error", "message": cur.get("reason") or "Переключение недоступно.", "state": cur}
 
-            new_lines = []
-            changed = False
-            for line in lines:
-                raw = line.rstrip("\r\n")
-                stripped = raw.strip()
-                uncommented = stripped.lstrip(";").strip()
-                key = uncommented.lower()
+            gp_dir = Path(self.gameplay_dir)
+            mods_dir = gp_dir / "mods"
+            order_path = mods_dir / "mods_order.txt"
+            ini_path = mods_dir / "rpg_balance_2026.ini"
+            prefs_path = Path(self.config_file)
 
-                if key in en_mods:
-                    should_enable = is_en and os.path.isfile(os.path.join(mods_dir, uncommented))
-                    target_line = uncommented if should_enable else f"; {uncommented}"
-                    if raw != target_line:
-                        changed = True
-                    new_lines.append(target_line + "\n")
-                elif key in ru_mods:
-                    should_enable = (not is_en) and os.path.isfile(os.path.join(mods_dir, uncommented))
-                    target_line = uncommented if should_enable else f"; {uncommented}"
-                    if raw != target_line:
-                        changed = True
-                    new_lines.append(target_line + "\n")
-                else:
-                    new_lines.append(line)
+            if not ini_path.is_file():
+                return {"status": "error", "message": "Отсутствует mods/rpg_balance_2026.ini.", "state": cur}
 
-            if changed:
-                tmp_p = order_path + ".tmp"
-                with open(tmp_p, "w", encoding="utf-8") as f:
-                    f.writelines(new_lines)
-                os.replace(tmp_p, order_path)
-        except Exception as e:
-            raise
+            old_order = order_path.read_bytes()
+            old_ini = ini_path.read_bytes()
+            old_prefs_raw = prefs_path.read_bytes() if prefs_path.is_file() else None
+            prefs_obj = dict(self._preferences()) if old_prefs_raw is not None else {}
+
+            avail = {p.name for p in mods_dir.iterdir()}
+            new_order = update_scope.render_mods_order(old_order, voice=None, balance=target_mode, available_files=avail)
+            cc_val = "1" if target_mode == "classic_ecco" else "0"
+            new_ini = update_scope.patch_ini_key_bytes(old_ini, "BalanceMode", "ClassicCombat", cc_val)
+            prefs_obj["gameplayBalance"] = target_mode
+            new_prefs_raw = (json.dumps(prefs_obj, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+
+            # Recheck running processes and source SHAs immediately before commit.
+            if updater.is_game_running():
+                return {"status": "error", "message": "Игра запущена. Закройте игру перед переключением режима.", "state": cur}
+
+            plan = [
+                (ini_path, old_ini, new_ini),
+                (order_path, old_order, new_order),
+                (prefs_path, old_prefs_raw, new_prefs_raw),
+            ]
+            for p, old_b, _ in plan:
+                cur_b = p.read_bytes() if p.is_file() else None
+                if cur_b != old_b:
+                    return {"status": "error", "message": f"Файл {p.name} изменился во время операции. Повторите попытку.", "state": cur}
+
+            def _atomic_write(dst: Path, payload: bytes):
+                updater._atomic_write_bytes(dst, payload)
+
+            # Backup pre-state in Backups/balance_switch_last/
+            bak_dir = Path(self.backups_dir) / "balance_switch_last"
+            bak_dir.mkdir(parents=True, exist_ok=True)
+            for p, old_b, _ in plan:
+                if old_b is not None:
+                    _atomic_write(bak_dir / p.name, old_b)
+
+            written = []
+            try:
+                for p, old_b, new_b in plan:
+                    if old_b == new_b:
+                        continue
+                    _atomic_write(p, new_b)
+                    written.append((p, old_b, new_b))
+                    if not p.is_file() or p.read_bytes() != new_b:
+                        raise RuntimeError(f"Ошибка проверки записи {p.name}")
+                final_state = self._gameplay_balance_state()
+                if (
+                    not final_state.get("available")
+                    or final_state.get("effectiveMode") != target_mode
+                    or final_state.get("mode") != target_mode
+                ):
+                    raise RuntimeError(final_state.get("reason") or "Не удалось подтвердить режим после записи.")
+            except Exception as write_err:
+                rollback_failed = []
+                for p, old_b, new_b in reversed(written):
+                    try:
+                        cur_b = p.read_bytes() if p.is_file() else None
+                        if cur_b == old_b:
+                            continue
+                        if cur_b is not None and hashlib.sha256(cur_b).digest() == hashlib.sha256(new_b).digest():
+                            if old_b is None:
+                                p.unlink(missing_ok=True)
+                            else:
+                                _atomic_write(p, old_b)
+                            after_b = p.read_bytes() if p.is_file() else None
+                            if after_b != old_b:
+                                rollback_failed.append(f"{p.name}: ошибка проверки после отката")
+                        elif cur_b is None and old_b is not None:
+                            rollback_failed.append(f"{p.name}: файл исчез до отката")
+                        else:
+                            rollback_failed.append(f"{p.name}: файл изменён параллельно, откат пропущен")
+                    except Exception as rb_exc:
+                        rollback_failed.append(f"{p.name}: {rb_exc}")
+
+                if rollback_failed:
+                    marker_path, marker_err = updater.write_balance_recovery_marker(
+                        self.root_dir,
+                        source="set_gameplay_balance",
+                        error=str(write_err),
+                        rollback_failed=rollback_failed,
+                        target_mode=target_mode,
+                    )
+                    details = "; ".join(rollback_failed)
+                    marker_note = (
+                        f" Записан маркер восстановления: {marker_path}."
+                        if marker_path
+                        else f" Не удалось записать маркер восстановления: {marker_err}."
+                    )
+                    return {
+                        "status": "error",
+                        "rolledBack": False,
+                        "rollbackFailed": rollback_failed,
+                        "recoveryMarker": marker_path,
+                        "message": f"Сбой переключения, откат НЕ завершён ({details}). Исходная ошибка: {write_err}.{marker_note}",
+                        "state": self._gameplay_balance_state(),
+                    }
+
+                return {
+                    "status": "error",
+                    "rolledBack": True,
+                    "rollbackFailed": [],
+                    "message": f"Сбой переключения (выполнен откат): {write_err}",
+                    "state": self._gameplay_balance_state(),
+                }
+            label = "Классический EcCo" if target_mode == "classic_ecco" else "Баланс UWE"
+            return {"status": "success", "message": f"Включён режим: {label}", **final_state}
+        except Exception as exc:
+            return {"status": "error", "message": f"Ошибка переключения режима: {exc}", "state": self._gameplay_balance_state()}
+        finally:
+            try:
+                lock_fd.seek(0)
+                msvcrt.locking(lock_fd.fileno(), msvcrt.LK_UNLCK, 1)
+            except OSError:
+                pass
+            lock_fd.close()
 
     def _normalize_ddraw_sections(self, ddraw_path: str):
         """Приводит ddraw.ini к схеме sFall 5.1.5.1: переносит [System]-ключи и убирает устаревшие."""
@@ -644,7 +957,7 @@ class LauncherBridge:
                     "EnableMusicInDialogue": 1,
                     "OverrideMusicDir": 2,
                     "NumSoundBuffers": 32,
-                    "AllowDShowSound": 0,
+                    "AllowDShowSound": 1,
                     "CritterInvSizeLimitMode": 0
                 }
                 ddraw_guards["AllowUnsafeScripting"] = 2
@@ -712,6 +1025,18 @@ class LauncherBridge:
                 return {"status": "error", "message": "Профиль не установлен."}
             # 2. Выбор целевого исполняемого файла
             if profile == "gameplay":
+                if getattr(self, "_migration_blocked", False):
+                    return {
+                        "status": "error",
+                        "message": f"Запуск Gameplay заблокирован: миграция порядка модов не завершена ({self._migration_block_reason}).",
+                    }
+                bal_state = self._gameplay_balance_state()
+                if not bal_state.get("available") or bal_state.get("mode") not in ("uwe", "classic_ecco"):
+                    reason = bal_state.get("reason") or "несогласованное состояние режима баланса"
+                    return {
+                        "status": "error",
+                        "message": f"Запуск Gameplay заблокирован: {reason}",
+                    }
                 target_exe = os.path.join(self.gameplay_dir, "fallout2.exe")
                 target_cwd = self.gameplay_dir
             else:
@@ -968,8 +1293,13 @@ class LauncherBridge:
             default_cfg["pipboyMotion"] = str(default_cfg.get("pipboyMotion", "on")).strip().lower()
         default_cfg["nativeResolution"] = native_res
         default_cfg["recommendedScale"] = self._recommended_scale(*map(int, native_res.split("x")))
-        # Диск определяет текущие значения, JSON сохраняет выбор для следующего обновления.
         cfg = default_cfg.copy()
+        try:
+            cfg["gameplayBalanceState"] = self._gameplay_balance_state()
+            if cfg["gameplayBalanceState"].get("mode") in ("uwe", "classic_ecco"):
+                cfg["gameplayBalance"] = cfg["gameplayBalanceState"]["mode"]
+        except Exception:
+            pass
 
         # fallout2.cfg
         fallout_cfg = os.path.join(self._settings_dir, "fallout2.cfg")
@@ -1299,7 +1629,8 @@ class LauncherBridge:
                     "npc_variety.ini":"General", "dynamic_theft.ini":"General",
                     "smooth_arrow.ini":"SmoothArrow", "tactical_encounters.ini":"General",
                     "survival_rest.ini":"General", "companion_revive.ini":"General",
-                    "party_equip.ini":"General", "wasteland_voices.ini":"General"}
+                    "party_equip.ini":"General", "wasteland_voices.ini":"General",
+                    "status_hud_bleeding.ini":"General"}
         if name == "ddraw.ini":
             hints.update(MouseSensitivity="[Input]", AllowUnsafeScripting="[Debugging]", Mode="[Graphics]", GraphicsWidth="[Graphics]",
                          GraphicsHeight="[Graphics]", TextureFilter="[Graphics]")
@@ -1351,8 +1682,11 @@ class LauncherBridge:
                     raise ValueError("Mouse sensitivity: 10–200%")
                 mouse_patch["MouseSensitivity"] = sensitivity
             cfg = dict(self._preferences(), **cfg)
-            for runtime_key in ("mouseChanged", "recommendedScale", "quickSaveChanged", "quickSaveMixed", "medicineStatus", "survivalMedicineRevive", "drs", "voiceAvailability", "installedProfiles"):
+            for runtime_key in ("mouseChanged", "recommendedScale", "quickSaveChanged", "quickSaveMixed", "medicineStatus", "survivalMedicineRevive", "drs", "voiceAvailability", "installedProfiles", "gameplayBalanceState", "gameplayBalance"):
                 cfg.pop(runtime_key, None)
+            existing_balance = self._preferences().get("gameplayBalance")
+            if existing_balance in ("uwe", "classic_ecco"):
+                cfg["gameplayBalance"] = existing_balance
             if cfg.get("hlSkipEmpty"):
                 cfg["hlEmptyContainers"] = cfg["hlEmptyCorpses"] = False
             cfg["smoothScroll"] = True
@@ -1513,7 +1847,7 @@ class LauncherBridge:
                     "EnableMusicInDialogue": 1,
                     "OverrideMusicDir": 2,
                     "NumSoundBuffers": 32,
-                    "AllowDShowSound": 0,
+                    "AllowDShowSound": 1,
                     "ExpandInventory": 1,
                     "ExpandWorldMap": 1,
                     "WideWorldMap": 1,
@@ -2082,6 +2416,7 @@ class LauncherBridge:
             sr_flag = self._read_ini_flag(os.path.join(mods_dir,"survival_rest.ini"),"Enabled","n/a")
             cr_flag = self._read_ini_flag(os.path.join(mods_dir,"companion_revive.ini"),"Enabled","n/a")
             pe_flag = self._read_ini_flag(os.path.join(mods_dir,"party_equip.ini"),"Enabled","n/a")
+            shb_flag = self._read_ini_flag(os.path.join(mods_dir,"status_hud_bleeding.ini"),"Enabled","n/a")
             lof_flag = self._read_ini_flag(os.path.join(mods_dir,"gl_highlighting.ini"),"CombatLofHighlight")
             ls_en = self._read_ini_flag(os.path.join(mods_dir, "gl_laststand.ini"), "Enabled", "1")
             ls_sur = self._read_ini_flag(os.path.join(mods_dir, "gl_laststand.ini"), "EnableSurrender", "n/a")
@@ -2107,7 +2442,7 @@ class LauncherBridge:
                 lines.append(f"  {idx:02d}. {m['name']} [{m['size']}] ({mark})")
             lines.append(
                 f"Авторские модули [INI]: WastelandVoices={wv_flag}, DynamicTheft={dt_flag}, "
-                f"NPCVariety={nv_flag}, SmoothArrow={sa_flag}, TacticalEncounters={te_flag}, SurvivalRest={sr_flag}, CompanionRevive={cr_flag}, PartyEquip={pe_flag}, CombatLofHighlight={lof_flag}, "
+                f"NPCVariety={nv_flag}, SmoothArrow={sa_flag}, TacticalEncounters={te_flag}, SurvivalRest={sr_flag}, CompanionRevive={cr_flag}, PartyEquip={pe_flag}, StatusHudBleed={shb_flag}, CombatLofHighlight={lof_flag}, "
                 f"LastStand={ls_en} (Surrender={ls_sur}), HighlightItems={hl_items}"
             )
             lines.append(
@@ -2268,10 +2603,20 @@ class LauncherBridge:
                         while chunk := bf.read(1024 * 1024):
                             sha.update(chunk)
                     actual_digest = sha.hexdigest()
-                    if actual_digest.lower() in [expected["sha256"].lower(), *expected.get("voice_variants", [])]:
+                    actual_size = os.path.getsize(abs_path)
+                    if update_scope.matching_order_variant(expected, actual_digest, actual_size):
                         passed += 1
                         details.append({"file": rel_path, "name": item_name, "status": "ok", "message": "Файл в порядке"})
-                    elif update_scope.personalized(rel_path) and rel_path.casefold().endswith(".ini") and os.path.getsize(abs_path):
+                    elif update_scope.is_mutable_order(rel_path) and actual_size > 0:
+                        raw_ord = Path(abs_path).read_bytes()
+                        st_ord = update_scope.detect_order_state(raw_ord)
+                        if not st_ord["valid"]:
+                            failed += 1
+                            details.append({"file": rel_path, "name": item_name, "status": "corrupted", "message": st_ord["reason"] or "Повреждённый порядок модов"})
+                        else:
+                            custom += 1
+                            details.append({"file": rel_path, "name": item_name, "status": "custom", "message": "Пользовательский порядок модов"})
+                    elif (update_scope.personalized(rel_path) or update_scope.is_migrated_config(rel_path)) and rel_path.casefold().endswith(".ini") and actual_size:
                         raw_ini = Path(abs_path).read_bytes()
                         if (b"\0" in raw_ini or not re.search(rb"(?m)^\s*\[[^\]\r\n]+\]", raw_ini.removeprefix(b"\xef\xbb\xbf"))
                                 or not re.search(rb"(?m)^\s*[A-Za-z0-9_]+\s*=", raw_ini)):

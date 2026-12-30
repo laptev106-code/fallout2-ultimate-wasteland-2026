@@ -19,14 +19,14 @@ RPU v28 + sFall 5.1.5.1 + EcCo tactical balance:
 reworked combat (AP/JHP ballistics, aimed shots, cover),
 economy and 44 crafting recipes, medicine with companion
 rescue, witness-based stealth and guards, manual companion
-gear, 7 expanded quest branches, 248 talking 3D heads,
+gear, 7 expanded quest branches, 205 talking 3D heads,
 uncensored dialogue and RU/EN voice-over.
 
 [CLASSIC OPTION]
 Canon / Clean  (folder Fallout2_HD)
 For those who want pure RPU v28 and the original 1998 balance —
 without EcCo, crafting or author gameplay mechanics. A cleaned-up
-classic with critical bug fixes, 248 talking heads, 44.1 kHz
+classic with critical bug fixes, 205 talking heads, 44.1 kHz
 sound, RU/EN text and voice-over, plus a main-screen launcher
 switch between Dustlight CE (dynamic lighting, soft shadows and
 darker nights by default) and Classic sFall 5.1.5.1 (all QoL scripts).

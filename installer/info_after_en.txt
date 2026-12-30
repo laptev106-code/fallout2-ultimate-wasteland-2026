@@ -17,7 +17,7 @@ in one click:
 Do not start fallout2.exe directly from the profile folders:
 the launcher prepares configuration, language, balance and
 graphics for you. The integrity check button in the launcher
-verifies up to 135 SHA-256 checksums and reports a damaged file.
+verifies up to 138 SHA-256 checksums and reports a damaged file.
 
 WHAT COMES NEXT (v1.1+ BRANCH)
 

@@ -67,7 +67,7 @@
           </button>
           <button class="nav-item" data-view="catalog">
             <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v15H4z M4 8h16 M8 12h2 M13 12h4 M8 16h2 M13 16h4 M7 3v3 M17 3v3"/></svg></span>
-            <span class="nav-label" id="nav-catalog-label">КАТАЛОГ МОДОВ (54)</span>
+            <span class="nav-label" id="nav-catalog-label">КАТАЛОГ МОДОВ (57)</span>
           </button>
           <button class="nav-item" data-view="settings">
             <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h4m4 0h8M4 12h9m4 0h3M4 18h3m4 0h9"/><circle cx="10" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg></span>
@@ -102,6 +102,13 @@
             <div class="vaultboy-tag">
               <span class="crt-status-dot" aria-hidden="true"></span><span id="pipboy-channel-label">ПОЛЕВОЙ ТЕРМИНАЛ</span>
             </div>
+            <button type="button" id="build-version-screen" class="build-version-screen" title="Версия игры и лаунчера. Нажмите для проверки обновлений.">
+              <span class="bvs-meta">
+                <span class="bvs-kicker" id="build-version-kicker">СБОРКА / UWE</span>
+                <span class="bvs-value" id="build-version-value">v—</span>
+              </span>
+              <span class="bvs-state" id="build-version-state">ПРОВЕРКА</span>
+            </button>
             <div class="terminal-tuner-foot"><span aria-hidden="true">SIG / A</span><i aria-hidden="true"></i><button type="button" class="tuner-motion" id="btn-tuner-motion" aria-pressed="true">MOTION: ON</button></div>
           </div>
         </nav>
@@ -116,7 +123,7 @@
                 <div class="update-banner-info">
                   <div class="update-banner-title">
                     <span id="update-banner-heading">ДОСТУПНО ОБНОВЛЕНИЕ ИГРЫ</span>
-                    <span id="update-version-badge" class="update-version-badge">v1.1.1</span>
+                    <span id="update-version-badge" class="update-version-badge">v—</span>
                     <span id="update-size-label" class="update-size-label"></span>
                   </div>
                   <div id="update-changelog-line" class="update-changelog-line"></div>
@@ -146,8 +153,8 @@
               <!-- PROFILE 1: ULTIMATE / EXPANDED -->
               <div class="profile-card">
                 <div class="profile-hero">
-                  <img class="profile-poster-img" src="assets/new_reno_hero.png" alt="Ultimate / Expanded">
-                  <div class="profile-badge-overlay" id="badge-gameplay-mods">ECCO + АВТОРСКИЕ МОДЫ (42 В СОСТАВЕ СБОРКИ)</div>
+                  <img class="profile-poster-img" src="assets/new_reno_hero.webp" alt="Ultimate / Expanded">
+                  <div class="profile-badge-overlay" id="badge-gameplay-mods">ECCO + АВТОРСКИЕ МОДЫ</div>
                 </div>
                 <div class="profile-content">
                   <div class="profile-title">ULTIMATE / EXPANDED</div>
@@ -155,7 +162,29 @@
                   <div class="profile-story">
                     <p class="story-lead">Расширенный режим со всеми модами и переработанным балансом.</p>
                     <p id="gameplay-story-desc">Поверх Restoration Project переработаны перестрелки (баллистика патронов, прицельные попадания и укрытия), экономика и крафт (44 рецепта), медицина со спасением напарников, стелс со свидетелями и охраной, ручная экипировка спутников и десятки квестовых исправлений.</p>
-                    <p class="story-tail">248 говорящих голов, музыка 44.1 кГц и перевод 18+ без цензуры.</p>
+                    <p class="story-tail">248 записей говорящих голов, музыка 44.1 кГц и перевод 18+ без цензуры.</p>
+                  </div>
+                  <div class="gp-balance-box" id="gameplay-balance-box">
+                    <div id="gameplay-balance-label" class="gp-balance-label">Боевой баланс:</div>
+                    <div class="gp-balance-switch" role="radiogroup" aria-labelledby="gameplay-balance-label">
+                      <button type="button" id="gameplay-balance-opt-uwe" class="gp-balance-btn active" role="radio" aria-checked="true" data-balance="uwe">
+                        <span class="gp-balance-title">Баланс UWE</span>
+                        <span class="gp-balance-tag">Полная боевая система</span>
+                      </button>
+                      <button type="button" id="gameplay-balance-opt-classic" class="gp-balance-btn" role="radio" aria-checked="false" data-balance="classic_ecco">
+                        <span class="gp-balance-title">Классический EcCo</span>
+                        <span class="gp-balance-tag">Бой EcCo, фиксы остаются</span>
+                      </button>
+                    </div>
+                    <p id="gameplay-balance-note" class="gp-balance-note">Полная боевая система UWE: баллистика, прицельные зоны, укрытия, ночь, «Стойка и манёвр» и боевые бонусы CH/EN.</p>
+                    <div id="gameplay-balance-confirm" class="gp-balance-confirm" hidden>
+                      <p id="gameplay-balance-confirm-text" class="gp-balance-confirm-text">Сохранитесь вне боя и закройте игру. Уровень, инвентарь и квесты сохраняются. Боевые сейвы после смены режима пока не поддерживаются.</p>
+                      <div class="gp-balance-confirm-actions">
+                        <button type="button" id="gameplay-balance-confirm-yes" class="gp-balance-action-btn gp-balance-action-btn--primary">Переключить</button>
+                        <button type="button" id="gameplay-balance-confirm-no" class="gp-balance-action-btn">Отмена</button>
+                      </div>
+                    </div>
+                    <p id="gameplay-balance-status" class="gp-balance-status" role="status" aria-live="polite" hidden></p>
                   </div>
                   <button id="btn-launch-gameplay" class="btn-launch">
                     <span>▶ ЗАПУСК ULTIMATE / EXPANDED</span>
@@ -166,7 +195,7 @@
               <!-- PROFILE 2: CANON / CLEAN -->
               <div class="profile-card">
                 <div class="profile-hero">
-                  <img class="profile-poster-img" src="assets/posters/dustlight.png" alt="Canon / Clean">
+                  <img class="profile-poster-img" src="assets/posters/dustlight.webp" alt="Canon / Clean">
                   <div class="profile-badge-overlay" style="border-color: var(--amber-primary); color: var(--amber-primary);">RPU БЕЗ ECCO // CANON &amp; CLEAN</div>
                 </div>
                 <div class="profile-content">
@@ -174,7 +203,7 @@
                   <div class="profile-subtitle">RPU v28 без EcCo · выбор движка Dustlight CE / sFall</div>
                   <div class="profile-story">
                     <p class="story-lead">Оригинальный баланс Fallout 2 на базе Restoration Project.</p>
-                    <p>Исправления багов RPU, перевод 18+ без цензуры, 248 говорящих голов (включая Коннара №70) и музыка 44.1 кГц. Без экономики EcCo, крафта, изменённой боёвки, медицины и нового воровства.</p>
+                    <p>Исправления багов RPU, перевод 18+ без цензуры, 248 записей говорящих голов (включая Коннара №70) и музыка 44.1 кГц. Без экономики EcCo, крафта, изменённой боёвки, медицины и нового воровства.</p>
                     <p class="story-tail">Для тех, кто хочет классический баланс 1998 года без лишних усложнений.</p>
                   </div>
                   <div class="hd-engine-box">
@@ -296,7 +325,7 @@
           <section id="view-catalog" class="view-page">
             <div class="catalog-filters">
               <input id="catalog-search" type="search" aria-label="Поиск модов" placeholder="Поиск модов">
-              <button class="filter-pill active" data-filter="ALL">ВСЕ (54 МОДОВ)</button>
+              <button class="filter-pill active" data-filter="ALL">ВСЕ</button>
               <button class="filter-pill" data-filter="КВЕСТЫ">КВЕСТЫ И МИР</button>
               <button class="filter-pill" data-filter="ВИЗУАЛ">ВИЗУАЛ И АНИМАЦИИ</button>
               <button class="filter-pill" data-filter="СПУТНИКИ">НАПАРНИКИ</button>

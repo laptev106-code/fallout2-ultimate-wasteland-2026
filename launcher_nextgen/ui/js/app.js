@@ -19,9 +19,14 @@ class LauncherApp {
       gameLanguage: 'russian',
       voiceLanguage: 'match',
       hdEngine: 'dustlight',
+      gameplayBalance: 'uwe',
       crtMode: 'new',
       pipboyMotion: 'on'
     };
+    this._balanceBusy = false;
+    this._pendingBalanceMode = null;
+    this._balanceStatusMsg = '';
+    this._balanceStatusKind = '';
     
     this.initElements();
     this.bindEvents();
@@ -86,6 +91,8 @@ class LauncherApp {
     if (native) native.textContent = native.value + (this.isEnglishUI() ? ' (native)' : ' (родное разрешение)');
     this.updateCatalogViewToggle?.();
     this.updateHdEngineUI?.();
+    this.updateGameplayBalanceUI?.();
+    this.renderBuildVersionScreen?.(this._lastUpdateState, this._currentAppVersion);
     this.renderConfigDetails();
     this.switchPipBoyChannel(this.currentView);
   }
@@ -141,6 +148,168 @@ class LauncherApp {
           launchSpan.textContent = isEn ? '▶ LAUNCH CANON · SFALL' : '▶ ЗАПУСК CANON · SFALL';
         }
       }
+    }
+  }
+
+  getGameplayBalanceState() {
+    const raw = this.config.gameplayBalanceState;
+    if (raw && typeof raw === 'object') return raw;
+    if (!this.isProfileInstalled('gameplay')) {
+      return { available: false, mode: 'hd_canon', effectiveMode: 'hd_canon', persistedMode: 'hd_canon', reason: 'hd_only' };
+    }
+    const mode = String(this.config.gameplayBalance || 'uwe').toLowerCase() === 'classic_ecco' ? 'classic_ecco' : 'uwe';
+    return { available: true, mode, effectiveMode: mode, persistedMode: mode, reason: '' };
+  }
+
+  updateGameplayBalanceUI() {
+    const box = document.getElementById('gameplay-balance-box');
+    if (!box) return;
+    const isEn = this.isEnglishUI();
+    const dict = (window.GAMEPLAY_BALANCE_I18N && window.GAMEPLAY_BALANCE_I18N[isEn ? 'en' : 'ru']) || {};
+    const state = this.getGameplayBalanceState();
+    const hasGp = this.isProfileInstalled('gameplay') && state.reason !== 'hd_only';
+    const curMode = state.mode === 'classic_ecco' ? 'classic_ecco' : (state.mode === 'uwe' ? 'uwe' : 'custom');
+    const available = hasGp && Boolean(state.available) && !this._balanceBusy && !this.isLaunching;
+
+    const lbl = document.getElementById('gameplay-balance-label');
+    if (lbl && dict.label) lbl.textContent = dict.label;
+
+    const btnUwe = document.getElementById('gameplay-balance-opt-uwe');
+    const btnClassic = document.getElementById('gameplay-balance-opt-classic');
+    if (btnUwe) {
+      const active = hasGp && curMode === 'uwe';
+      btnUwe.classList.toggle('active', active);
+      btnUwe.setAttribute('aria-checked', String(active));
+      btnUwe.disabled = !available;
+      const t = btnUwe.querySelector('.gp-balance-title');
+      const tag = btnUwe.querySelector('.gp-balance-tag');
+      if (t && dict.uweTitle) t.textContent = dict.uweTitle;
+      if (tag && dict.uweTag) tag.textContent = dict.uweTag;
+    }
+    if (btnClassic) {
+      const active = hasGp && curMode === 'classic_ecco';
+      btnClassic.classList.toggle('active', active);
+      btnClassic.setAttribute('aria-checked', String(active));
+      btnClassic.disabled = !available;
+      const t = btnClassic.querySelector('.gp-balance-title');
+      const tag = btnClassic.querySelector('.gp-balance-tag');
+      if (t && dict.classicTitle) t.textContent = dict.classicTitle;
+      if (tag && dict.classicTag) tag.textContent = dict.classicTag;
+    }
+
+    const note = document.getElementById('gameplay-balance-note');
+    if (note) {
+      if (!hasGp) {
+        note.textContent = dict.noteHdOnly || 'Классический RPU (без EcCo)';
+      } else if (curMode === 'classic_ecco') {
+        note.textContent = dict.noteClassic || '';
+      } else if (curMode === 'uwe') {
+        note.textContent = dict.noteUwe || '';
+      } else {
+        note.textContent = state.reason || dict.noteCustomDefault || '';
+      }
+    }
+
+    const confirmBox = document.getElementById('gameplay-balance-confirm');
+    const confirmText = document.getElementById('gameplay-balance-confirm-text');
+    const btnYes = document.getElementById('gameplay-balance-confirm-yes');
+    const btnNo = document.getElementById('gameplay-balance-confirm-no');
+    if (confirmText && dict.warning) confirmText.textContent = dict.warning;
+    if (btnYes && dict.btnConfirm) {
+      btnYes.textContent = dict.btnConfirm;
+      btnYes.disabled = !available;
+    }
+    if (btnNo && dict.btnCancel) {
+      btnNo.textContent = dict.btnCancel;
+      btnNo.disabled = Boolean(this._balanceBusy);
+    }
+    if (confirmBox) {
+      confirmBox.hidden = !(hasGp && this._pendingBalanceMode && state.available);
+    }
+
+    const statusEl = document.getElementById('gameplay-balance-status');
+    if (statusEl) {
+      const msg = this._balanceStatusMsg || (!hasGp ? '' : (!state.available && state.reason ? state.reason : ''));
+      if (msg) {
+        statusEl.hidden = false;
+        statusEl.textContent = msg;
+        statusEl.classList.toggle('is-ok', this._balanceStatusKind === 'ok');
+        statusEl.classList.toggle('is-error', this._balanceStatusKind === 'error' || (!this._balanceStatusMsg && !state.available));
+      } else {
+        statusEl.hidden = true;
+        statusEl.textContent = '';
+        statusEl.classList.remove('is-ok', 'is-error');
+      }
+    }
+  }
+
+  requestGameplayBalance(nextMode) {
+    const target = String(nextMode || '').toLowerCase() === 'classic_ecco' ? 'classic_ecco' : 'uwe';
+    const state = this.getGameplayBalanceState();
+    if (!this.isProfileInstalled('gameplay') || !state.available || this._balanceBusy || this.isLaunching) return;
+    if (state.mode === target && state.effectiveMode === target) {
+      this._pendingBalanceMode = null;
+      this.updateGameplayBalanceUI();
+      return;
+    }
+    this._pendingBalanceMode = target;
+    this._balanceStatusMsg = '';
+    this._balanceStatusKind = '';
+    this.updateGameplayBalanceUI();
+    document.getElementById('gameplay-balance-confirm-yes')?.focus();
+  }
+
+  cancelGameplayBalance() {
+    if (this._balanceBusy) return;
+    this._pendingBalanceMode = null;
+    this.updateGameplayBalanceUI();
+  }
+
+  async confirmGameplayBalance() {
+    const target = this._pendingBalanceMode;
+    if (!target || this._balanceBusy) return;
+    const isEn = this.isEnglishUI();
+    const dict = (window.GAMEPLAY_BALANCE_I18N && window.GAMEPLAY_BALANCE_I18N[isEn ? 'en' : 'ru']) || {};
+    this._balanceBusy = true;
+    this._balanceStatusMsg = dict.busy || 'Переключение режима...';
+    this._balanceStatusKind = '';
+    this.updateGameplayBalanceUI();
+    try {
+      if (!(window.pywebview && window.pywebview.api && typeof window.pywebview.api.set_gameplay_balance === 'function')) {
+        throw new Error('WebView2');
+      }
+      const res = await window.pywebview.api.set_gameplay_balance(target);
+      if (res?.state && typeof res.state === 'object') {
+        this.config.gameplayBalanceState = res.state;
+      }
+      if (res?.status === 'success') {
+        const applied = res.effectiveMode === 'classic_ecco' ? 'classic_ecco' : 'uwe';
+        this.config.gameplayBalance = applied;
+        this.config.gameplayBalanceState = {
+          available: Boolean(res.available ?? true),
+          mode: res.mode || applied,
+          persistedMode: res.persistedMode || applied,
+          effectiveMode: applied,
+          iniMode: res.iniMode || applied,
+          voice: res.voice || 'unknown',
+          reason: res.reason || ''
+        };
+        this._pendingBalanceMode = null;
+        this._balanceStatusMsg = applied === 'classic_ecco' ? (dict.okClassic || res.message) : (dict.okUwe || res.message);
+        this._balanceStatusKind = 'ok';
+        if (window.pipAudio) window.pipAudio.playSwitchSnap();
+      } else {
+        this._pendingBalanceMode = null;
+        this._balanceStatusMsg = res?.message || dict.errGeneric || 'Не удалось переключить режим.';
+        this._balanceStatusKind = 'error';
+      }
+    } catch (err) {
+      this._pendingBalanceMode = null;
+      this._balanceStatusMsg = (err && err.message) ? String(err.message) : (dict.errGeneric || 'Не удалось переключить режим.');
+      this._balanceStatusKind = 'error';
+    } finally {
+      this._balanceBusy = false;
+      this.updateGameplayBalanceUI();
     }
   }
 
@@ -216,6 +385,7 @@ class LauncherApp {
         b.title = hasHd ? '' : msgAbsent;
       }
     });
+    this.updateGameplayBalanceUI?.();
 
     const savesGp = document.getElementById('btn-saves-profile-gameplay');
     const savesHd = document.getElementById('btn-saves-profile-hd');
@@ -441,6 +611,32 @@ class LauncherApp {
           nextBtn.focus();
         }
       });
+    });
+
+    const gpBalanceButtons = [
+      document.getElementById('gameplay-balance-opt-uwe'),
+      document.getElementById('gameplay-balance-opt-classic')
+    ].filter(Boolean);
+
+    gpBalanceButtons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => this.requestGameplayBalance(btn.dataset.balance));
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          const nextBtn = gpBalanceButtons[(idx + 1) % gpBalanceButtons.length];
+          if (!nextBtn.disabled) {
+            nextBtn.focus();
+            this.requestGameplayBalance(nextBtn.dataset.balance);
+          }
+        }
+      });
+    });
+
+    document.getElementById('gameplay-balance-confirm-yes')?.addEventListener('click', () => {
+      this.confirmGameplayBalance();
+    });
+    document.getElementById('gameplay-balance-confirm-no')?.addEventListener('click', () => {
+      this.cancelGameplayBalance();
     });
 
     // Catalog Filter Pills
@@ -944,7 +1140,7 @@ class LauncherApp {
       };
       card.innerHTML = `
         <div class="mod-thumb-container">
-          <img class="mod-thumb-img" src="assets/posters/${mod.id}.png" alt="${mTitle}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/new_reno_hero.png'">
+          <img class="mod-thumb-img" src="assets/posters/${mod.id}.webp" alt="${mTitle}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/new_reno_hero.webp'">
         </div>
         <div class="mod-info">
           <div class="mod-header-row">
@@ -987,8 +1183,8 @@ class LauncherApp {
     document.getElementById('modal-title-text').textContent = mTitle;
     const poster = document.getElementById('modal-poster-view');
     if (poster) {
-      poster.src = `assets/posters/${mod.id}.png`;
-      poster.onerror = () => { poster.onerror = null; poster.src = 'assets/new_reno_hero.png'; };
+      poster.src = `assets/posters/${mod.id}.webp`;
+      poster.onerror = () => { poster.onerror = null; poster.src = 'assets/new_reno_hero.webp'; };
       poster.alt = mTitle;
     }
     document.getElementById('modal-desc-view').textContent = mDesc;
@@ -1372,6 +1568,9 @@ class LauncherApp {
     const selVoice = document.getElementById('select-voice-language');
     if (selVoice) selVoice.value = String(this.config.voiceLanguage || 'match');
     this.config.hdEngine = (String(this.config.hdEngine || 'dustlight').toLowerCase() === 'sfall') ? 'sfall' : 'dustlight';
+    if (this.config.gameplayBalance) {
+      this.config.gameplayBalance = (String(this.config.gameplayBalance).toLowerCase() === 'classic_ecco') ? 'classic_ecco' : 'uwe';
+    }
     this.applyLanguageUI();
     this.renderCatalog();
 
@@ -1896,24 +2095,130 @@ class LauncherApp {
       manualBtn.addEventListener('click', () => this.handleManualUpdateCheck());
     }
 
+    const verScreen = document.getElementById('build-version-screen');
+    if (verScreen && !verScreen.dataset.bound) {
+      verScreen.dataset.bound = '1';
+      verScreen.addEventListener('click', () => {
+        if (window.pipAudio) window.pipAudio.playRelayClick();
+        const st = this._lastUpdateState || {};
+        if (['available', 'downloading', 'paused', 'verifying', 'installing', 'restarting', 'done'].includes(st.phase)) {
+          this.switchView('launch');
+          const banner = document.getElementById('update-banner');
+          if (banner) banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else {
+          this.switchView('feedback');
+          const targetBtn = document.getElementById('btn-manual-check-update');
+          if (targetBtn) targetBtn.focus({ preventScroll: false });
+        }
+      });
+    }
+
     const manualStatus = document.getElementById('manual-update-status');
     const en = this.isEnglishUI();
 
     if (!window.pywebview || !window.pywebview.api || !window.pywebview.api.check_for_updates) {
+      this.renderBuildVersionScreen(null, '');
       return;
     }
     try {
-      if (manualStatus && window.pywebview.api.get_app_version) {
+      if (window.pywebview.api.get_app_version) {
         const curVer = await window.pywebview.api.get_app_version();
-        manualStatus.textContent = en ? `Build version: v${curVer}` : `Версия сборки: v${curVer}`;
+        this._currentAppVersion = curVer;
+        this.renderBuildVersionScreen(null, curVer);
+        if (manualStatus) {
+          manualStatus.textContent = en ? `Build version: v${curVer}` : `Версия сборки: v${curVer}`;
+        }
       }
       const st = await window.pywebview.api.check_for_updates();
+      if (st && st.current_version) this._currentAppVersion = st.current_version;
       this.renderUpdateBanner(st);
+      this.renderBuildVersionScreen(st, this._currentAppVersion);
       if (manualStatus && st) {
         this.renderManualUpdateStatus(st);
       }
     } catch (e) {
-      // Offline or silent ignore
+      this.renderBuildVersionScreen({ offline: true, current_version: this._currentAppVersion || '' }, this._currentAppVersion);
+    }
+  }
+
+  renderBuildVersionScreen(st, fallbackVer) {
+    const screen = document.getElementById('build-version-screen');
+    const kicker = document.getElementById('build-version-kicker');
+    const valueEl = document.getElementById('build-version-value');
+    const stateEl = document.getElementById('build-version-state');
+    if (!screen || !valueEl || !stateEl) return;
+
+    const en = this.isEnglishUI();
+    const rawVer = (st && st.current_version) || fallbackVer || this._currentAppVersion || '';
+    const verLabel = rawVer ? `v${rawVer}` : 'v—';
+    const nextVer = (st && st.latest_version) || '';
+
+    screen.classList.remove('is-update', 'is-muted', 'is-error');
+    if (kicker) kicker.textContent = en ? 'BUILD / UWE' : 'СБОРКА / UWE';
+
+    if (!st) {
+      if (!rawVer) {
+        valueEl.textContent = 'v—';
+        stateEl.textContent = en ? 'STANDBY' : 'ОЖИДАНИЕ';
+        screen.classList.add('is-muted');
+        screen.title = en ? 'Game and launcher version (no updater API).' : 'Версия игры и лаунчера (API обновления недоступен).';
+      } else {
+        valueEl.textContent = verLabel;
+        stateEl.textContent = en ? 'CHECKING' : 'ПРОВЕРКА';
+        screen.title = en ? `Installed version ${verLabel}. Checking GitHub Releases...` : `Установлена ${verLabel}. Проверка обновлений на GitHub...`;
+      }
+      return;
+    }
+
+    if (st.phase === 'done') {
+      const doneVer = nextVer || rawVer;
+      valueEl.textContent = doneVer ? `v${doneVer}` : verLabel;
+      stateEl.textContent = en ? 'UPDATED' : 'ОБНОВЛЕНО';
+      screen.title = en ? 'Update installed. Ready to play.' : 'Обновление установлено. Можно играть.';
+    } else if (st.phase === 'available' && nextVer) {
+      valueEl.textContent = `${verLabel}→v${nextVer}`;
+      stateEl.textContent = en ? 'UPDATE' : 'ОБНОВИТЬ';
+      screen.classList.add('is-update');
+      screen.title = en
+        ? `Update v${nextVer} available (installed ${verLabel}). Click to open banner.`
+        : `Доступна версия v${nextVer} (установлена ${verLabel}). Нажмите, чтобы перейти к обновлению.`;
+    } else if (st.phase === 'downloading') {
+      const pct = Math.round(Math.min(100, Math.max(0, st.percent || 0)));
+      valueEl.textContent = nextVer ? `${verLabel}→v${nextVer}` : verLabel;
+      stateEl.textContent = `${pct}%`;
+      screen.classList.add('is-update');
+    } else if (st.phase === 'paused') {
+      valueEl.textContent = nextVer ? `${verLabel}→v${nextVer}` : verLabel;
+      stateEl.textContent = en ? 'PAUSED' : 'ПАУЗА';
+      screen.classList.add('is-update');
+    } else if (['verifying', 'installing', 'restarting'].includes(st.phase)) {
+      valueEl.textContent = nextVer ? `v${nextVer}` : verLabel;
+      stateEl.textContent = en ? 'INSTALL' : 'УСТАНОВКА';
+      screen.classList.add('is-update');
+    } else if (st.phase === 'error') {
+      valueEl.textContent = verLabel;
+      stateEl.textContent = en ? 'ERROR' : 'ОШИБКА';
+      screen.classList.add('is-error');
+      screen.title = st.error || (en ? 'Update error. Click to inspect.' : 'Ошибка обновления. Нажмите для проверки.');
+    } else if (st.denied) {
+      valueEl.textContent = verLabel;
+      stateEl.textContent = '401/403';
+      screen.classList.add('is-muted');
+      screen.title = en ? 'GitHub access denied or rate limited. You can play offline.' : 'Доступ к GitHub закрыт или лимит запросов. Можно играть без сети.';
+    } else if (st.offline) {
+      valueEl.textContent = verLabel;
+      stateEl.textContent = en ? 'OFFLINE' : 'ОФФЛАЙН';
+      screen.classList.add('is-muted');
+      screen.title = en ? `Installed ${verLabel} (GitHub unreachable). Click to retry.` : `Установлена ${verLabel} (нет связи с GitHub). Нажмите, чтобы проверить снова.`;
+    } else if (st.no_release) {
+      valueEl.textContent = verLabel;
+      stateEl.textContent = en ? 'NO REL.' : 'БЕЗ РЕЛ.';
+      screen.classList.add('is-muted');
+      screen.title = en ? `Installed ${verLabel} (no published GitHub Release yet).` : `Установлена ${verLabel} (онлайн-релиз на GitHub ещё не опубликован).`;
+    } else {
+      valueEl.textContent = verLabel;
+      stateEl.textContent = en ? 'CURRENT' : 'АКТУАЛЬНО';
+      screen.title = en ? `Up to date: ${verLabel}. Click to check again.` : `Установлена последняя версия: ${verLabel}. Нажмите для проверки.`;
     }
   }
 
@@ -1928,6 +2233,7 @@ class LauncherApp {
         ? `Update available: v${st.latest_version} (installed v${curVer}). See Launch tab banner.`
         : `Доступно обновление: v${st.latest_version} (установлена v${curVer}). Баннер открыт на вкладке «Запуск».`;
     } else if (st.phase === 'error') {
+      manualStatus.style.color = 'var(--amber-primary)';
       manualStatus.textContent = st.error;
     } else if (st.denied) {
       manualStatus.style.color = 'var(--amber-primary)';
@@ -1961,8 +2267,10 @@ class LauncherApp {
     }
     try {
       const st = await window.pywebview.api.check_for_updates();
+      if (st && st.current_version) this._currentAppVersion = st.current_version;
       this.renderUpdateBanner(st);
       this.renderManualUpdateStatus(st);
+      this.renderBuildVersionScreen(st, this._currentAppVersion);
     } catch (e) {
       if (manualStatus) {
         manualStatus.style.color = 'var(--amber-primary)';
@@ -2014,6 +2322,9 @@ class LauncherApp {
   renderUpdateBanner(st) {
     if (!st) return;
     this._lastUpdateState = st;
+    if (st.current_version) this._currentAppVersion = st.current_version;
+    if (st.phase === 'done' && st.latest_version) this._currentAppVersion = st.latest_version;
+    this.renderBuildVersionScreen(st, this._currentAppVersion);
     const banner = document.getElementById('update-banner');
     if (!banner) return;
 

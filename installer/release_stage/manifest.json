@@ -1,9 +1,9 @@
 {
-  "allowlist_sha256": "363ff7e44d4681de296555239c02b27bbf825054d6c1e7a951a39b4397ba9f5c",
+  "allowlist_sha256": "b3b056fa09e846d2ec33a7a34c7f45a7386442ae24793c06bff79b50d169ec31",
   "files": {
     "CHANGELOG_2026.txt": {
-      "sha256": "e30c593c44a2e54091ba7233426dff542fbd1cace4fb786bc6b8b0998c11ed7f",
-      "size": 23844
+      "sha256": "011124998045c721a022cf5297a39b76bdfedcef12fe83f450ffc3466eec9ab4",
+      "size": 30671
     },
     "CREDITS.md": {
       "sha256": "08dab58b7308b230aa22f9504a9ae463b2c3ab1465bc49a0686b7b1521a7fbd3",
@@ -37,109 +37,9 @@
       "sha256": "cf0fbfc1a9b917f174bc4812da4c65823bab40879894301ed50aca1984a32a02",
       "size": 24882
     },
-    "Fallout2_Gameplay/01hub.wav": {
-      "sha256": "500eec2080c40de874150a28e241e686e3ffee34cacc9e1477adfab6bca06fa9",
-      "size": 42937856
-    },
-    "Fallout2_Gameplay/02mstrlr.wav": {
-      "sha256": "934a7ed974809975d90a585b44c953dbdab009cda2842ab8c4928945edf11490",
-      "size": 33136984
-    },
-    "Fallout2_Gameplay/03world.wav": {
-      "sha256": "95e6e385e4720db2ea7d9cd99d3c3a17c295b4e6765d6562685235ee0c00fe62",
-      "size": 32315456
-    },
-    "Fallout2_Gameplay/03wrldmp.wav": {
-      "sha256": "95e6e385e4720db2ea7d9cd99d3c3a17c295b4e6765d6562685235ee0c00fe62",
-      "size": 32315456
-    },
-    "Fallout2_Gameplay/04brthrh.wav": {
-      "sha256": "0d6780a12891af7523a9b332327bde8f9a9cccf9b702dd5ed7e0635d0e9f009f",
-      "size": 36012944
-    },
-    "Fallout2_Gameplay/05raider.wav": {
-      "sha256": "885058978cade53da542fe48ee18fcdb9f1568c364dbece9de7aaf2604afe7ab",
-      "size": 35007848
-    },
-    "Fallout2_Gameplay/06vault.wav": {
-      "sha256": "40f9d292ecc8d8312e233386b0efd3d2291b51ea8094665b4e9ca4164535241d",
-      "size": 42600656
-    },
-    "Fallout2_Gameplay/07desert.wav": {
-      "sha256": "00ea0f07674f4d8512f60fe9533745cb9d26dc578d1b04e92fe4c0339f125d5d",
-      "size": 35370832
-    },
-    "Fallout2_Gameplay/08vats.wav": {
-      "sha256": "fcfb25468818133040a31418ab723a002e03b80f206f8b0e9a24c197e5deed65",
-      "size": 34975536
-    },
-    "Fallout2_Gameplay/09glow.wav": {
-      "sha256": "992bc2ae85d2a88c84aa763976ac111ae92c89915a86b22917b705650ce91f23",
-      "size": 41955312
-    },
-    "Fallout2_Gameplay/10labone.wav": {
-      "sha256": "6aad77ae4ced6348bf18505e0ac5c64bb41fe37bfd6d0810479fba3b422bbd62",
-      "size": 39907712
-    },
-    "Fallout2_Gameplay/11chilrn.wav": {
-      "sha256": "95d437702994958d0f1b9d51df07339e5d81e3c6144858802e48f1f25767fa56",
-      "size": 34810816
-    },
-    "Fallout2_Gameplay/12junktn.wav": {
-      "sha256": "be12a6e22f790112dc1e67eb11839e13e472dae7eb4490a29f818a322a26a0f7",
-      "size": 36049736
-    },
-    "Fallout2_Gameplay/13carvrn.wav": {
-      "sha256": "d92eaebead12191271add13c99693fcbc57db55bd5dcf4f5c07f4a3bdaf8faa2",
-      "size": 41175448
-    },
-    "Fallout2_Gameplay/14necro.wav": {
-      "sha256": "62ae39943aa1468ca03c7dc64358638fade1aba82fe8e556d5ba42f3d3331d02",
-      "size": 35996504
-    },
-    "Fallout2_Gameplay/15shady.wav": {
-      "sha256": "5312d2a7d0328bb9d2ba44254aba4315b5764b282d36a7c17e72509d1d64313d",
-      "size": 43023120
-    },
-    "Fallout2_Gameplay/16follow.wav": {
-      "sha256": "ec6ad12a730ba955a2319d07ce54132596195316c46a134363bc38dce60e09f7",
-      "size": 31567944
-    },
-    "Fallout2_Gameplay/17arroyo.wav": {
-      "sha256": "b7aeced45b3a6c20423d33ed12294a32e24718cc6cbc193debbdde8ef48b2f30",
-      "size": 34271376
-    },
-    "Fallout2_Gameplay/18modoc.wav": {
-      "sha256": "6c1653c4bdadc0dbe19157eb9a7f6bc8b761fe32455ff5dfc21f681c2fe63b1d",
-      "size": 34727376
-    },
-    "Fallout2_Gameplay/19reno.wav": {
-      "sha256": "eb3678205c2a74a7c4c67ea2df484d6df0121923836d068a0bcca60ff2159a5e",
-      "size": 34319376
-    },
-    "Fallout2_Gameplay/20car.wav": {
-      "sha256": "2ab3dbb468ab76ddd741796b21ab66ae93d9532c424a8b07d4d134dfb0eaef5a",
-      "size": 11927376
-    },
-    "Fallout2_Gameplay/21sf.wav": {
-      "sha256": "0e005bbc244143a346b22ed8963ed07aa3a97c6bfe19bde37c9e3d392a34e067",
-      "size": 41471376
-    },
-    "Fallout2_Gameplay/22vcity.wav": {
-      "sha256": "85997bfd1283f86b6122f71c85e1310593802e3d15aa5350b9a7e872f548e2db",
-      "size": 34895376
-    },
-    "Fallout2_Gameplay/23world.wav": {
-      "sha256": "911978cd899a5eb1c5f9bcdf712e35fd56fc3376062e8771a825b8343b78da07",
-      "size": 16343376
-    },
-    "Fallout2_Gameplay/24redd.wav": {
-      "sha256": "5fe989e84a6a1ce48eba44357dfd064b830657f2ef202f2faa83eabafc812846",
-      "size": 36215376
-    },
     "Fallout2_Gameplay/CHANGELOG_2026.txt": {
-      "sha256": "e30c593c44a2e54091ba7233426dff542fbd1cace4fb786bc6b8b0998c11ed7f",
-      "size": 23844
+      "sha256": "011124998045c721a022cf5297a39b76bdfedcef12fe83f450ffc3466eec9ab4",
+      "size": 30671
     },
     "Fallout2_Gameplay/CRITTER.DAT": {
       "sha256": "da83d615967c0bac41fbc50e6b86b3088401ff69ed9d8b2e5be1d6ac0c125bcd",
@@ -289,14 +189,6 @@
       "sha256": "1e4cbf76d7edfa39e0dc36c8433afb9ea989a81aa4921c1cced46e363a2fb942",
       "size": 52078
     },
-    "Fallout2_Gameplay/abbey1.wav": {
-      "sha256": "ffb094d8df5913cfdd69a351fd281002361781546fc236e15b066a0a55d84dda",
-      "size": 64237620
-    },
-    "Fallout2_Gameplay/akiss.wav": {
-      "sha256": "c92189763a88a32d92c98316ea387d3bd9926c8930d45032c57591e56ab62efe",
-      "size": 32063376
-    },
     "Fallout2_Gameplay/appearance/APPEARANCE.DAT": {
       "sha256": "c95ead7ede804b69c8d4e7dd8af8e62edaf0c2f6c5246e6ecd83a9e42d583b77",
       "size": 45518
@@ -405,10 +297,6 @@
       "sha256": "0906a1d639fd90e896cc3bb2acf6fbf144df4657cd271df2390fcc45bc8d8b22",
       "size": 399437187
     },
-    "Fallout2_Gameplay/maybe.wav": {
-      "sha256": "c20be4cca22abb29102d610d0c8fe5fe7535ac3c7ac383458113b95c9316f958",
-      "size": 30170980
-    },
     "Fallout2_Gameplay/mods/AmmoGlovz.ini": {
       "sha256": "74280fcf08e76b58707cbfd8e32724b5d1abae792ee988490c9d54b4571bfdeb",
       "size": 2215
@@ -418,8 +306,8 @@
       "size": 2163
     },
     "Fallout2_Gameplay/mods/DB_Enchanced_Miria.dat": {
-      "sha256": "c049c9c9b2fdf8c3f63fd9f5e2f2f938c5c5a7010e2e50f2b373800e9028373c",
-      "size": 5413258
+      "sha256": "1b9e6425390eab72aebd62527e9aed990d2f8f4617f5bf96dbb35a9f4c4eaad1",
+      "size": 5407616
     },
     "Fallout2_Gameplay/mods/DB_MapBlurFX.dat": {
       "sha256": "2e963b7365a4a394007bc304205b99e0be23147e2d8ef941e04712c81e1fcbb0",
@@ -586,12 +474,12 @@
       "size": 34217387
     },
     "Fallout2_Gameplay/mods/combat_ballistics.dat": {
-      "sha256": "5b3062fd8d4656203bc31824890aad0e2bfb25b335ec1e0d06bc87232fe78429",
-      "size": 97985
+      "sha256": "bd796e12c44f8d2968257c64e117d07407aa89695030c4b5fc4bf8b094590acb",
+      "size": 40228
     },
     "Fallout2_Gameplay/mods/combat_ballistics.ini": {
-      "sha256": "76651fc610814c7ccbf8f1f30f361e73c29cecd20e51e8f69ce68b328365e07d",
-      "size": 3944
+      "sha256": "9c5aeaeb8617ea16eee3564d8ba6170a23dae5e7fdee9626ce001b44e631d631",
+      "size": 4652
     },
     "Fallout2_Gameplay/mods/companion_revive.ini": {
       "sha256": "3ce3684a53932eade878d4fac08f5890fcbb4477c4dae41806f676119187fd41",
@@ -606,8 +494,8 @@
       "size": 2756
     },
     "Fallout2_Gameplay/mods/ecco_top_compat.dat": {
-      "sha256": "3d1f37b88171983cf1b3ab0052619e0979588ddf0f191f493d0d633946384ab4",
-      "size": 270732
+      "sha256": "1354ec27426f6766c79d58ecff90dea03348ad436cfba24658ac12dff2395ab6",
+      "size": 271806
     },
     "Fallout2_Gameplay/mods/elevators.ini": {
       "sha256": "8b3f7bb53a1d96c5810e71c0d7b891b873ac85a8ab7f6e58d57efc9556e6d8b7",
@@ -1062,20 +950,20 @@
       "size": 82677313
     },
     "Fallout2_Gameplay/mods/npc_variety.dat": {
-      "sha256": "5987795f121ae1171c7087734eac7214baca7f01c2f9d255532468974ac4ea6c",
-      "size": 4786310
+      "sha256": "f146ecd709b46b7dd8b1a6b6c535274bcfaf61ccfa43c919c3b9c5e9a57cffdd",
+      "size": 70266344
     },
     "Fallout2_Gameplay/mods/npc_variety.ini": {
-      "sha256": "849c044242dec1d30e61c38648245cac1347b1e11df2804f2638b47fd8b9a6e6",
-      "size": 214
+      "sha256": "11515fb65e3d68fa97aa746496ad824102e009591404617420c09b415d0a2c61",
+      "size": 261
     },
     "Fallout2_Gameplay/mods/npcarmor.ini": {
       "sha256": "e3caeae69a25c43b840fe06a6dd1b996e6bc9fea8fc6d627f4d94b2c1cbde088",
       "size": 1676
     },
     "Fallout2_Gameplay/mods/party_equip.dat": {
-      "sha256": "daba93fbb0c32a29d46e7e6fb1355649eec10c527987d718a3b4ec94851d5492",
-      "size": 4971
+      "sha256": "96b5fb5f991f4eb14f7a0015325ac1a513e87ef728f447c09de892aaffcaf31e",
+      "size": 5368
     },
     "Fallout2_Gameplay/mods/party_equip.ini": {
       "sha256": "3876e6bab9ee510beb434d182c2f9d24e0abcc8194c8092a728a612d286486a4",
@@ -1093,17 +981,13 @@
       "sha256": "ac85f0e1ffdb0894d8bf334214cd70af2cc6a4e44dfc921b624675ef3a06a8c0",
       "size": 30067
     },
-    "Fallout2_Gameplay/mods/qa_dyn_blk.dat": {
-      "sha256": "0c92afad73429018f086ed7d0bd44eb8634e60d1cae24d01b1f8ea31a3b5821c",
-      "size": 17479
-    },
     "Fallout2_Gameplay/mods/qa_ecCo_apcost_fix.dat": {
       "sha256": "2248796110f9ea68e3ae1ecc98d75661a8dcf40f67a6f47dace7c26eedcd3421",
       "size": 3449
     },
     "Fallout2_Gameplay/mods/qa_medicine_nagor_revive.dat": {
-      "sha256": "2d45959e70267da0efcd9d75010b9ad352f127c957f5477f0333f86a186c7644",
-      "size": 56501
+      "sha256": "9ed82557a2592a8003c606ad39aa5506c1ca9cb225f23e2f196d9b9bcdc973a7",
+      "size": 56869
     },
     "Fallout2_Gameplay/mods/qa_phase4_fidgets.dat": {
       "sha256": "76fc3bfbc2da7f6dc7b593a56a4b913b7a232064a829396931597e9b5d562fe3",
@@ -1118,8 +1002,8 @@
       "size": 731512
     },
     "Fallout2_Gameplay/mods/rpg_balance_2026.ini": {
-      "sha256": "cda971d7f7c66b768de7aead776db57d41b42babc6db2933c9a37da161b8f07e",
-      "size": 1351
+      "sha256": "2c57dc8b0f8358920b91a57d9d2b098a5ee4504457ca37e4f652be8caa4f46b8",
+      "size": 1500
     },
     "Fallout2_Gameplay/mods/rpu.dat": {
       "sha256": "27db830e0fb67d02b60e166e2acb772a92292f5f4dd88f733b740b406a0864ee",
@@ -1878,8 +1762,8 @@
       "size": 3022
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/scripts/gl_laststand.int": {
-      "sha256": "4706917f26ab6ec268d5ffbd22cf9cffd74a56db7b69a50ed85e49870bf87526",
-      "size": 14184
+      "sha256": "59d4ad61fa29dfa9bdb44a1ce55a02775e0dc156a5c1c01fabda1fec47a92f71",
+      "size": 14264
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/scripts/gl_pariah_fix.int": {
       "sha256": "a630d1fd01e16fc6af05673009d7f6ce132b33995e1a1f6982ee8de890fcd163",
@@ -3566,8 +3450,8 @@
       "size": 203
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/english/game/scrnset.msg": {
-      "sha256": "fd53fb1f02878b4229bf0c4974d2ca4199df4e663bb31be2e9f835fb275ac85c",
-      "size": 3489
+      "sha256": "150f27447e82c6529959b1388861085c96ded071e18475a87159adb98b5b5725",
+      "size": 3099
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/acklint.msg": {
       "sha256": "26ccee27b1cad9f7288699552b13de6ffcfc46d4a401184653e11419d7c83ae1",
@@ -3582,8 +3466,8 @@
       "size": 607
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/dcjoey.msg": {
-      "sha256": "6514ea85341e05688c3964e1d7898a065f4f942f0ed6fe0d03109fb8b286d7ab",
-      "size": 8195
+      "sha256": "8db94402f47dda1f837dd75efb9cc2c419cc8acf9492ff9ab076b97ad1f5a042",
+      "size": 8032
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/dclara.msg": {
       "sha256": "75852a2ae629bac3e5d2c481637e13bf5fc3b44699889b2a8c9dbf0b4acde6b1",
@@ -3606,7 +3490,7 @@
       "size": 9497
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ecbandit.msg": {
-      "sha256": "2bd57d9b0d595b025cfed012eb5ba93942eec378fab7ece6f82b8d6aa58b6c6e",
+      "sha256": "10784ff5716e2a8672cb4e0bf7e0284a638c8c6e6aa5cb0eef0bfe174722d6e1",
       "size": 894
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/eckaga1.msg": {
@@ -3642,8 +3526,8 @@
       "size": 920
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/fccrocke.msg": {
-      "sha256": "2e48297d11b411c13aea6eab964d570a5d33a39a27908a68e09dd0b379d5a90f",
-      "size": 4419
+      "sha256": "9925bbb506edf0ba4818744b1abad20c0af8a9ca24162b7de378c63953d0f747",
+      "size": 4409
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/fcdrfung.msg": {
       "sha256": "8ec50dd1d5a4fb0c4c1ab84a88bb797a0c745760a6a0aebc12eb5f48201e83b7",
@@ -3730,8 +3614,8 @@
       "size": 3363
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncangbis.msg": {
-      "sha256": "af724dd1d6e00f78c2b7221e214a79bd644e61998060447390ac87676e050acf",
-      "size": 13796
+      "sha256": "b01a445c2a1153f354dab31cf6fdae6868abc32aeb7767c7ee95879fe4b7e29f",
+      "size": 13762
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncftully.msg": {
       "sha256": "3d7c34c08f17b477fe139592a53b42f691abbc6ee49feff0f6d36acce5cc7f09",
@@ -3746,8 +3630,8 @@
       "size": 23425
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncmason.msg": {
-      "sha256": "573b283cc62cf4d437983b4f1b84e1aca3e156d02a4a1f887b329ca083387c44",
-      "size": 17917
+      "sha256": "b5cc3d5a6661dea8fde1b18c57abb0ce42ae534e3c003a9c33047c09c3e3e903",
+      "size": 17888
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncrenesc.msg": {
       "sha256": "9ff9824a779c7071d9037c6a296d6a6e58f51a1405d8455e5bf87fb3cc4174a9",
@@ -3922,8 +3806,8 @@
       "size": 2785
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/abjason.msg": {
-      "sha256": "f6ed23fca778b09851deb0937496ced74abc5d0c722a82e821ae37fdec93c82e",
-      "size": 11344
+      "sha256": "79c1aef28fb9a7459882839db54eb6d7a32ab6d32143899e5d2e7fad3c5fe790",
+      "size": 10954
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/abjohn.msg": {
       "sha256": "41aa5b07bef85eda28a034142e8c1a748142a14652d1ec6c670f42b3591c0b7e",
@@ -4054,8 +3938,8 @@
       "size": 984
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ccgrdpa.msg": {
-      "sha256": "9bb9e4bad709f5d156d5f36f8013671091891d0d00cf28a7c2d4e0267f8c73f8",
-      "size": 6057
+      "sha256": "642c7cb8d2b7dadb89cd89d388f7114b3ecf4aa042917c07af8f8594a377a899",
+      "size": 6032
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/cck9.msg": {
       "sha256": "381f0593ee64a005e8708cbc514aa4c500489eff8c9b6c684436cbe4717e3130",
@@ -4070,8 +3954,8 @@
       "size": 4133
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ccmedgrd.msg": {
-      "sha256": "0c34d4723aa5a490206389e29810303a2e269cf960a9e9b51189e8a2fe5447b3",
-      "size": 1778
+      "sha256": "1357e37f5ac9166a0c30c8e0f020000de5573e7c70cea6f95c8cf00f0a404942",
+      "size": 1759
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ccquincy.msg": {
       "sha256": "24551bc14d96ef7272334a022293518677b7bb7f7a3bb066fd203ff17b501d95",
@@ -4094,8 +3978,8 @@
       "size": 470
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dcderek.msg": {
-      "sha256": "626012520eaeeeebef1fa162416da2742bc24dcdf2bb9e182f7ffc9c4842d3c3",
-      "size": 3357
+      "sha256": "2eff614ddf1a15ca17adff84205d01f4770974f1a2b69d0af15e892ea7ee359f",
+      "size": 3294
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dcflick.msg": {
       "sha256": "d85ed0226fe0bdfbd45b3b7a48b325504cbceac13c83da45897f1da76f85bdd1",
@@ -4114,8 +3998,8 @@
       "size": 2864
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dcjoey.msg": {
-      "sha256": "db1c22effa126038809beb77b13f0b0e588ddf75e58c480fa0f1ca16bc38bb83",
-      "size": 9095
+      "sha256": "d16fed6074cbecd4927e9514efbf7b3c6cb6b3958d530b50b830723e51b42239",
+      "size": 8932
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dclara.msg": {
       "sha256": "bc45d582d97ccc61c97c8754f9ccac05dfc4228e6f8ee103517e34d8f20853e2",
@@ -4130,8 +4014,8 @@
       "size": 3968
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dcmetzge.msg": {
-      "sha256": "2deffb5a6dfb23a81d6762fe338961bd77d397932ee43ba9ecbe0aaf19929d80",
-      "size": 17725
+      "sha256": "7e8ece5aff22686e220b55eeeb8f3ef3aab0249d20a75c3ddef09a5a00d6b413",
+      "size": 17430
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dcmom.msg": {
       "sha256": "9fbd0dc1e286e223b46723b57ff0238eb3f38dcfc10517263957dfbab6f08a41",
@@ -4166,8 +4050,8 @@
       "size": 4925
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dctyler.msg": {
-      "sha256": "428bce9b0ba93501216130bf9c5680085ed00d739eb24698b4f3200e24e149f8",
-      "size": 9117
+      "sha256": "74627c27e14ed872e1e620bbb03fc288d625a793e737eab53e5b8fcdf02e55d4",
+      "size": 8922
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dcvic.msg": {
       "sha256": "85dfa6a2bdefe7666dc08ff455a7c65a883b663d9d891a235424f40b785c0778",
@@ -4402,8 +4286,8 @@
       "size": 7044
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/gcpacoff.msg": {
-      "sha256": "7f26482b921398e59cdf063b28427e0701a2322f47a4a25a0f5d06b4055ccc98",
-      "size": 7830
+      "sha256": "9f22217722a9b7e49ac056babdceab7919e2f744ddd2e94222347b5f86ffc3b2",
+      "size": 7749
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/gcpercy.msg": {
       "sha256": "90b3c399fb2bf0fcaace2249d977efa8542bf0669591451b82647dd630bf5d0b",
@@ -4426,8 +4310,8 @@
       "size": 15807
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/gcwooz.msg": {
-      "sha256": "6225535b258c1a106db19acb083d237e10b5cd44ab417a076ec93458d3f92f81",
-      "size": 17862
+      "sha256": "b0ec77959de9d5cfcea18f0314150616123f0a31889fb9240f9deb6016461808",
+      "size": 17606
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/gcworshp.msg": {
       "sha256": "691257b3bc202300fdde1ed4bab07c39a4deee5fa24a796b4b378eb9b2a1aa00",
@@ -4450,8 +4334,8 @@
       "size": 3281
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/hcchad.msg": {
-      "sha256": "215bdf1e80c6d3fe3dcbcf989fa3a124b1c04306e1f245558de84f98c6df3698",
-      "size": 6026
+      "sha256": "d3f448573a56ab1dd9bd3f1ebcafae2099c2b171f30247062a203e28c557861c",
+      "size": 5975
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/hcdan.msg": {
       "sha256": "9611d7947d242a755ec28c38e268413ed2437287c7feae999c26028fa1d8406b",
@@ -4690,8 +4574,8 @@
       "size": 19663
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncactres.msg": {
-      "sha256": "281e6e36f9519298d32ebd5b407b9c1b21b192acaa36ae5123b6f7d68edcecce",
-      "size": 11686
+      "sha256": "d9b8b3f63af843a52dbd96c8c6aa66ebae93c3eedcc7dbf52b1543ee28b02e47",
+      "size": 11705
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncalgern.msg": {
       "sha256": "f6c6892c2af60f4051ca8458782be7c6863d69391e6d986e32faed73ccc72869",
@@ -4714,16 +4598,16 @@
       "size": 1463
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncbisgrd.msg": {
-      "sha256": "e6c016571775f0ae99c5b6d9c46e8a434642decab3c8b6f3e908d4b1bd5104fa",
-      "size": 9820
+      "sha256": "82aebc5bd2e004f6f9b89dca9b4256c96557026df32b141c522c0c6c87295276",
+      "size": 9780
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncbishop.msg": {
-      "sha256": "6bc69e93bb609df3e01a7169573e14ea0856f66c140c8f758cb4c514e51e1a57",
-      "size": 28582
+      "sha256": "8a901fc68bb0955128c36efa0e316008c35399e2f7bfb2c72fb60cca3ad30934",
+      "size": 28509
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncbismen.msg": {
-      "sha256": "993f0a013af1bad4ea7d40b8d4f188575313b8d4a7f2a323a6b1870a206a2e14",
-      "size": 13555
+      "sha256": "7653608957abc6c1d3081048a29b9f71473593cabfc832836b6c43ecd7522a30",
+      "size": 13512
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncbitch.msg": {
       "sha256": "c6ea689825120da609992b9eb15a9df57004cda2d51dfa45c1159ac525b74c52",
@@ -4742,8 +4626,8 @@
       "size": 9941
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/nccorbro.msg": {
-      "sha256": "56b0d43c86129f93448b682d5e704ef0daafb367dded4ff0c4b72b087dc21e85",
-      "size": 27112
+      "sha256": "4f7bda4b729be595fb5419adf0de28e72256a1eba71e2c5c531af4ce97760e61",
+      "size": 26589
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncdrgdlr.msg": {
       "sha256": "3416df63752cf3add654c079ba04a99bce7bcca852bec4e234fe78e5acb9eead",
@@ -4770,8 +4654,8 @@
       "size": 19586
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncjules.msg": {
-      "sha256": "d3297ccd160b09e85e5cbbe347d53aa7aee98c45925d98e55ffcd3fc79ad346e",
-      "size": 38008
+      "sha256": "a491726d06451344f4825c042a813d61b01158859e7ddd58eb6fee39758f6569",
+      "size": 37847
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/nckeiwri.msg": {
       "sha256": "f2a6c7419faecd1d04c51f8a60e4aed1b32897bb45231a6c37d2beba7e237765",
@@ -4794,20 +4678,20 @@
       "size": 16981
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncmason.msg": {
-      "sha256": "5dc40fdbfc401c96f423a244bf1aa15b9cb31f7d557a9b42c48fcefcb1b4a1ec",
-      "size": 21170
+      "sha256": "63e593f39b3b50a304d95f01b629e6e18dd83008f351e0c74078b8b9744fc61e",
+      "size": 21135
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncmcgee.msg": {
-      "sha256": "91ddebb3f331ec4c08e28e75bd1b60959be6ea395b35a35faba6f4ef43d1250e",
-      "size": 7949
+      "sha256": "9ca46ecc6443f22e7e0bcec40ef9364aa31da2f5c39047765114108ae3fe88b5",
+      "size": 7939
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncmormen.msg": {
-      "sha256": "9dd499d084a34f988fa44f993a7e519cb92102da18f1bae84a0f904ab87e6149",
-      "size": 13791
+      "sha256": "345dd0e1b8b3d14195aac6f582726fb403041de8cc32289a1cd3084837282426",
+      "size": 13783
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncmyrgrd.msg": {
-      "sha256": "8e6eec40441d235aa26d6c3cee8918c9401decaf0e8293a0b71680d7cb9ba2cd",
-      "size": 7673
+      "sha256": "2daf6386cd9c9a529d3d7ff77bc8afb305084c8a001b8398a670a562f1151af4",
+      "size": 7677
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncnikki.msg": {
       "sha256": "1d191276bdaf618d200c6039d9d66651548fb1a1e86c7377d85f157dc975b45f",
@@ -4890,8 +4774,8 @@
       "size": 6578
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/qccurlng.msg": {
-      "sha256": "3be7a489600f962f4b0364a81dde3e0409d5836e75d4b219dcf9d5191c75d559",
-      "size": 15248
+      "sha256": "b49a409bbca2fe12afd8343cb42a323530d2314794431b2dd83c63fc3c6ae529",
+      "size": 15221
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/qcfrank.msg": {
       "sha256": "b6a289b609e0a253595992fc166c32df204edc3a2e3db04f5904bd0225d51c25",
@@ -4938,8 +4822,8 @@
       "size": 5608
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/rcdick.msg": {
-      "sha256": "5efca3dd323ddadf829a784e66cfc5243908963c24a39147f035d507022e132a",
-      "size": 11009
+      "sha256": "df4ea2056452cf51903f4fb189f3ec69cfaf40c39c0b589f47760346f233667d",
+      "size": 10925
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/rcdrjohn.msg": {
       "sha256": "ad1510af2ce7e198e1f273e6c63a7561a6d94465f13bd29898bb98fd56b0806e",
@@ -4958,8 +4842,8 @@
       "size": 2090
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/rchakes.msg": {
-      "sha256": "135c60f1f5ae100f8efa1abb7ff262764bd4bb8c723372b2fcef9cc857ed6c20",
-      "size": 3669
+      "sha256": "6b74316031eac1dd0a4a3b344a6ab56fa9b481385920d753422f72012e84597d",
+      "size": 3668
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/rchoffy.msg": {
       "sha256": "f2f8991081737194d7699b1d1226637f53d48ddd466b9339f3b70b364123c8fa",
@@ -5298,7 +5182,7 @@
       "size": 8669
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/vcrandal.msg": {
-      "sha256": "87f7685c85a076d6f4a6c3b84a5b56c3d26e3f76c7b130aa22052bc5462ba3f8",
+      "sha256": "e750e186c6ae041530351da8eb4cca43d019629b6fa59f4c824bb249a886cf5e",
       "size": 8718
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/vcskeeve.msg": {
@@ -5350,12 +5234,12 @@
       "size": 8365
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/game/combat.msg": {
-      "sha256": "8eee982cdb0e966b2173255c0d961dd852e158232e90c7cf627223d6872586d8",
+      "sha256": "56e327b9ca8b47e283ed3ce3fab5e115e5d865c9440d5d368ecdb086d0811a93",
       "size": 32303
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/game/combatai.msg": {
-      "sha256": "84410e6ad43914686dbd071251fe44cee5f3667bbfcb6865de35ceaf2d56eca1",
-      "size": 161793
+      "sha256": "7036e5af84d9ee3cdd1ec61d6c213186a59f6cdbb0e9b09ff3f696d1bb3d4d9b",
+      "size": 161553
     },
     "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/game/intrface.msg": {
       "sha256": "54cb78b61cbb9140787ec107aa22fe34cb0c27e8144ee304f9b366c68cb57c19",
@@ -5450,8 +5334,8 @@
       "size": 1008
     },
     "Fallout2_Gameplay/mods/turn07_gameplay_fixes.dat": {
-      "sha256": "18f50a064286008e41d0e05a2d3425cb1c9d063f03f45a98cfdcedf8400f2cda",
-      "size": 270960
+      "sha256": "c27f73f0fe02f7079210b4a2b986981b66023fd22ca8db720a9124ff57286283",
+      "size": 279820
     },
     "Fallout2_Gameplay/mods/upu.ini": {
       "sha256": "9e55b758d73d22b0eb6f252cd5b3dfe5d276cccc09c036713232b8408ee7636d",
@@ -5468,10 +5352,6 @@
     "Fallout2_Gameplay/mods/wasteland_voices.ini": {
       "sha256": "d9f62cd1963fe0a0b4499d322156e12552d76c700b3cdaa153baffb498f87503",
       "size": 1369
-    },
-    "Fallout2_Gameplay/prmtribe.wav": {
-      "sha256": "75ffe96767292eca2983d591c4b42f589678597ba8a3804d1fbbc174297a1b13",
-      "size": 45158428
     },
     "Fallout2_Gameplay/sfall-FAQ.txt": {
       "sha256": "0fc53cbe32a7d893ddc95ad9652147bd982eee4d1a280c9c063285118ce6a83b",
@@ -5541,17 +5421,9 @@
       "sha256": "51ff8afd6c5d597eed649a551d13905e9a60ff85b5544c41ba16b3def5385f59",
       "size": 2472
     },
-    "Fallout2_Gameplay/wind1.wav": {
-      "sha256": "6414e1073010b958466ae625fc348564e71fbde53be259622719f287dc4a58a3",
-      "size": 1206404
-    },
-    "Fallout2_Gameplay/wind2.wav": {
-      "sha256": "dd11980f983a66a5fc161a753fda07df3513aa08fe7c8213eda17acc9c665ae3",
-      "size": 1021100
-    },
     "Fallout2_HD/CHANGELOG_2026.txt": {
-      "sha256": "197958ccb620238ab15ce8f879f129e97133d1d20db8740973a021d73eeb88c4",
-      "size": 17852
+      "sha256": "011124998045c721a022cf5297a39b76bdfedcef12fe83f450ffc3466eec9ab4",
+      "size": 30671
     },
     "Fallout2_HD/CRITTER.DAT": {
       "sha256": "da83d615967c0bac41fbc50e6b86b3088401ff69ed9d8b2e5be1d6ac0c125bcd",
@@ -5758,8 +5630,8 @@
       "size": 1832960
     },
     "Fallout2_HD/ddraw.ini": {
-      "sha256": "1715ec74ffe1ca4c64401a3dfe5d9576984653bf55a41c3dfe387f8496d2e4c9",
-      "size": 44294
+      "sha256": "2a4b91ee840becdafbe1f08daca8e1d000c9ade57164a943f9610d060923225f",
+      "size": 44293
     },
     "Fallout2_HD/dustlight.exe": {
       "sha256": "4f62daebe63567eebf28a5c5f4602ad26d87fefd6dcdeb62f6c1d21df372f5ab",
@@ -5866,8 +5738,8 @@
       "size": 399437187
     },
     "Fallout2_HD/mods/DB_Enchanced_Miria.dat": {
-      "sha256": "c049c9c9b2fdf8c3f63fd9f5e2f2f938c5c5a7010e2e50f2b373800e9028373c",
-      "size": 5413258
+      "sha256": "1b9e6425390eab72aebd62527e9aed990d2f8f4617f5bf96dbb35a9f4c4eaad1",
+      "size": 5407616
     },
     "Fallout2_HD/mods/DB_MapBlurFX.dat": {
       "sha256": "2e963b7365a4a394007bc304205b99e0be23147e2d8ef941e04712c81e1fcbb0",
@@ -8974,8 +8846,8 @@
       "size": 203
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/english/game/scrnset.msg": {
-      "sha256": "fd53fb1f02878b4229bf0c4974d2ca4199df4e663bb31be2e9f835fb275ac85c",
-      "size": 3489
+      "sha256": "150f27447e82c6529959b1388861085c96ded071e18475a87159adb98b5b5725",
+      "size": 3099
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/acklint.msg": {
       "sha256": "26ccee27b1cad9f7288699552b13de6ffcfc46d4a401184653e11419d7c83ae1",
@@ -8994,8 +8866,8 @@
       "size": 607
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/dcjoey.msg": {
-      "sha256": "6514ea85341e05688c3964e1d7898a065f4f942f0ed6fe0d03109fb8b286d7ab",
-      "size": 8195
+      "sha256": "8db94402f47dda1f837dd75efb9cc2c419cc8acf9492ff9ab076b97ad1f5a042",
+      "size": 8032
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/dclara.msg": {
       "sha256": "75852a2ae629bac3e5d2c481637e13bf5fc3b44699889b2a8c9dbf0b4acde6b1",
@@ -9018,7 +8890,7 @@
       "size": 9497
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ecbandit.msg": {
-      "sha256": "2bd57d9b0d595b025cfed012eb5ba93942eec378fab7ece6f82b8d6aa58b6c6e",
+      "sha256": "10784ff5716e2a8672cb4e0bf7e0284a638c8c6e6aa5cb0eef0bfe174722d6e1",
       "size": 894
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/eckaga1.msg": {
@@ -9054,8 +8926,8 @@
       "size": 920
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/fccrocke.msg": {
-      "sha256": "2e48297d11b411c13aea6eab964d570a5d33a39a27908a68e09dd0b379d5a90f",
-      "size": 4419
+      "sha256": "9925bbb506edf0ba4818744b1abad20c0af8a9ca24162b7de378c63953d0f747",
+      "size": 4409
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/fcdrfung.msg": {
       "sha256": "8ec50dd1d5a4fb0c4c1ab84a88bb797a0c745760a6a0aebc12eb5f48201e83b7",
@@ -9142,8 +9014,8 @@
       "size": 3363
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncangbis.msg": {
-      "sha256": "af724dd1d6e00f78c2b7221e214a79bd644e61998060447390ac87676e050acf",
-      "size": 13796
+      "sha256": "b01a445c2a1153f354dab31cf6fdae6868abc32aeb7767c7ee95879fe4b7e29f",
+      "size": 13762
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncftully.msg": {
       "sha256": "3d7c34c08f17b477fe139592a53b42f691abbc6ee49feff0f6d36acce5cc7f09",
@@ -9158,8 +9030,8 @@
       "size": 23425
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncmason.msg": {
-      "sha256": "573b283cc62cf4d437983b4f1b84e1aca3e156d02a4a1f887b329ca083387c44",
-      "size": 17917
+      "sha256": "b5cc3d5a6661dea8fde1b18c57abb0ce42ae534e3c003a9c33047c09c3e3e903",
+      "size": 17888
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncrenesc.msg": {
       "sha256": "9ff9824a779c7071d9037c6a296d6a6e58f51a1405d8455e5bf87fb3cc4174a9",
@@ -9334,8 +9206,8 @@
       "size": 2785
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/abjason.msg": {
-      "sha256": "f6ed23fca778b09851deb0937496ced74abc5d0c722a82e821ae37fdec93c82e",
-      "size": 11344
+      "sha256": "79c1aef28fb9a7459882839db54eb6d7a32ab6d32143899e5d2e7fad3c5fe790",
+      "size": 10954
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/abjohn.msg": {
       "sha256": "41aa5b07bef85eda28a034142e8c1a748142a14652d1ec6c670f42b3591c0b7e",
@@ -9466,8 +9338,8 @@
       "size": 984
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ccgrdpa.msg": {
-      "sha256": "9bb9e4bad709f5d156d5f36f8013671091891d0d00cf28a7c2d4e0267f8c73f8",
-      "size": 6057
+      "sha256": "642c7cb8d2b7dadb89cd89d388f7114b3ecf4aa042917c07af8f8594a377a899",
+      "size": 6032
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/cck9.msg": {
       "sha256": "381f0593ee64a005e8708cbc514aa4c500489eff8c9b6c684436cbe4717e3130",
@@ -9482,8 +9354,8 @@
       "size": 4133
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ccmedgrd.msg": {
-      "sha256": "0c34d4723aa5a490206389e29810303a2e269cf960a9e9b51189e8a2fe5447b3",
-      "size": 1778
+      "sha256": "1357e37f5ac9166a0c30c8e0f020000de5573e7c70cea6f95c8cf00f0a404942",
+      "size": 1759
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ccquincy.msg": {
       "sha256": "24551bc14d96ef7272334a022293518677b7bb7f7a3bb066fd203ff17b501d95",
@@ -9506,8 +9378,8 @@
       "size": 470
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dcderek.msg": {
-      "sha256": "626012520eaeeeebef1fa162416da2742bc24dcdf2bb9e182f7ffc9c4842d3c3",
-      "size": 3357
+      "sha256": "2eff614ddf1a15ca17adff84205d01f4770974f1a2b69d0af15e892ea7ee359f",
+      "size": 3294
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dcflick.msg": {
       "sha256": "d85ed0226fe0bdfbd45b3b7a48b325504cbceac13c83da45897f1da76f85bdd1",
@@ -9526,8 +9398,8 @@
       "size": 2864
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dcjoey.msg": {
-      "sha256": "db1c22effa126038809beb77b13f0b0e588ddf75e58c480fa0f1ca16bc38bb83",
-      "size": 9095
+      "sha256": "d16fed6074cbecd4927e9514efbf7b3c6cb6b3958d530b50b830723e51b42239",
+      "size": 8932
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dclara.msg": {
       "sha256": "bc45d582d97ccc61c97c8754f9ccac05dfc4228e6f8ee103517e34d8f20853e2",
@@ -9542,8 +9414,8 @@
       "size": 3968
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dcmetzge.msg": {
-      "sha256": "2deffb5a6dfb23a81d6762fe338961bd77d397932ee43ba9ecbe0aaf19929d80",
-      "size": 17725
+      "sha256": "7e8ece5aff22686e220b55eeeb8f3ef3aab0249d20a75c3ddef09a5a00d6b413",
+      "size": 17430
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dcmom.msg": {
       "sha256": "9fbd0dc1e286e223b46723b57ff0238eb3f38dcfc10517263957dfbab6f08a41",
@@ -9578,8 +9450,8 @@
       "size": 4925
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dctyler.msg": {
-      "sha256": "428bce9b0ba93501216130bf9c5680085ed00d739eb24698b4f3200e24e149f8",
-      "size": 9117
+      "sha256": "74627c27e14ed872e1e620bbb03fc288d625a793e737eab53e5b8fcdf02e55d4",
+      "size": 8922
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dcvic.msg": {
       "sha256": "85dfa6a2bdefe7666dc08ff455a7c65a883b663d9d891a235424f40b785c0778",
@@ -9814,8 +9686,8 @@
       "size": 7044
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/gcpacoff.msg": {
-      "sha256": "7f26482b921398e59cdf063b28427e0701a2322f47a4a25a0f5d06b4055ccc98",
-      "size": 7830
+      "sha256": "9f22217722a9b7e49ac056babdceab7919e2f744ddd2e94222347b5f86ffc3b2",
+      "size": 7749
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/gcpercy.msg": {
       "sha256": "90b3c399fb2bf0fcaace2249d977efa8542bf0669591451b82647dd630bf5d0b",
@@ -9838,8 +9710,8 @@
       "size": 15807
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/gcwooz.msg": {
-      "sha256": "6225535b258c1a106db19acb083d237e10b5cd44ab417a076ec93458d3f92f81",
-      "size": 17862
+      "sha256": "b0ec77959de9d5cfcea18f0314150616123f0a31889fb9240f9deb6016461808",
+      "size": 17606
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/gcworshp.msg": {
       "sha256": "691257b3bc202300fdde1ed4bab07c39a4deee5fa24a796b4b378eb9b2a1aa00",
@@ -9862,8 +9734,8 @@
       "size": 3281
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/hcchad.msg": {
-      "sha256": "215bdf1e80c6d3fe3dcbcf989fa3a124b1c04306e1f245558de84f98c6df3698",
-      "size": 6026
+      "sha256": "d3f448573a56ab1dd9bd3f1ebcafae2099c2b171f30247062a203e28c557861c",
+      "size": 5975
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/hcdan.msg": {
       "sha256": "9611d7947d242a755ec28c38e268413ed2437287c7feae999c26028fa1d8406b",
@@ -10102,8 +9974,8 @@
       "size": 19663
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncactres.msg": {
-      "sha256": "281e6e36f9519298d32ebd5b407b9c1b21b192acaa36ae5123b6f7d68edcecce",
-      "size": 11686
+      "sha256": "d9b8b3f63af843a52dbd96c8c6aa66ebae93c3eedcc7dbf52b1543ee28b02e47",
+      "size": 11705
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncalgern.msg": {
       "sha256": "f6c6892c2af60f4051ca8458782be7c6863d69391e6d986e32faed73ccc72869",
@@ -10126,16 +9998,16 @@
       "size": 1463
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncbisgrd.msg": {
-      "sha256": "e6c016571775f0ae99c5b6d9c46e8a434642decab3c8b6f3e908d4b1bd5104fa",
-      "size": 9820
+      "sha256": "82aebc5bd2e004f6f9b89dca9b4256c96557026df32b141c522c0c6c87295276",
+      "size": 9780
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncbishop.msg": {
-      "sha256": "6bc69e93bb609df3e01a7169573e14ea0856f66c140c8f758cb4c514e51e1a57",
-      "size": 28582
+      "sha256": "8a901fc68bb0955128c36efa0e316008c35399e2f7bfb2c72fb60cca3ad30934",
+      "size": 28509
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncbismen.msg": {
-      "sha256": "993f0a013af1bad4ea7d40b8d4f188575313b8d4a7f2a323a6b1870a206a2e14",
-      "size": 13555
+      "sha256": "7653608957abc6c1d3081048a29b9f71473593cabfc832836b6c43ecd7522a30",
+      "size": 13512
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncbitch.msg": {
       "sha256": "c6ea689825120da609992b9eb15a9df57004cda2d51dfa45c1159ac525b74c52",
@@ -10154,8 +10026,8 @@
       "size": 9941
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/nccorbro.msg": {
-      "sha256": "56b0d43c86129f93448b682d5e704ef0daafb367dded4ff0c4b72b087dc21e85",
-      "size": 27112
+      "sha256": "4f7bda4b729be595fb5419adf0de28e72256a1eba71e2c5c531af4ce97760e61",
+      "size": 26589
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncdrgdlr.msg": {
       "sha256": "3416df63752cf3add654c079ba04a99bce7bcca852bec4e234fe78e5acb9eead",
@@ -10182,8 +10054,8 @@
       "size": 19586
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncjules.msg": {
-      "sha256": "d3297ccd160b09e85e5cbbe347d53aa7aee98c45925d98e55ffcd3fc79ad346e",
-      "size": 38008
+      "sha256": "a491726d06451344f4825c042a813d61b01158859e7ddd58eb6fee39758f6569",
+      "size": 37847
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/nckeiwri.msg": {
       "sha256": "f2a6c7419faecd1d04c51f8a60e4aed1b32897bb45231a6c37d2beba7e237765",
@@ -10206,20 +10078,20 @@
       "size": 16981
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncmason.msg": {
-      "sha256": "5dc40fdbfc401c96f423a244bf1aa15b9cb31f7d557a9b42c48fcefcb1b4a1ec",
-      "size": 21170
+      "sha256": "63e593f39b3b50a304d95f01b629e6e18dd83008f351e0c74078b8b9744fc61e",
+      "size": 21135
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncmcgee.msg": {
-      "sha256": "91ddebb3f331ec4c08e28e75bd1b60959be6ea395b35a35faba6f4ef43d1250e",
-      "size": 7949
+      "sha256": "9ca46ecc6443f22e7e0bcec40ef9364aa31da2f5c39047765114108ae3fe88b5",
+      "size": 7939
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncmormen.msg": {
-      "sha256": "9dd499d084a34f988fa44f993a7e519cb92102da18f1bae84a0f904ab87e6149",
-      "size": 13791
+      "sha256": "345dd0e1b8b3d14195aac6f582726fb403041de8cc32289a1cd3084837282426",
+      "size": 13783
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncmyrgrd.msg": {
-      "sha256": "8e6eec40441d235aa26d6c3cee8918c9401decaf0e8293a0b71680d7cb9ba2cd",
-      "size": 7673
+      "sha256": "2daf6386cd9c9a529d3d7ff77bc8afb305084c8a001b8398a670a562f1151af4",
+      "size": 7677
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncnikki.msg": {
       "sha256": "1d191276bdaf618d200c6039d9d66651548fb1a1e86c7377d85f157dc975b45f",
@@ -10302,8 +10174,8 @@
       "size": 6578
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/qccurlng.msg": {
-      "sha256": "3be7a489600f962f4b0364a81dde3e0409d5836e75d4b219dcf9d5191c75d559",
-      "size": 15248
+      "sha256": "b49a409bbca2fe12afd8343cb42a323530d2314794431b2dd83c63fc3c6ae529",
+      "size": 15221
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/qcfrank.msg": {
       "sha256": "b6a289b609e0a253595992fc166c32df204edc3a2e3db04f5904bd0225d51c25",
@@ -10350,8 +10222,8 @@
       "size": 5608
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/rcdick.msg": {
-      "sha256": "5efca3dd323ddadf829a784e66cfc5243908963c24a39147f035d507022e132a",
-      "size": 11009
+      "sha256": "df4ea2056452cf51903f4fb189f3ec69cfaf40c39c0b589f47760346f233667d",
+      "size": 10925
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/rcdrjohn.msg": {
       "sha256": "ad1510af2ce7e198e1f273e6c63a7561a6d94465f13bd29898bb98fd56b0806e",
@@ -10370,8 +10242,8 @@
       "size": 2090
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/rchakes.msg": {
-      "sha256": "135c60f1f5ae100f8efa1abb7ff262764bd4bb8c723372b2fcef9cc857ed6c20",
-      "size": 3669
+      "sha256": "6b74316031eac1dd0a4a3b344a6ab56fa9b481385920d753422f72012e84597d",
+      "size": 3668
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/rchoffy.msg": {
       "sha256": "f2f8991081737194d7699b1d1226637f53d48ddd466b9339f3b70b364123c8fa",
@@ -10710,8 +10582,8 @@
       "size": 8669
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/vcrandal.msg": {
-      "sha256": "ec8d3c0f482b2a3c81f74bb855c8fb3ee8ca72a857a264aedd5b098e2ed31be8",
-      "size": 8669
+      "sha256": "e750e186c6ae041530351da8eb4cca43d019629b6fa59f4c824bb249a886cf5e",
+      "size": 8718
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/vcskeeve.msg": {
       "sha256": "d0f82108a3eb44aa88ca2dc3799c9e2274e0769bd8f4061a5970cff181076aa9",
@@ -10766,8 +10638,8 @@
       "size": 32303
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/game/combatai.msg": {
-      "sha256": "84410e6ad43914686dbd071251fe44cee5f3667bbfcb6865de35ceaf2d56eca1",
-      "size": 161793
+      "sha256": "d750466fa9771ace3aaf9334aec38811389d56dad823652f818a26f2536f111c",
+      "size": 161501
     },
     "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/game/intrface.msg": {
       "sha256": "54cb78b61cbb9140787ec107aa22fe34cb0c27e8144ee304f9b366c68cb57c19",
@@ -10834,8 +10706,8 @@
       "size": 826650
     },
     "Fallout2_HD/mods/turn07_hd_common_fixes.dat": {
-      "sha256": "101247015c389bf3e1bf53451d9414ad6476cc373d096499ad6178e14bb8e707",
-      "size": 243583
+      "sha256": "bc76cafba398229e6a43cbe5f200d0f61423b327a38c77e3a3f074a6f5f4b86a",
+      "size": 243590
     },
     "Fallout2_HD/mods/upu.ini": {
       "sha256": "9e55b758d73d22b0eb6f252cd5b3dfe5d276cccc09c036713232b8408ee7636d",
@@ -10894,12 +10766,12 @@
       "size": 2472
     },
     "Fallout2_NextGen_Launcher.exe": {
-      "sha256": "a90da9f06bf30bf828e99206b9f3a292f0eb3f96482cfbc8776ff7b10dc7a1d8",
-      "size": 127362547
+      "sha256": "5c7f1ce5a956eb0a1009b3bd9238b5bc3a375e3f608e644de51ec218f85e4bc4",
+      "size": 24785219
     },
     "MASTER_CHANGELOG.md": {
-      "sha256": "33df1655157fd369b531971fd2aa522d669d6a51c72ea37f4e52d0d41a0acbb1",
-      "size": 299671
+      "sha256": "8cbbfb42eb14e2012cbc7ba0e05c8593307c523fd5b74079c873ca9ed53397a8",
+      "size": 323347
     },
     "PRODUCT.md": {
       "sha256": "90a1587fd274e05ebcffd268dc2c6ab7d839ef6de651e464d59bda155a854cee",
@@ -11050,8 +10922,8 @@
       "size": 1170
     },
     "checksums.json": {
-      "sha256": "f7fd535079298119bb43d04bac370788311e9974c998dc6fe4d64fa94f2fc8d2",
-      "size": 22541
+      "sha256": "e319b11ae4bd2cd044ed183e468f21b088980dc29ba7cb81d4e56e2aff9e9d9d",
+      "size": 23864
     },
     "launcher_nextgen/presets/reshade/ReShade.ini": {
       "sha256": "e7aafab3466854ea02329251972631c0ee20267db774170994ebd0e0a18a4d72",
@@ -11157,10 +11029,6 @@
       "sha256": "3a1fd7ec2685ee0390875062353c2def904417f0518456dc8188035aa2829824",
       "size": 15421
     },
-    "launcher_nextgen/ui/assets/audio/click.acm": {
-      "sha256": "f33f734df43e8d8adb382a3a4c8c9275803515151abd759bc61f08dc81a1862c",
-      "size": 2526
-    },
     "launcher_nextgen/ui/assets/audio/click.wav": {
       "sha256": "e614eb9517069d43af24c381c28731709a75f959a4f54f2e4635c1787e29ec21",
       "size": 8270
@@ -11169,313 +11037,253 @@
       "sha256": "d006e74263963a641181cba13d79506231328fba1eb57236f0163e1381c9a498",
       "size": 192044
     },
-    "launcher_nextgen/ui/assets/audio/launch.acm": {
-      "sha256": "ae12d1c3e04dd572fe37c9c4484005b49df3f5e938601b93c46425feb7f32d8e",
-      "size": 4128
-    },
     "launcher_nextgen/ui/assets/audio/launch.wav": {
       "sha256": "405662c1c7b6af2197a64a3cd1412668691fe862a71d7ac29f18327076d44288",
       "size": 10872
-    },
-    "launcher_nextgen/ui/assets/audio/tab.acm": {
-      "sha256": "dacf9211372c6e8c9c80fd5d183fabecc4b2a48185f5483920a982d74124bc3e",
-      "size": 1328
     },
     "launcher_nextgen/ui/assets/audio/tab.wav": {
       "sha256": "781df50352c155f0356bd64e74513687965c116e29c7cfa70e05374c95111c60",
       "size": 4398
     },
-    "launcher_nextgen/ui/assets/audio/toggle.acm": {
-      "sha256": "ecb5f14697d3019687d5144ed0810af1fd05d96656db14f3ee8d91009647eaf2",
-      "size": 1749
-    },
     "launcher_nextgen/ui/assets/audio/toggle.wav": {
       "sha256": "e68b9133ed44b2fe772d8741b390d1d13e22c4346a734b09c4cd522a754f9aaa",
       "size": 7466
-    },
-    "launcher_nextgen/ui/assets/badge_fallout25.png": {
-      "sha256": "cf512ebb29b17869d1d74d8b2958e4dcf39f93c10486dec49005229438676f94",
-      "size": 461032
     },
     "launcher_nextgen/ui/assets/crt_screen_bg.png": {
       "sha256": "a8d0d4b69cd90efaa12a9ba34efad94cba108fe5e94fbbad95c4bbf436ad9e96",
       "size": 42980
     },
-    "launcher_nextgen/ui/assets/green_remaster_13.ico": {
-      "sha256": "7bccc4c3af093f4a3eb619e1021cdf7ce6f968964dc6c3355bec0f2cb71d4b68",
-      "size": 60483
-    },
-    "launcher_nextgen/ui/assets/green_remaster_13.png": {
-      "sha256": "3a1fd7ec2685ee0390875062353c2def904417f0518456dc8188035aa2829824",
-      "size": 15421
-    },
-    "launcher_nextgen/ui/assets/new_reno_hero.png": {
-      "sha256": "0d3a8c158f5827300a9ec7719cd2ff19ed076e7e34d52bf475745e24a0ce2020",
-      "size": 3219917
-    },
-    "launcher_nextgen/ui/assets/pip-tv-catalog.svg": {
-      "sha256": "6c8d7aac4812a1d48ca150aae5e854067eddd1e41e3fac5d65b86e9ef1b26964",
-      "size": 1083
-    },
-    "launcher_nextgen/ui/assets/pip-tv-changelog.svg": {
-      "sha256": "5ecdb7454f72f1378241b4aaa97c3332c7b62e98b3d4c53f34c8c84afd3a2301",
-      "size": 2338
-    },
-    "launcher_nextgen/ui/assets/pip-tv-feedback.svg": {
-      "sha256": "5826a576fd029301a2693b3cd731192db18796075bd1377e3eafdc4d02f86176",
-      "size": 1040
-    },
-    "launcher_nextgen/ui/assets/pip-tv-launch.svg": {
-      "sha256": "3088417679f3dcc790878cec2e721080e7f8b83a29f0fcbe6bd3d6c9fb2defae",
-      "size": 1101
-    },
-    "launcher_nextgen/ui/assets/pip-tv-saves.svg": {
-      "sha256": "df15e52f0f3a13b434b7068a626035924b9ac10638f5f47705700176162c5ea8",
-      "size": 2347
-    },
-    "launcher_nextgen/ui/assets/pip-tv-settings.svg": {
-      "sha256": "547cfdab4d528b193bb881d4eac62b7b949dec977a856e37828a556d07d5ca5b",
-      "size": 1009
-    },
-    "launcher_nextgen/ui/assets/pipboy_gear_chatgpt.jpg": {
-      "sha256": "544b96d2e860ea8a34f148e87966e3ae8eabd843fc76fda3431b9bbfc7601f68",
-      "size": 608987
-    },
-    "launcher_nextgen/ui/assets/posters/angela.png": {
-      "sha256": "c6f50464cfb45a5711be75246e676ec924b1f294788d4c5a823016d3a8175fda",
-      "size": 1779574
-    },
-    "launcher_nextgen/ui/assets/posters/armor.png": {
-      "sha256": "80f9468317fc0d0300a293a4d1fd2f34cddc92393b3f436c3e7b8c0b93af15e7",
-      "size": 1967013
-    },
-    "launcher_nextgen/ui/assets/posters/audio_unlocked.png": {
-      "sha256": "d779ea01d9c35b1ec34bf462d262fe41ea0b338a12ca42ab76b812f7e7ae1717",
-      "size": 1957991
-    },
-    "launcher_nextgen/ui/assets/posters/cassidy.png": {
-      "sha256": "2357b5c2aaa536784a2bc3d810ef73aec571a16fbea3bc5913a484fa33626c44",
-      "size": 1754221
-    },
-    "launcher_nextgen/ui/assets/posters/combat_ballistics.png": {
-      "sha256": "c1feebb82ea58d64c9340272c934d4997c3eec5ccd9b402b5459bc739fee46ad",
-      "size": 1915199
-    },
-    "launcher_nextgen/ui/assets/posters/community_fixes.png": {
-      "sha256": "0df2de4c48d093e667e77195bad55847cd81d5663eb5049d6547847f2b93a088",
-      "size": 1504885
-    },
-    "launcher_nextgen/ui/assets/posters/companion_roles_expansion.png": {
-      "sha256": "127eed88eee8b5072bc82db39d89a17204af2869fcde343cb49ec817ec5fc0d4",
-      "size": 1704746
-    },
-    "launcher_nextgen/ui/assets/posters/crafting.png": {
-      "sha256": "8613ae884f6bf45a1e64c64be104c4d86a7c0eab24b454e09e232785ad230c6b",
-      "size": 1607492
-    },
-    "launcher_nextgen/ui/assets/posters/damage.png": {
-      "sha256": "97d7188591dfded4da59138c5a87325aa8cd1a15c39d3c1130a2588288bf2a62",
-      "size": 1623942
-    },
-    "launcher_nextgen/ui/assets/posters/dlc_locations_craft.png": {
-      "sha256": "d93213a4428e73dcb4da0293984c966560c9d49c9dc1dba827bea0492164a9e0",
-      "size": 1709214
-    },
-    "launcher_nextgen/ui/assets/posters/doors.png": {
-      "sha256": "4cb4700667705c29786aa0bad54b7a8d3d04215600ad8576462d32664576f4e1",
-      "size": 1579088
-    },
-    "launcher_nextgen/ui/assets/posters/dustlight.png": {
-      "sha256": "a6fa0e88a043664b16ba127db2551e36f7840e6851b7d94b0dce7fbc76298bc5",
-      "size": 1621496
-    },
-    "launcher_nextgen/ui/assets/posters/dynamic_theft.png": {
-      "sha256": "f2e9f1ca54994ee699585263d3ff48fb01a94cd41268b78c462a70e4cc5ff1d3",
-      "size": 1434361
-    },
-    "launcher_nextgen/ui/assets/posters/encounters.png": {
-      "sha256": "f9c66ce7e130b87d949c9c92527ad319fff4558f116be4e453ee6de3cf96cd0c",
-      "size": 1895546
-    },
-    "launcher_nextgen/ui/assets/posters/foxx_pack.png": {
-      "sha256": "e99f06f356c8f6898dbdeda708ddbc7468918201013b70a07f55944235624784",
-      "size": 1347980
-    },
-    "launcher_nextgen/ui/assets/posters/glasses_mod.png": {
-      "sha256": "0a67efba500ee112fe9f51a1bdd178458ee2ead364cb944a4cfa60052cbbd29c",
-      "size": 1989171
-    },
-    "launcher_nextgen/ui/assets/posters/graphics.png": {
-      "sha256": "cb94a22a40573d93662f8cdffcd2092c7626cd547ef18f1041f372d5a6bc21bb",
-      "size": 3090561
-    },
-    "launcher_nextgen/ui/assets/posters/highwayman.png": {
-      "sha256": "c62d423489bfc510090ea378b475001203c313b160332e504d42886802078e02",
-      "size": 1810136
-    },
-    "launcher_nextgen/ui/assets/posters/honest_loot_barter.png": {
-      "sha256": "1971ea8c5fc41928f556835d918402ef299db5d4ab44965ba2a2c80aa3080f13",
-      "size": 1372090
-    },
-    "launcher_nextgen/ui/assets/posters/hunting.png": {
-      "sha256": "77a4b0e4bd0561bb86cd8a262b9e22ab89fb8c63c99842de12fab6216f2a97ec",
-      "size": 1726197
-    },
-    "launcher_nextgen/ui/assets/posters/inventory.png": {
-      "sha256": "6f301d842897f97490f8abf2eff0cf5c47e0eb7f248080d85ab34ef04b6e3125",
-      "size": 2603415
-    },
-    "launcher_nextgen/ui/assets/posters/keys_help.png": {
-      "sha256": "e15b4c22b774398b3866966bc3ce76e97bbaf82e446b75c59dba9fab8bd200ab",
-      "size": 1557534
-    },
-    "launcher_nextgen/ui/assets/posters/last_stand_ai.png": {
-      "sha256": "2b56b95cfc00b0adddb2158a624162b73206611307b45e1aaa83b08ba7e34602",
-      "size": 1273664
-    },
-    "launcher_nextgen/ui/assets/posters/llb_skills_quests.png": {
-      "sha256": "6c2195fa671e5dda23014f77b294cd46d7b993d818100171545bce5a3829372e",
-      "size": 1633115
-    },
-    "launcher_nextgen/ui/assets/posters/mapblur.png": {
-      "sha256": "2e1c2031c535955941b4944408b0bff1c47ac95b4b768195ddc37c9b6736c4d2",
-      "size": 1487541
-    },
-    "launcher_nextgen/ui/assets/posters/marcus.png": {
-      "sha256": "23aaf89ac554367dc09289bc75fcf3bbf14e97e90c3a91b04ef9809b94c6c920",
-      "size": 1902862
-    },
-    "launcher_nextgen/ui/assets/posters/master_patch.png": {
-      "sha256": "9533fbb34880312ba0bc4ecd77352f4371511d6791a098238477cc42d085a32d",
-      "size": 1484925
-    },
-    "launcher_nextgen/ui/assets/posters/miria.png": {
-      "sha256": "2131e972054a8078f157fbe94ee40ecba1619238f9cd4dd28b165fcb6d04b7f2",
-      "size": 2033025
-    },
-    "launcher_nextgen/ui/assets/posters/music.png": {
-      "sha256": "30e9a74ccbae56b4502bb78b1aa6476a88c4880d803d8ed63faaf964847155f4",
-      "size": 2393381
-    },
-    "launcher_nextgen/ui/assets/posters/npc_variety.png": {
-      "sha256": "1d357a87719863b314daed6182a65f192064055e8000f2325e8f565135e00b91",
-      "size": 1839716
-    },
-    "launcher_nextgen/ui/assets/posters/party_equip.png": {
-      "sha256": "127eed88eee8b5072bc82db39d89a17204af2869fcde343cb49ec817ec5fc0d4",
-      "size": 1704746
-    },
-    "launcher_nextgen/ui/assets/posters/party_orders.png": {
-      "sha256": "1b6063847ff3279bc9dfd3dfb3823fa5cabf19b97ce2f0da25e88aef9df8f5e8",
-      "size": 1794801
-    },
-    "launcher_nextgen/ui/assets/posters/perks_special_revival.png": {
-      "sha256": "27f35259fa43653fb11ad2ff8120fbab42ee032bb7547b2b85bb7595a0f82791",
-      "size": 1709915
-    },
-    "launcher_nextgen/ui/assets/posters/pip_timers.png": {
-      "sha256": "dc8be3cf209268bdb7be71d67fabd46b2977f94d27c2d27a933398a58866e732",
-      "size": 1670036
-    },
-    "launcher_nextgen/ui/assets/posters/qol_interface.png": {
-      "sha256": "ac2771e0b1cd1868a0ef98e611ec26a63f52ddb9373e75e1be96b3c9c3fa8e3d",
-      "size": 1455296
-    },
-    "launcher_nextgen/ui/assets/posters/resurrection_ui.png": {
-      "sha256": "7571fa685e66561c22161e8d3ee17edb1c8a25b8e6346a34310cd13be2129a5a",
-      "size": 1680924
-    },
-    "launcher_nextgen/ui/assets/posters/rpg_balance_2026.png": {
-      "sha256": "e57beaf9e937bc32d1c4c34ec61dc9a6b916aa2b647d00ac264ee1765e7687a4",
-      "size": 1485581
-    },
-    "launcher_nextgen/ui/assets/posters/rpu.png": {
-      "sha256": "672e650b0a4c6ac5afde04a0ca5015ee179cef9c2fa7ea4442e9bcd2fbe4114d",
-      "size": 1853801
-    },
-    "launcher_nextgen/ui/assets/posters/rpu_explosions_stranger.png": {
-      "sha256": "f2f43349232a137b5f6996a66d29f9787d51fdfca661a438301311261ea73929",
-      "size": 1544231
-    },
-    "launcher_nextgen/ui/assets/posters/sfall.png": {
-      "sha256": "aeed3641eccb2a13ee30357d4c3bcb26030688be2452742c015943cb345242f0",
-      "size": 2590431
-    },
-    "launcher_nextgen/ui/assets/posters/smooth_arrow.png": {
-      "sha256": "d8db9acf18b4b4d78dfd3f3660ab1be3aed1dc349201dc7d46d6d19a903a771b",
-      "size": 2056700
-    },
-    "launcher_nextgen/ui/assets/posters/survival_medicine_revive.png": {
-      "sha256": "ee9048dc2f775be6937e49d96d81d543ea4bd12d4d2d26c7437dc0e34c385698",
-      "size": 1680661
-    },
-    "launcher_nextgen/ui/assets/posters/tactical_combat_ai.png": {
-      "sha256": "d07bfb4d483b2580542db52923675f0af5f430f47f52958309ab1ceeca2de1de",
-      "size": 1554357
-    },
-    "launcher_nextgen/ui/assets/posters/tactical_encounters.png": {
-      "sha256": "b45221d4f4e2a4812976e51608828de10aab0bf829c6fb72c795845ae1b09cbf",
-      "size": 1831135
-    },
-    "launcher_nextgen/ui/assets/posters/tactical_highlight.png": {
-      "sha256": "ef258edd93d98ba68b7899907fcf3e51de4ecf77e9570063f6adff595beea2d6",
-      "size": 1445114
-    },
-    "launcher_nextgen/ui/assets/posters/tactical_hud_qol.png": {
-      "sha256": "a6aa87327cc338cf3f3039faf503541e1c2f43d1c52d7e31965bcd6a84bee2d0",
-      "size": 1816573
-    },
-    "launcher_nextgen/ui/assets/posters/tactical_lootable_armor.png": {
-      "sha256": "7d69113d2140edf540a89f0234b244e881c8051d4568f74056c67cb2a95cdc33",
-      "size": 1707611
-    },
-    "launcher_nextgen/ui/assets/posters/talking_heads.png": {
-      "sha256": "3b6bac74d81dff33f068f252113a41d91899c2b31975c8071a361b683b4d1a1d",
-      "size": 1682061
-    },
-    "launcher_nextgen/ui/assets/posters/town_law_nonlethal.png": {
-      "sha256": "f8772ec3c0c70fa12cfe61585971d05d5a452057c35251f9231f7480c32cbe38",
-      "size": 1817537
-    },
-    "launcher_nextgen/ui/assets/posters/track_b_vaultvox.png": {
-      "sha256": "937bbe877486b2af84c683ab520715fc99a1dde8b4b894eff2bf54cca340b1b1",
-      "size": 1684407
-    },
-    "launcher_nextgen/ui/assets/posters/uncensored.png": {
-      "sha256": "33fb4785e9926ed5075c453a9f97fee70da23c96ec5c138eed0998f66b13bee3",
-      "size": 1784579
-    },
-    "launcher_nextgen/ui/assets/posters/upu.png": {
-      "sha256": "e30a6afb96c66546732bee241204c0a08a4b6e90b4583581c6afb5d534908e62",
-      "size": 2541259
-    },
-    "launcher_nextgen/ui/assets/posters/wasteland_voices.png": {
-      "sha256": "917fbaf4832627307f1230a446f942a33244fff77789a05ae82e4807aed4af77",
-      "size": 1900545
-    },
-    "launcher_nextgen/ui/assets/posters/weapons.png": {
-      "sha256": "61af11bafbcee743cceb254947810859fe3296d5e768984bad75a67ea8f15efd",
-      "size": 1770902
-    },
-    "launcher_nextgen/ui/assets/posters/world_replayability_v11.png": {
-      "sha256": "d4e79f97432ecb6267039df41d31d33543a3325f07900e89ecfdc33ca61defdd",
-      "size": 1622878
-    },
-    "launcher_nextgen/ui/assets/posters/worldmap.png": {
-      "sha256": "cf9d68e32b6b68e14cb492e0f371c4b1cff2ba4654d5aaee050f34f8b9e52820",
-      "size": 3377832
-    },
-    "launcher_nextgen/ui/assets/tuner-changelog.svg": {
-      "sha256": "4e38d31f59cfea63250d731ed6b0e46b3b66529075dceabf8fcafdf8a2462b5f",
-      "size": 272
+    "launcher_nextgen/ui/assets/new_reno_hero.webp": {
+      "sha256": "dd9be23b86654d7476734be7cf1585188082bf87da02989f295bee09d8d11a84",
+      "size": 236838
+    },
+    "launcher_nextgen/ui/assets/posters/angela.webp": {
+      "sha256": "9f53d370c7a62551a7fb3bd063d5279c2994f23d75925cb6d47a3bdcb80459cb",
+      "size": 96998
+    },
+    "launcher_nextgen/ui/assets/posters/armor.webp": {
+      "sha256": "74cce37b7834d0e93753336c219590db5a54863371a6ed8e946f459169a1acf1",
+      "size": 124788
+    },
+    "launcher_nextgen/ui/assets/posters/audio_unlocked.webp": {
+      "sha256": "55929a99f4de43dbf450837d9c3b7f58e9c3442c4cc14e61c646df61b363d36d",
+      "size": 124520
+    },
+    "launcher_nextgen/ui/assets/posters/balance_switch.webp": {
+      "sha256": "09b1b5f7370a2c517d176426eaed3feb77c1e24b0bff93d25ebbc8f738200711",
+      "size": 80440
+    },
+    "launcher_nextgen/ui/assets/posters/cassidy.webp": {
+      "sha256": "079e92ad4e64b1f289e268899cf2ee931904a8c350f8565f915d73b53d25e1fc",
+      "size": 89098
+    },
+    "launcher_nextgen/ui/assets/posters/combat_ballistics.webp": {
+      "sha256": "30408642e5f7f68fda84b4d6830b41dea2340b2c31a19a0830edf522cdf3cc86",
+      "size": 137896
+    },
+    "launcher_nextgen/ui/assets/posters/community_fixes.webp": {
+      "sha256": "cf2672784a131bea7859f85a050dd3d7580d1091a713db72eec3964b082e0dcd",
+      "size": 109148
+    },
+    "launcher_nextgen/ui/assets/posters/companion_roles_expansion.webp": {
+      "sha256": "a981bea62db539bb8303c49b26691ed124f83e6e4e8d9c9cac17af94b755fbd0",
+      "size": 84158
+    },
+    "launcher_nextgen/ui/assets/posters/crafting.webp": {
+      "sha256": "d81e7f7019d41bf5b247b46dc3e656c7021cfd67a9af14445dbe5b0b90d1ac51",
+      "size": 77494
+    },
+    "launcher_nextgen/ui/assets/posters/damage.webp": {
+      "sha256": "72b59b3c9828312d807b4a1bff6e24523224bef15901b6a208dfde615910d1fa",
+      "size": 66362
+    },
+    "launcher_nextgen/ui/assets/posters/dlc_locations_craft.webp": {
+      "sha256": "0e232ab7eb53d7e8f6924d896aac713e0c31a43f4f4080157c268c770c2e6b43",
+      "size": 83504
+    },
+    "launcher_nextgen/ui/assets/posters/doors.webp": {
+      "sha256": "3334c030a7fa00e75f732c1f7aed61b143d8164e504443a63828d8065c6e5d4f",
+      "size": 66620
+    },
+    "launcher_nextgen/ui/assets/posters/dustlight.webp": {
+      "sha256": "e96f5265bafe033bd493d351fd209123af5da8cf8ab1eb88f61acd09fc5b003f",
+      "size": 71524
+    },
+    "launcher_nextgen/ui/assets/posters/dynamic_theft.webp": {
+      "sha256": "16226f33a83d9c4784db0376fe3e3a10510cf60528145998e3679aa7f2aa1c0f",
+      "size": 90728
+    },
+    "launcher_nextgen/ui/assets/posters/encounters.webp": {
+      "sha256": "c5c168924573ba45fbe7b270086fbc8664e07175ffb5881af3489d591d17ee09",
+      "size": 117396
+    },
+    "launcher_nextgen/ui/assets/posters/foxx_pack.webp": {
+      "sha256": "ec69da347606439bcc0bf7daae54028ced30e0e8ee1d7cd6033af250f2caef11",
+      "size": 88504
+    },
+    "launcher_nextgen/ui/assets/posters/graphics.webp": {
+      "sha256": "8f24b930d39973ab7b90627495b9aaa0c00a0fc3cf27dc01a0ffe7dfa068a099",
+      "size": 182810
+    },
+    "launcher_nextgen/ui/assets/posters/highwayman.webp": {
+      "sha256": "66d9dce631d0c0f626d862c54081be77694050c7fd471139b465a381fac2c8cf",
+      "size": 95980
+    },
+    "launcher_nextgen/ui/assets/posters/honest_loot_barter.webp": {
+      "sha256": "8b08b0333bf08b02f2958f3a8c6b25261d9a483b28187eca0c1d82a74f869424",
+      "size": 66212
+    },
+    "launcher_nextgen/ui/assets/posters/hunting.webp": {
+      "sha256": "e895f90baccf80213c5495a96ef4a8cd420d0f3c8176c5bb003f035d2ec97776",
+      "size": 84088
+    },
+    "launcher_nextgen/ui/assets/posters/inventory.webp": {
+      "sha256": "28cb1a23b773030950649590c289538120276ebc5f15f3e9c3a4bb1c1ce44a46",
+      "size": 109294
+    },
+    "launcher_nextgen/ui/assets/posters/keys_help.webp": {
+      "sha256": "9de4ee824daea2f2dc3a1d5b6d01a672de5476ea10b936b0e0b2ab4b7d0b18bf",
+      "size": 66458
+    },
+    "launcher_nextgen/ui/assets/posters/last_stand_ai.webp": {
+      "sha256": "2d4070d710d1d38c0f34570d9d8f467a5efc04c3116fabb1c9d8ea43ddc7ba3b",
+      "size": 64876
+    },
+    "launcher_nextgen/ui/assets/posters/llb_skills_quests.webp": {
+      "sha256": "50a1a200391cc0ff622877527d0da0ef30938edc6538543ae652fe32aad634a6",
+      "size": 73788
+    },
+    "launcher_nextgen/ui/assets/posters/mapblur.webp": {
+      "sha256": "57567a95505fa5a20dddacb8ac5776b5822de293522b638540cae0806444f800",
+      "size": 66932
+    },
+    "launcher_nextgen/ui/assets/posters/marcus.webp": {
+      "sha256": "bb005091cba82c406226ca3f8ff1b1fd41ee3a9f31b4af5d7ed0de69e293b3a4",
+      "size": 108948
+    },
+    "launcher_nextgen/ui/assets/posters/master_patch.webp": {
+      "sha256": "151ba7142b0925bc00dd441c44bb1d387709b4aea6b085d360ed771d23ad0551",
+      "size": 108008
+    },
+    "launcher_nextgen/ui/assets/posters/miria.webp": {
+      "sha256": "18db5a5cfee3751a0db09f6bcdffe58c277ad296b1a84682f6bb6c01fd8b374f",
+      "size": 134258
+    },
+    "launcher_nextgen/ui/assets/posters/music.webp": {
+      "sha256": "cdc7da80be9fed735438006112301528b79d4f39ba1b9b9056a8a9e7bba19d99",
+      "size": 101352
+    },
+    "launcher_nextgen/ui/assets/posters/npc_variety.webp": {
+      "sha256": "69406583fb6626f91b05d62c1643615f19d824a1b3d6245fdbbb8275d7491278",
+      "size": 97612
+    },
+    "launcher_nextgen/ui/assets/posters/party_equip.webp": {
+      "sha256": "4cb3dcc168e2b2a9252da3911a8775160cbfa33e7ae73ac6c7777f00899cfabc",
+      "size": 88576
+    },
+    "launcher_nextgen/ui/assets/posters/party_orders.webp": {
+      "sha256": "8171b97bd6485d3a557a7d8b72ea793eb0270d57e0604c7b03be55be1abebc11",
+      "size": 102938
+    },
+    "launcher_nextgen/ui/assets/posters/perks_special_revival.webp": {
+      "sha256": "97cd717939e1144264607aa608d960c5e6be282957f957b2bdec9de0a1509af6",
+      "size": 78298
+    },
+    "launcher_nextgen/ui/assets/posters/pip_timers.webp": {
+      "sha256": "a69031b395d45658027c96119a0c21f839d00eef49c724c8d7d7cb5c73b14c53",
+      "size": 79582
+    },
+    "launcher_nextgen/ui/assets/posters/qol_interface.webp": {
+      "sha256": "29f77fdd24fbbb79b77abf1a0938a01103138a3b761141297b2386c8308e44f0",
+      "size": 98910
+    },
+    "launcher_nextgen/ui/assets/posters/rpg_balance_2026.webp": {
+      "sha256": "372708280638d939da4af9bbcac5124c783220c1f8b7531864a42acfe5138770",
+      "size": 82808
+    },
+    "launcher_nextgen/ui/assets/posters/rpu.webp": {
+      "sha256": "78439427297d2ef519cec93a626fd52c13a56b7cbf0fa55b3afb7bbeff33ba57",
+      "size": 112336
+    },
+    "launcher_nextgen/ui/assets/posters/rpu_explosions_stranger.webp": {
+      "sha256": "54e0da8262528a1d5e50cd106ed8a880e465a75f535c4cb9201f66f57ec6edb3",
+      "size": 59104
+    },
+    "launcher_nextgen/ui/assets/posters/sfall.webp": {
+      "sha256": "f27c70f93526b3ab44c1c1610080af9d51c7f60b3b411a93ec3ab940ddbf671e",
+      "size": 145050
+    },
+    "launcher_nextgen/ui/assets/posters/smooth_arrow.webp": {
+      "sha256": "242dfb662c41734a2a5ab1de6099e348b0ca1ff69e29f749de0e5b0183342462",
+      "size": 141132
+    },
+    "launcher_nextgen/ui/assets/posters/stance_night_combat.webp": {
+      "sha256": "e0f6e07f30363716567b4f26c945d9cb49d3db1d69870cd59c9ea157c0c8f846",
+      "size": 83308
+    },
+    "launcher_nextgen/ui/assets/posters/survival_medicine_revive.webp": {
+      "sha256": "85aa1ebfc920a9043e4e7a2c424eed156299f2acd24fb8a420cceaaa5beb29a2",
+      "size": 93462
+    },
+    "launcher_nextgen/ui/assets/posters/tactical_combat_ai.webp": {
+      "sha256": "70fe6b28fbeb0a829c964c949717f634fd715d36a4d977b1ed7bc291d675a643",
+      "size": 71134
+    },
+    "launcher_nextgen/ui/assets/posters/tactical_encounters.webp": {
+      "sha256": "7d32c99609976a8517afa1e030b2bdf351eab025dd7dac53cb56eb25a0757744",
+      "size": 110712
+    },
+    "launcher_nextgen/ui/assets/posters/tactical_highlight.webp": {
+      "sha256": "750dee6613583b58ade5695c22a3c94b998a24ede40210805a5cbc015658cfa3",
+      "size": 97324
+    },
+    "launcher_nextgen/ui/assets/posters/tactical_hud_qol.webp": {
+      "sha256": "9b9cb80300681b8ce6ef1c18f9ec18294757a4d0a12172f18e4e5e56e82b041d",
+      "size": 93244
+    },
+    "launcher_nextgen/ui/assets/posters/tactical_lootable_armor.webp": {
+      "sha256": "7453fdb1853adc719ec4660bfca96aa58e67c4c50463a35b18df7162a398e4ad",
+      "size": 81764
+    },
+    "launcher_nextgen/ui/assets/posters/talking_heads.webp": {
+      "sha256": "bf64c519e486fd2f6e6d7587c78be3a49318f02a7d36ade4cb95ce15e365420b",
+      "size": 91556
+    },
+    "launcher_nextgen/ui/assets/posters/town_law_nonlethal.webp": {
+      "sha256": "cda9945f94c7095ee160eb9ea72b742196535c31ccfb14560b5b44aa6a81c160",
+      "size": 97870
+    },
+    "launcher_nextgen/ui/assets/posters/track_b_vaultvox.webp": {
+      "sha256": "5229867e2f5732dd25887ff301d25176b1357f58a6383d1222fee026c8af8a93",
+      "size": 72724
+    },
+    "launcher_nextgen/ui/assets/posters/uncensored.webp": {
+      "sha256": "ac01f00222615c982eea1643210d157a185139d9bd32dff30ce4115f403db1e5",
+      "size": 106534
+    },
+    "launcher_nextgen/ui/assets/posters/upu.webp": {
+      "sha256": "3d45de5c38a01e2292d676b17c293e167029c4ccfd455905d5806ed792dd2d62",
+      "size": 141586
+    },
+    "launcher_nextgen/ui/assets/posters/wasteland_voices.webp": {
+      "sha256": "f0b9867be066bb801126771b126d09054714a6156d940988f1ad56f3a5868f07",
+      "size": 127758
+    },
+    "launcher_nextgen/ui/assets/posters/weapons.webp": {
+      "sha256": "a620b2e8a01f9c70d15d8acf2b79426e5e894fe1394c91e927229ae39fcbb622",
+      "size": 94164
+    },
+    "launcher_nextgen/ui/assets/posters/world_replayability_v11.webp": {
+      "sha256": "0b6b7e56f51d61a3b542b159d23b01c6c3f8e8c3b9b64d402ce57d21117d39ce",
+      "size": 61480
+    },
+    "launcher_nextgen/ui/assets/posters/worldmap.webp": {
+      "sha256": "d843200c481a9645769a135d63547555597eb8be0fd96e9c31b9f54d068ad8df",
+      "size": 189126
     },
     "launcher_nextgen/ui/assets/tuner-rf-grain.png": {
       "sha256": "87a193fa2beef5eb579a44379a345454162b72e41be884b60d15ebb7233bedaf",
       "size": 7107
-    },
-    "launcher_nextgen/ui/assets/tuner-saves.svg": {
-      "sha256": "dca395cade87f44229efa82933e62028a723361974cb505d34427963705781ce",
-      "size": 269
     },
     "launcher_nextgen/ui/assets/vault13_icon.ico": {
       "sha256": "7bccc4c3af093f4a3eb619e1021cdf7ce6f968964dc6c3355bec0f2cb71d4b68",
@@ -11493,25 +11301,13 @@
       "sha256": "041791e480f2af08da3ae9fd991780e58bb0e7a7050f1de9a8e315b4b2c22ea9",
       "size": 67210
     },
-    "launcher_nextgen/ui/assets/vault_boy_clean.png": {
-      "sha256": "7f238b03bccfcb504e931bffed1fb9f10e0f0440198415aa7a47f49c8469cece",
-      "size": 381447
-    },
-    "launcher_nextgen/ui/assets/vault_boy_crt.png": {
-      "sha256": "5053e9d2354972c39b097afe2d1bd367bc161733d376689db6b2dc59fd0438f7",
-      "size": 29204
-    },
     "launcher_nextgen/ui/assets/vault_boy_feedback.png": {
       "sha256": "d579afd14c0c1bd1ba8849390a82a709e44b0786216b69a71cd65dc2cf7568cc",
       "size": 98130
     },
-    "launcher_nextgen/ui/assets/vault_boy_pipboy_clean.jpg": {
-      "sha256": "688c86acffa7a4e917ad6411a224e0916c9985c1ea52542172f363acfcd24095",
-      "size": 444948
-    },
     "launcher_nextgen/ui/assets/vault_boy_pipboy_crt.jpg": {
-      "sha256": "1fcec321b9bbc257ffe9187ad125cc091ee715505fc05285bf667021c96c8abd",
-      "size": 720563
+      "sha256": "89e18177be78ca40b3b8b407bc267ac0646c97ff87e7d81cdde1f541247a6a0c",
+      "size": 45453
     },
     "launcher_nextgen/ui/assets/vault_boy_saves.png": {
       "sha256": "32d79e6d28ab15ddeb4d9bad64d72b16b57896ddbb65644e0bdaea7b7fa74921",
@@ -11522,44 +11318,24 @@
       "size": 95907
     },
     "launcher_nextgen/ui/assets/vault_boy_thumbsup.png": {
-      "sha256": "7f238b03bccfcb504e931bffed1fb9f10e0f0440198415aa7a47f49c8469cece",
-      "size": 381447
-    },
-    "launcher_nextgen/ui/assets/vault_icon.png": {
-      "sha256": "dc7c1beadca6eeac5db3eb9ae38fb9c86211e2f447c85af7d432171d0030365b",
-      "size": 614
+      "sha256": "ce54c61645abc6dcaedcdcca808cc4598666568b79a760c9fd09474d62913033",
+      "size": 94713
     },
     "launcher_nextgen/ui/assets/vault_tec_clean_emblem.svg": {
       "sha256": "2ce52b69f41e5df8a96effb02b3b33726a2de69c0a22b474a8f9ebdd37551ab5",
       "size": 1144
     },
-    "launcher_nextgen/ui/assets/vault_tec_emblem.svg": {
-      "sha256": "7ce24df57c4eafce06a1338f31a2c815debdcf23b2bde3d37036f877900d2314",
-      "size": 15593
-    },
-    "launcher_nextgen/ui/assets/vault_tec_logo.svg": {
-      "sha256": "59fa71fd27806259a98e1bff05949cb4defd56433e1f5e715696eb1e86460700",
-      "size": 7273
-    },
-    "launcher_nextgen/ui/assets/vault_tec_symbol.svg": {
-      "sha256": "bb42824a6b805d6101aaefdb96c72c44ad48b864e1bd1278a35a3bfd0027c76f",
-      "size": 7273
-    },
     "launcher_nextgen/ui/css/authentic-crt.css": {
-      "sha256": "ec4c5baf916105b5131d323443e0b73be5f00bdf5b3c1da471950fd82a7c60c8",
-      "size": 6704
+      "sha256": "b34ebaa7f99fa13d3007406705d5edde0dbd3c8d7827e92f84ee1a8f2bab102a",
+      "size": 9660
     },
     "launcher_nextgen/ui/css/components.css": {
-      "sha256": "4073b3fe786b5661ffb0d0f173de45b26c24ed597f43cbf735fe461a2ef627ba",
-      "size": 25255
+      "sha256": "96f571a69402745efa2abc8753a381c2a3cdde9f89b552ec1ca14c8c83eda0af",
+      "size": 28427
     },
     "launcher_nextgen/ui/css/crt.css": {
       "sha256": "cf524eb79e8b443bc800611f2bd2dd4880f73c05f7a368f1c9f387dc703dd533",
       "size": 8774
-    },
-    "launcher_nextgen/ui/css/crt_legacy_backup.css": {
-      "sha256": "73676e1f7e1994b367a98e6a3f718c2717c7c53e386b51602d6693400fbe8961",
-      "size": 4524
     },
     "launcher_nextgen/ui/css/layout.css": {
       "sha256": "d01b6e2146d8eaaf7c7dcb075b78676f8bf095d629ba5f2fe8392c3846d7fc19",
@@ -11574,38 +11350,38 @@
       "size": 2202
     },
     "launcher_nextgen/ui/index.html": {
-      "sha256": "8039269ef7a6fbd44d5cc05ff0f81b442e4199d2e6c0d0c1bacd1b637c992c73",
-      "size": 70555
+      "sha256": "ef2660b4312675bfb149eab033800c30c639c17b9b17ccd21e816b84561e12ca",
+      "size": 73509
     },
     "launcher_nextgen/ui/js/app.js": {
-      "sha256": "74e4ea9fafee261aec89feb8fbbbc25d708835edb335da675274f427210232f8",
-      "size": 98976
+      "sha256": "25bce03b750d932d36c344be1a32caa28b7bc41f3ed1290ed59b1c68658bd7db",
+      "size": 114574
     },
     "launcher_nextgen/ui/js/audio.js": {
       "sha256": "341aa6ff8fa9eb3ff9703420b0cf99165076a31cfda68a283daff67d4b1d12c9",
       "size": 9841
     },
     "launcher_nextgen/ui/js/i18n.js": {
-      "sha256": "8350738a109153585c4d61acff22f3dcf5543d955f000d9d80205479c7b03fc7",
-      "size": 32128
+      "sha256": "a33371d94cb7ea85420ce294df14460d7716870dda21e9310faf65b2580a3e37",
+      "size": 34686
     },
     "launcher_nextgen/ui/js/mods_data.js": {
-      "sha256": "4e20a303b835a7cd3e5ad2e042e9843088c10c7afa0c7dba15346b8d788ce7ce",
-      "size": 117577
+      "sha256": "dd7cab4c38e112acdf4dd81fd86c4efa7408a821085a3dfaec15dccbf089c09c",
+      "size": 130175
     },
     "launcher_nextgen/ui/js/particles.js": {
       "sha256": "42e411736963524dcfdeb6b438bd10079c18c3f44e411ac77944e3eaa69988b9",
       "size": 2674
     },
     "version.json": {
-      "sha256": "e9ba449c55f0fabcba192ede8a84005281e558b7e12e883cec04c2b75789b694",
+      "sha256": "eec466a346fc3d00a90b633aedc521d63c217733ba41b9f1738caf1695da12a5",
       "size": 100
     }
   },
   "schema": 1,
   "version": {
-    "game_version": "1.1.1",
-    "launcher_version": "1.1.1",
-    "updated_at": "2026-12-18 17:25:59"
+    "game_version": "1.1.3",
+    "launcher_version": "1.1.3",
+    "updated_at": "2026-12-28 14:15:00"
   }
 }

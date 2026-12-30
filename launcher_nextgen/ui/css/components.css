@@ -245,6 +245,159 @@
   color: #c6d4cc;
 }
 
+/* Gameplay Combat Balance Switcher (A+) */
+.gp-balance-box {
+  background: rgba(10, 14, 10, 0.72);
+  border: 1px solid rgba(0, 255, 102, 0.24);
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+
+.gp-balance-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #eef2e8;
+  margin-bottom: 8px;
+}
+
+.gp-balance-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.gp-balance-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 10px;
+  background: rgba(16, 22, 18, 0.8);
+  border: 1px solid rgba(0, 255, 102, 0.22);
+  border-radius: 4px;
+  color: #d6e4dc;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 160ms var(--ease-smooth), border-color 160ms var(--ease-smooth), color 160ms var(--ease-smooth);
+}
+
+.gp-balance-btn:hover:not(:disabled) {
+  border-color: rgba(0, 255, 102, 0.6);
+  background: rgba(14, 34, 22, 0.78);
+}
+
+.gp-balance-btn:focus-visible,
+.gp-balance-action-btn:focus-visible,
+.hd-engine-btn:focus-visible {
+  outline: 2px solid var(--green-primary);
+  outline-offset: 2px;
+}
+
+.gp-balance-btn.active {
+  background: rgba(0, 255, 102, 0.14);
+  border-color: var(--green-primary);
+}
+
+.gp-balance-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.gp-balance-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: bold;
+  color: #e4ece7;
+}
+
+.gp-balance-btn.active .gp-balance-title {
+  color: var(--green-primary);
+}
+
+.gp-balance-tag {
+  font-size: 11px;
+  color: #9eb0a5;
+  line-height: 1.25;
+}
+
+.gp-balance-btn.active .gp-balance-tag {
+  color: #cbe6d5;
+}
+
+.gp-balance-note {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.42;
+  color: #c6d4cc;
+}
+
+.gp-balance-confirm {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 176, 0, 0.35);
+}
+
+.gp-balance-confirm-text {
+  margin: 0 0 8px 0;
+  font-size: 11.5px;
+  line-height: 1.42;
+  color: #f3d28f;
+}
+
+.gp-balance-confirm-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.gp-balance-action-btn {
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(158, 176, 165, 0.4);
+  background: rgba(16, 22, 18, 0.9);
+  color: #d6e4dc;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-smooth), border-color 160ms var(--ease-smooth);
+}
+
+.gp-balance-action-btn:hover:not(:disabled) {
+  border-color: rgba(214, 228, 220, 0.75);
+  background: rgba(28, 36, 31, 0.95);
+}
+
+.gp-balance-action-btn--primary {
+  border-color: var(--amber-primary);
+  color: var(--amber-primary);
+  background: rgba(255, 176, 0, 0.12);
+}
+
+.gp-balance-action-btn--primary:hover:not(:disabled) {
+  background: rgba(255, 176, 0, 0.22);
+}
+
+.gp-balance-action-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.gp-balance-status {
+  margin: 8px 0 0 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: #c6d4cc;
+}
+
+.gp-balance-status.is-ok {
+  color: var(--green-primary);
+}
+
+.gp-balance-status.is-error {
+  color: var(--amber-primary);
+}
+
 /* -------------------------------------------------------------
    2. CATALOG VIEW
    ------------------------------------------------------------- */

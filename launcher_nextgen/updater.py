@@ -617,15 +617,154 @@ GAMEPLAY_DEFAULTS = {
     "party_equip.ini": "party_equip.dat",
     "companion_revive.ini": "qa_medicine_nagor_revive.dat",
     "survival_rest.ini": "qa_medicine_nagor_revive.dat",
+    "npc_variety.ini": "npc_variety.dat",
+    "rpg_balance_2026.ini": "ecco_top_compat.dat",
+    "status_hud_bleeding.ini": "status_hud_bleeding.dat",
+}
+
+# Canonical non-mods INI templates delivered via config_defaults/ and migrated
+# safely by SHA-256 (factory -> replace, customized -> surgical merge or conflict flag).
+GAMEPLAY_CONFIG_DEFAULTS = {
+    "sfall/perks.ini": "rpu_y_ecco.dat",
+    "ecco_config/combat.ini": "qa_ecCo_apcost_fix.dat",
+}
+
+_STOCK_CONFIG = {
+    "sfall/perks.ini": frozenset({
+        "52908b3f85045e2fd4eeb866690c796826af6f47d92a027489099becaba52e7d",  # 1.1.0
+        "c59770f80580b188fc44c5d261cce7ab34a2f220d12ac328f96fd33f669813c6",  # 1.1.3
+    }),
+    "ecco_config/combat.ini": frozenset({
+        "17ccb14089ed1be2d87c36e543bad045fdafda6ad69a179dcf2706ef610e3ebe",  # 1.1.0 / 1.1.3
+    }),
 }
 
 
-def merge_ini(raw, template):
-    """Insert absent numeric keys, preserving original bytes and explicit zeroes."""
-    if not raw:
+def _scan_ini_sections(raw: bytes) -> dict:
+    """Return {section_lower: {key_lower: value_str}} ignoring comments/inline comments."""
+    out = {}
+    body = raw.removeprefix(b"\xef\xbb\xbf")
+    section = None
+    for row in body.splitlines():
+        item = row.strip()
+        if not item or item.startswith((b";", b"#")):
+            continue
+        if item.startswith(b"["):
+            name, sep, _ = item[1:].partition(b"]")
+            if not sep or not name.strip():
+                raise ValueError("Invalid INI section")
+            section = name.strip().lower().decode("latin1")
+            out.setdefault(section, {})
+        elif section is not None and b"=" in item:
+            k, v = item.split(b"=", 1)
+            k_lo = k.strip().lower().decode("latin1")
+            v_clean = v.split(b";", 1)[0].strip().decode("latin1")
+            out[section][k_lo] = v_clean
+    return out
+
+
+def _replace_ini_key_value_preserve(raw: bytes, section: str, key: str, new_value: str) -> bytes:
+    """Replace one key's value in place, preserving BOM, indentation, inline comment, and EOL."""
+    bom = b"\xef\xbb\xbf" if raw.startswith(b"\xef\xbb\xbf") else b""
+    body = raw[len(bom):]
+    lines = body.splitlines(keepends=True)
+    sec_lo = section.strip().lower().encode("ascii")
+    key_lo = key.strip().lower().encode("ascii")
+    val_b = str(new_value).encode("ascii")
+    cur_sec = None
+    pat = re.compile(rb"^([ \t]*[^=;#\s][^=;#]*?[ \t]*=[ \t]*)([^;#\r\n]*?)([ \t]*(?:[;#][^\r\n]*)?)(\r?\n?)$")
+    for idx, line in enumerate(lines):
+        stripped = line.strip()
+        if not stripped or stripped.startswith((b";", b"#")):
+            continue
+        if stripped.startswith(b"[") and b"]" in stripped:
+            cur_sec = stripped[1:].split(b"]", 1)[0].strip().lower()
+            continue
+        if cur_sec == sec_lo:
+            m = pat.match(line)
+            if m and m.group(1).split(b"=", 1)[0].strip().lower() == key_lo:
+                lines[idx] = m.group(1) + val_b + m.group(3) + m.group(4)
+                return bom + b"".join(lines)
+    return raw
+
+
+def _plan_perks_migration(old: bytes, template: bytes):
+    """Section/key-aware perks.ini migration matching apply_patch.ps1 exactly.
+
+    - Empty file -> full template.
+    - Exact stock 1.1.0/1.1.3 SHA -> full template.
+    - Stock trait block ([Traits] Enable=0 with no extra keys, no [t1], no foreign [tN])
+      -> flip Enable=1 in place and add [t1] even if comments/unrelated keys were added.
+    - Foreign [t2]/custom [t1]/custom [Traits] -> keep entire trait block untouched + warn;
+      still apply independent [30] Level=3 if missing.
+    - Custom [30] Level!=3 -> preserve user value + warn; still upgrade stock trait block.
+    - Corrupt / NUL bytes -> preserve original untouched + warn.
+    """
+    if not old or not old.strip():
+        return template, []
+    if b"\x00" in old:
+        return old, ["sfall/perks.ini: binary/NUL bytes detected, original preserved"]
+    old_sha = hashlib.sha256(old).hexdigest().lower()
+    if old_sha in _STOCK_CONFIG["sfall/perks.ini"] or old == template:
+        return template, []
+    try:
+        cur = _scan_ini_sections(old)
+    except ValueError as exc:
+        return old, [f"sfall/perks.ini: unreadable INI ({exc}), original preserved"]
+
+    conflicts = []
+    exclude = set()
+
+    # Independent field: [30] Level=3 (Snakeater)
+    s30_lvl = cur.get("30", {}).get("level")
+    if s30_lvl is not None and s30_lvl != "3":
+        exclude.add("30")
+        conflicts.append(f"sfall/perks.ini: [30] Level={s30_lvl} (user value preserved, expected 3)")
+
+    # Coupled trait group: [Traits] Enable=1 + [t1] NoHardcode=0, StatMod=8|1|12|20
+    foreign_traits = sorted(s for s in cur if re.fullmatch(r"t\d+", s) and s != "t1")
+    traits_sec = cur.get("traits", {})
+    t1_sec = cur.get("t1", {})
+    trait_conflict = False
+    if foreign_traits:
+        trait_conflict = True
+        label = ", ".join(f"[{s}]" for s in foreign_traits)
+        conflicts.append(f"sfall/perks.ini: [Traits] custom trait section(s) {label} detected, trait block preserved")
+    elif "enable" in traits_sec and traits_sec["enable"] not in ("0", "1"):
+        trait_conflict = True
+        conflicts.append(f"sfall/perks.ini: [Traits] Enable={traits_sec['enable']} invalid/custom, trait block preserved")
+    elif traits_sec.get("enable") == "0" and ("t1" in cur or set(traits_sec) - {"enable"}):
+        trait_conflict = True
+        conflicts.append("sfall/perks.ini: [Traits] Enable=0 with existing [t1] or custom [Traits] keys, trait block preserved")
+    if not trait_conflict:
+        if "nohardcode" in t1_sec and t1_sec["nohardcode"] != "0":
+            trait_conflict = True
+            conflicts.append(f"sfall/perks.ini: [t1] NoHardcode={t1_sec['nohardcode']} (user value preserved, expected 0)")
+        if "statmod" in t1_sec and t1_sec["statmod"] != "8|1|12|20":
+            trait_conflict = True
+            conflicts.append(f"sfall/perks.ini: [t1] StatMod={t1_sec['statmod']} (user value preserved, expected 8|1|12|20)")
+
+    updated = old
+    if trait_conflict:
+        exclude.update(("traits", "t1"))
+    elif traits_sec == {"enable": "0"} and "t1" not in cur:
+        # Untouched 1.1.0/1.1.3 factory trait block (even with comments or unrelated edits)
+        updated = _replace_ini_key_value_preserve(updated, "Traits", "Enable", "1")
+
+    try:
+        merged = merge_ini(updated, template, exclude_sections=exclude)
+    except ValueError as exc:
+        return old, [f"sfall/perks.ini: merge aborted ({exc}), original preserved"]
+    return merged, conflicts
+
+
+def merge_ini(raw, template, *, exclude_sections=()):
+    """Insert absent keys/sections, preserving original bytes, comments, BOM and explicit zeroes."""
+    if not raw or not raw.strip():
         return template
     if b"\0" in raw:
         raise ValueError("Unsupported INI encoding")
+    skip_secs = {s.strip().lower().encode("latin1") if isinstance(s, str) else s.strip().lower() for s in exclude_sections}
     bom = b"\xef\xbb\xbf"
     prefix = bom if raw.startswith(bom) else b""
     nl = b"\r\n" if b"\r\n" in raw else b"\n"
@@ -644,40 +783,101 @@ def merge_ini(raw, template):
                     raise ValueError("Invalid INI section")
                 section = name.strip().lower()
                 if defaults:
-                    additions[section] = [b"[" + name + b"]"]
+                    if section not in skip_secs:
+                        additions[section] = [b"[" + name + b"]"]
                 else:
                     sections.setdefault(section, index + 1)
             elif section and b"=" in item:
                 pair = (section, item.split(b"=", 1)[0].strip().lower())
-                if defaults and pair not in keys:
+                if defaults and section not in skip_secs and pair not in keys:
                     additions[section].append(item)
                 keys.add(pair)
 
     scan(lines, False)
     scan(template.removeprefix(bom).splitlines(), True)
     inserts = []
+    appends = []
     for section, rows in additions.items():
         if len(rows) == 1:
             continue
         if section in sections:
             inserts.append((sections[section], rows[1:]))
         else:
-            inserts.append((len(lines) + 1, rows))
-    for pos, rows in sorted(reversed(inserts), key=lambda x: x[0], reverse=True):
+            appends.append(rows)
+    for pos, rows in sorted(inserts, key=lambda x: x[0], reverse=True):
         pos = min(pos, len(lines))
         chunk = nl.join(rows) + nl
         if pos and not lines[pos - 1].endswith((b"\n", b"\r")):
             chunk = nl + chunk
         lines[pos:pos] = [chunk]
+    for rows in appends:
+        chunk = nl.join(rows) + nl
+        if lines and not lines[-1].endswith((b"\n", b"\r")):
+            chunk = nl + chunk
+        lines.append(chunk)
     return prefix + b"".join(lines)
 
 
-def migrate_gameplay(root):
-    if "Fallout2_Gameplay" not in installed_profiles(root):
+def _migrate_v112_music_and_cleanup(root):
+    """One-time v1.1.2 migration: move root 44.1kHz WAVs to data\\sound\\music, enable AllowDShowSound=1, archive unused qa_dyn_blk.dat."""
+    gp = target(root, "Fallout2_Gameplay")
+    if not gp.is_dir():
         return
+    music_dir = gp / "data" / "sound" / "music"
+    wavs = sorted(p for p in gp.iterdir() if p.is_file() and p.suffix.lower() == ".wav")
+    if wavs:
+        music_dir.mkdir(parents=True, exist_ok=True)
+        for wav in wavs:
+            dst = music_dir / wav.name
+            if not dst.exists():
+                os.replace(wav, dst)
+    # Remove obsolete qa_dyn_blk.dat only when NOT referenced in mods_order.txt
+    order_path = gp / "mods" / "mods_order.txt"
+    old_blk = gp / "mods" / "qa_dyn_blk.dat"
+    if old_blk.is_file():
+        order_txt = order_path.read_text("utf-8", errors="ignore").lower() if order_path.is_file() else ""
+        if "qa_dyn_blk.dat" not in order_txt:
+            obsolete_sha = "0c92afad73429018f086ed7d0bd44eb8634e60d1cae24d01b1f8ea31a3b5821c"
+            if sha256_file(old_blk) == obsolete_sha:
+                backup_dir = target(root, "Backups/pre_v1_1_2_cleanup")
+                backup_dir.mkdir(parents=True, exist_ok=True)
+                dst_blk = backup_dir / "qa_dyn_blk.dat"
+                if not dst_blk.exists():
+                    os.replace(old_blk, dst_blk)
+                elif sha256_file(dst_blk) == obsolete_sha:
+                    old_blk.unlink(missing_ok=True)
+                else:
+                    alt_blk = backup_dir / f"qa_dyn_blk_{int(time.time())}.dat"
+                    os.replace(old_blk, alt_blk)
+    # Ensure AllowDShowSound=1 when WAV music exists in data\sound\music
+    ddraw_path = gp / "ddraw.ini"
+    if ddraw_path.is_file() and music_dir.is_dir() and any(p.suffix.lower() == ".wav" for p in music_dir.iterdir()):
+        raw = ddraw_path.read_bytes()
+        updated = re.sub(rb"(?mi)^(\s*AllowDShowSound\s*=\s*)0(\s*)$", rb"\g<1>1\g<2>", raw)
+        if updated != raw:
+            import tempfile
+            with tempfile.NamedTemporaryFile(dir=ddraw_path.parent, delete=False) as out:
+                tmp = Path(out.name)
+            try:
+                tmp.write_bytes(updated)
+                os.replace(tmp, ddraw_path)
+            finally:
+                tmp.unlink(missing_ok=True)
+
+
+def migrate_gameplay(root):
+    result = {"updated": [], "conflicts": []}
+    if "Fallout2_Gameplay" not in installed_profiles(root):
+        return result
+    try:
+        _migrate_v112_music_and_cleanup(root)
+    except Exception:
+        pass
     base = Path(__file__).resolve().parent
     defaults = (base / "ini_defaults" if getattr(sys, "frozen", False) else
                 base.parent / "installer/release_defaults/Fallout2_Gameplay/mods")
+    cfg_defaults = (base / "config_defaults" if getattr(sys, "frozen", False) else
+                    base.parent / "installer/release_defaults/Fallout2_Gameplay")
     todo = []
     for name, pack in GAMEPLAY_DEFAULTS.items():
         if not target(root, "Fallout2_Gameplay/mods/" + pack).is_file():
@@ -686,11 +886,49 @@ def migrate_gameplay(root):
         old = path.read_bytes() if path.exists() else None
         template = (defaults / name).read_bytes()
         stock = old and hashlib.sha256(old).hexdigest() == _STOCK_110.get(name)
-        new = template if stock else merge_ini(old or b"", template)
+        try:
+            new = template if stock else merge_ini(old or b"", template)
+        except ValueError as exc:
+            result["conflicts"].append(f"mods/{name}: unreadable INI ({exc}), original preserved")
+            continue
         if new != old:
-            todo.append((path, old, new))
+            todo.append((path, old, new, "mods/" + name))
+    for rel, pack in GAMEPLAY_CONFIG_DEFAULTS.items():
+        if not target(root, "Fallout2_Gameplay/mods/" + pack).is_file():
+            continue
+        tmpl_path = cfg_defaults / rel
+        if not tmpl_path.is_file():
+            continue
+        path = target(root, "Fallout2_Gameplay/" + rel)
+        old = path.read_bytes() if path.exists() else None
+        template = tmpl_path.read_bytes()
+        if old is None:
+            new, conflicts = template, []
+        elif rel == "sfall/perks.ini":
+            new, conflicts = _plan_perks_migration(old, template)
+        else:
+            old_sha = hashlib.sha256(old).hexdigest().lower()
+            try:
+                new = template if old_sha in _STOCK_CONFIG.get(rel, ()) else merge_ini(old, template)
+                conflicts = []
+            except ValueError as exc:
+                new, conflicts = old, [f"{rel}: unreadable INI ({exc}), original preserved"]
+        if conflicts:
+            result["conflicts"].extend(conflicts)
+        if new != old:
+            todo.append((path, old, new, rel))
+    if result["conflicts"]:
+        try:
+            log_path = target(root, "Backups/migration_conflicts.log")
+            log_path.parent.mkdir(parents=True, exist_ok=True)
+            stamp = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            with log_path.open("a", encoding="utf-8") as lf:
+                for line in result["conflicts"]:
+                    lf.write(f"{stamp} {line}\n")
+        except OSError:
+            pass
     if not todo:
-        return
+        return result
     import tempfile
 
     def commit(path, data):
@@ -704,19 +942,200 @@ def migrate_gameplay(root):
 
     done = []
     try:
-        for path, old, new in todo:
+        for path, old, new, label in todo:
             if (path.read_bytes() if path.exists() else None) != old:
                 raise RuntimeError("INI changed during migration: " + path.name)
+            path.parent.mkdir(parents=True, exist_ok=True)
             commit(path, new)
-            done.append((path, old, new))
+            done.append((path, old, new, label))
     except Exception:
-        for path, old, new in reversed(done):
+        for path, old, new, _ in reversed(done):
             if path.read_bytes() == new:
                 if old is None:
                     path.unlink()
                 else:
                     commit(path, old)
         raise
+    result["updated"] = [label for _, _, _, label in done]
+    return result
+
+
+BALANCE_RECOVERY_REL = "Backups/balance_switch_recovery.json"
+
+
+def _atomic_write_bytes(path: Path, data: bytes):
+    import tempfile
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, prefix=path.name + ".", suffix=".tmp", delete=False) as out:
+        tmp = Path(out.name)
+        try:
+            out.write(data)
+            out.flush()
+            os.fsync(out.fileno())
+        except Exception:
+            tmp.unlink(missing_ok=True)
+            raise
+    try:
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def read_balance_recovery_marker(root):
+    marker = target(root, BALANCE_RECOVERY_REL)
+    if not marker.exists():
+        return None
+    try:
+        data = read_json(marker)
+        if isinstance(data, dict):
+            return data
+        return {"reason": "corrupt_recovery_marker", "path": BALANCE_RECOVERY_REL}
+    except Exception as exc:
+        return {"reason": f"unreadable_recovery_marker:{exc}", "path": BALANCE_RECOVERY_REL}
+
+
+def write_balance_recovery_marker(root, *, source, error, rollback_failed, target_mode=""):
+    marker = target(root, BALANCE_RECOVERY_REL)
+    payload = {
+        "source": str(source),
+        "error": str(error),
+        "rollback_failed": list(rollback_failed),
+        "target_mode": str(target_mode or ""),
+        "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+    }
+    raw = (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    try:
+        _atomic_write_bytes(marker, raw)
+        return BALANCE_RECOVERY_REL, ""
+    except Exception as exc:
+        return "", str(exc)
+
+
+def migrate_gameplay_order(root, old_canonical=None):
+    """Transactional merge of Gameplay mods_order.txt and rpg_balance_2026.ini.
+
+    Preserves user voice, balance mode, and custom entries. Never modifies Fallout2_HD.
+    Fails closed (no destructive write) if a recovery marker exists, mods_order.ini
+    competes, ClassicCombat is invalid, or live mods_order.txt is invalid/duplicated.
+    """
+    if "Fallout2_Gameplay" not in installed_profiles(root):
+        return {"status": "skipped", "reason": "hd_only"}
+    if read_balance_recovery_marker(root) is not None:
+        return {
+            "status": "blocked",
+            "reason": "unresolved_balance_recovery_marker",
+            "recovery_marker": BALANCE_RECOVERY_REL,
+        }
+    mods_dir = target(root, "Fallout2_Gameplay/mods")
+    order_path = mods_dir / "mods_order.txt"
+    if not order_path.is_file():
+        return {"status": "skipped", "reason": "missing_order"}
+    if (mods_dir / "mods_order.ini").is_file():
+        return {"status": "blocked", "reason": "competing_mods_order_ini"}
+    base = Path(__file__).resolve().parent
+    canon_path = (base / "order_defaults/mods_order.txt" if getattr(sys, "frozen", False) else
+                  base.parent / "installer/release_defaults/Fallout2_Gameplay/mods/mods_order.txt")
+    if not canon_path.is_file():
+        return {"status": "skipped", "reason": "missing_canonical_template"}
+
+    live_raw = order_path.read_bytes()
+    canon_raw = canon_path.read_bytes()
+    avail = {p.name for p in mods_dir.iterdir()} if mods_dir.is_dir() else set()
+    try:
+        merged, info = scope.merge_mods_order(old_canonical, live_raw, canon_raw, available_files=avail)
+    except ValueError as exc:
+        return {"status": "blocked", "reason": str(exc)}
+
+    ini_path = mods_dir / "rpg_balance_2026.ini"
+    old_ini = ini_path.read_bytes() if ini_path.is_file() else None
+    new_ini = old_ini
+    if old_ini is not None and info.get("balance") in scope.BALANCE_MODES:
+        old_cc_raw = scope.read_ini_key_bytes(old_ini, "BalanceMode", "ClassicCombat", None)
+        if old_cc_raw is not None and str(old_cc_raw).strip() not in ("0", "1"):
+            return {
+                "status": "blocked",
+                "reason": f"invalid_classic_combat_value:{str(old_cc_raw).strip()}",
+            }
+        desired_cc = "1" if info["balance"] == "classic_ecco" else "0"
+        try:
+            new_ini = scope.patch_ini_key_bytes(old_ini, "BalanceMode", "ClassicCombat", desired_cc)
+        except ValueError as exc:
+            return {"status": "blocked", "reason": f"invalid_rpg_balance_ini:{exc}"}
+
+    snapshots = [(order_path, live_raw, "mods_order.txt")]
+    if old_ini is not None:
+        snapshots.append((ini_path, old_ini, "rpg_balance_2026.ini"))
+    plan = []
+    if merged != live_raw:
+        plan.append((order_path, live_raw, merged, "mods_order.txt"))
+    if old_ini is not None and new_ini != old_ini:
+        plan.append((ini_path, old_ini, new_ini, "rpg_balance_2026.ini"))
+    if not plan:
+        return {"status": "ok", "changed": [], **info}
+
+    if (mods_dir / "mods_order.ini").is_file():
+        return {"status": "blocked", "reason": "competing_mods_order_ini"}
+    for path, snap_b, label in snapshots:
+        cur_b = path.read_bytes() if path.is_file() else None
+        if cur_b != snap_b:
+            return {"status": "blocked", "reason": f"{label}_changed_concurrently"}
+
+    written = []
+    changed = []
+    try:
+        for path, old_b, new_b, label in plan:
+            cur_b = path.read_bytes() if path.is_file() else None
+            if cur_b != old_b:
+                raise RuntimeError(f"{label}_changed_concurrently")
+            _atomic_write_bytes(path, new_b)
+            written.append((path, old_b, new_b, label))
+            if not path.is_file() or path.read_bytes() != new_b:
+                raise RuntimeError(f"post_write_verify_failed:{label}")
+            changed.append(label)
+    except Exception as exc:
+        rollback_failed = []
+        for path, old_b, new_b, label in reversed(written):
+            try:
+                cur_b = path.read_bytes() if path.is_file() else None
+                if cur_b == old_b:
+                    continue
+                if cur_b == new_b or cur_b is None:
+                    if old_b is None:
+                        path.unlink(missing_ok=True)
+                    else:
+                        _atomic_write_bytes(path, old_b)
+                    after_b = path.read_bytes() if path.is_file() else None
+                    if after_b != old_b:
+                        rollback_failed.append(f"{label}:verify_mismatch")
+                else:
+                    rollback_failed.append(f"{label}:concurrent_modification")
+            except Exception as rb_exc:
+                rollback_failed.append(f"{label}:{rb_exc}")
+        if rollback_failed:
+            marker_path, marker_err = write_balance_recovery_marker(
+                root,
+                source="migrate_gameplay_order",
+                error=str(exc),
+                rollback_failed=rollback_failed,
+                target_mode=info.get("balance", ""),
+            )
+            return {
+                "status": "blocked",
+                "reason": "migration_rollback_failed",
+                "error": str(exc),
+                "rollback_failed": rollback_failed,
+                "recovery_marker": marker_path,
+                "recovery_marker_error": marker_err,
+                "rolled_back": False,
+            }
+        return {
+            "status": "blocked",
+            "reason": f"migration_failed_rolled_back:{exc}",
+            "error": str(exc),
+            "rollback_failed": [],
+            "rolled_back": True,
+        }
+    return {"status": "ok", "changed": changed, **info}
 
 
 def config_targets(root):
@@ -728,6 +1147,7 @@ def config_targets(root):
     if "Fallout2_Gameplay" in profiles:
         prefix = "Fallout2_Gameplay/"
         touched.update(prefix + "mods/" + name for name in GAMEPLAY_DEFAULTS)
+        touched.update(prefix + rel for rel in GAMEPLAY_CONFIG_DEFAULTS)
         touched.update(prefix + name for name in ("d3d9.dll", "d3d9.dll.off", "ReShade.ini",
                        "ReShadePreset.ini", "reshade-shaders/Textures/lut.png"))
         # Same priority as LauncherBridge._apply_config, also for a frozen app.

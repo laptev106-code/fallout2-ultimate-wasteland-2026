@@ -34,8 +34,8 @@
       en: 'Expanded edition with all active modules and rebalanced progression.'
     },
     '#view-launch .profile-card:nth-child(1) .story-tail': {
-      ru: '248 говорящих голов, музыка 44.1 кГц и перевод 18+ без цензуры.',
-      en: '248 talking heads, 44.1 kHz soundtrack, and uncensored 1998-style tone.'
+      ru: '248 записей говорящих голов, музыка 44.1 кГц и перевод 18+ без цензуры.',
+      en: '248 talking-head entries, 44.1 kHz soundtrack, and uncensored 1998-style tone.'
     },
     '#btn-launch-gameplay span': {
       ru: '▶ ЗАПУСК ULTIMATE / EXPANDED',
@@ -58,8 +58,8 @@
       en: 'Original 1998 Fallout 2 balance on top of Restoration Project Updated.'
     },
     '#view-launch .profile-card:nth-child(2) .profile-story p:nth-child(2)': {
-      ru: 'Исправления багов RPU, перевод 18+ без цензуры, 248 говорящих голов (включая Коннара №70) и музыка 44.1 кГц. Без экономики EcCo, крафта, изменённой боёвки, медицины и нового воровства.',
-      en: '1,200+ RPU bugfixes, uncensored dialogue, 248 talking heads (incl. Connor #70), and 44.1 kHz soundtrack. Excludes EcCo economy, crafting, reworked combat, medicine, and new stealth/theft.'
+      ru: 'Исправления багов RPU, перевод 18+ без цензуры, 248 записей говорящих голов (включая Коннара №70) и музыка 44.1 кГц. Без экономики EcCo, крафта, изменённой боёвки, медицины и нового воровства.',
+      en: 'RPU bugfixes, uncensored dialogue, 248 talking-head entries (incl. Connor #70), and 44.1 kHz soundtrack. Excludes EcCo economy, crafting, reworked combat, medicine, and new stealth/theft.'
     },
     '#view-launch .profile-card:nth-child(2) .profile-story p:nth-child(3)': {
       ru: 'Для тех, кто хочет классический баланс 1998 года без лишних усложнений.',
@@ -333,6 +333,45 @@
   "Переключение патронов у напарников (AP / JHP)": "Switch companion ammo (AP / JHP)"
 }));
   const original = new WeakMap();
+  window.GAMEPLAY_BALANCE_I18N = {
+    ru: {
+      label: 'Боевой баланс:',
+      uweTitle: 'Баланс UWE',
+      uweTag: 'Полная боевая система',
+      classicTitle: 'Классический EcCo',
+      classicTag: 'Бой EcCo, фиксы остаются',
+      noteUwe: 'Полная боевая система UWE: баллистика, прицельные зоны, укрытия, ночь, «Стойка и манёвр» и боевые бонусы CH/EN.',
+      noteClassic: 'Боевые правила EcCo. Исправления квестов, лечения, экономики, массовки и напарников сохраняются.',
+      noteHdOnly: 'Классический RPU (без EcCo)',
+      noteCustomDefault: 'Обнаружен нестандартный порядок модов. Переключение заблокировано.',
+      warning: 'Сохранитесь вне боя и закройте игру. Уровень, инвентарь и квесты сохраняются. Боевые сейвы после смены режима пока не поддерживаются.',
+      btnConfirm: 'Переключить',
+      btnCancel: 'Отмена',
+      busy: 'Переключение режима...',
+      okUwe: 'Включён режим: Баланс UWE',
+      okClassic: 'Включён режим: Классический EcCo',
+      errGeneric: 'Не удалось переключить режим.'
+    },
+    en: {
+      label: 'Combat balance:',
+      uweTitle: 'UWE Balance',
+      uweTag: 'Full combat system',
+      classicTitle: 'Classic EcCo',
+      classicTag: 'EcCo combat, fixes kept',
+      noteUwe: 'Full UWE combat system: ballistics, aimed zones, cover, night penalties, Stance & Maneuver, and CH/EN combat bonuses.',
+      noteClassic: 'EcCo combat rules. Quest, medicine, economy, NPC variety, and companion fixes stay active.',
+      noteHdOnly: 'Classic RPU (no EcCo)',
+      noteCustomDefault: 'Custom mod load order detected. Switching is disabled.',
+      warning: 'Save outside combat and close the game. Level, inventory, and quests are kept. Mid-combat saves are not supported after switching.',
+      btnConfirm: 'Switch',
+      btnCancel: 'Cancel',
+      busy: 'Switching mode...',
+      okUwe: 'Active mode: UWE Balance',
+      okClassic: 'Active mode: Classic EcCo',
+      errGeneric: 'Failed to switch mode.'
+    }
+  };
+
   window.applyLauncherLanguage = function (lang, totalModsCount, activeModsCount) {
     const isEn = (String(lang || 'russian').toLowerCase() === 'english');
     const code = isEn ? 'en' : 'ru';

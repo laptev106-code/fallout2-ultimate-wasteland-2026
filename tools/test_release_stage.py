@@ -35,7 +35,11 @@ def synthetic_release(qa):
         for name in ("fallout2.exe", "ddraw.dll", "master.dat", "critter.dat", "mods/demo.dat", "mods/mods_order.txt"):
             rel = profile + "/" + name
             f = put(game, rel, b"demo.dat" if name.endswith(".txt") else b"fixture")
-            pins[rel] = release.digest(f)
+            if name == "mods/mods_order.txt" and profile == GP:
+                pins[rel] = release.digest(put(project, "installer/release_defaults/" + rel, b"demo.dat"))
+                put(game, rel, b"CUSTOM ORDER LOCAL")
+            else:
+                pins[rel] = release.digest(f)
             if name == "mods/demo.dat":
                 checks[rel] = {"size": f.stat().st_size, "sha256": pins[rel]}
         for name, val in {
@@ -109,7 +113,7 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(len(files), snapshot.count(b'Hash: "'))
         self.assertNotIn(b"*", snapshot)
         self.assertNotIn(b"recursesubdirs", snapshot)
-        self.assertEqual(8, snapshot.count(b"onlyifdoesntexist"))
+        self.assertEqual(9, snapshot.count(b"onlyifdoesntexist"))
         self.assertNotIn(GP+"/mods/unlisted_test.dat", files)
         self.assertNotIn(GP+"/DATA/MAPS/AUTOMAP.DB", files)
         self.assertTrue(sources[GP+"/ddraw.ini"].is_relative_to(project))
