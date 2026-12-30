@@ -1,0 +1,35 @@
+{
+  "status": "APPLIED_TESTING",
+  "transaction_receipt_sha256": "36e7a87c688d2f8cc8e943efc572637f575eab3c114e90aa6149a89e70e000c9",
+  "game_launch": false,
+  "publication": false,
+  "metadata_changes": [
+    {
+      "path": "E:\\FALLOUT Ult pjt\\NEXT_PATCH.md",
+      "before": "a07f7a32d50b1b03d76b1556134296a343728810697a0f1fb8dfda1c5000adb3",
+      "after": "36f066531e16ffe3d7c86755bc41c54f3e5bb173a8778e54e30666089254f49f"
+    },
+    {
+      "path": "E:\\FALLOUT Ult pjt\\Fallout.md",
+      "before": "fea22cd1a98582c26394b43f227bd7219c8783dd864c70937eb3c5b857f0837b",
+      "after": "33c4794c7c7d258bc42dc8cb3c213ac7f0c3279ddfa70570047801566ca431d8"
+    },
+    {
+      "path": "E:\\FALLOUT Ult pjt\\PATCHES_REGISTRY.md",
+      "before": "c66cbd6c60c451a8fbd66f98baf69a0e0dca00103a57f0f158cbf43c44d9db0c",
+      "after": "01d773554e5f52c16eddae20f8eef682d17d941c939fc0d828dc01e2e30d4654"
+    },
+    {
+      "path": "E:\\FALLOUT Ult pjt\\MASTER_CHANGELOG.md",
+      "before": "5b9fe6e00d4b59c6a982dd61f35cde37d6a11fcd4a0a0888d31bb30274ca0e9c",
+      "after": "33dee4f35538dc099ceda7d65615c0d7809e9abb5fbfaa06bc102918d0d9f587"
+    },
+    {
+      "path": "E:\\FALLOUT Ult pjt\\Docs\\PATCH_INPUTS.json",
+      "before": "f9590e0211c33bccec45230fca58381f70fdfbd881777bd51f35e181f0c3bba9",
+      "after": "30b1cd993eb9a8cc5bfdea59af8246c7a4f2a9ceb45b903eb1c6634d1d17a7e7"
+    }
+  ],
+  "result_report_sha256": "14c83f736745fbb33f493afbd532681b059cdc7c09367d2238ec2910598f7559",
+  "verified_paths": 16
+}

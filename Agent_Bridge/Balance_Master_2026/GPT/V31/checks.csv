@@ -1,0 +1,9 @@
+﻿scenario,cases,max_step,over8,skill_drop,KD_worse,KO_worse,min,max
+regular,3180384,8,0,0,0,0,0,95
+cover15,3180384,8,0,0,0,0,0,95
+night,3180384,8,0,0,0,0,0,95
+one_arm_pid8,69984,7,0,0,0,0,0,75
+multihex,3180384,8,0,0,0,0,0,95
+sharp,3180384,8,0,0,0,0,0,95
+blind,3180384,12,274051,0,0,0,0,95
+all_skill_PE8_AC15,3695724,8,0,0,0,0,0,95

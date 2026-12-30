@@ -1,0 +1,28 @@
+﻿pid,ammo,name,role,old,rng,ap,mag,cost,perk,st,anim,dt,dmin,dmax,ac,dr,dm,dd,src,sha,ammo_src,ammo_sha
+0,0,Кулак,melee,melee,1,3,0,1,-1,0,0,0,1,3,0,0,1,1,,,,
+4,0,Нож,melee,melee,1,3,0,1,-1,2,1,0,2,6,0,0,1,1,rpu_y_ecco.dat,2e140894437f,,
+7,0,Копьё (укол),melee,melee,2,4,0,1,-1,4,4,0,3,10,0,-20,1,1,rpu_y_ecco.dat,eb1d16c30ec7,,
+45,0,Метательный нож,throw,throw,22,5,0,1,-1,3,1,0,8,12,0,-20,1,1,combat_ballistics.dat,7614c7041231,,
+8,29,Пистолет 10 мм,hand,hand,18,4,10,1,-1,3,5,0,5,10,0,10,3,2,rpu_y_ecco.dat,0a86ceffe6d5,rpu_y_ecco.dat,2b76e04f9390
+241,34,.223 Pistol,hand,hand,25,5,5,1,60,5,6,0,24,32,0,-10,1,1,rpu_y_ecco.dat,356d37d4122a,rpu_y_ecco.dat,11639f01bf9f
+394,358,PPK12 Gauss Pistol,hand,hand,30,4,10,1,-1,4,5,0,24,34,-20,-50,1,1,rpu_y_ecco.dat,b72778448b9d,rpu_y_ecco.dat,2fd2c1469e76
+16,38,Лазерный пистолет,hand,hand,30,4,10,1,59,3,5,1,16,26,0,-10,1,1,rpu_y_ecco.dat,d7db741c7188,rpu_y_ecco.dat,b2d784f86b64
+9,29,ПП 10 мм (один.),smg,hand,25,5,24,1,-1,4,6,0,7,12,0,10,3,2,rpu_y_ecco.dat,3296c3b055c3,rpu_y_ecco.dat,2b76e04f9390
+283,357,Tommy Gun (один.),smg,long,32,5,50,1,-1,6,7,0,9,20,0,0,1,1,rpu_y_ecco.dat,2d6b2b725594,rpu_y_ecco.dat,fc37ad1960ca
+94,95,Дробовик (картечь 95),buck,buck,24,5,2,1,-1,4,7,0,14,26,-20,20,5,4,combat_ballistics.dat,b2db397e1be6,combat_ballistics.dat,6f2d2ad7dbb8
+94,614,Дробовик (жекан 614),slug,buck,24,5,2,1,-1,4,7,0,14,26,0,-20,1,1,combat_ballistics.dat,b2db397e1be6,rpu_y_ecco.dat,aa687c89a64a
+242,95,Combat Shotgun (95),buck,buck,26,5,9,1,-1,5,7,0,14,26,-20,20,5,4,combat_ballistics.dat,7780cd53cd1c,combat_ballistics.dat,6f2d2ad7dbb8
+268,614,H&K CAWS (614),slug,buck,28,5,9,1,-1,6,7,0,20,34,0,-20,1,1,combat_ballistics.dat,54c17beabc57,rpu_y_ecco.dat,aa687c89a64a
+10,34,Hunting Rifle,long,long,40,5,10,1,58,5,13,0,12,20,0,-10,1,1,ecco_top_compat.dat,bf8ba12c39ee,rpu_y_ecco.dat,11639f01bf9f
+23,35,Assault Rifle (один.),long,long,40,5,24,1,58,5,7,0,10,16,0,5,4,3,rpu_y_ecco.dat,71538852b52e,rpu_y_ecco.dat,2f6d738a8a3c
+351,363,FN FAL (один.),long,long,40,5,20,1,-1,5,13,0,18,26,0,-10,1,1,ecco_top_compat.dat,bc5310156d2d,rpu_y_ecco.dat,469332d3539a
+403,363,FN FAL Night Sight,long,long,40,5,20,1,66,5,13,0,18,26,0,-10,1,1,rpu_y_ecco.dat,9329a013f3e6,rpu_y_ecco.dat,469332d3539a
+118,39,Laser Rifle,long,long,45,5,12,1,58,5,8,1,30,50,0,-10,1,1,rpu_y_ecco.dat,4856e08b33dc,rpu_y_ecco.dat,7a145ed7be62
+233,39,Turbo Plasma Rifle,long,long,35,4,30,2,58,6,8,3,35,65,0,-10,1,1,rpu_y_ecco.dat,9e35936471ca,rpu_y_ecco.dat,7a145ed7be62
+392,358,M72 Gauss Rifle,long,long,50,5,10,1,58,6,7,0,34,46,-20,-50,1,1,rpu_y_ecco.dat,3ccadcf7fe1a,rpu_y_ecco.dat,2fd2c1469e76
+643,111,Cowboy Repeater,long,long,30,5,12,1,59,4,7,0,16,24,0,-20,1,1,rpu_y_ecco.dat,4d3a8d9cd4fa,rpu_y_ecco.dat,0acfa23b7962
+287,34,Scoped Hunting Rifle,scope,scope,40,5,10,1,64,5,13,0,12,20,0,-10,1,1,rpu_y_ecco.dat,38915b98fa36,rpu_y_ecco.dat,11639f01bf9f
+143,363,Sniper Rifle,scope,scope,50,6,6,1,64,5,13,0,28,38,0,-10,1,1,rpu_y_ecco.dat,73297c4f1918,rpu_y_ecco.dat,469332d3539a
+350,610,Bozar (UWE single),bozar,heavy,40,6,5,1,64,7,13,0,55,90,-10,-50,1,1,combat_ballistics.dat,b9d557c35a81,rpu_y_ecco.dat,901eb75a3fc7
+355,34,LSW (один.),heavy,heavy,40,5,40,1,58,6,8,0,16,26,0,-10,1,1,rpu_y_ecco.dat,59a93e3b6c83,rpu_y_ecco.dat,11639f01bf9f
+387,363,M60 (один.),heavy,heavy,40,5,100,1,-1,7,8,0,22,30,0,-10,1,1,rpu_y_ecco.dat,2d8cbe475dfc,rpu_y_ecco.dat,469332d3539a

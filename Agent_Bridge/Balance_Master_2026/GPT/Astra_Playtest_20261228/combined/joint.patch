@@ -1,0 +1,364 @@
+diff --git a/standalone_mods/combat_ballistics/scripts/gl_combat_ballistics.ssl b/standalone_mods/combat_ballistics/scripts/gl_combat_ballistics.ssl
+index e9c1add..7ec88ef 100644
+--- a/standalone_mods/combat_ballistics/scripts/gl_combat_ballistics.ssl
++++ b/standalone_mods/combat_ballistics/scripts/gl_combat_ballistics.ssl
+@@ -135,7 +135,7 @@ variable cfg_wpn_ready_bonus := 2;
+ variable cfg_sneak_bonus := 4;
+ variable cfg_show_msg := 1;
+ variable cfg_debug := 0;
+-variable night_on := 0, night_quote_pen := 0;
++variable night_on := 0, night_quote_pen := 0, night_grn_on := 0, night_grn_wpns := 0, night_grn_ammo := 0;
+ procedure night_penalty(variable attacker, variable target, variable w, variable atk_type);
+ 
+ // Companion LOF sidestep config
+@@ -1107,12 +1107,160 @@ procedure f191_single begin
+    return 1;
+ end
+ 
++// PLAYTEST-MOVE. Gameplay test. No save keys, no direct AP writes.
++// Previous turn: 1=verified discounted shot, 2=earned credit, no exposure, 3=maneuver.
++variable mt_paid := 0, mt_charge := 0, mt_mode := -1, mt_gun := 0;
++variable mt_on := 0, mt_states := 0, mt_tiles := 0, mt_ids := 0;
++variable mt_actor := 0, mt_start := -1, mt_anchor := -1, mt_elev := -1;
++variable mt_moved := 0, mt_shot := 0, mt_quote := 0, mt_credit := 0;
++variable mt_committed := 0, mt_debit_ap := -1, mt_pre := -1, mt_walk := 0, mt_inflight := 0;
++
++procedure mt_clear begin
++   mt_actor := 0;
++   if (mt_states) then begin
++      clear_array(mt_states);
++      clear_array(mt_tiles);
++      clear_array(mt_ids);
++   end
++end
++
++procedure mt_ok(variable who) begin
++   if (not who or who == -1 or not cb_organic(who)) then return 0;
++   if (is_critter_dead(who) or is_critter_prone(who)) then return 0;
++   return 1;
++end
++
++procedure mt_prior(variable who) begin
++   if (not mt_states or not mt_states[who]) then return 0;
++   if (mt_ids[who] != get_object_data(who,OBJ_DATA_ID)) then return 0;
++   if (mt_tiles[who] != tile_num(who)+40000*elevation(who)) then return 0;
++   if (not mt_ok(who)) then return 0;
++   return mt_states[who];
++end
++
++// A price preview is never a payment. Require phase 1 AND the AP debit.
++// Some engines debit after phase 1: sample again before next attack/end.
++// An ambiguous delta (e.g. another spend) grants NO exposure.
++procedure mt_receipt begin
++   if (mt_actor and mt_committed and mt_charge > 0 and
++       mt_debit_ap - get_critter_current_ap(mt_actor) == mt_charge) then mt_paid := 1;
++end
++
++procedure mt_turn(variable ev, variable who, variable loaded) begin
++   variable here, tag := 0;
++   if (not mt_on) then return;
++   if (ev < 0 or loaded or is_loading_game) then begin
++      call mt_clear;
++      return;
++   end
++   if (ev == 1) then begin
++      mt_actor := 0;
++      if (not who or who == -1) then return;
++      if (mt_ok(who) and not sfall_func0("get_sfall_return")) then begin
++         mt_actor := who;
++         mt_start := tile_num(who);
++         mt_anchor := mt_start;
++         mt_elev := elevation(who);
++         mt_credit := (mt_prior(who) == 2);
++         mt_moved := 0;
++         mt_walk := 0;
++         mt_shot := 0;
++         mt_committed := 0;
++         mt_quote := 0;
++         mt_inflight := 0;
++         mt_pre := -1;
++         mt_charge := 0;
++         mt_paid := 0;
++         mt_gun := 0;
++         mt_mode := -1;
++      end
++      mt_states[who] := 0;
++      return;
++   end
++   if (ev != 0 or not mt_actor or who != mt_actor) then return;
++   call mt_receipt;
++   mt_actor := 0;
++   if (not mt_ok(who) or elevation(who) != mt_elev) then return;
++   here := tile_num(who);
++   if (mt_walk and tile_distance(mt_anchor,here) >= 2 and tile_distance(mt_start,here) >= 2) then tag := 3;
++   else if (mt_shot and not mt_moved and here == mt_start) then begin
++      if (mt_paid) then tag := 1;
++      if (not mt_committed and get_critter_current_ap(who) == 0) then tag := 2;
++   end
++   mt_states[who] := tag;
++   mt_tiles[who] := here + 40000*mt_elev;
++   mt_ids[who] := get_object_data(who,OBJ_DATA_ID);
++end
++
++// MOVECOST can be a quote. Never count a quote as a step or as AP spent.
++procedure mt_move begin
++   if (not mt_actor or get_sfall_arg_at(0) != mt_actor or get_sfall_arg_at(1) != 1) then return;
++   mt_walk := 1;
++   if (tile_num(mt_actor) != mt_start) then mt_moved := 1;
++end
++
++procedure mt_price begin
++   variable who := get_sfall_arg_at(0), mode := get_sfall_arg_at(1), base := get_sfall_arg_at(3);
++   variable gun := get_sfall_arg_at(4), cls;
++   if (not mt_actor or who != mt_actor or not mt_credit or mt_moved or base < 4) then return;
++   if (mt_shot and (not mt_committed or get_critter_current_ap(who) != mt_debit_ap)) then return;
++   if (mode < 0 or mode > ATKTYPE_RWEP2 or sfall_func0("get_sfall_return")) then return;
++   if (tile_num(who) != mt_start or elevation(who) != mt_elev or not mt_ok(who)) then return;
++   if (not gun) then gun := cb_hand(who,mode);
++   if (not gun or gun != cb_hand(who,mode)) then return;
++   cls := cb_class(gun,mode);
++   if (cls < CB_C_SHORT or cls > CB_C_HEAVY) then return;
++   if ((mt_inflight or mt_committed) and mode == mt_mode and gun == mt_gun) then mt_charge := base - 1;
++   set_sfall_return(base - 1);
++end
++
++procedure mt_attack begin
++   variable phase := get_sfall_arg_at(0), who := get_sfall_arg_at(1), cls;
++   if (not mt_actor or who != mt_actor) then return;
++   if (phase == 0) then begin
++      call mt_receipt;
++      mt_charge := 0;
++      mt_mode := get_sfall_arg_at(5);
++      mt_gun := get_sfall_arg_at(3);
++      if (mt_shot) then mt_credit := 0;
++      mt_inflight := 1;
++      mt_pre := get_critter_current_ap(who);
++      if (tile_num(who) != mt_start) then mt_moved := 1;
++      cls := cb_class(get_sfall_arg_at(3),get_sfall_arg_at(5));
++      mt_quote := (cls >= CB_C_SHORT and cls <= CB_C_HEAVY);
++   end else if (phase == 1 and mt_inflight) then begin
++      mt_inflight := 0;
++      mt_anchor := tile_num(who);
++      mt_walk := 0;
++      if (mt_shot or not mt_quote) then mt_credit := 0;
++      if (mt_quote) then begin
++         if (mt_credit and not mt_moved) then begin
++            mt_committed := 1;
++            mt_debit_ap := mt_pre;
++            call mt_receipt;
++         end
++         mt_shot := 1;
++      end
++   end
++end
++
++// Apply once, after legal/cover/light/zone calculations. No changes to raw/arg7.
++procedure mt_hit(variable who, variable cls, variable hit, variable cover, variable ceiling) begin
++   variable tag;
++   if (not mt_on or cls < CB_C_SHORT or cls > CB_C_HEAVY or hit <= 2) then return hit;
++   tag := mt_prior(who);
++   if (tag == 3) then return cb_clip(hit - (2 if cover > 0 else 5),2,hit);
++   if (tag == 1 and cover <= 0 and hit < ceiling) then return cb_clip(hit+4,hit,ceiling);
++   return hit;
++end
++
+ procedure cb_attack_phase begin
+    variable phase := get_sfall_arg_at(0), ready := cb_ai_open;
+    variable actor, victim, w, part, hitmode, ctd, cls, pid, reach, dt;
+    variable from_tile, to_tile, centers, d, cover, ranged_mode := 0;
+    variable zone, maxhit := 999, eye_limit := 999;
+    cb_ai_open := 0;
++   if (mt_on) then call mt_attack;
+    if (f193_aim) then call f193_attack;
+    if (lof3_duck) then call lof3_attack;
+    if (c189_on) then call c189_attack;
+@@ -1394,13 +1542,47 @@ procedure v32_light_penalty(variable target, variable t_tile, variable w_perk) b
+ end
+ 
+ // FIX-198-NIGHT: add only the missing NPC light component; never alter hero R2.
++procedure night_ini_ints(variable key) begin
++   variable txt, fields, el, n := 0, vals := temp_array_list(0);
++   txt := get_ini_string(key);
++   if (typeof(txt) != VALTYPE_STR or txt == "") then return vals;
++   fields := string_split(txt, ",");
++   foreach el in fields begin
++      if (el != "") then begin
++         resize_array(vals, n + 1);
++         vals[n] := atoi(el);
++         n++;
++      end
++   end
++   return vals;
++end
++
++procedure night_grenade_override(variable w) begin
++   variable ammo_pid;
++   if (not night_grn_on or w <= 0 or obj_type(w) != OBJ_TYPE_ITEM or obj_item_subtype(w) != item_type_weapon) then return 0;
++   if (night_grn_wpns and is_in_array(obj_pid(w), night_grn_wpns)) then return 1;
++   ammo_pid := get_weapon_ammo_pid(w);
++   if (ammo_pid > 0 and night_grn_ammo and is_in_array(ammo_pid, night_grn_ammo)) then return 1;
++   return 0;
++end
++
+ procedure night_init begin
+    night_on := 0;
++   night_grn_on := 0;
++   if (night_grn_wpns) then begin free_array(night_grn_wpns); night_grn_wpns := 0; end
++   if (night_grn_ammo) then begin free_array(night_grn_ammo); night_grn_ammo := 0; end
+    if (cb_ini("NightFairness|Enabled") != 1) then return;
+    if (read_int(0x47A9C4) != 0x1F7CC085 or read_int(0x47A9CF) != 0xFA81167C or read_int(0x47A9DF) != 0x9490848B) then begin
+       if (cfg_debug) then debug_msg("FIX-198-NIGHT: unknown executable, disabled");
+       return;
+    end
++   night_grn_on := (get_ini_setting("mods\\fo2tweaks.ini|main|improved_grenades") == 1);
++   if (night_grn_on) then begin
++      night_grn_wpns := night_ini_ints("mods\\fo2tweaks.ini|improved_grenades|weapons");
++      fix_array(night_grn_wpns);
++      night_grn_ammo := night_ini_ints("mods\\fo2tweaks.ini|improved_grenades|ammo");
++      fix_array(night_grn_ammo);
++   end
+    night_on := 1;
+ end
+ 
+@@ -1470,6 +1652,29 @@ procedure night_contract(variable arg0, variable raw, variable near) begin
+    return (arg0 == expected);
+ end
+ 
++// FIX-198-P2. Last (spec) TOHIT handler. Both regular handlers leave
++// arg7 at the AC-restored raw chance. NEVER infer order from arg0=95.
++// Accept only the two known projections; rebuild EcCo near exactly once.
++procedure joint_launcher(variable a, variable t, variable w, variable mode, variable zone, variable capped, variable raw, variable npen) begin
++   variable pid, near, total, result;
++   if (not night_on or not night_grn_on or not w or w == -1 or a == t or is_loading_game) then return 0;
++   if (zone < 0 or zone > BODY_UNCALLED or mode < 0 or mode > ATKTYPE_RWEP2 or elevation(a) != elevation(t)) then return 0;
++   if (tile_distance_objs(a,t) > 1 or not night_grenade_override(w)) then return 0;
++   pid := obj_pid(w);
++   if (pid != 630 and pid != 634 and not ((pid == 13 or pid == 270) and get_weapon_ammo_pid(w) == 14)) then return 0;
++   if (not is_in_array(get_proto_data(pid,PROTO_WP_ANIM),cb_pb_anims) or is_in_array(pid,cb_pb_exclude)) then return 0;
++   near := cb_pb_npc;
++   if (a == dude_obj) then near := cb_pb_hero;
++   if (not near) then return 0;
++   if (not night_contract(capped,raw,near) and not night_contract(capped,raw,0)) then return 1;
++   total := raw + near - npen;
++   result := cb_clip(total,-100,95);
++   set_sfall_return(result);
++   set_sfall_arg(0,result);
++   set_sfall_arg(7,total);
++   return 1;
++end
++
+ procedure v32_scope_delta(variable d, variable w_perk, variable melee_mode, variable p, variable blind) begin
+    variable far_v32, low, top, mid, ramp, far_nat;
+    if (melee_mode or w_perk != PERK_weapon_scope_range or d > 16) then return 0;
+@@ -1604,6 +1809,7 @@ procedure v32_compute_tohit(variable attacker, variable target, variable src_til
+ 
+    if (zone == BODY_HIT_TORSO or zone == BODY_UNCALLED or not cfg_aim_enabled) then begin
+       new_hit := torso_hit if legal else 0;
++      if (mt_on) then new_hit := mt_hit(target,cls,new_hit,cover_pen,v32_min(95-h_tor,arm_cap));
+       if (legal and cv2_algo == 2 and cover_pen > 0 and role != V32_R_MELEE and role != V32_R_THROW) then begin
+          call cv2_log(src_tile, t_tile, pre_tor, new_hit, BODY_HIT_TORSO);
+       end
+@@ -1710,6 +1916,7 @@ procedure v32_compute_tohit(variable attacker, variable target, variable src_til
+       new_hit := 0;
+    end
+ 
++   if (mt_on) then new_hit := mt_hit(target,cls,new_hit,cover_pen,v32_min(cap_v,v32_min(95-h_aim,arm_cap)));
+    set_sfall_return(new_hit);
+    set_sfall_arg(0, new_hit);
+    // Publish the adjusted engine base only. Zone bonuses are local to ret0.
+@@ -1759,6 +1966,7 @@ procedure tohit_cover_handler begin
+     cls := cb_class(w, atk_type);
+     if (bodypart >= 0 and bodypart <= BODY_UNCALLED) then night_pen := night_penalty(attacker,target,w,atk_type);
+      cover_pen := cb_cover_dispatch(attacker, target, src_tile, t_tile, centers, w, atk_type);
++    if (not cls and joint_launcher(attacker,target,w,atk_type,bodypart,capped_hit,raw_hit,night_pen)) then return;
+     if (f193_cqb and f193_apply and bodypart >= 0 and bodypart <= BODY_UNCALLED and attacker != target and
+         elevation(attacker) == elevation(target) and (obj_pid(attacker) bwand 0x00FFFFFF) != 483 and
+         (obj_pid(target) bwand 0x00FFFFFF) != 483 and not is_loading_game) then begin
+@@ -2049,6 +2257,7 @@ procedure tohit_cover_handler begin
+         end
+         new_hit := cv2_chance(B, cover_pen, zone);
+         if (f196_floor > 0 and new_hit < f196_floor) then new_hit := cb_clip(f196_floor, 0, 95);
++        if (mt_on) then new_hit := mt_hit(target,cls,new_hit,cover_pen,cb_clip(cap,0,95));
+         if (night_pen == 0 and new_hit == capped_hit and (not (active_aim or arm_mod or f196_active) or uncapped == raw_hit)) then return;
+        call cv2_log(src_tile, t_tile, B, new_hit, zone);
+        set_sfall_return(new_hit);
+@@ -2509,6 +2718,8 @@ procedure try_companion_sidestep(variable comp) begin
+    variable cur_ap, elev, d_tile, c_tile, cr_list, en, blk, en_dir, d, cand, best_tile := 0, best_score := -999, sc, gun, cost191, threat191;
+    if (lof3_move) then call lof3_shadow(comp);
+    if (cfg_lof_enabled == 0) then return;
++   // Do not discard an earned first-shot discount for an optional sidestep.
++   if (mt_on and mt_actor == comp and mt_credit) then return;
+    if (not lof3_can_step(comp)) then return;
+    if (comp == 0 or comp == dude_obj) then return;
+    if (is_critter_dead(comp) or is_critter_prone(comp) or is_critter_dead(dude_obj)) then return;
+@@ -2554,10 +2765,13 @@ procedure try_companion_sidestep(variable comp) begin
+    if (cr_list == 0) then return;
+ 
+    foreach (en in cr_list) begin
+-      if (en == 0 or en == dude_obj or en == comp) then continue;
+-      if (is_critter_dead(en)) then continue;
+-      if (has_trait(TRAIT_OBJECT, en, OBJECT_TEAM_NUM) == TEAM_PLAYER) then continue;
+-      if (party_member_obj(obj_pid(en)) == en) then continue;
++      // ASTRA AI-A: conservative gate on existing party sidestep only.
++      if (en == comp or not lof3_hostile(en)) then continue;
++      if (elevation(en) != elev or not obj_can_see_obj(dude_obj,en)) then continue;
++      // A wall or another actor past the companion would still block the shot.
++      if (obj_blocking_line(comp,tile_num(en),BLOCKING_TYPE_SHOOT) != en) then continue;
++      // Do not break existing melee contact for a discretionary sidestep.
++      if (tile_distance_objs(comp,en) <= 1) then continue;
+ 
+       blk := obj_blocking_line(dude_obj, tile_num(en), BLOCKING_TYPE_SHOOT);
+       if (blk != comp) then continue;
+@@ -2566,7 +2780,14 @@ procedure try_companion_sidestep(variable comp) begin
+       en_dir := rotation_to_tile(d_tile, tile_num(en));
+       for (d := 0; d < 6; d++) begin
+          cand := tile_num_in_direction(c_tile, d, 1);
+-         if (cand <= 0 or cand == d_tile) then continue;
++         if (cand <= 0 or cand >= 40000 or cand == d_tile or tile_distance(c_tile,cand) != 1) then continue;
++         if (get_object_ai_data(comp,6) == 0 and tile_distance(d_tile,cand) > 5 and
++             tile_distance(d_tile,cand) > tile_distance(d_tile,c_tile)) then continue;
++         if (gun and obj_item_subtype(gun) == item_type_weapon and weapon_attack_mode1(obj_pid(gun)) >= ATTACK_MODE_SINGLE) then begin
++            if (tile_distance(c_tile,tile_num(en)) <= get_proto_data(obj_pid(gun),PROTO_WP_RANGE_1) and
++                tile_distance(cand,tile_num(en)) > get_proto_data(obj_pid(gun),PROTO_WP_RANGE_1)) then continue;
++            if (obj_blocking_line(en,cand,BLOCKING_TYPE_SHOOT)) then continue;
++         end
+          if (obj_blocking_tile(cand, elev, BLOCKING_TYPE_BLOCK) != 0) then continue;
+          if (lof3_door(cand,elev)) then continue;
+          // Prefer stepping perpendicular to the line of fire (off en_dir)
+@@ -2596,6 +2817,7 @@ procedure combatturn_handler begin
+    variable loaded_in_combat := get_sfall_arg;
+    variable dude_score, enemy_score, rhand, lhand;
+ 
++   if (mt_on) then call mt_turn(event_type,critter,loaded_in_combat);
+    f193_state := 0;
+    call cb_msg_reset;
+    if (lof3_warn or lof3_duck) then call lof3_reset;
+@@ -2758,7 +2980,18 @@ procedure start begin
+         if (f196_melee_d1_floor < 0) then f196_melee_d1_floor := 25;
+         f196_gun_d1_floor := cb_ini("ProneEyes|GunD1Floor");
+         if (f196_gun_d1_floor < 0) then f196_gun_d1_floor := 20;
+-       if (cb_called or cfg_limb_crit_enabled or c189_on or lof3_duck or f193_aim) then register_hook_proc(CB_ATTACK_PHASE, cb_attack_phase);
++       mt_on := (v32_on and cv2_algo == 2 and cb_ini("PlaytestMove|Enabled") == 1);
++       if (mt_on) then begin
++          if (not mt_states) then begin
++             mt_states := create_array_map;
++             mt_tiles := create_array_map;
++             mt_ids := create_array_map;
++          end
++          call mt_clear;
++          register_hook_proc(HOOK_MOVECOST,mt_move);
++          register_hook_proc_spec(HOOK_CALCAPCOST,mt_price);
++       end
++       if (mt_on or cb_called or cfg_limb_crit_enabled or c189_on or lof3_duck or f193_aim) then register_hook_proc(CB_ATTACK_PHASE, cb_attack_phase);
+        if (cfg_lof_enabled) then register_hook_proc_spec(HOOK_FINDTARGET, f191_find);
+        if (c189_on or lof3_duck or f193_aim) then register_hook_proc(56, c189_roll);
+        if (c189_on or f193_aim) then register_hook_proc(HOOK_GAMEMODECHANGE, c189_mode_hook);
+@@ -2768,7 +3001,7 @@ procedure start begin
+       if (cfg_cover_enabled or cfg_aim_enabled or cfg_arm_penalty_enabled or cb_called or lof3_duck or f193_cqb or f196_on or v32_on or night_on) then begin
+          register_hook_proc_spec(HOOK_TOHIT, tohit_cover_handler);
+       end
+-       if (cfg_init_enabled or cfg_lof_enabled or cb_called or cfg_limb_crit_enabled or c189_on or f193_aim) then begin
++       if (mt_on or cfg_init_enabled or cfg_lof_enabled or cb_called or cfg_limb_crit_enabled or c189_on or f193_aim) then begin
+          register_hook_proc(HOOK_COMBATTURN, combatturn_handler);
+       end
+       if (lof3_warn) then begin

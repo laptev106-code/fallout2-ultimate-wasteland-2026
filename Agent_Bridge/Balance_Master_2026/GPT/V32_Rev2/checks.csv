@@ -1,0 +1,7 @@
+﻿scenario,cases,edges,max_jump,over8,skill_drop,PE_drop,AC_gain,down_worse,aim_over_torso
+wide,46448640,43338240,8,0,0,0,0,0,0
+light40_cover15,6967296,6500736,8,0,0,0,0,0,0
+sharp,6967296,6500736,8,0,0,0,0,0,0
+arm,583200,559872,8,0,0,0,0,0,0
+blind,6967296,6500736,12,426144,0,0,0,0,0
+dense_skill,9676800,9028800,8,0,0,0,0,0,0

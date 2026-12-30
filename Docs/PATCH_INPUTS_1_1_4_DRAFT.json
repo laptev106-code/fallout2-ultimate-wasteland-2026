@@ -1,0 +1,630 @@
+{
+  "schema": "uwe_patch_inputs_draft_v1",
+  "status": "DRAFT_NOT_RELEASED",
+  "release_hold": true,
+  "base": "1.1.3_partial_artifacts_over_1.1.0_baseline",
+  "base_evidence": {
+    "baseline_1_1_0_file": "release_baseline.json",
+    "baseline_1_1_3_exists": false,
+    "v1_1_3_patch_core_zip": "E:/Projects/Fallout2_Dist/Updates/v1.1.3/patch_core_v1.1.3_2.zip",
+    "v1_1_3_manual_zip": "E:/Projects/Fallout2_Dist/Updates/v1.1.3/Patch_UWE_v1.1.3_Manual.zip",
+    "v1_1_3_manifest_sha256": "64958aaf06985f0fd4f3c279b232414ff29ca5c3490cf134fa92c38f2c375844",
+    "note": "NEXT_PATCH.md 1.1.3 board NOT rotated because full 1.1.3 release_baseline.json and 5 GB installer do not exist and RELEASE_HOLD=YES."
+  },
+  "version": "1.1.4",
+  "installed_version_kept_at": "1.1.3",
+  "delta_size_estimate_vs_1_1_3": {
+    "uncompressed_patch_core_concrete_bytes": 11823957,
+    "bundled_ini_and_config_templates_bytes": 11297,
+    "launcher_exe_bytes": 24864611,
+    "note": "Excludes 66 loose FIX-202 .msg files + EN scrnset.msg (~0.5 MB) to be enumerated from final clean stage."
+  },
+  "inputs": {
+    "Fallout2_Gameplay/mods/status_hud_bleeding.dat": [
+      "FIX-207-R3",
+      "6800d87bfb6c296f6cb3c1dca0ac1f7319ae07ec0b6bc2435bd4f5ac1ac9dc01"
+    ],
+    "Fallout2_Gameplay/mods/status_hud_bleeding.ini": [
+      "FIX-207-R3",
+      "bac9ec670f0d3e206da66004733c877aeecad6d856d801c0605acedbfd6618a8"
+    ],
+    "Fallout2_Gameplay/mods/combat_ballistics.dat": [
+      "FIX-207-R3",
+      "30428d6bb01a614b4b26f505f9c10c6fe4e383b703a7429c34bfe0cc013c6743"
+    ],
+    "Fallout2_Gameplay/mods/ecco_top_compat.dat": [
+      "FIX-207-R3",
+      "56db372eb7682d9b957c23901f18718040ef544d974641ad442b89c71d10292e"
+    ],
+    "Fallout2_Gameplay/mods/qa_ecCo_apcost_fix.dat": [
+      "FIX-207-R3",
+      "c82c90cffdd5f8e5f23c35efafea5da1438f9a33b75ac0dff84565bba67e080a"
+    ],
+    "Fallout2_Gameplay/mods/qa_medicine_nagor_revive.dat": [
+      "FIX-207-R3",
+      "ccd7f64af18cc75c1b86cc3dc60505076f2135f854e8653eba21c0af6d068372"
+    ],
+    "Fallout2_Gameplay/sfall/perks.ini": [
+      "FIX-207-R3",
+      "3f68564847f1afc64827c7ac2331c84c97ab42285e24e35e8552c29316fc4e42"
+    ],
+    "Fallout2_Gameplay/ecco_config/combat.ini": [
+      "FIX-207-R3",
+      "fa7e96639fad2849562853c45018cdc1f5b77bd4887ff74170c64902842f4550"
+    ],
+    "Fallout2_Gameplay/mods/mods_order.txt": [
+      "FIX-207-R3",
+      "e4ad712974ad74f3c102d5181fb2b0c85b9f4a550ca1b8d35906a1caa99b2d55"
+    ],
+    "Fallout2_Gameplay/mods/rpg_balance_2026.ini": [
+      "FIX-201",
+      "2c57dc8b0f8358920b91a57d9d2b098a5ee4504457ca37e4f652be8caa4f46b8"
+    ],
+    "Fallout2_Gameplay/mods/DB_Enchanced_Miria.dat": [
+      "FIX-203",
+      "1b9e6425390eab72aebd62527e9aed990d2f8f4617f5bf96dbb35a9f4c4eaad1"
+    ],
+    "Fallout2_HD/mods/DB_Enchanced_Miria.dat": [
+      "FIX-203",
+      "1b9e6425390eab72aebd62527e9aed990d2f8f4617f5bf96dbb35a9f4c4eaad1"
+    ],
+    "Fallout2_Gameplay/mods/turn07_gameplay_fixes.dat": [
+      "FIX-203",
+      "c27f73f0fe02f7079210b4a2b986981b66023fd22ca8db720a9124ff57286283"
+    ],
+    "Fallout2_HD/mods/turn07_hd_common_fixes.dat": [
+      "FIX-203",
+      "bc76cafba398229e6a43cbe5f200d0f61423b327a38c77e3a3f074a6f5f4b86a"
+    ],
+    "Fallout2_NextGen_Launcher.exe": [
+      "FIX-205-207R3",
+      "50f2bb80b1ac9802eb1a76433d8e4bee59f9e7d35ba32eeb07db6e2babf0b872"
+    ],
+    "CHANGELOG_2026.txt": [
+      "DOCS-SYNC",
+      "0db7e8bcaabc09ff3729b85b84c7204cf901d048249e05762fd2d418941d007e"
+    ],
+    "checksums.json": [
+      "FIX-207-R3",
+      "783fe84e3f119ba2ee2ba4553421c555162369c26c24204ac902f4c216b41361"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dcjoey.msg": [
+      "FIX-202",
+      "d16fed6074cbecd4927e9514efbf7b3c6cb6b3958d530b50b830723e51b42239"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dctyler.msg": [
+      "FIX-202",
+      "74627c27e14ed872e1e620bbb03fc288d625a793e737eab53e5b8fcdf02e55d4"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dcjoey.msg": [
+      "FIX-202",
+      "d16fed6074cbecd4927e9514efbf7b3c6cb6b3958d530b50b830723e51b42239"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dctyler.msg": [
+      "FIX-202",
+      "74627c27e14ed872e1e620bbb03fc288d625a793e737eab53e5b8fcdf02e55d4"
+    ]
+  },
+  "required": [
+    {
+      "task_id": "FIX-207-R3",
+      "profile": "gameplay",
+      "source": "tools/gl_status_bleeding.ssl + gl_weapon_glow.ssl + msg",
+      "rel_path": "Fallout2_Gameplay/mods/status_hud_bleeding.dat",
+      "action": "add",
+      "old_ref": "none",
+      "old_sha256": null,
+      "old_size": null,
+      "new_sha256": "6800d87bfb6c296f6cb3c1dca0ac1f7319ae07ec0b6bc2435bd4f5ac1ac9dc01",
+      "size": 14294,
+      "channel": "patch_core+manual+modpack+installer",
+      "migration": "none (binary DAT)",
+      "deps": [
+        "mods_order.txt",
+        "status_hud_bleeding.ini"
+      ],
+      "status": "TESTING",
+      "note": "Hero bleeding, poison/bomb HUD (elev+live obj tracking), weapon glow (pending queue), Gifted cadence"
+    },
+    {
+      "task_id": "FIX-207-R3",
+      "profile": "gameplay",
+      "source": "installer/release_defaults/Fallout2_Gameplay/mods/status_hud_bleeding.ini",
+      "rel_path": "Fallout2_Gameplay/mods/status_hud_bleeding.ini",
+      "action": "template_merge",
+      "old_ref": "none",
+      "old_sha256": null,
+      "old_size": null,
+      "new_sha256": "bac9ec670f0d3e206da66004733c877aeecad6d856d801c0605acedbfd6618a8",
+      "size": 1011,
+      "channel": "exe_ini_defaults+manual_ini_defaults+modpack+installer",
+      "migration": "create_if_missing_else_merge_missing_keys (keep zeroes/comments/encoding)",
+      "deps": [
+        "status_hud_bleeding.dat"
+      ],
+      "status": "TESTING",
+      "note": "Template hash pinned; user file may diverge after customization"
+    },
+    {
+      "task_id": "FIX-207-R3",
+      "profile": "gameplay",
+      "source": "tools/gl_combat_ballistics.ssl",
+      "rel_path": "Fallout2_Gameplay/mods/combat_ballistics.dat",
+      "action": "replace",
+      "old_ref": "1.1.3_patch_core",
+      "old_sha256": "eaedfd5fbf8cbf56643114ea4e9c45fd92625466298c8d2b5ce52a725841d5fb",
+      "old_size": 108741,
+      "new_sha256": "30428d6bb01a614b4b26f505f9c10c6fe4e383b703a7429c34bfe0cc013c6743",
+      "size": 40477,
+      "channel": "patch_core+manual+modpack+installer",
+      "migration": "none (binary DAT)",
+      "deps": [
+        "mods_order.txt"
+      ],
+      "status": "TESTING",
+      "note": "AimedV32 + Heave Ho! +2/+4 restored in v32_compute_tohit"
+    },
+    {
+      "task_id": "FIX-207-R3",
+      "profile": "gameplay",
+      "source": "tools/ecco_top_vcdrtroy.ssl + ai.txt",
+      "rel_path": "Fallout2_Gameplay/mods/ecco_top_compat.dat",
+      "action": "replace",
+      "old_ref": "1.1.3_patch_core",
+      "old_sha256": "0233e2a038241a0bcff1b860f9056ef58074db36c687d85e673f2f75f107e2d6",
+      "old_size": 271981,
+      "new_sha256": "56db372eb7682d9b957c23901f18718040ef544d974641ad442b89c71d10292e",
+      "size": 272371,
+      "channel": "patch_core+manual+modpack+installer",
+      "migration": "none (binary DAT)",
+      "deps": [
+        "status_hud_bleeding.dat"
+      ],
+      "status": "TESTING",
+      "note": "FIX-200 companion distance=stay_close + FIX-207 troy_bleed_active"
+    },
+    {
+      "task_id": "FIX-207-R3",
+      "profile": "gameplay",
+      "source": "tools/_pbs_fork/gl_pbs_apcost.ssl",
+      "rel_path": "Fallout2_Gameplay/mods/qa_ecCo_apcost_fix.dat",
+      "action": "replace",
+      "old_ref": "1.1.0_baseline",
+      "old_sha256": "2248796110f9ea68e3ae1ecc98d75661a8dcf40f67a6f47dace7c26eedcd3421",
+      "old_size": 3449,
+      "new_sha256": "c82c90cffdd5f8e5f23c35efafea5da1438f9a33b75ac0dff84565bba67e080a",
+      "size": 3872,
+      "channel": "patch_core+manual+modpack+installer",
+      "migration": "none (binary DAT)",
+      "deps": [
+        "ecco_config/combat.ini"
+      ],
+      "status": "TESTING",
+      "note": "Per-weapon reload 2/3/4 AP, Fast Reload 1/1/2 floor, carry_unspent_ap=2"
+    },
+    {
+      "task_id": "FIX-207-R3",
+      "profile": "gameplay",
+      "source": "tools/_pbs_fork/gl_pbs_healing_skills.ssl",
+      "rel_path": "Fallout2_Gameplay/mods/qa_medicine_nagor_revive.dat",
+      "action": "replace",
+      "old_ref": "1.1.3_patch_core",
+      "old_sha256": "9ed82557a2592a8003c606ad39aa5506c1ca9cb225f23e2f196d9b9bcdc973a7",
+      "old_size": 56869,
+      "new_sha256": "ccd7f64af18cc75c1b86cc3dc60505076f2135f854e8653eba21c0af6d068372",
+      "size": 57194,
+      "channel": "patch_core+manual+modpack+installer",
+      "migration": "none (binary DAT)",
+      "deps": [
+        "status_hud_bleeding.dat"
+      ],
+      "status": "TESTING",
+      "note": "First Aid stops BL_* wounds"
+    },
+    {
+      "task_id": "FIX-207-R3",
+      "profile": "gameplay",
+      "source": "installer/release_defaults/Fallout2_Gameplay/sfall/perks.ini",
+      "rel_path": "Fallout2_Gameplay/sfall/perks.ini",
+      "action": "template_migrate",
+      "old_ref": "1.1.3_patch_core",
+      "old_sha256": "c59770f80580b188fc44c5d261cce7ab34a2f220d12ac328f96fd33f669813c6",
+      "old_size": 1560,
+      "new_sha256": "3f68564847f1afc64827c7ac2331c84c97ab42285e24e35e8552c29316fc4e42",
+      "size": 1778,
+      "channel": "exe_config_defaults+manual_config_defaults+modpack+installer",
+      "migration": "stock_sha_replace_else_conflict_flag_or_merge (preserve custom traits/Enable=0)",
+      "deps": [
+        "rpu_y_ecco.dat"
+      ],
+      "status": "TESTING",
+      "note": "[30] Level=3, [Traits] Enable=1, [t1] NoHardcode=0 StatMod=8|1|12|20; excluded from raw patch_core"
+    },
+    {
+      "task_id": "FIX-207-R3",
+      "profile": "gameplay",
+      "source": "installer/release_defaults/Fallout2_Gameplay/ecco_config/combat.ini",
+      "rel_path": "Fallout2_Gameplay/ecco_config/combat.ini",
+      "action": "template_migrate",
+      "old_ref": "1.1.0_baseline",
+      "old_sha256": "17ccb14089ed1be2d87c36e543bad045fdafda6ad69a179dcf2706ef610e3ebe",
+      "old_size": 4316,
+      "new_sha256": "fa7e96639fad2849562853c45018cdc1f5b77bd4887ff74170c64902842f4550",
+      "size": 4845,
+      "channel": "exe_config_defaults+manual_config_defaults+modpack+installer",
+      "migration": "stock_sha_replace_else_merge_missing_keys (keep carry_unspent_ap=2 & user edits)",
+      "deps": [
+        "qa_ecCo_apcost_fix.dat"
+      ],
+      "status": "TESTING",
+      "note": "[RELOAD_COST] 2/3/4 + restored [DEATHANIM] melee_gore_dmg_normal=15 / maximum=40; excluded from raw patch_core"
+    },
+    {
+      "task_id": "FIX-207-R3",
+      "profile": "gameplay",
+      "source": "installer/release_defaults/Fallout2_Gameplay/mods/mods_order.txt",
+      "rel_path": "Fallout2_Gameplay/mods/mods_order.txt",
+      "action": "order_merge",
+      "old_ref": "1.1.3_patch_core",
+      "old_sha256": "2d0cea6a81633ba98973430cca36d4ed6bfaa61980c40b43f0cb73d7cffdf40f",
+      "old_size": 2042,
+      "new_sha256": "e4ad712974ad74f3c102d5181fb2b0c85b9f4a550ca1b8d35906a1caa99b2d55",
+      "size": 2163,
+      "channel": "exe_order_defaults+manual_order_defaults+modpack+installer",
+      "migration": "three_way_merge (preserve voice, balance mode, custom mods; fail closed on dups/recovery marker)",
+      "deps": [
+        "status_hud_bleeding.dat"
+      ],
+      "status": "TESTING",
+      "note": "44 active DATs; adds status_hud_bleeding.dat once after combat_ballistics.dat"
+    },
+    {
+      "task_id": "FIX-201",
+      "profile": "gameplay",
+      "source": "installer/release_defaults/Fallout2_Gameplay/mods/rpg_balance_2026.ini",
+      "rel_path": "Fallout2_Gameplay/mods/rpg_balance_2026.ini",
+      "action": "template_merge",
+      "old_ref": "1.1.0_baseline",
+      "old_sha256": "cda971d7f7c66b768de7aead776db57d41b42babc6db2933c9a37da161b8f07e",
+      "old_size": 1351,
+      "new_sha256": "2c57dc8b0f8358920b91a57d9d2b098a5ee4504457ca37e4f652be8caa4f46b8",
+      "size": 1500,
+      "channel": "exe_ini_defaults+manual_ini_defaults+installer",
+      "migration": "create_if_missing_else_merge_missing_keys",
+      "deps": [
+        "ecco_top_compat.dat"
+      ],
+      "status": "TESTING",
+      "note": "ClassicCombat=0 default, preserved across order migration"
+    },
+    {
+      "task_id": "FIX-203",
+      "profile": "both",
+      "source": "tools/ + Backups/pre_P1LANG_FIX202_20261229",
+      "rel_path": "Fallout2_Gameplay/mods/DB_Enchanced_Miria.dat",
+      "action": "replace",
+      "old_ref": "1.1.0_baseline",
+      "old_sha256": "c049c9c9b2fdf8c3f63fd9f5e2f2f938c5c5a7010e2e50f2b373800e9028373c",
+      "old_size": 5413258,
+      "new_sha256": "1b9e6425390eab72aebd62527e9aed990d2f8f4617f5bf96dbb35a9f4c4eaad1",
+      "size": 5407616,
+      "channel": "patch_core+manual+installer",
+      "migration": "none (binary DAT)",
+      "deps": [],
+      "status": "TESTING",
+      "note": "EN combatai/pro_crit parity + 139 Miria lines"
+    },
+    {
+      "task_id": "FIX-203",
+      "profile": "hd",
+      "source": "tools/ + Backups/pre_P1LANG_FIX202_20261229",
+      "rel_path": "Fallout2_HD/mods/DB_Enchanced_Miria.dat",
+      "action": "replace",
+      "old_ref": "1.1.0_baseline",
+      "old_sha256": "c049c9c9b2fdf8c3f63fd9f5e2f2f938c5c5a7010e2e50f2b373800e9028373c",
+      "old_size": 5413258,
+      "new_sha256": "1b9e6425390eab72aebd62527e9aed990d2f8f4617f5bf96dbb35a9f4c4eaad1",
+      "size": 5407616,
+      "channel": "patch_core+manual+installer",
+      "migration": "none (binary DAT)",
+      "deps": [],
+      "status": "TESTING",
+      "note": "Same DAT mirrored to HD"
+    },
+    {
+      "task_id": "FIX-203",
+      "profile": "gameplay",
+      "source": "Backups/pre_P1LANG_FIX202_20261229",
+      "rel_path": "Fallout2_Gameplay/mods/turn07_gameplay_fixes.dat",
+      "action": "replace",
+      "old_ref": "1.1.3_patch_core",
+      "old_sha256": "d70edb6a216b903b947fdde2247a848cda0c9c9fb21dab814a791e627449438c",
+      "old_size": 279821,
+      "new_sha256": "c27f73f0fe02f7079210b4a2b986981b66023fd22ca8db720a9124ff57286283",
+      "size": 279820,
+      "channel": "patch_core+manual+installer",
+      "migration": "none (binary DAT)",
+      "deps": [],
+      "status": "TESTING",
+      "note": "vcrandal.msg {105} female dialog parity"
+    },
+    {
+      "task_id": "FIX-203",
+      "profile": "hd",
+      "source": "Backups/pre_P1LANG_FIX202_20261229",
+      "rel_path": "Fallout2_HD/mods/turn07_hd_common_fixes.dat",
+      "action": "replace",
+      "old_ref": "1.1.0_baseline",
+      "old_sha256": "101247015c389bf3e1bf53451d9414ad6476cc373d096499ad6178e14bb8e707",
+      "old_size": 243583,
+      "new_sha256": "bc76cafba398229e6a43cbe5f200d0f61423b327a38c77e3a3f074a6f5f4b86a",
+      "size": 243590,
+      "channel": "patch_core+manual+installer",
+      "migration": "none (binary DAT)",
+      "deps": [],
+      "status": "TESTING",
+      "note": "vcrandal.msg {105} female dialog parity"
+    },
+    {
+      "task_id": "FIX-202",
+      "profile": "both",
+      "source": "Backups/pre_FIX202_uncensored_18plus_20261229",
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/*",
+      "action": "replace_subset",
+      "old_ref": "none",
+      "old_sha256": null,
+      "old_size": null,
+      "new_sha256": null,
+      "size": null,
+      "channel": "patch_core+manual+installer",
+      "migration": "none (66 RU .msg files / 517 lines + EN scrnset.msg 91/91)",
+      "deps": [],
+      "status": "TESTING",
+      "note": "Full loose directory delta vs 1.1.3 must be enumerated at stage build time (1098 GP / 1104 HD loose files); dcjoey/dctyler pinned in checksums"
+    },
+    {
+      "task_id": "FIX-202",
+      "profile": "hd",
+      "source": "Backups/pre_FIX202_uncensored_18plus_20261229",
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/*",
+      "action": "replace_subset",
+      "old_ref": "none",
+      "old_sha256": null,
+      "old_size": null,
+      "new_sha256": null,
+      "size": null,
+      "channel": "patch_core+manual+installer",
+      "migration": "none (66 RU .msg files + EN scrnset.msg)",
+      "deps": [],
+      "status": "TESTING",
+      "note": "Mirrored FIX-202/203 on HD base"
+    },
+    {
+      "task_id": "FIX-205-207R3",
+      "profile": "launcher",
+      "source": "launcher_nextgen/dist/Fallout2_NextGen_Launcher.exe",
+      "rel_path": "Fallout2_NextGen_Launcher.exe",
+      "action": "replace",
+      "old_ref": "1.1.3_manual",
+      "old_sha256": "76bdd65a1dbd909b26f5271c8feec1506f6b06541067d5ec37114e95471951dc",
+      "old_size": 126332399,
+      "new_sha256": "50f2bb80b1ac9802eb1a76433d8e4bee59f9e7d35ba32eeb07db6e2babf0b872",
+      "size": 24864611,
+      "channel": "launcher_auto+manual+installer",
+      "migration": "self_replace + --updated enlist_config + migrate_gameplay + migrate_gameplay_order",
+      "deps": [
+        "version.json",
+        "checksums.json"
+      ],
+      "status": "TESTING",
+      "note": "Compact WebP EXE (~23.7 MB), embeds 8 ini_defaults + 2 config_defaults + order_defaults + 57 WebP posters; version.json stays 1.1.3 until release"
+    },
+    {
+      "task_id": "DOCS-SYNC",
+      "profile": "launcher",
+      "source": "CHANGELOG_2026.txt",
+      "rel_path": "CHANGELOG_2026.txt",
+      "action": "replace",
+      "old_ref": "1.1.3_manual",
+      "old_sha256": "5e9ca08e153028f02fe5b7f9b2fd8f1acf3c0db96b127b329e2c059d639c852e",
+      "old_size": 26448,
+      "new_sha256": "0db7e8bcaabc09ff3729b85b84c7204cf901d048249e05762fd2d418941d007e",
+      "size": 37647,
+      "channel": "patch_core+manual+installer",
+      "migration": "none",
+      "deps": [],
+      "status": "TESTING",
+      "note": "Player-facing changelog synced (root + Gameplay; HD copy deferred while HD frozen)"
+    },
+    {
+      "task_id": "FIX-207-R3",
+      "profile": "launcher",
+      "source": "launcher_nextgen/checksums.json",
+      "rel_path": "checksums.json",
+      "action": "replace",
+      "old_ref": "1.1.3_manual",
+      "old_sha256": "cd5bcadb81c4c6cc6e45b8673ea0f68ea249015d78281913a52b2e3178ae60f9",
+      "old_size": 23091,
+      "new_sha256": "783fe84e3f119ba2ee2ba4553421c555162369c26c24204ac902f4c216b41361",
+      "size": 23752,
+      "channel": "patch_core+manual+installer",
+      "migration": "none",
+      "deps": [
+        "Fallout2_NextGen_Launcher.exe"
+      ],
+      "status": "TESTING",
+      "note": "138 entries incl. status_hud_bleeding.dat/.ini, perks.ini, fixed combat.ini"
+    },
+    {
+      "task_id": "FIX-202",
+      "profile": "gameplay",
+      "source": "live_loose_override",
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dcjoey.msg",
+      "action": "replace",
+      "old_ref": "1.1.0_baseline",
+      "old_sha256": "db1c22effa126038809beb77b13f0b0e588ddf75e58c480fa0f1ca16bc38bb83",
+      "old_size": 9095,
+      "new_sha256": "d16fed6074cbecd4927e9514efbf7b3c6cb6b3958d530b50b830723e51b42239",
+      "size": 8932,
+      "channel": "patch_core+manual+installer",
+      "migration": "none",
+      "deps": [],
+      "status": "TESTING",
+      "note": "Representative checksum-pinned FIX-202 loose file"
+    },
+    {
+      "task_id": "FIX-202",
+      "profile": "gameplay",
+      "source": "live_loose_override",
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dctyler.msg",
+      "action": "replace",
+      "old_ref": "1.1.0_baseline",
+      "old_sha256": "428bce9b0ba93501216130bf9c5680085ed00d739eb24698b4f3200e24e149f8",
+      "old_size": 9117,
+      "new_sha256": "74627c27e14ed872e1e620bbb03fc288d625a793e737eab53e5b8fcdf02e55d4",
+      "size": 8922,
+      "channel": "patch_core+manual+installer",
+      "migration": "none",
+      "deps": [],
+      "status": "TESTING",
+      "note": "Representative checksum-pinned FIX-202 loose file"
+    },
+    {
+      "task_id": "FIX-202",
+      "profile": "hd",
+      "source": "live_loose_override",
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dcjoey.msg",
+      "action": "replace",
+      "old_ref": "1.1.0_baseline",
+      "old_sha256": "db1c22effa126038809beb77b13f0b0e588ddf75e58c480fa0f1ca16bc38bb83",
+      "old_size": 9095,
+      "new_sha256": "d16fed6074cbecd4927e9514efbf7b3c6cb6b3958d530b50b830723e51b42239",
+      "size": 8932,
+      "channel": "patch_core+manual+installer",
+      "migration": "none",
+      "deps": [],
+      "status": "TESTING",
+      "note": "Representative checksum-pinned FIX-202 loose file"
+    },
+    {
+      "task_id": "FIX-202",
+      "profile": "hd",
+      "source": "live_loose_override",
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dctyler.msg",
+      "action": "replace",
+      "old_ref": "1.1.0_baseline",
+      "old_sha256": "428bce9b0ba93501216130bf9c5680085ed00d739eb24698b4f3200e24e149f8",
+      "old_size": 9117,
+      "new_sha256": "74627c27e14ed872e1e620bbb03fc288d625a793e737eab53e5b8fcdf02e55d4",
+      "size": 8922,
+      "channel": "patch_core+manual+installer",
+      "migration": "none",
+      "deps": [],
+      "status": "TESTING",
+      "note": "Representative checksum-pinned FIX-202 loose file"
+    }
+  ],
+  "deferred": [
+    {
+      "task_id": "HD-CHANGELOG-SYNC",
+      "rel_path": "Fallout2_HD/CHANGELOG_2026.txt",
+      "reason": "Fallout2_HD frozen during FIX-207 r3; currently 30671 B (011124998045) vs root 37647 B (0db7e8bcaabc). Sync at release stage build."
+    },
+    {
+      "task_id": "DDRAW-ALLOWDSHOW",
+      "rel_path": "installer/release_defaults/Fallout2_Gameplay/ddraw.ini",
+      "reason": "Clean install template currently has AllowDShowSound=0 vs live 1 (migrated at runtime for updaters, fix template before rebuilding full 5 GB installer)."
+    },
+    {
+      "task_id": "BALANCE-PRESETS-REWORK",
+      "rel_path": "balance_presets/rework_2026/*",
+      "reason": "Stale snapshots of combat.ini (17ccb14089ed) and perks.ini (c59770f80580). switch_balance_preset.py does NOT touch [RELOAD_COST]/[Traits]/[t1]/[30]/status_hud_bleeding.ini, but sync presets before shipping preset switcher updates."
+    },
+    {
+      "task_id": "REPO-MODS-MIRROR",
+      "rel_path": "E:/FALLOUT Ult pjt/mods/*.dat",
+      "reason": "Older snapshots (e.g. combat_ballistics bd796e12, ecco_top_compat 3d1f37b8) kept unpushed; release_staging reads from installed E:/Games/Fallout2_Ultimate."
+    },
+    {
+      "task_id": "TOWN-LAW",
+      "rel_path": null,
+      "reason": "Planned post-1.1.4 milestone (police/nonlethal fights/fines/jail). Not started."
+    },
+    {
+      "task_id": "MR-IDEAS",
+      "rel_path": null,
+      "reason": "Planned post-1.1.4 non-combat perks/mechanics from Mutants Rising review. Not started."
+    },
+    {
+      "task_id": "VERSION-BUMP-1.1.4",
+      "rel_path": "version.json",
+      "reason": "Kept at 1.1.3 until owner live acceptance, Astra r3 review, RELEASE_HOLD removal, and signing."
+    },
+    {
+      "task_id": "ALLOWLIST-AND-STAGE-REBUILD",
+      "rel_path": "installer/release_allowlist.json",
+      "reason": "Must be reviewed & rebuilt with 66 FIX-202 files + status_hud_bleeding.dat/.ini + perks.ini + combat.ini after live acceptance."
+    },
+    {
+      "task_id": "FULL-INSTALLER-1.1.4",
+      "rel_path": "Setup_Fallout2_Ultimate_2026.exe",
+      "reason": "No full 1.1.3 5 GB installer or 1.1.3 release_baseline.json exists on disk; rebuild full installer together with 1.1.4."
+    }
+  ],
+  "excluded": [
+    {
+      "path": "Fallout2_Gameplay/patch098.dat",
+      "size": 4608,
+      "sha256": "300a1bf73a0481afbf6b215df5316a6581fa2f32bdfbb62cfbb5d87404cad6c5",
+      "reason": "Local Astra AI-VIC-SULIK experiment; pending separate acceptance."
+    },
+    {
+      "path": "Fallout2_Gameplay/patch099.dat",
+      "size": 12913,
+      "sha256": "18ff859a100bfe0b9a0fb8696603a575761ccc6495d0a8a959e829377884a44b",
+      "reason": "Local personal telemetry (LOCAL-STATS v3). Strictly excluded from all releases."
+    },
+    {
+      "path": "Fallout2_Gameplay/UWE_Analytics/",
+      "size": null,
+      "sha256": null,
+      "reason": "Local analytics CSV/HTML logs. Strictly excluded."
+    },
+    {
+      "path": "E:/FALLOUT Ult pjt/Fallout2_NextGen_Launcher.exe",
+      "size": 126333501,
+      "sha256": "25c0c187196f285c0ee9d6cabb2e2462c2b12c436a2e4bc157e1c58e27fdfae2",
+      "reason": "Stale 126 MB root EXE with revoked signing key (aa048e5c...). Do not package; pending owner approval to delete."
+    },
+    {
+      "path": "Fallout2_Gameplay/fallout2.cfg",
+      "size": null,
+      "sha256": null,
+      "reason": "Personal game config / difficulty setting (owner plays Hard=2)."
+    },
+    {
+      "path": "Fallout2_Gameplay/ddraw.ini",
+      "size": null,
+      "sha256": null,
+      "reason": "Personal graphics/input config."
+    },
+    {
+      "path": "*/DATA/SAVEGAME/*",
+      "size": null,
+      "sha256": null,
+      "reason": "Player saves."
+    },
+    {
+      "path": "Backups/*, *.log, *.key, *.pem, _tmp_r3/*",
+      "size": null,
+      "sha256": null,
+      "reason": "Local backups, logs, private keys, and scratch files."
+    },
+    {
+      "path": "E:/Projects/Fallout2_Dist/Patch_UWE_v1.1.3_Manual.zip",
+      "size": null,
+      "sha256": "c279cdb3",
+      "reason": "Superseded 09:13 duplicate (canonical 1.1.3 manual ZIP is in Updates/v1.1.3/ with sha 204a77fad8e1...)."
+    }
+  ]
+}

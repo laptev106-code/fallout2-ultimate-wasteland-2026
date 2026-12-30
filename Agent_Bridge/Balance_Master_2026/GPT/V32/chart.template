@@ -1,0 +1,55 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UWE · Точность оружия V3.2</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:clamp(12px,3vw,34px);max-width:1120px;background:#111917;color:#ebeee6;font:16px/1.5 system-ui,sans-serif}h1{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:6px 0 12px}small,.hint{color:#afc3b9;font-size:14px}header{color:#efc474;letter-spacing:2px;font:700 13px monospace}section{border:1px solid #384942;border-radius:12px;background:#192420;padding:16px;margin-top:16px}.row{display:flex;flex-wrap:wrap;gap:12px}label{flex:1;min-width:85px;color:#bed3c7;font-size:14px}label:first-child{flex:2;min-width:205px}select,button{padding:9px 5px;color:#fff;background:#121b17;border:1px solid #53675d;border-radius:6px;font-size:15px}select{width:100%;margin-top:5px}input{width:100%;accent-color:#79ebac;cursor:pointer}button{cursor:pointer;flex:1}button[disabled]{opacity:.25;cursor:default}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 0}.card{background:#121b17;padding:12px;border-top:3px solid;border-radius:4px}.card b{display:block;font:700 31px monospace}.card:last-child{background:#253d2f}svg{display:block;width:100%;cursor:crosshair;touch-action:pan-y}svg text{font:15px system-ui;fill:#bdcec5}button:hover,select:hover{border-color:#92e3b1}strong{color:#89efa9}a{color:#b4ebcf}#quick{gap:6px}#info{margin-top:13px}#call{padding-top:10px}@media(max-width:640px){.cards{grid-template-columns:repeat(2,1fr)}section{padding:10px}svg text{font-size:20px}}
+</style>
+<header>FALLOUT 2 · UWE &nbsp; / &nbsp; РАСЧЁТ · V3.2</header>
+<h1>Шанс попадания по дистанции</h1>
+<div class="hint">День · класс брони 15 · сила 8 · равная ловкость · без укрытия и перков. Модель до игрового теста.</div>
+<section>
+<div class="row"><label>Оружие<select id="gun"></select></label><label>Навык<select id="sk"></select></label><label>Восприятие<select id="pe"></select></label><label>Состояние цели<select id="state"></select></label><label>Зона<select id="zone"></select></label></div>
+<div class="cards" id="cards"></div>
+<svg viewBox="0 0 880 285" id="graph" role="img" aria-label="Шанс попадания в процентах по гексам"></svg>
+<div>Дистанция в гексах &nbsp; <strong id="dd"></strong></div><input id="dist" type="range" min="1" value="16" max="50" aria-label="Дистанция">
+<div class="row" id="quick"></div>
+<div id="call"></div><div class="hint" id="info"></div>
+</section>
+<p class="hint">Выберите точку на графике или используйте ползунок. При совпадении линий смотрите числа на карточках. Прочерк означает, что режим отсутствует или цель вне дальности. Ваниль использует свой штатный патрон. Для жекана и одиночных режимов бывших пулемётов прямой пары нет.</p>
+<small>Обычный выстрел и корпус объединены. Парные конечности симметричны. Изменение шанса не равно изменению урона. Данные встроены, подключение к интернету не требуется.</small>
+<script>
+const [skills,pes,weapons]=__DATA__;
+const $=id=>document.getElementById(id), ids=['gun','sk','pe','state','zone'], colors=['#d7e1ea','#ff9982','#d3acff','#78efaa'],titles=['Ваниль','FIX-196','V3.1','V3.2'];
+function options(id,values,k){values.forEach((v,i)=>$(id).add(new Option(v,i)));$(id).selectedIndex=k}
+options('gun',weapons.map(w=>w.name+' · '+w.pid),weapons.findIndex(w=>w.pid===143));options('sk',skills.map(s=>s+'%'),4);options('pe',pes,3);options('state',['Стоит','Сбит с ног','Без сознания'],0);options('zone',['Глаза','Голова','Рука','Нога','Пах','Корпус'],0);
+const dist=$('dist'), graph=$('graph');
+let active,serial=0;
+async function decode(s){if(!s)return null;const arr=Uint8Array.from(atob(s),x=>x.charCodeAt(0));const stream=new Blob([arr]).stream().pipeThrough(new DecompressionStream('deflate'));return new Uint8Array(await new Response(stream).arrayBuffer())}
+async function loadGun(){
+ const req=++serial,w=weapons[+$('gun').value];
+ try{
+ const mat=await Promise.all(w.mat.map(decode));if(req!==serial)return;
+ active={w,mat};dist.max=Math.max(w.range,w.van?.rng||0);
+ $('quick').replaceChildren();for(const n of [1,3,6,8,12,16,20,24,30,40,50]){let b=document.createElement('button');b.textContent=n;b.disabled=n>+dist.max;b.onclick=()=>{dist.value=n;draw()};$('quick').append(b)}
+ draw()
+ }catch(err){$('info').textContent='Для распаковки встроенной таблицы откройте файл в актуальном Edge или Chrome.'}
+}
+function draw(){
+ if(!active)return;
+ const {w,mat}=active,[g,s,p,t,j]=ids.map(id=>+$(id).value),d=+dist.value,N=+dist.max;
+ function line(a,i,part){if(!a)return [];const len=i?w.range:w.van.rng,offset=(((s*pes.length+p)*3+t)*6+part)*len;return Array.from(a.slice(offset,offset+len))}
+ const series=mat.map((a,i)=>line(a,i,j));const pct=n=>n===undefined?'—':n+'%';
+ $('dd').textContent=d;
+ $('cards').innerHTML=series.map((a,i)=>'<div class="card" style="color:'+colors[i]+'">'+titles[i]+'<b>'+pct(a[d-1])+'</b></div>').join('');
+ const x=k=>N===1?448:54+(k-1)*794/(N-1),y=k=>245-k*2.25;
+ let html='';
+ for(let v=0;v<=100;v+=20)html+='<path stroke="#354a41" d="M54 '+y(v)+'H848"/><text x="46" y="'+(y(v)+5)+'" text-anchor="end">'+v+'%</text>';
+ for(let k=1;k<=N;k++){if(k===1||k===N||k%Math.max(1,Math.ceil(N/8))===0&&N-k>Math.floor(N/24))html+='<text x="'+x(k)+'" y="273" text-anchor="middle">'+k+'</text>'}
+ html+='<path stroke="#eac672" stroke-dasharray="4 4" d="M'+x(d)+' 14V245"/>';
+ series.forEach((a,i)=>{if(!a.length)return;html+='<polyline stroke-linejoin="round" fill="none" stroke="'+colors[i]+'" stroke-width="'+(i===3?4:2.5)+'" stroke-dasharray="'+['8 6','4 4','12 3','none'][i]+'" points="'+a.map((v,k)=>x(k+1)+','+y(v)).join(' ')+'"/>';if(d<=a.length)html+='<circle fill="'+colors[i]+'" cx="'+x(d)+'" cy="'+y(a[d-1])+'" r="'+(7-i)+'"/>'});
+ graph.innerHTML=html;
+ $('call').textContent='V3.2 на этой дистанции  ·  '+['глаза','голова','рука','нога','пах','корпус'].map((l,i)=>l+' '+pct(line(mat[3],3,i)[d-1])).join('  ·  ');
+ $('info').textContent='UWE  ·  '+w.range+' гекс.  ·  '+(w.ammo?'патрон '+w.ammo:'без патрона')+(w.van?'     /     Ваниль  ·  '+w.van.rng+' гекс.  ·  '+(w.van.ammo>0?'патрон '+w.van.ammo:'без патрона'):'     /     Нет прямой пары в ванили');
+}
+function point(e){let pt=graph.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;dist.value=Math.round(1+(pt.matrixTransform(graph.getScreenCTM().inverse()).x-54)*(+dist.max-1)/794);draw()}
+graph.onpointerdown=point;graph.onpointermove=e=>{if(e.buttons===1)point(e)};dist.oninput=draw;ids.forEach(id=>$(id).onchange=id==='gun'?loadGun:draw);loadGun()
+</script></html>

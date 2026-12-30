@@ -1,0 +1,3604 @@
+{
+  "schema": "uwe_patch_inputs_1_1_4_expanded_v1",
+  "status": "CANDIDATE_RELEASE_HOLD_YES",
+  "release_hold": true,
+  "base_release_baseline": "1.1.0",
+  "compared_against_v113": "E:\\Projects\\Fallout2_Dist\\Updates\\v1.1.3\\manifest.json",
+  "version": "1.1.4",
+  "generated_at": "2026-12-29 18:00:36",
+  "total_stage_files": 2919,
+  "cumulative_delta_files_vs_110": 153,
+  "counts_vs_v113": {
+    "new": 131,
+    "replaced": 90,
+    "migrated_preserve_settings": 13,
+    "deleted_since_110": 1,
+    "excluded": 10
+  },
+  "caveats": [
+    "No full 1.1.3 5 GB installer or 1.1.3 release_baseline.json exists on disk; auto-update and manual patch remain cumulative against 1.1.0 baseline.",
+    "RC195_MOD_Beta Setup EXEs and builder script are absent on disk; upgrade compatibility from RC195_MOD_Beta is unverified.",
+    "sFall 5.1.5.1 SSL exposes no is_new_game opcode: an untouched 1.1.3 save still in Arroyo Temple (map=126) with level=1, XP=0 in the first game hour is indistinguishable from a new game for Gifted.",
+    "Live E:\\Games\\Fallout2_Ultimate remains at version 1.1.3; Fallout2_HD/CHANGELOG_2026.txt was synced ONLY inside candidate outputs (0db7e8bcaabc)."
+  ],
+  "new": [
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/abjason.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\abjason.msg",
+      "profile": "gameplay",
+      "size": 10701,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "424562acc5d9c4c801a87c6f1e9a7e6368718a1d1f4b32c909e2c6c4cee37005",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ccgrdpa.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ccgrdpa.msg",
+      "profile": "gameplay",
+      "size": 5867,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "3589ed7c925432559a4a681bacf2cdfc9c216038939361b1e9dfdb9b114d929c",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ccmandr.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ccmandr.msg",
+      "profile": "gameplay",
+      "size": 4688,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "6e19f0264d76f8421ad3e155a60e7d5f0d97748949fb2861d99035cbb4c3c9c2",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ccmedgrd.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ccmedgrd.msg",
+      "profile": "gameplay",
+      "size": 1673,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "3ecea16bc7e8fef587e1d96cd403b1047024e754ef22c6a149b619d1f8688fd2",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ccraul.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ccraul.msg",
+      "profile": "gameplay",
+      "size": 3568,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "d718b1cdf51017dcaf5fa207dc80af8241d4dc3a4ce865ee727e74d83974adf1",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/dcderek.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\dcderek.msg",
+      "profile": "gameplay",
+      "size": 2749,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "765c918d67731218b04fe6793310a72971f62ad7f80efd7b96c86670435e9b40",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/dcmarc.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\dcmarc.msg",
+      "profile": "gameplay",
+      "size": 1138,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "899487e4f96100a986992f46fef32ea335008d7134bddaf3a2f11023aca0c2fa",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/dcmetzge.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\dcmetzge.msg",
+      "profile": "gameplay",
+      "size": 15138,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "dd057acdec476176e18ff1f5514ac68edf90b71f1a0d2daaff6275c8f0e18109",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/dcslvgrt.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\dcslvgrt.msg",
+      "profile": "gameplay",
+      "size": 5756,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "86f0f07eec6b05fe28d5c4c818cb5bcf76160709a9e079f85a7fe006b88d39d2",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/dctyler.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\dctyler.msg",
+      "profile": "gameplay",
+      "size": 7190,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "d6e7e8d748be38bee07973c1f67cbe4f6566b8c3733decb110b8e2cc0be652f8",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/fcbadger.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\fcbadger.msg",
+      "profile": "gameplay",
+      "size": 6409,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "f17070efb460ae820b719791131097dbfddac57946ca1d7bf914972bc130f77d",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/fcchip.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\fcchip.msg",
+      "profile": "gameplay",
+      "size": 5123,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "6edd8dd3b94bddb070a68011acbe429631e3bd4650f14cec1d7eb26be51e4ce6",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/gcpacoff.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\gcpacoff.msg",
+      "profile": "gameplay",
+      "size": 7589,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "151d687323e96b2c9388483a35297de7c36de455c0ca25a168e68037bff51e6a",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/gcwooz.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\gcwooz.msg",
+      "profile": "gameplay",
+      "size": 16396,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "f4f621e46f6276fc900b4d450d0839d597a90f5790bbf937b261a05be40b731a",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/hcchad.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\hcchad.msg",
+      "profile": "gameplay",
+      "size": 5704,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "eb3cc12b2c99ee4ecbeda5881073ba0d85cf0b4f14a2847b01ac440d4fe59f6c",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncactres.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ncactres.msg",
+      "profile": "gameplay",
+      "size": 11018,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "eecae90443ec782981f4f4c0c8e2a532c9bcf22baff64e1819fec89a9f5a7ac0",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncbisgrd.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ncbisgrd.msg",
+      "profile": "gameplay",
+      "size": 7785,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "6e3e511a6bfcd62c6e73ec839620d4f40bf4e845148dc0ecd022a4655a3792a5",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncbishop.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ncbishop.msg",
+      "profile": "gameplay",
+      "size": 24800,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "ce0d246e80fa0c113f663566b17b0a08df1de5970850f758d979a6b7aa184415",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncbismen.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ncbismen.msg",
+      "profile": "gameplay",
+      "size": 11736,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "fa486d116017d13524e15898acb759fc7f93659ea9bba848726b59228ceef859",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/nccasbou.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\nccasbou.msg",
+      "profile": "gameplay",
+      "size": 4676,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "b0a7951d3000bc7f74d3d2181d9e799ee836f09368f57a030b3d6932553b8492",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/nccorbro.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\nccorbro.msg",
+      "profile": "gameplay",
+      "size": 23635,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "f1f697d64de49cb0f71d81539a0196e5bfc7a56d59181e955cda9692638c8c28",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncfluffe.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ncfluffe.msg",
+      "profile": "gameplay",
+      "size": 12154,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "ca7ac635a5f24c020367bf017b639f0302ac4f5b4024e44a141b6469ef2001ba",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncjules.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ncjules.msg",
+      "profile": "gameplay",
+      "size": 33858,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "07f0e4505fa4045369f8bdf7a29b17e2e79bd6d89055361c8adca62741d1a11d",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncmcgee.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ncmcgee.msg",
+      "profile": "gameplay",
+      "size": 6774,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "752fb5e5823c6094a6488df07b640a86697ae3a76245399c3a8ad3ec576efe51",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncmormen.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ncmormen.msg",
+      "profile": "gameplay",
+      "size": 11918,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "1299d4f6be9096626de038cfaebeb2ef15d159818af9c9e097784c6c1cc4021c",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncmyrgrd.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ncmyrgrd.msg",
+      "profile": "gameplay",
+      "size": 6182,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "2b4f4c646a83837443a57f57ee632fa5451f17fead38d1f9bc18605e9de5080f",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncpimp.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ncpimp.msg",
+      "profile": "gameplay",
+      "size": 15881,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "28d21e0b14fba40e2d142ce0d9252304e72ee3f58c39f3523088b75227dd9d42",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncprosti.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ncprosti.msg",
+      "profile": "gameplay",
+      "size": 67154,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "f83c81e660c02881114668e93c21f6982047d379148457246ec8181ec92a8510",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/nhmyron.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\nhmyron.msg",
+      "profile": "gameplay",
+      "size": 45869,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "66c3bfa10ee69b017a70bfd2671f9d84f5bc22345d05b5c3ad90917ea8bf5b67",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ocariel.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ocariel.msg",
+      "profile": "gameplay",
+      "size": 4819,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "4d5381c6312d5de7e0c87b23079671e5327ac0db5131e6abc24a0d0c90604748",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/qccurlng.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\qccurlng.msg",
+      "profile": "gameplay",
+      "size": 15077,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "8bf3f6af55a0d0ce27addd2a0a94ca37b30d831966857ead541254f246923ec4",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/rcdick.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\rcdick.msg",
+      "profile": "gameplay",
+      "size": 10748,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "bea3479e1453b17672384df74b0eba43ee24c685e03fa6cc7e0e4bf802b7ac7a",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/rchakes.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\rchakes.msg",
+      "profile": "gameplay",
+      "size": 3562,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "e1d0fd223db7f391e785b8e0946dadc3db66321a67373a95e0ba730e84e7dd74",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/sssign.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\sssign.msg",
+      "profile": "gameplay",
+      "size": 1840,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "1a1f4815ba1a08f1c15f22ffdba2d4e5bdbb8e8d30f7ccc256d4871ad9b6dbd7",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/vcrandal.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\vcrandal.msg",
+      "profile": "gameplay",
+      "size": 8714,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "808d58394e71e1e25f5c09c9ecfd065ce6862bed003c2fc9bf3b40205d72374a",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/game/cmbatai2.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\game\\cmbatai2.msg",
+      "profile": "gameplay",
+      "size": 66899,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "bea08117651754eb37796ee275a15176fabfdc8eabd401356227d624d13e2b10",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/status_hud_bleeding.dat",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\status_hud_bleeding.dat",
+      "profile": "gameplay",
+      "size": 14294,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "6800d87bfb6c296f6cb3c1dca0ac1f7319ae07ec0b6bc2435bd4f5ac1ac9dc01",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-207"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/abjason.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\abjason.msg",
+      "profile": "hd",
+      "size": 10701,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "424562acc5d9c4c801a87c6f1e9a7e6368718a1d1f4b32c909e2c6c4cee37005",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ccgrdpa.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ccgrdpa.msg",
+      "profile": "hd",
+      "size": 5867,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "3589ed7c925432559a4a681bacf2cdfc9c216038939361b1e9dfdb9b114d929c",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ccmandr.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ccmandr.msg",
+      "profile": "hd",
+      "size": 4688,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "6e19f0264d76f8421ad3e155a60e7d5f0d97748949fb2861d99035cbb4c3c9c2",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ccmedgrd.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ccmedgrd.msg",
+      "profile": "hd",
+      "size": 1673,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "3ecea16bc7e8fef587e1d96cd403b1047024e754ef22c6a149b619d1f8688fd2",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ccraul.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ccraul.msg",
+      "profile": "hd",
+      "size": 3568,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "d718b1cdf51017dcaf5fa207dc80af8241d4dc3a4ce865ee727e74d83974adf1",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/dcderek.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\dcderek.msg",
+      "profile": "hd",
+      "size": 2749,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "765c918d67731218b04fe6793310a72971f62ad7f80efd7b96c86670435e9b40",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/dcmarc.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\dcmarc.msg",
+      "profile": "hd",
+      "size": 1138,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "899487e4f96100a986992f46fef32ea335008d7134bddaf3a2f11023aca0c2fa",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/dcmetzge.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\dcmetzge.msg",
+      "profile": "hd",
+      "size": 15138,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "dd057acdec476176e18ff1f5514ac68edf90b71f1a0d2daaff6275c8f0e18109",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/dcslvgrt.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\dcslvgrt.msg",
+      "profile": "hd",
+      "size": 5756,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "86f0f07eec6b05fe28d5c4c818cb5bcf76160709a9e079f85a7fe006b88d39d2",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/dctyler.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\dctyler.msg",
+      "profile": "hd",
+      "size": 7190,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "d6e7e8d748be38bee07973c1f67cbe4f6566b8c3733decb110b8e2cc0be652f8",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/fcbadger.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\fcbadger.msg",
+      "profile": "hd",
+      "size": 6409,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "f17070efb460ae820b719791131097dbfddac57946ca1d7bf914972bc130f77d",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/fcchip.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\fcchip.msg",
+      "profile": "hd",
+      "size": 5123,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "6edd8dd3b94bddb070a68011acbe429631e3bd4650f14cec1d7eb26be51e4ce6",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/gcpacoff.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\gcpacoff.msg",
+      "profile": "hd",
+      "size": 7589,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "151d687323e96b2c9388483a35297de7c36de455c0ca25a168e68037bff51e6a",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/gcwooz.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\gcwooz.msg",
+      "profile": "hd",
+      "size": 16396,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "f4f621e46f6276fc900b4d450d0839d597a90f5790bbf937b261a05be40b731a",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/hcchad.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\hcchad.msg",
+      "profile": "hd",
+      "size": 5704,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "eb3cc12b2c99ee4ecbeda5881073ba0d85cf0b4f14a2847b01ac440d4fe59f6c",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncactres.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ncactres.msg",
+      "profile": "hd",
+      "size": 11018,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "eecae90443ec782981f4f4c0c8e2a532c9bcf22baff64e1819fec89a9f5a7ac0",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncbisgrd.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ncbisgrd.msg",
+      "profile": "hd",
+      "size": 7785,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "6e3e511a6bfcd62c6e73ec839620d4f40bf4e845148dc0ecd022a4655a3792a5",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncbishop.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ncbishop.msg",
+      "profile": "hd",
+      "size": 24800,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "ce0d246e80fa0c113f663566b17b0a08df1de5970850f758d979a6b7aa184415",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncbismen.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ncbismen.msg",
+      "profile": "hd",
+      "size": 11736,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "fa486d116017d13524e15898acb759fc7f93659ea9bba848726b59228ceef859",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/nccasbou.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\nccasbou.msg",
+      "profile": "hd",
+      "size": 4676,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "b0a7951d3000bc7f74d3d2181d9e799ee836f09368f57a030b3d6932553b8492",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/nccorbro.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\nccorbro.msg",
+      "profile": "hd",
+      "size": 23635,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "f1f697d64de49cb0f71d81539a0196e5bfc7a56d59181e955cda9692638c8c28",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncfluffe.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ncfluffe.msg",
+      "profile": "hd",
+      "size": 12154,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "ca7ac635a5f24c020367bf017b639f0302ac4f5b4024e44a141b6469ef2001ba",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncjules.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ncjules.msg",
+      "profile": "hd",
+      "size": 33858,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "07f0e4505fa4045369f8bdf7a29b17e2e79bd6d89055361c8adca62741d1a11d",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncmcgee.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ncmcgee.msg",
+      "profile": "hd",
+      "size": 6774,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "752fb5e5823c6094a6488df07b640a86697ae3a76245399c3a8ad3ec576efe51",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncmormen.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ncmormen.msg",
+      "profile": "hd",
+      "size": 11918,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "1299d4f6be9096626de038cfaebeb2ef15d159818af9c9e097784c6c1cc4021c",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncmyrgrd.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ncmyrgrd.msg",
+      "profile": "hd",
+      "size": 6182,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "2b4f4c646a83837443a57f57ee632fa5451f17fead38d1f9bc18605e9de5080f",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncpimp.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ncpimp.msg",
+      "profile": "hd",
+      "size": 15881,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "28d21e0b14fba40e2d142ce0d9252304e72ee3f58c39f3523088b75227dd9d42",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncprosti.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ncprosti.msg",
+      "profile": "hd",
+      "size": 67154,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "f83c81e660c02881114668e93c21f6982047d379148457246ec8181ec92a8510",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/nhmyron.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\nhmyron.msg",
+      "profile": "hd",
+      "size": 45869,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "66c3bfa10ee69b017a70bfd2671f9d84f5bc22345d05b5c3ad90917ea8bf5b67",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ocariel.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ocariel.msg",
+      "profile": "hd",
+      "size": 4819,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "4d5381c6312d5de7e0c87b23079671e5327ac0db5131e6abc24a0d0c90604748",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/qccurlng.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\qccurlng.msg",
+      "profile": "hd",
+      "size": 15077,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "8bf3f6af55a0d0ce27addd2a0a94ca37b30d831966857ead541254f246923ec4",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/rcdick.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\rcdick.msg",
+      "profile": "hd",
+      "size": 10748,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "bea3479e1453b17672384df74b0eba43ee24c685e03fa6cc7e0e4bf802b7ac7a",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/rchakes.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\rchakes.msg",
+      "profile": "hd",
+      "size": 3562,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "e1d0fd223db7f391e785b8e0946dadc3db66321a67373a95e0ba730e84e7dd74",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/sssign.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\sssign.msg",
+      "profile": "hd",
+      "size": 1840,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "1a1f4815ba1a08f1c15f22ffdba2d4e5bdbb8e8d30f7ccc256d4871ad9b6dbd7",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/vcrandal.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\vcrandal.msg",
+      "profile": "hd",
+      "size": 8714,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "808d58394e71e1e25f5c09c9ecfd065ce6862bed003c2fc9bf3b40205d72374a",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/game/cmbatai2.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\game\\cmbatai2.msg",
+      "profile": "hd",
+      "size": 66899,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "bea08117651754eb37796ee275a15176fabfdc8eabd401356227d624d13e2b10",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/new_reno_hero.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\new_reno_hero.webp",
+      "profile": "launcher",
+      "size": 236838,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "dd9be23b86654d7476734be7cf1585188082bf87da02989f295bee09d8d11a84",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/angela.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\angela.webp",
+      "profile": "launcher",
+      "size": 96998,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "9f53d370c7a62551a7fb3bd063d5279c2994f23d75925cb6d47a3bdcb80459cb",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/armor.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\armor.webp",
+      "profile": "launcher",
+      "size": 124788,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "74cce37b7834d0e93753336c219590db5a54863371a6ed8e946f459169a1acf1",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/audio_unlocked.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\audio_unlocked.webp",
+      "profile": "launcher",
+      "size": 124520,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "55929a99f4de43dbf450837d9c3b7f58e9c3442c4cc14e61c646df61b363d36d",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/balance_switch.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\balance_switch.webp",
+      "profile": "launcher",
+      "size": 80440,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "09b1b5f7370a2c517d176426eaed3feb77c1e24b0bff93d25ebbc8f738200711",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/cassidy.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\cassidy.webp",
+      "profile": "launcher",
+      "size": 89098,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "079e92ad4e64b1f289e268899cf2ee931904a8c350f8565f915d73b53d25e1fc",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/combat_ballistics.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\combat_ballistics.webp",
+      "profile": "launcher",
+      "size": 137896,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "30408642e5f7f68fda84b4d6830b41dea2340b2c31a19a0830edf522cdf3cc86",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/community_fixes.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\community_fixes.webp",
+      "profile": "launcher",
+      "size": 109148,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "cf2672784a131bea7859f85a050dd3d7580d1091a713db72eec3964b082e0dcd",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/companion_roles_expansion.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\companion_roles_expansion.webp",
+      "profile": "launcher",
+      "size": 84158,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "a981bea62db539bb8303c49b26691ed124f83e6e4e8d9c9cac17af94b755fbd0",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/crafting.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\crafting.webp",
+      "profile": "launcher",
+      "size": 77494,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "d81e7f7019d41bf5b247b46dc3e656c7021cfd67a9af14445dbe5b0b90d1ac51",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/damage.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\damage.webp",
+      "profile": "launcher",
+      "size": 66362,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "72b59b3c9828312d807b4a1bff6e24523224bef15901b6a208dfde615910d1fa",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/dlc_locations_craft.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\dlc_locations_craft.webp",
+      "profile": "launcher",
+      "size": 83504,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "0e232ab7eb53d7e8f6924d896aac713e0c31a43f4f4080157c268c770c2e6b43",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/doors.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\doors.webp",
+      "profile": "launcher",
+      "size": 66620,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "3334c030a7fa00e75f732c1f7aed61b143d8164e504443a63828d8065c6e5d4f",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/dustlight.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\dustlight.webp",
+      "profile": "launcher",
+      "size": 71524,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "e96f5265bafe033bd493d351fd209123af5da8cf8ab1eb88f61acd09fc5b003f",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/dynamic_theft.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\dynamic_theft.webp",
+      "profile": "launcher",
+      "size": 90728,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "16226f33a83d9c4784db0376fe3e3a10510cf60528145998e3679aa7f2aa1c0f",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/encounters.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\encounters.webp",
+      "profile": "launcher",
+      "size": 117396,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "c5c168924573ba45fbe7b270086fbc8664e07175ffb5881af3489d591d17ee09",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/foxx_pack.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\foxx_pack.webp",
+      "profile": "launcher",
+      "size": 88504,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "ec69da347606439bcc0bf7daae54028ced30e0e8ee1d7cd6033af250f2caef11",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/graphics.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\graphics.webp",
+      "profile": "launcher",
+      "size": 182810,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "8f24b930d39973ab7b90627495b9aaa0c00a0fc3cf27dc01a0ffe7dfa068a099",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/highwayman.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\highwayman.webp",
+      "profile": "launcher",
+      "size": 95980,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "66d9dce631d0c0f626d862c54081be77694050c7fd471139b465a381fac2c8cf",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/honest_loot_barter.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\honest_loot_barter.webp",
+      "profile": "launcher",
+      "size": 66212,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "8b08b0333bf08b02f2958f3a8c6b25261d9a483b28187eca0c1d82a74f869424",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/hunting.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\hunting.webp",
+      "profile": "launcher",
+      "size": 84088,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "e895f90baccf80213c5495a96ef4a8cd420d0f3c8176c5bb003f035d2ec97776",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/inventory.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\inventory.webp",
+      "profile": "launcher",
+      "size": 109294,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "28cb1a23b773030950649590c289538120276ebc5f15f3e9c3a4bb1c1ce44a46",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/keys_help.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\keys_help.webp",
+      "profile": "launcher",
+      "size": 66458,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "9de4ee824daea2f2dc3a1d5b6d01a672de5476ea10b936b0e0b2ab4b7d0b18bf",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/last_stand_ai.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\last_stand_ai.webp",
+      "profile": "launcher",
+      "size": 64876,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "2d4070d710d1d38c0f34570d9d8f467a5efc04c3116fabb1c9d8ea43ddc7ba3b",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/llb_skills_quests.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\llb_skills_quests.webp",
+      "profile": "launcher",
+      "size": 73788,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "50a1a200391cc0ff622877527d0da0ef30938edc6538543ae652fe32aad634a6",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/mapblur.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\mapblur.webp",
+      "profile": "launcher",
+      "size": 66932,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "57567a95505fa5a20dddacb8ac5776b5822de293522b638540cae0806444f800",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/marcus.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\marcus.webp",
+      "profile": "launcher",
+      "size": 108948,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "bb005091cba82c406226ca3f8ff1b1fd41ee3a9f31b4af5d7ed0de69e293b3a4",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/master_patch.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\master_patch.webp",
+      "profile": "launcher",
+      "size": 108008,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "151ba7142b0925bc00dd441c44bb1d387709b4aea6b085d360ed771d23ad0551",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/miria.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\miria.webp",
+      "profile": "launcher",
+      "size": 134258,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "18db5a5cfee3751a0db09f6bcdffe58c277ad296b1a84682f6bb6c01fd8b374f",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/music.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\music.webp",
+      "profile": "launcher",
+      "size": 101352,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "cdc7da80be9fed735438006112301528b79d4f39ba1b9b9056a8a9e7bba19d99",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/npc_variety.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\npc_variety.webp",
+      "profile": "launcher",
+      "size": 97612,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "69406583fb6626f91b05d62c1643615f19d824a1b3d6245fdbbb8275d7491278",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/party_equip.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\party_equip.webp",
+      "profile": "launcher",
+      "size": 88576,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "4cb3dcc168e2b2a9252da3911a8775160cbfa33e7ae73ac6c7777f00899cfabc",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/party_orders.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\party_orders.webp",
+      "profile": "launcher",
+      "size": 102938,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "8171b97bd6485d3a557a7d8b72ea793eb0270d57e0604c7b03be55be1abebc11",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/perks_special_revival.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\perks_special_revival.webp",
+      "profile": "launcher",
+      "size": 78298,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "97cd717939e1144264607aa608d960c5e6be282957f957b2bdec9de0a1509af6",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/pip_timers.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\pip_timers.webp",
+      "profile": "launcher",
+      "size": 79582,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "a69031b395d45658027c96119a0c21f839d00eef49c724c8d7d7cb5c73b14c53",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/qol_interface.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\qol_interface.webp",
+      "profile": "launcher",
+      "size": 98910,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "29f77fdd24fbbb79b77abf1a0938a01103138a3b761141297b2386c8308e44f0",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/rpg_balance_2026.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\rpg_balance_2026.webp",
+      "profile": "launcher",
+      "size": 82808,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "372708280638d939da4af9bbcac5124c783220c1f8b7531864a42acfe5138770",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/rpu.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\rpu.webp",
+      "profile": "launcher",
+      "size": 112336,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "78439427297d2ef519cec93a626fd52c13a56b7cbf0fa55b3afb7bbeff33ba57",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/rpu_explosions_stranger.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\rpu_explosions_stranger.webp",
+      "profile": "launcher",
+      "size": 59104,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "54e0da8262528a1d5e50cd106ed8a880e465a75f535c4cb9201f66f57ec6edb3",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/sfall.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\sfall.webp",
+      "profile": "launcher",
+      "size": 145050,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "f27c70f93526b3ab44c1c1610080af9d51c7f60b3b411a93ec3ab940ddbf671e",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/smooth_arrow.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\smooth_arrow.webp",
+      "profile": "launcher",
+      "size": 141132,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "242dfb662c41734a2a5ab1de6099e348b0ca1ff69e29f749de0e5b0183342462",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/stance_night_combat.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\stance_night_combat.webp",
+      "profile": "launcher",
+      "size": 83308,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "e0f6e07f30363716567b4f26c945d9cb49d3db1d69870cd59c9ea157c0c8f846",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/status_hud_bleeding.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\status_hud_bleeding.webp",
+      "profile": "launcher",
+      "size": 68762,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "344f480c6b8ee60a4415c17502aa6e5ed2ac4e956f2c615b83af4d29c5a63f7f",
+      "channel": "auto_update+manual+installer",
+      "tag": "FIX-207"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/survival_medicine_revive.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\survival_medicine_revive.webp",
+      "profile": "launcher",
+      "size": 93462,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "85aa1ebfc920a9043e4e7a2c424eed156299f2acd24fb8a420cceaaa5beb29a2",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/tactical_combat_ai.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\tactical_combat_ai.webp",
+      "profile": "launcher",
+      "size": 71134,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "70fe6b28fbeb0a829c964c949717f634fd715d36a4d977b1ed7bc291d675a643",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/tactical_encounters.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\tactical_encounters.webp",
+      "profile": "launcher",
+      "size": 110712,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "7d32c99609976a8517afa1e030b2bdf351eab025dd7dac53cb56eb25a0757744",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/tactical_highlight.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\tactical_highlight.webp",
+      "profile": "launcher",
+      "size": 97324,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "750dee6613583b58ade5695c22a3c94b998a24ede40210805a5cbc015658cfa3",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/tactical_hud_qol.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\tactical_hud_qol.webp",
+      "profile": "launcher",
+      "size": 93244,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "9b9cb80300681b8ce6ef1c18f9ec18294757a4d0a12172f18e4e5e56e82b041d",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/tactical_lootable_armor.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\tactical_lootable_armor.webp",
+      "profile": "launcher",
+      "size": 81764,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "7453fdb1853adc719ec4660bfca96aa58e67c4c50463a35b18df7162a398e4ad",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/talking_heads.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\talking_heads.webp",
+      "profile": "launcher",
+      "size": 91556,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "bf64c519e486fd2f6e6d7587c78be3a49318f02a7d36ade4cb95ce15e365420b",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/town_law_nonlethal.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\town_law_nonlethal.webp",
+      "profile": "launcher",
+      "size": 97870,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "cda9945f94c7095ee160eb9ea72b742196535c31ccfb14560b5b44aa6a81c160",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/track_b_vaultvox.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\track_b_vaultvox.webp",
+      "profile": "launcher",
+      "size": 72724,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "5229867e2f5732dd25887ff301d25176b1357f58a6383d1222fee026c8af8a93",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/uncensored.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\uncensored.webp",
+      "profile": "launcher",
+      "size": 106534,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "ac01f00222615c982eea1643210d157a185139d9bd32dff30ce4115f403db1e5",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/upu.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\upu.webp",
+      "profile": "launcher",
+      "size": 141586,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "3d45de5c38a01e2292d676b17c293e167029c4ccfd455905d5806ed792dd2d62",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/wasteland_voices.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\wasteland_voices.webp",
+      "profile": "launcher",
+      "size": 127758,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "f0b9867be066bb801126771b126d09054714a6156d940988f1ad56f3a5868f07",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/weapons.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\weapons.webp",
+      "profile": "launcher",
+      "size": 94164,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "a620b2e8a01f9c70d15d8acf2b79426e5e894fe1394c91e927229ae39fcbb622",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/world_replayability_v11.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\world_replayability_v11.webp",
+      "profile": "launcher",
+      "size": 61480,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "0b6b7e56f51d61a3b542b159d23b01c6c3f8e8c3b9b64d402ce57d21117d39ce",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/posters/worldmap.webp",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\posters\\worldmap.webp",
+      "profile": "launcher",
+      "size": 189126,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "d843200c481a9645769a135d63547555597eb8be0fd96e9c31b9f54d068ad8df",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    }
+  ],
+  "replaced": [
+    {
+      "rel_path": "CHANGELOG_2026.txt",
+      "source": "E:\\FALLOUT Ult pjt\\CHANGELOG_2026.txt",
+      "profile": "launcher",
+      "size": 37647,
+      "old_113_sha256": "5e9ca08e153028f02fe5b7f9b2fd8f1acf3c0db96b127b329e2c059d639c852e",
+      "old_113_size": 26448,
+      "new_sha256": "0db7e8bcaabc09ff3729b85b84c7204cf901d048249e05762fd2d418941d007e",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/CHANGELOG_2026.txt",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\CHANGELOG_2026.txt",
+      "profile": "gameplay",
+      "size": 37647,
+      "old_113_sha256": "5e9ca08e153028f02fe5b7f9b2fd8f1acf3c0db96b127b329e2c059d639c852e",
+      "old_113_size": 26448,
+      "new_sha256": "0db7e8bcaabc09ff3729b85b84c7204cf901d048249e05762fd2d418941d007e",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/DB_Enchanced_Miria.dat",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\DB_Enchanced_Miria.dat",
+      "profile": "gameplay",
+      "size": 5407616,
+      "old_113_sha256": "c049c9c9b2fdf8c3f63fd9f5e2f2f938c5c5a7010e2e50f2b373800e9028373c",
+      "old_113_size": 5413258,
+      "new_sha256": "1b9e6425390eab72aebd62527e9aed990d2f8f4617f5bf96dbb35a9f4c4eaad1",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-203"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/combat_ballistics.dat",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\combat_ballistics.dat",
+      "profile": "gameplay",
+      "size": 40477,
+      "old_113_sha256": "eaedfd5fbf8cbf56643114ea4e9c45fd92625466298c8d2b5ce52a725841d5fb",
+      "old_113_size": 108741,
+      "new_sha256": "30428d6bb01a614b4b26f505f9c10c6fe4e383b703a7429c34bfe0cc013c6743",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-207"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/ecco_top_compat.dat",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\ecco_top_compat.dat",
+      "profile": "gameplay",
+      "size": 272371,
+      "old_113_sha256": "0233e2a038241a0bcff1b860f9056ef58074db36c687d85e673f2f75f107e2d6",
+      "old_113_size": 271981,
+      "new_sha256": "56db372eb7682d9b957c23901f18718040ef544d974641ad442b89c71d10292e",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-207"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/qa_ecCo_apcost_fix.dat",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\qa_ecCo_apcost_fix.dat",
+      "profile": "gameplay",
+      "size": 3872,
+      "old_113_sha256": "2248796110f9ea68e3ae1ecc98d75661a8dcf40f67a6f47dace7c26eedcd3421",
+      "old_113_size": 3449,
+      "new_sha256": "c82c90cffdd5f8e5f23c35efafea5da1438f9a33b75ac0dff84565bba67e080a",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-207"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/qa_medicine_nagor_revive.dat",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\qa_medicine_nagor_revive.dat",
+      "profile": "gameplay",
+      "size": 57194,
+      "old_113_sha256": "9ed82557a2592a8003c606ad39aa5506c1ca9cb225f23e2f196d9b9bcdc973a7",
+      "old_113_size": 56869,
+      "new_sha256": "ccd7f64af18cc75c1b86cc3dc60505076f2135f854e8653eba21c0af6d068372",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-207"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/english/game/scrnset.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\english\\game\\scrnset.msg",
+      "profile": "gameplay",
+      "size": 3099,
+      "old_113_sha256": "fd53fb1f02878b4229bf0c4974d2ca4199df4e663bb31be2e9f835fb275ac85c",
+      "old_113_size": 3489,
+      "new_sha256": "150f27447e82c6529959b1388861085c96ded071e18475a87159adb98b5b5725",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-203"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/dcjoey.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\dcjoey.msg",
+      "profile": "gameplay",
+      "size": 8032,
+      "old_113_sha256": "6514ea85341e05688c3964e1d7898a065f4f942f0ed6fe0d03109fb8b286d7ab",
+      "old_113_size": 8195,
+      "new_sha256": "8db94402f47dda1f837dd75efb9cc2c419cc8acf9492ff9ab076b97ad1f5a042",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ecbandit.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ecbandit.msg",
+      "profile": "gameplay",
+      "size": 894,
+      "old_113_sha256": "2bd57d9b0d595b025cfed012eb5ba93942eec378fab7ece6f82b8d6aa58b6c6e",
+      "old_113_size": 894,
+      "new_sha256": "10784ff5716e2a8672cb4e0bf7e0284a638c8c6e6aa5cb0eef0bfe174722d6e1",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/fccrocke.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\fccrocke.msg",
+      "profile": "gameplay",
+      "size": 4409,
+      "old_113_sha256": "2e48297d11b411c13aea6eab964d570a5d33a39a27908a68e09dd0b379d5a90f",
+      "old_113_size": 4419,
+      "new_sha256": "9925bbb506edf0ba4818744b1abad20c0af8a9ca24162b7de378c63953d0f747",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncangbis.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ncangbis.msg",
+      "profile": "gameplay",
+      "size": 13762,
+      "old_113_sha256": "af724dd1d6e00f78c2b7221e214a79bd644e61998060447390ac87676e050acf",
+      "old_113_size": 13796,
+      "new_sha256": "b01a445c2a1153f354dab31cf6fdae6868abc32aeb7767c7ee95879fe4b7e29f",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncmason.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ncmason.msg",
+      "profile": "gameplay",
+      "size": 17888,
+      "old_113_sha256": "573b283cc62cf4d437983b4f1b84e1aca3e156d02a4a1f887b329ca083387c44",
+      "old_113_size": 17917,
+      "new_sha256": "b5cc3d5a6661dea8fde1b18c57abb0ce42ae534e3c003a9c33047c09c3e3e903",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/abjason.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\abjason.msg",
+      "profile": "gameplay",
+      "size": 10954,
+      "old_113_sha256": "f6ed23fca778b09851deb0937496ced74abc5d0c722a82e821ae37fdec93c82e",
+      "old_113_size": 11344,
+      "new_sha256": "79c1aef28fb9a7459882839db54eb6d7a32ab6d32143899e5d2e7fad3c5fe790",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ccgrdpa.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\ccgrdpa.msg",
+      "profile": "gameplay",
+      "size": 6032,
+      "old_113_sha256": "9bb9e4bad709f5d156d5f36f8013671091891d0d00cf28a7c2d4e0267f8c73f8",
+      "old_113_size": 6057,
+      "new_sha256": "642c7cb8d2b7dadb89cd89d388f7114b3ecf4aa042917c07af8f8594a377a899",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ccmedgrd.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\ccmedgrd.msg",
+      "profile": "gameplay",
+      "size": 1759,
+      "old_113_sha256": "0c34d4723aa5a490206389e29810303a2e269cf960a9e9b51189e8a2fe5447b3",
+      "old_113_size": 1778,
+      "new_sha256": "1357e37f5ac9166a0c30c8e0f020000de5573e7c70cea6f95c8cf00f0a404942",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dcderek.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\dcderek.msg",
+      "profile": "gameplay",
+      "size": 3294,
+      "old_113_sha256": "626012520eaeeeebef1fa162416da2742bc24dcdf2bb9e182f7ffc9c4842d3c3",
+      "old_113_size": 3357,
+      "new_sha256": "2eff614ddf1a15ca17adff84205d01f4770974f1a2b69d0af15e892ea7ee359f",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dcjoey.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\dcjoey.msg",
+      "profile": "gameplay",
+      "size": 8932,
+      "old_113_sha256": "db1c22effa126038809beb77b13f0b0e588ddf75e58c480fa0f1ca16bc38bb83",
+      "old_113_size": 9095,
+      "new_sha256": "d16fed6074cbecd4927e9514efbf7b3c6cb6b3958d530b50b830723e51b42239",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dcmetzge.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\dcmetzge.msg",
+      "profile": "gameplay",
+      "size": 17430,
+      "old_113_sha256": "2deffb5a6dfb23a81d6762fe338961bd77d397932ee43ba9ecbe0aaf19929d80",
+      "old_113_size": 17725,
+      "new_sha256": "7e8ece5aff22686e220b55eeeb8f3ef3aab0249d20a75c3ddef09a5a00d6b413",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dctyler.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\dctyler.msg",
+      "profile": "gameplay",
+      "size": 8922,
+      "old_113_sha256": "428bce9b0ba93501216130bf9c5680085ed00d739eb24698b4f3200e24e149f8",
+      "old_113_size": 9117,
+      "new_sha256": "74627c27e14ed872e1e620bbb03fc288d625a793e737eab53e5b8fcdf02e55d4",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/gcpacoff.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\gcpacoff.msg",
+      "profile": "gameplay",
+      "size": 7749,
+      "old_113_sha256": "7f26482b921398e59cdf063b28427e0701a2322f47a4a25a0f5d06b4055ccc98",
+      "old_113_size": 7830,
+      "new_sha256": "9f22217722a9b7e49ac056babdceab7919e2f744ddd2e94222347b5f86ffc3b2",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/gcwooz.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\gcwooz.msg",
+      "profile": "gameplay",
+      "size": 17606,
+      "old_113_sha256": "6225535b258c1a106db19acb083d237e10b5cd44ab417a076ec93458d3f92f81",
+      "old_113_size": 17862,
+      "new_sha256": "b0ec77959de9d5cfcea18f0314150616123f0a31889fb9240f9deb6016461808",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/hcchad.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\hcchad.msg",
+      "profile": "gameplay",
+      "size": 5975,
+      "old_113_sha256": "215bdf1e80c6d3fe3dcbcf989fa3a124b1c04306e1f245558de84f98c6df3698",
+      "old_113_size": 6026,
+      "new_sha256": "d3f448573a56ab1dd9bd3f1ebcafae2099c2b171f30247062a203e28c557861c",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncactres.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\ncactres.msg",
+      "profile": "gameplay",
+      "size": 11705,
+      "old_113_sha256": "281e6e36f9519298d32ebd5b407b9c1b21b192acaa36ae5123b6f7d68edcecce",
+      "old_113_size": 11686,
+      "new_sha256": "d9b8b3f63af843a52dbd96c8c6aa66ebae93c3eedcc7dbf52b1543ee28b02e47",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncbisgrd.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\ncbisgrd.msg",
+      "profile": "gameplay",
+      "size": 9780,
+      "old_113_sha256": "e6c016571775f0ae99c5b6d9c46e8a434642decab3c8b6f3e908d4b1bd5104fa",
+      "old_113_size": 9820,
+      "new_sha256": "82aebc5bd2e004f6f9b89dca9b4256c96557026df32b141c522c0c6c87295276",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncbishop.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\ncbishop.msg",
+      "profile": "gameplay",
+      "size": 28509,
+      "old_113_sha256": "6bc69e93bb609df3e01a7169573e14ea0856f66c140c8f758cb4c514e51e1a57",
+      "old_113_size": 28582,
+      "new_sha256": "8a901fc68bb0955128c36efa0e316008c35399e2f7bfb2c72fb60cca3ad30934",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncbismen.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\ncbismen.msg",
+      "profile": "gameplay",
+      "size": 13512,
+      "old_113_sha256": "993f0a013af1bad4ea7d40b8d4f188575313b8d4a7f2a323a6b1870a206a2e14",
+      "old_113_size": 13555,
+      "new_sha256": "7653608957abc6c1d3081048a29b9f71473593cabfc832836b6c43ecd7522a30",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/nccorbro.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\nccorbro.msg",
+      "profile": "gameplay",
+      "size": 26589,
+      "old_113_sha256": "56b0d43c86129f93448b682d5e704ef0daafb367dded4ff0c4b72b087dc21e85",
+      "old_113_size": 27112,
+      "new_sha256": "4f7bda4b729be595fb5419adf0de28e72256a1eba71e2c5c531af4ce97760e61",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncjules.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\ncjules.msg",
+      "profile": "gameplay",
+      "size": 37847,
+      "old_113_sha256": "d3297ccd160b09e85e5cbbe347d53aa7aee98c45925d98e55ffcd3fc79ad346e",
+      "old_113_size": 38008,
+      "new_sha256": "a491726d06451344f4825c042a813d61b01158859e7ddd58eb6fee39758f6569",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncmason.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\ncmason.msg",
+      "profile": "gameplay",
+      "size": 21135,
+      "old_113_sha256": "5dc40fdbfc401c96f423a244bf1aa15b9cb31f7d557a9b42c48fcefcb1b4a1ec",
+      "old_113_size": 21170,
+      "new_sha256": "63e593f39b3b50a304d95f01b629e6e18dd83008f351e0c74078b8b9744fc61e",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncmcgee.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\ncmcgee.msg",
+      "profile": "gameplay",
+      "size": 7939,
+      "old_113_sha256": "91ddebb3f331ec4c08e28e75bd1b60959be6ea395b35a35faba6f4ef43d1250e",
+      "old_113_size": 7949,
+      "new_sha256": "9ca46ecc6443f22e7e0bcec40ef9364aa31da2f5c39047765114108ae3fe88b5",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncmormen.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\ncmormen.msg",
+      "profile": "gameplay",
+      "size": 13783,
+      "old_113_sha256": "9dd499d084a34f988fa44f993a7e519cb92102da18f1bae84a0f904ab87e6149",
+      "old_113_size": 13791,
+      "new_sha256": "345dd0e1b8b3d14195aac6f582726fb403041de8cc32289a1cd3084837282426",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncmyrgrd.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\ncmyrgrd.msg",
+      "profile": "gameplay",
+      "size": 7677,
+      "old_113_sha256": "8e6eec40441d235aa26d6c3cee8918c9401decaf0e8293a0b71680d7cb9ba2cd",
+      "old_113_size": 7673,
+      "new_sha256": "2daf6386cd9c9a529d3d7ff77bc8afb305084c8a001b8398a670a562f1151af4",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/qccurlng.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\qccurlng.msg",
+      "profile": "gameplay",
+      "size": 15221,
+      "old_113_sha256": "3be7a489600f962f4b0364a81dde3e0409d5836e75d4b219dcf9d5191c75d559",
+      "old_113_size": 15248,
+      "new_sha256": "b49a409bbca2fe12afd8343cb42a323530d2314794431b2dd83c63fc3c6ae529",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/rcdick.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\rcdick.msg",
+      "profile": "gameplay",
+      "size": 10925,
+      "old_113_sha256": "5efca3dd323ddadf829a784e66cfc5243908963c24a39147f035d507022e132a",
+      "old_113_size": 11009,
+      "new_sha256": "df4ea2056452cf51903f4fb189f3ec69cfaf40c39c0b589f47760346f233667d",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/rchakes.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\rchakes.msg",
+      "profile": "gameplay",
+      "size": 3668,
+      "old_113_sha256": "135c60f1f5ae100f8efa1abb7ff262764bd4bb8c723372b2fcef9cc857ed6c20",
+      "old_113_size": 3669,
+      "new_sha256": "6b74316031eac1dd0a4a3b344a6ab56fa9b481385920d753422f72012e84597d",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/vcrandal.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\vcrandal.msg",
+      "profile": "gameplay",
+      "size": 8718,
+      "old_113_sha256": "87f7685c85a076d6f4a6c3b84a5b56c3d26e3f76c7b130aa22052bc5462ba3f8",
+      "old_113_size": 8718,
+      "new_sha256": "e750e186c6ae041530351da8eb4cca43d019629b6fa59f4c824bb249a886cf5e",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/game/combat.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\game\\combat.msg",
+      "profile": "gameplay",
+      "size": 32303,
+      "old_113_sha256": "8eee982cdb0e966b2173255c0d961dd852e158232e90c7cf627223d6872586d8",
+      "old_113_size": 32303,
+      "new_sha256": "56e327b9ca8b47e283ed3ce3fab5e115e5d865c9440d5d368ecdb086d0811a93",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/game/combatai.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\game\\combatai.msg",
+      "profile": "gameplay",
+      "size": 161553,
+      "old_113_sha256": "7fa1b366a36c8b532fd2d7914b3b671c89c4b86143ce9c3293a75e2d65f276bf",
+      "old_113_size": 161845,
+      "new_sha256": "7036e5af84d9ee3cdd1ec61d6c213186a59f6cdbb0e9b09ff3f696d1bb3d4d9b",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/turn07_gameplay_fixes.dat",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\turn07_gameplay_fixes.dat",
+      "profile": "gameplay",
+      "size": 279820,
+      "old_113_sha256": "d70edb6a216b903b947fdde2247a848cda0c9c9fb21dab814a791e627449438c",
+      "old_113_size": 279821,
+      "new_sha256": "c27f73f0fe02f7079210b4a2b986981b66023fd22ca8db720a9124ff57286283",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-203"
+    },
+    {
+      "rel_path": "Fallout2_HD/CHANGELOG_2026.txt",
+      "source": "E:\\FALLOUT Ult pjt\\CHANGELOG_2026.txt",
+      "profile": "hd",
+      "size": 37647,
+      "old_113_sha256": "5e9ca08e153028f02fe5b7f9b2fd8f1acf3c0db96b127b329e2c059d639c852e",
+      "old_113_size": 26448,
+      "new_sha256": "0db7e8bcaabc09ff3729b85b84c7204cf901d048249e05762fd2d418941d007e",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/DB_Enchanced_Miria.dat",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\DB_Enchanced_Miria.dat",
+      "profile": "hd",
+      "size": 5407616,
+      "old_113_sha256": "c049c9c9b2fdf8c3f63fd9f5e2f2f938c5c5a7010e2e50f2b373800e9028373c",
+      "old_113_size": 5413258,
+      "new_sha256": "1b9e6425390eab72aebd62527e9aed990d2f8f4617f5bf96dbb35a9f4c4eaad1",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-203"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/english/game/scrnset.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\english\\game\\scrnset.msg",
+      "profile": "hd",
+      "size": 3099,
+      "old_113_sha256": "fd53fb1f02878b4229bf0c4974d2ca4199df4e663bb31be2e9f835fb275ac85c",
+      "old_113_size": 3489,
+      "new_sha256": "150f27447e82c6529959b1388861085c96ded071e18475a87159adb98b5b5725",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-203"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/dcjoey.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\dcjoey.msg",
+      "profile": "hd",
+      "size": 8032,
+      "old_113_sha256": "6514ea85341e05688c3964e1d7898a065f4f942f0ed6fe0d03109fb8b286d7ab",
+      "old_113_size": 8195,
+      "new_sha256": "8db94402f47dda1f837dd75efb9cc2c419cc8acf9492ff9ab076b97ad1f5a042",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ecbandit.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ecbandit.msg",
+      "profile": "hd",
+      "size": 894,
+      "old_113_sha256": "2bd57d9b0d595b025cfed012eb5ba93942eec378fab7ece6f82b8d6aa58b6c6e",
+      "old_113_size": 894,
+      "new_sha256": "10784ff5716e2a8672cb4e0bf7e0284a638c8c6e6aa5cb0eef0bfe174722d6e1",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/fccrocke.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\fccrocke.msg",
+      "profile": "hd",
+      "size": 4409,
+      "old_113_sha256": "2e48297d11b411c13aea6eab964d570a5d33a39a27908a68e09dd0b379d5a90f",
+      "old_113_size": 4419,
+      "new_sha256": "9925bbb506edf0ba4818744b1abad20c0af8a9ca24162b7de378c63953d0f747",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncangbis.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ncangbis.msg",
+      "profile": "hd",
+      "size": 13762,
+      "old_113_sha256": "af724dd1d6e00f78c2b7221e214a79bd644e61998060447390ac87676e050acf",
+      "old_113_size": 13796,
+      "new_sha256": "b01a445c2a1153f354dab31cf6fdae6868abc32aeb7767c7ee95879fe4b7e29f",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncmason.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog\\ncmason.msg",
+      "profile": "hd",
+      "size": 17888,
+      "old_113_sha256": "573b283cc62cf4d437983b4f1b84e1aca3e156d02a4a1f887b329ca083387c44",
+      "old_113_size": 17917,
+      "new_sha256": "b5cc3d5a6661dea8fde1b18c57abb0ce42ae534e3c003a9c33047c09c3e3e903",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/abjason.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\abjason.msg",
+      "profile": "hd",
+      "size": 10954,
+      "old_113_sha256": "f6ed23fca778b09851deb0937496ced74abc5d0c722a82e821ae37fdec93c82e",
+      "old_113_size": 11344,
+      "new_sha256": "79c1aef28fb9a7459882839db54eb6d7a32ab6d32143899e5d2e7fad3c5fe790",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ccgrdpa.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\ccgrdpa.msg",
+      "profile": "hd",
+      "size": 6032,
+      "old_113_sha256": "9bb9e4bad709f5d156d5f36f8013671091891d0d00cf28a7c2d4e0267f8c73f8",
+      "old_113_size": 6057,
+      "new_sha256": "642c7cb8d2b7dadb89cd89d388f7114b3ecf4aa042917c07af8f8594a377a899",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ccmedgrd.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\ccmedgrd.msg",
+      "profile": "hd",
+      "size": 1759,
+      "old_113_sha256": "0c34d4723aa5a490206389e29810303a2e269cf960a9e9b51189e8a2fe5447b3",
+      "old_113_size": 1778,
+      "new_sha256": "1357e37f5ac9166a0c30c8e0f020000de5573e7c70cea6f95c8cf00f0a404942",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dcderek.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\dcderek.msg",
+      "profile": "hd",
+      "size": 3294,
+      "old_113_sha256": "626012520eaeeeebef1fa162416da2742bc24dcdf2bb9e182f7ffc9c4842d3c3",
+      "old_113_size": 3357,
+      "new_sha256": "2eff614ddf1a15ca17adff84205d01f4770974f1a2b69d0af15e892ea7ee359f",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dcjoey.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\dcjoey.msg",
+      "profile": "hd",
+      "size": 8932,
+      "old_113_sha256": "db1c22effa126038809beb77b13f0b0e588ddf75e58c480fa0f1ca16bc38bb83",
+      "old_113_size": 9095,
+      "new_sha256": "d16fed6074cbecd4927e9514efbf7b3c6cb6b3958d530b50b830723e51b42239",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dcmetzge.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\dcmetzge.msg",
+      "profile": "hd",
+      "size": 17430,
+      "old_113_sha256": "2deffb5a6dfb23a81d6762fe338961bd77d397932ee43ba9ecbe0aaf19929d80",
+      "old_113_size": 17725,
+      "new_sha256": "7e8ece5aff22686e220b55eeeb8f3ef3aab0249d20a75c3ddef09a5a00d6b413",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dctyler.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\dctyler.msg",
+      "profile": "hd",
+      "size": 8922,
+      "old_113_sha256": "428bce9b0ba93501216130bf9c5680085ed00d739eb24698b4f3200e24e149f8",
+      "old_113_size": 9117,
+      "new_sha256": "74627c27e14ed872e1e620bbb03fc288d625a793e737eab53e5b8fcdf02e55d4",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/gcpacoff.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\gcpacoff.msg",
+      "profile": "hd",
+      "size": 7749,
+      "old_113_sha256": "7f26482b921398e59cdf063b28427e0701a2322f47a4a25a0f5d06b4055ccc98",
+      "old_113_size": 7830,
+      "new_sha256": "9f22217722a9b7e49ac056babdceab7919e2f744ddd2e94222347b5f86ffc3b2",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/gcwooz.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\gcwooz.msg",
+      "profile": "hd",
+      "size": 17606,
+      "old_113_sha256": "6225535b258c1a106db19acb083d237e10b5cd44ab417a076ec93458d3f92f81",
+      "old_113_size": 17862,
+      "new_sha256": "b0ec77959de9d5cfcea18f0314150616123f0a31889fb9240f9deb6016461808",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/hcchad.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\hcchad.msg",
+      "profile": "hd",
+      "size": 5975,
+      "old_113_sha256": "215bdf1e80c6d3fe3dcbcf989fa3a124b1c04306e1f245558de84f98c6df3698",
+      "old_113_size": 6026,
+      "new_sha256": "d3f448573a56ab1dd9bd3f1ebcafae2099c2b171f30247062a203e28c557861c",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncactres.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\ncactres.msg",
+      "profile": "hd",
+      "size": 11705,
+      "old_113_sha256": "281e6e36f9519298d32ebd5b407b9c1b21b192acaa36ae5123b6f7d68edcecce",
+      "old_113_size": 11686,
+      "new_sha256": "d9b8b3f63af843a52dbd96c8c6aa66ebae93c3eedcc7dbf52b1543ee28b02e47",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncbisgrd.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\ncbisgrd.msg",
+      "profile": "hd",
+      "size": 9780,
+      "old_113_sha256": "e6c016571775f0ae99c5b6d9c46e8a434642decab3c8b6f3e908d4b1bd5104fa",
+      "old_113_size": 9820,
+      "new_sha256": "82aebc5bd2e004f6f9b89dca9b4256c96557026df32b141c522c0c6c87295276",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncbishop.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\ncbishop.msg",
+      "profile": "hd",
+      "size": 28509,
+      "old_113_sha256": "6bc69e93bb609df3e01a7169573e14ea0856f66c140c8f758cb4c514e51e1a57",
+      "old_113_size": 28582,
+      "new_sha256": "8a901fc68bb0955128c36efa0e316008c35399e2f7bfb2c72fb60cca3ad30934",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncbismen.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\ncbismen.msg",
+      "profile": "hd",
+      "size": 13512,
+      "old_113_sha256": "993f0a013af1bad4ea7d40b8d4f188575313b8d4a7f2a323a6b1870a206a2e14",
+      "old_113_size": 13555,
+      "new_sha256": "7653608957abc6c1d3081048a29b9f71473593cabfc832836b6c43ecd7522a30",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/nccorbro.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\nccorbro.msg",
+      "profile": "hd",
+      "size": 26589,
+      "old_113_sha256": "56b0d43c86129f93448b682d5e704ef0daafb367dded4ff0c4b72b087dc21e85",
+      "old_113_size": 27112,
+      "new_sha256": "4f7bda4b729be595fb5419adf0de28e72256a1eba71e2c5c531af4ce97760e61",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncjules.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\ncjules.msg",
+      "profile": "hd",
+      "size": 37847,
+      "old_113_sha256": "d3297ccd160b09e85e5cbbe347d53aa7aee98c45925d98e55ffcd3fc79ad346e",
+      "old_113_size": 38008,
+      "new_sha256": "a491726d06451344f4825c042a813d61b01158859e7ddd58eb6fee39758f6569",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncmason.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\ncmason.msg",
+      "profile": "hd",
+      "size": 21135,
+      "old_113_sha256": "5dc40fdbfc401c96f423a244bf1aa15b9cb31f7d557a9b42c48fcefcb1b4a1ec",
+      "old_113_size": 21170,
+      "new_sha256": "63e593f39b3b50a304d95f01b629e6e18dd83008f351e0c74078b8b9744fc61e",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncmcgee.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\ncmcgee.msg",
+      "profile": "hd",
+      "size": 7939,
+      "old_113_sha256": "91ddebb3f331ec4c08e28e75bd1b60959be6ea395b35a35faba6f4ef43d1250e",
+      "old_113_size": 7949,
+      "new_sha256": "9ca46ecc6443f22e7e0bcec40ef9364aa31da2f5c39047765114108ae3fe88b5",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncmormen.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\ncmormen.msg",
+      "profile": "hd",
+      "size": 13783,
+      "old_113_sha256": "9dd499d084a34f988fa44f993a7e519cb92102da18f1bae84a0f904ab87e6149",
+      "old_113_size": 13791,
+      "new_sha256": "345dd0e1b8b3d14195aac6f582726fb403041de8cc32289a1cd3084837282426",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncmyrgrd.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\ncmyrgrd.msg",
+      "profile": "hd",
+      "size": 7677,
+      "old_113_sha256": "8e6eec40441d235aa26d6c3cee8918c9401decaf0e8293a0b71680d7cb9ba2cd",
+      "old_113_size": 7673,
+      "new_sha256": "2daf6386cd9c9a529d3d7ff77bc8afb305084c8a001b8398a670a562f1151af4",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/qccurlng.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\qccurlng.msg",
+      "profile": "hd",
+      "size": 15221,
+      "old_113_sha256": "3be7a489600f962f4b0364a81dde3e0409d5836e75d4b219dcf9d5191c75d559",
+      "old_113_size": 15248,
+      "new_sha256": "b49a409bbca2fe12afd8343cb42a323530d2314794431b2dd83c63fc3c6ae529",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/rcdick.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\rcdick.msg",
+      "profile": "hd",
+      "size": 10925,
+      "old_113_sha256": "5efca3dd323ddadf829a784e66cfc5243908963c24a39147f035d507022e132a",
+      "old_113_size": 11009,
+      "new_sha256": "df4ea2056452cf51903f4fb189f3ec69cfaf40c39c0b589f47760346f233667d",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/rchakes.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\rchakes.msg",
+      "profile": "hd",
+      "size": 3668,
+      "old_113_sha256": "135c60f1f5ae100f8efa1abb7ff262764bd4bb8c723372b2fcef9cc857ed6c20",
+      "old_113_size": 3669,
+      "new_sha256": "6b74316031eac1dd0a4a3b344a6ab56fa9b481385920d753422f72012e84597d",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/vcrandal.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\vcrandal.msg",
+      "profile": "hd",
+      "size": 8718,
+      "old_113_sha256": "ec8d3c0f482b2a3c81f74bb855c8fb3ee8ca72a857a264aedd5b098e2ed31be8",
+      "old_113_size": 8669,
+      "new_sha256": "e750e186c6ae041530351da8eb4cca43d019629b6fa59f4c824bb249a886cf5e",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/game/combatai.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\game\\combatai.msg",
+      "profile": "hd",
+      "size": 161501,
+      "old_113_sha256": "84410e6ad43914686dbd071251fe44cee5f3667bbfcb6865de35ceaf2d56eca1",
+      "old_113_size": 161793,
+      "new_sha256": "d750466fa9771ace3aaf9334aec38811389d56dad823652f818a26f2536f111c",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-202"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/turn07_hd_common_fixes.dat",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\turn07_hd_common_fixes.dat",
+      "profile": "hd",
+      "size": 243590,
+      "old_113_sha256": "101247015c389bf3e1bf53451d9414ad6476cc373d096499ad6178e14bb8e707",
+      "old_113_size": 243583,
+      "new_sha256": "bc76cafba398229e6a43cbe5f200d0f61423b327a38c77e3a3f074a6f5f4b86a",
+      "channel": "auto_update+manual+modpack+installer",
+      "tag": "FIX-203"
+    },
+    {
+      "rel_path": "Fallout2_NextGen_Launcher.exe",
+      "source": "E:\\FALLOUT Ult pjt\\_tmp_114_rc\\launcher_build\\dist\\Fallout2_NextGen_Launcher.exe",
+      "profile": "launcher",
+      "size": 24867271,
+      "old_113_sha256": "76bdd65a1dbd909b26f5271c8feec1506f6b06541067d5ec37114e95471951dc",
+      "old_113_size": 126332399,
+      "new_sha256": "0eca492fd070918984e8fc8b86f8a1428fcc22008d47a78acedfc6dfb67880fb",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "MASTER_CHANGELOG.md",
+      "source": "E:\\FALLOUT Ult pjt\\MASTER_CHANGELOG.md",
+      "profile": "launcher",
+      "size": 328009,
+      "old_113_sha256": "40830f007b9baa97763cf799b72c144cca3a3ec5cc5ea5069bb9ea12c5fd56c8",
+      "old_113_size": 286761,
+      "new_sha256": "0d45ae01df5a4f02737132a34c63df18e3f358239daddafd17f57c32848d853d",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "balance_presets/rework_2026/ecco_config/combat.ini",
+      "source": "E:\\FALLOUT Ult pjt\\balance_presets\\rework_2026\\ecco_config\\combat.ini",
+      "profile": "launcher",
+      "size": 4845,
+      "old_113_sha256": "17ccb14089ed1be2d87c36e543bad045fdafda6ad69a179dcf2706ef610e3ebe",
+      "old_113_size": 4316,
+      "new_sha256": "fa7e96639fad2849562853c45018cdc1f5b77bd4887ff74170c64902842f4550",
+      "channel": "auto_update+manual+installer",
+      "tag": "FIX-207"
+    },
+    {
+      "rel_path": "balance_presets/rework_2026/ecco_config/misc.ini",
+      "source": "E:\\FALLOUT Ult pjt\\balance_presets\\rework_2026\\ecco_config\\misc.ini",
+      "profile": "launcher",
+      "size": 7361,
+      "old_113_sha256": "7919c7df95283fa1f0cc5a7f43dc81aa62b4c5d74892bad1227f47cbcb102be5",
+      "old_113_size": 7273,
+      "new_sha256": "141a16a8fbdc94dfb4258f6fbbe05d9cbff57a1c5102a0aa12b96c3740dc9bc7",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "balance_presets/rework_2026/mods/dynamic_theft.ini",
+      "source": "E:\\FALLOUT Ult pjt\\balance_presets\\rework_2026\\mods\\dynamic_theft.ini",
+      "profile": "launcher",
+      "size": 2756,
+      "old_113_sha256": "ca1f5966f572c73d3a1bc34025d3184d483860211bdddb76974c8009d5a28506",
+      "old_113_size": 2594,
+      "new_sha256": "1c685ec85d506911c9a93d647e90631bc87c05eb288cdb6a209fc0a868161a53",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "balance_presets/rework_2026/sfall/perks.ini",
+      "source": "E:\\FALLOUT Ult pjt\\balance_presets\\rework_2026\\sfall\\perks.ini",
+      "profile": "launcher",
+      "size": 1778,
+      "old_113_sha256": "52908b3f85045e2fd4eeb866690c796826af6f47d92a027489099becaba52e7d",
+      "old_113_size": 1467,
+      "new_sha256": "3f68564847f1afc64827c7ac2331c84c97ab42285e24e35e8552c29316fc4e42",
+      "channel": "auto_update+manual+installer",
+      "tag": "FIX-207"
+    },
+    {
+      "rel_path": "checksums.json",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\checksums.json",
+      "profile": "launcher",
+      "size": 23752,
+      "old_113_sha256": "cd5bcadb81c4c6cc6e45b8673ea0f68ea249015d78281913a52b2e3178ae60f9",
+      "old_113_size": 23091,
+      "new_sha256": "783fe84e3f119ba2ee2ba4553421c555162369c26c24204ac902f4c216b41361",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/vault_boy_pipboy_crt.jpg",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\vault_boy_pipboy_crt.jpg",
+      "profile": "launcher",
+      "size": 45453,
+      "old_113_sha256": "1fcec321b9bbc257ffe9187ad125cc091ee715505fc05285bf667021c96c8abd",
+      "old_113_size": 720563,
+      "new_sha256": "89e18177be78ca40b3b8b407bc267ac0646c97ff87e7d81cdde1f541247a6a0c",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/assets/vault_boy_thumbsup.png",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\assets\\vault_boy_thumbsup.png",
+      "profile": "launcher",
+      "size": 94713,
+      "old_113_sha256": "7f238b03bccfcb504e931bffed1fb9f10e0f0440198415aa7a47f49c8469cece",
+      "old_113_size": 381447,
+      "new_sha256": "ce54c61645abc6dcaedcdcca808cc4598666568b79a760c9fd09474d62913033",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/css/authentic-crt.css",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\css\\authentic-crt.css",
+      "profile": "launcher",
+      "size": 9660,
+      "old_113_sha256": "ec4c5baf916105b5131d323443e0b73be5f00bdf5b3c1da471950fd82a7c60c8",
+      "old_113_size": 6704,
+      "new_sha256": "b34ebaa7f99fa13d3007406705d5edde0dbd3c8d7827e92f84ee1a8f2bab102a",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/css/components.css",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\css\\components.css",
+      "profile": "launcher",
+      "size": 28427,
+      "old_113_sha256": "4073b3fe786b5661ffb0d0f173de45b26c24ed597f43cbf735fe461a2ef627ba",
+      "old_113_size": 25255,
+      "new_sha256": "96f571a69402745efa2abc8753a381c2a3cdde9f89b552ec1ca14c8c83eda0af",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/index.html",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\index.html",
+      "profile": "launcher",
+      "size": 73509,
+      "old_113_sha256": "e985df3386ad9d707d1dc1b472b7e9cbb35a4a20ade1b59cefe4765090519ca7",
+      "old_113_size": 68019,
+      "new_sha256": "087a90844e2540d9cbc85df4fd858d6f896ab4628c491c943c3ad75e48dea72a",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/js/app.js",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\js\\app.js",
+      "profile": "launcher",
+      "size": 114574,
+      "old_113_sha256": "4713098be8c03f9854aaeb3ed637225b68fa9ac3349168040eb51cd6e7d0244e",
+      "old_113_size": 91002,
+      "new_sha256": "25bce03b750d932d36c344be1a32caa28b7bc41f3ed1290ed59b1c68658bd7db",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/js/i18n.js",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\js\\i18n.js",
+      "profile": "launcher",
+      "size": 34686,
+      "old_113_sha256": "6ecdf3decde8057cc921d9c353091de685bab7a57b19b15f9fc4f207bc4c21ee",
+      "old_113_size": 30436,
+      "new_sha256": "a33371d94cb7ea85420ce294df14460d7716870dda21e9310faf65b2580a3e37",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/js/mods_data.js",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\js\\mods_data.js",
+      "profile": "launcher",
+      "size": 134406,
+      "old_113_sha256": "f7d2bec09d5a5cb62cfc2a5abbab11c216b929c74fe43976c68a2238a2f9a211",
+      "old_113_size": 106258,
+      "new_sha256": "3b13bb9cefe0b4614100e6f4f03ed19e576e66d9bd49140f79315b38f53844b7",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    },
+    {
+      "rel_path": "version.json",
+      "source": "E:\\FALLOUT Ult pjt\\_tmp_114_rc\\launcher_build\\version.json",
+      "profile": "launcher",
+      "size": 105,
+      "old_113_sha256": "854ba8b367bc818d7c3b447e97fea079c1c83c5c55310dbecc74cd6c5d84eefe",
+      "old_113_size": 103,
+      "new_sha256": "d3b86ffba50a81f2052a99579ea89d4afb761146c601ecb7971e34202dd320b5",
+      "channel": "auto_update+manual+installer",
+      "tag": "UWE-1.1.4"
+    }
+  ],
+  "migrated_preserve_settings": [
+    {
+      "rel_path": "Fallout2_Gameplay/ddraw.ini",
+      "source": "E:\\FALLOUT Ult pjt\\installer\\release_defaults\\Fallout2_Gameplay\\ddraw.ini",
+      "profile": "gameplay",
+      "size": 46202,
+      "old_113_sha256": "fbe46ec6c59913db59db7e5b71e8161e8199ba702beb380c53afbd9cf330ee29",
+      "old_113_size": 46179,
+      "new_sha256": "3b676c3e4ccecf962d6ce58b58c475b74f6c4b7c69aa7d7c200153c5c4c5a97b",
+      "channel": "exe_defaults+manual+modpack+installer",
+      "tag": "UWE-1.1.4",
+      "migration": "preserve_user_settings_and_merge_or_stock_sha_replace"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/ecco_config/combat.ini",
+      "source": "E:\\FALLOUT Ult pjt\\installer\\release_defaults\\Fallout2_Gameplay\\ecco_config\\combat.ini",
+      "profile": "gameplay",
+      "size": 4845,
+      "old_113_sha256": "17ccb14089ed1be2d87c36e543bad045fdafda6ad69a179dcf2706ef610e3ebe",
+      "old_113_size": 4316,
+      "new_sha256": "fa7e96639fad2849562853c45018cdc1f5b77bd4887ff74170c64902842f4550",
+      "channel": "exe_defaults+manual+modpack+installer",
+      "tag": "FIX-207",
+      "migration": "preserve_user_settings_and_merge_or_stock_sha_replace"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/combat_ballistics.ini",
+      "source": "E:\\FALLOUT Ult pjt\\installer\\release_defaults\\Fallout2_Gameplay\\mods\\combat_ballistics.ini",
+      "profile": "gameplay",
+      "size": 4652,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "9c5aeaeb8617ea16eee3564d8ba6170a23dae5e7fdee9626ce001b44e631d631",
+      "channel": "exe_defaults+manual+modpack+installer",
+      "tag": "UWE-1.1.4",
+      "migration": "preserve_user_settings_and_merge_or_stock_sha_replace"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/companion_revive.ini",
+      "source": "E:\\FALLOUT Ult pjt\\installer\\release_defaults\\Fallout2_Gameplay\\mods\\companion_revive.ini",
+      "profile": "gameplay",
+      "size": 979,
+      "old_113_sha256": "56cd63953714d1d712ad584dc18a7f9ab4bd4cbc4d207702e876b2f41e269249",
+      "old_113_size": 338,
+      "new_sha256": "3ce3684a53932eade878d4fac08f5890fcbb4477c4dae41806f676119187fd41",
+      "channel": "exe_defaults+manual+modpack+installer",
+      "tag": "UWE-1.1.4",
+      "migration": "preserve_user_settings_and_merge_or_stock_sha_replace"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/dynamic_theft.ini",
+      "source": "E:\\FALLOUT Ult pjt\\installer\\release_defaults\\Fallout2_Gameplay\\mods\\dynamic_theft.ini",
+      "profile": "gameplay",
+      "size": 2756,
+      "old_113_sha256": "ca1f5966f572c73d3a1bc34025d3184d483860211bdddb76974c8009d5a28506",
+      "old_113_size": 2594,
+      "new_sha256": "1c685ec85d506911c9a93d647e90631bc87c05eb288cdb6a209fc0a868161a53",
+      "channel": "exe_defaults+manual+modpack+installer",
+      "tag": "UWE-1.1.4",
+      "migration": "preserve_user_settings_and_merge_or_stock_sha_replace"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/mods_order.txt",
+      "source": "E:\\FALLOUT Ult pjt\\installer\\release_defaults\\Fallout2_Gameplay\\mods\\mods_order.txt",
+      "profile": "gameplay",
+      "size": 2163,
+      "old_113_sha256": "2d0cea6a81633ba98973430cca36d4ed6bfaa61980c40b43f0cb73d7cffdf40f",
+      "old_113_size": 2042,
+      "new_sha256": "e4ad712974ad74f3c102d5181fb2b0c85b9f4a550ca1b8d35906a1caa99b2d55",
+      "channel": "exe_defaults+manual+modpack+installer",
+      "tag": "UWE-1.1.4",
+      "migration": "preserve_user_settings_and_merge_or_stock_sha_replace"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/npc_variety.ini",
+      "source": "E:\\FALLOUT Ult pjt\\installer\\release_defaults\\Fallout2_Gameplay\\mods\\npc_variety.ini",
+      "profile": "gameplay",
+      "size": 261,
+      "old_113_sha256": "849c044242dec1d30e61c38648245cac1347b1e11df2804f2638b47fd8b9a6e6",
+      "old_113_size": 214,
+      "new_sha256": "11515fb65e3d68fa97aa746496ad824102e009591404617420c09b415d0a2c61",
+      "channel": "exe_defaults+manual+modpack+installer",
+      "tag": "UWE-1.1.4",
+      "migration": "preserve_user_settings_and_merge_or_stock_sha_replace"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/party_equip.ini",
+      "source": "E:\\FALLOUT Ult pjt\\installer\\release_defaults\\Fallout2_Gameplay\\mods\\party_equip.ini",
+      "profile": "gameplay",
+      "size": 700,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "3876e6bab9ee510beb434d182c2f9d24e0abcc8194c8092a728a612d286486a4",
+      "channel": "exe_defaults+manual+modpack+installer",
+      "tag": "UWE-1.1.4",
+      "migration": "preserve_user_settings_and_merge_or_stock_sha_replace"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpg_balance_2026.ini",
+      "source": "E:\\FALLOUT Ult pjt\\installer\\release_defaults\\Fallout2_Gameplay\\mods\\rpg_balance_2026.ini",
+      "profile": "gameplay",
+      "size": 1500,
+      "old_113_sha256": "cda971d7f7c66b768de7aead776db57d41b42babc6db2933c9a37da161b8f07e",
+      "old_113_size": 1351,
+      "new_sha256": "2c57dc8b0f8358920b91a57d9d2b098a5ee4504457ca37e4f652be8caa4f46b8",
+      "channel": "exe_defaults+manual+modpack+installer",
+      "tag": "UWE-1.1.4",
+      "migration": "preserve_user_settings_and_merge_or_stock_sha_replace"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/status_hud_bleeding.ini",
+      "source": "E:\\FALLOUT Ult pjt\\installer\\release_defaults\\Fallout2_Gameplay\\mods\\status_hud_bleeding.ini",
+      "profile": "gameplay",
+      "size": 1011,
+      "old_113_sha256": null,
+      "old_113_size": null,
+      "new_sha256": "bac9ec670f0d3e206da66004733c877aeecad6d856d801c0605acedbfd6618a8",
+      "channel": "exe_defaults+manual+modpack+installer",
+      "tag": "FIX-207",
+      "migration": "preserve_user_settings_and_merge_or_stock_sha_replace"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/survival_rest.ini",
+      "source": "E:\\FALLOUT Ult pjt\\installer\\release_defaults\\Fallout2_Gameplay\\mods\\survival_rest.ini",
+      "profile": "gameplay",
+      "size": 285,
+      "old_113_sha256": "308f83763ee6c70a52328b939e9c5ffb9886b1ada9c3d3e808160d2b9cd63f51",
+      "old_113_size": 220,
+      "new_sha256": "91ab292c7fc3ed0e90b592e96c1c20835c01ceb4d2509d837790b35a773c3be0",
+      "channel": "exe_defaults+manual+modpack+installer",
+      "tag": "UWE-1.1.4",
+      "migration": "preserve_user_settings_and_merge_or_stock_sha_replace"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/sfall/perks.ini",
+      "source": "E:\\FALLOUT Ult pjt\\installer\\release_defaults\\Fallout2_Gameplay\\sfall\\perks.ini",
+      "profile": "gameplay",
+      "size": 1778,
+      "old_113_sha256": "c59770f80580b188fc44c5d261cce7ab34a2f220d12ac328f96fd33f669813c6",
+      "old_113_size": 1560,
+      "new_sha256": "3f68564847f1afc64827c7ac2331c84c97ab42285e24e35e8552c29316fc4e42",
+      "channel": "exe_defaults+manual+modpack+installer",
+      "tag": "FIX-207",
+      "migration": "preserve_user_settings_and_merge_or_stock_sha_replace"
+    },
+    {
+      "rel_path": "Fallout2_HD/ddraw.ini",
+      "source": "E:\\FALLOUT Ult pjt\\installer\\release_defaults\\Fallout2_HD\\ddraw.ini",
+      "profile": "hd",
+      "size": 44293,
+      "old_113_sha256": "fa2f0594b1aad02eed8f1bd8cd80344dc855d2e9d9524d63d8f5b4fa33479f89",
+      "old_113_size": 44272,
+      "new_sha256": "c99920ad2657b7949ef0cbb0ba79a00fcceb89cdbb132de8518c3e79ee9b7f78",
+      "channel": "exe_defaults+manual+modpack+installer",
+      "tag": "UWE-1.1.4",
+      "migration": "preserve_user_settings_and_merge_or_stock_sha_replace"
+    }
+  ],
+  "deleted": [
+    {
+      "rel_path": "Fallout2_Gameplay/mods/qa_dyn_blk.dat",
+      "old_110_sha256": "0c92afad73429018f086ed7d0bd44eb8634e60d1cae24d01b1f8ea31a3b5821c",
+      "reason": "Removed since 1.1.0 (already in v1.1.3 deleted list)"
+    }
+  ],
+  "excluded": [
+    {
+      "path": "Fallout2_Gameplay/patch098.dat",
+      "reason": "Local Astra AI-VIC-SULIK experiment"
+    },
+    {
+      "path": "Fallout2_Gameplay/patch099.dat",
+      "reason": "Local telemetry LOCAL-STATS v3"
+    },
+    {
+      "path": "Fallout2_Gameplay/UWE_Analytics/",
+      "reason": "Local telemetry CSV/HTML"
+    },
+    {
+      "path": "Fallout2_Gameplay/mods/uwe_voice_1c_override.dat",
+      "reason": "Local 1C override (105 MB, not in mods_order.txt)"
+    },
+    {
+      "path": "Fallout2_Gameplay/fallout2.hrp",
+      "reason": "Patched derivative of vanilla fallout2.exe (excluded from modpack)"
+    },
+    {
+      "path": "Fallout2_Gameplay/Play_Fallout2.bat",
+      "reason": "Local shortcut (not in allowlist)"
+    },
+    {
+      "path": "Fallout2_HD/Play_Dustlight.bat",
+      "reason": "Local shortcut (not in allowlist)"
+    },
+    {
+      "path": "Fallout2_HD/hd_art_missing.txt",
+      "reason": "Local diagnostic report"
+    },
+    {
+      "path": "E:\\FALLOUT Ult pjt\\Fallout2_NextGen_Launcher.exe",
+      "reason": "Stale 126 MB root EXE (revoked key aa048e5c...)"
+    },
+    {
+      "path": "*/DATA/SAVEGAME/*, */ddraw.ini (live), */fallout2.cfg (live), Backups/*, *.log, *.key, *.pem",
+      "reason": "Personal/runtime/secrets"
+    }
+  ],
+  "inputs": {
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/abjason.msg": [
+      "FIX-202",
+      "424562acc5d9c4c801a87c6f1e9a7e6368718a1d1f4b32c909e2c6c4cee37005"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ccgrdpa.msg": [
+      "FIX-202",
+      "3589ed7c925432559a4a681bacf2cdfc9c216038939361b1e9dfdb9b114d929c"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ccmandr.msg": [
+      "FIX-202",
+      "6e19f0264d76f8421ad3e155a60e7d5f0d97748949fb2861d99035cbb4c3c9c2"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ccmedgrd.msg": [
+      "FIX-202",
+      "3ecea16bc7e8fef587e1d96cd403b1047024e754ef22c6a149b619d1f8688fd2"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ccraul.msg": [
+      "FIX-202",
+      "d718b1cdf51017dcaf5fa207dc80af8241d4dc3a4ce865ee727e74d83974adf1"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/dcderek.msg": [
+      "FIX-202",
+      "765c918d67731218b04fe6793310a72971f62ad7f80efd7b96c86670435e9b40"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/dcmarc.msg": [
+      "FIX-202",
+      "899487e4f96100a986992f46fef32ea335008d7134bddaf3a2f11023aca0c2fa"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/dcmetzge.msg": [
+      "FIX-202",
+      "dd057acdec476176e18ff1f5514ac68edf90b71f1a0d2daaff6275c8f0e18109"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/dcslvgrt.msg": [
+      "FIX-202",
+      "86f0f07eec6b05fe28d5c4c818cb5bcf76160709a9e079f85a7fe006b88d39d2"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/dctyler.msg": [
+      "FIX-202",
+      "d6e7e8d748be38bee07973c1f67cbe4f6566b8c3733decb110b8e2cc0be652f8"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/fcbadger.msg": [
+      "FIX-202",
+      "f17070efb460ae820b719791131097dbfddac57946ca1d7bf914972bc130f77d"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/fcchip.msg": [
+      "FIX-202",
+      "6edd8dd3b94bddb070a68011acbe429631e3bd4650f14cec1d7eb26be51e4ce6"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/gcpacoff.msg": [
+      "FIX-202",
+      "151d687323e96b2c9388483a35297de7c36de455c0ca25a168e68037bff51e6a"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/gcwooz.msg": [
+      "FIX-202",
+      "f4f621e46f6276fc900b4d450d0839d597a90f5790bbf937b261a05be40b731a"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/hcchad.msg": [
+      "FIX-202",
+      "eb3cc12b2c99ee4ecbeda5881073ba0d85cf0b4f14a2847b01ac440d4fe59f6c"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncactres.msg": [
+      "FIX-202",
+      "eecae90443ec782981f4f4c0c8e2a532c9bcf22baff64e1819fec89a9f5a7ac0"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncbisgrd.msg": [
+      "FIX-202",
+      "6e3e511a6bfcd62c6e73ec839620d4f40bf4e845148dc0ecd022a4655a3792a5"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncbishop.msg": [
+      "FIX-202",
+      "ce0d246e80fa0c113f663566b17b0a08df1de5970850f758d979a6b7aa184415"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncbismen.msg": [
+      "FIX-202",
+      "fa486d116017d13524e15898acb759fc7f93659ea9bba848726b59228ceef859"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/nccasbou.msg": [
+      "FIX-202",
+      "b0a7951d3000bc7f74d3d2181d9e799ee836f09368f57a030b3d6932553b8492"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/nccorbro.msg": [
+      "FIX-202",
+      "f1f697d64de49cb0f71d81539a0196e5bfc7a56d59181e955cda9692638c8c28"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncfluffe.msg": [
+      "FIX-202",
+      "ca7ac635a5f24c020367bf017b639f0302ac4f5b4024e44a141b6469ef2001ba"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncjules.msg": [
+      "FIX-202",
+      "07f0e4505fa4045369f8bdf7a29b17e2e79bd6d89055361c8adca62741d1a11d"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncmcgee.msg": [
+      "FIX-202",
+      "752fb5e5823c6094a6488df07b640a86697ae3a76245399c3a8ad3ec576efe51"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncmormen.msg": [
+      "FIX-202",
+      "1299d4f6be9096626de038cfaebeb2ef15d159818af9c9e097784c6c1cc4021c"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncmyrgrd.msg": [
+      "FIX-202",
+      "2b4f4c646a83837443a57f57ee632fa5451f17fead38d1f9bc18605e9de5080f"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncpimp.msg": [
+      "FIX-202",
+      "28d21e0b14fba40e2d142ce0d9252304e72ee3f58c39f3523088b75227dd9d42"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncprosti.msg": [
+      "FIX-202",
+      "f83c81e660c02881114668e93c21f6982047d379148457246ec8181ec92a8510"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/nhmyron.msg": [
+      "FIX-202",
+      "66c3bfa10ee69b017a70bfd2671f9d84f5bc22345d05b5c3ad90917ea8bf5b67"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ocariel.msg": [
+      "FIX-202",
+      "4d5381c6312d5de7e0c87b23079671e5327ac0db5131e6abc24a0d0c90604748"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/qccurlng.msg": [
+      "FIX-202",
+      "8bf3f6af55a0d0ce27addd2a0a94ca37b30d831966857ead541254f246923ec4"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/rcdick.msg": [
+      "FIX-202",
+      "bea3479e1453b17672384df74b0eba43ee24c685e03fa6cc7e0e4bf802b7ac7a"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/rchakes.msg": [
+      "FIX-202",
+      "e1d0fd223db7f391e785b8e0946dadc3db66321a67373a95e0ba730e84e7dd74"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/sssign.msg": [
+      "FIX-202",
+      "1a1f4815ba1a08f1c15f22ffdba2d4e5bdbb8e8d30f7ccc256d4871ad9b6dbd7"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/vcrandal.msg": [
+      "FIX-202",
+      "808d58394e71e1e25f5c09c9ecfd065ce6862bed003c2fc9bf3b40205d72374a"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/game/cmbatai2.msg": [
+      "FIX-202",
+      "bea08117651754eb37796ee275a15176fabfdc8eabd401356227d624d13e2b10"
+    ],
+    "Fallout2_Gameplay/mods/status_hud_bleeding.dat": [
+      "FIX-207",
+      "6800d87bfb6c296f6cb3c1dca0ac1f7319ae07ec0b6bc2435bd4f5ac1ac9dc01"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/abjason.msg": [
+      "FIX-202",
+      "424562acc5d9c4c801a87c6f1e9a7e6368718a1d1f4b32c909e2c6c4cee37005"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ccgrdpa.msg": [
+      "FIX-202",
+      "3589ed7c925432559a4a681bacf2cdfc9c216038939361b1e9dfdb9b114d929c"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ccmandr.msg": [
+      "FIX-202",
+      "6e19f0264d76f8421ad3e155a60e7d5f0d97748949fb2861d99035cbb4c3c9c2"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ccmedgrd.msg": [
+      "FIX-202",
+      "3ecea16bc7e8fef587e1d96cd403b1047024e754ef22c6a149b619d1f8688fd2"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ccraul.msg": [
+      "FIX-202",
+      "d718b1cdf51017dcaf5fa207dc80af8241d4dc3a4ce865ee727e74d83974adf1"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/dcderek.msg": [
+      "FIX-202",
+      "765c918d67731218b04fe6793310a72971f62ad7f80efd7b96c86670435e9b40"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/dcmarc.msg": [
+      "FIX-202",
+      "899487e4f96100a986992f46fef32ea335008d7134bddaf3a2f11023aca0c2fa"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/dcmetzge.msg": [
+      "FIX-202",
+      "dd057acdec476176e18ff1f5514ac68edf90b71f1a0d2daaff6275c8f0e18109"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/dcslvgrt.msg": [
+      "FIX-202",
+      "86f0f07eec6b05fe28d5c4c818cb5bcf76160709a9e079f85a7fe006b88d39d2"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/dctyler.msg": [
+      "FIX-202",
+      "d6e7e8d748be38bee07973c1f67cbe4f6566b8c3733decb110b8e2cc0be652f8"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/fcbadger.msg": [
+      "FIX-202",
+      "f17070efb460ae820b719791131097dbfddac57946ca1d7bf914972bc130f77d"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/fcchip.msg": [
+      "FIX-202",
+      "6edd8dd3b94bddb070a68011acbe429631e3bd4650f14cec1d7eb26be51e4ce6"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/gcpacoff.msg": [
+      "FIX-202",
+      "151d687323e96b2c9388483a35297de7c36de455c0ca25a168e68037bff51e6a"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/gcwooz.msg": [
+      "FIX-202",
+      "f4f621e46f6276fc900b4d450d0839d597a90f5790bbf937b261a05be40b731a"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/hcchad.msg": [
+      "FIX-202",
+      "eb3cc12b2c99ee4ecbeda5881073ba0d85cf0b4f14a2847b01ac440d4fe59f6c"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncactres.msg": [
+      "FIX-202",
+      "eecae90443ec782981f4f4c0c8e2a532c9bcf22baff64e1819fec89a9f5a7ac0"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncbisgrd.msg": [
+      "FIX-202",
+      "6e3e511a6bfcd62c6e73ec839620d4f40bf4e845148dc0ecd022a4655a3792a5"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncbishop.msg": [
+      "FIX-202",
+      "ce0d246e80fa0c113f663566b17b0a08df1de5970850f758d979a6b7aa184415"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncbismen.msg": [
+      "FIX-202",
+      "fa486d116017d13524e15898acb759fc7f93659ea9bba848726b59228ceef859"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/nccasbou.msg": [
+      "FIX-202",
+      "b0a7951d3000bc7f74d3d2181d9e799ee836f09368f57a030b3d6932553b8492"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/nccorbro.msg": [
+      "FIX-202",
+      "f1f697d64de49cb0f71d81539a0196e5bfc7a56d59181e955cda9692638c8c28"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncfluffe.msg": [
+      "FIX-202",
+      "ca7ac635a5f24c020367bf017b639f0302ac4f5b4024e44a141b6469ef2001ba"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncjules.msg": [
+      "FIX-202",
+      "07f0e4505fa4045369f8bdf7a29b17e2e79bd6d89055361c8adca62741d1a11d"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncmcgee.msg": [
+      "FIX-202",
+      "752fb5e5823c6094a6488df07b640a86697ae3a76245399c3a8ad3ec576efe51"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncmormen.msg": [
+      "FIX-202",
+      "1299d4f6be9096626de038cfaebeb2ef15d159818af9c9e097784c6c1cc4021c"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncmyrgrd.msg": [
+      "FIX-202",
+      "2b4f4c646a83837443a57f57ee632fa5451f17fead38d1f9bc18605e9de5080f"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncpimp.msg": [
+      "FIX-202",
+      "28d21e0b14fba40e2d142ce0d9252304e72ee3f58c39f3523088b75227dd9d42"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncprosti.msg": [
+      "FIX-202",
+      "f83c81e660c02881114668e93c21f6982047d379148457246ec8181ec92a8510"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/nhmyron.msg": [
+      "FIX-202",
+      "66c3bfa10ee69b017a70bfd2671f9d84f5bc22345d05b5c3ad90917ea8bf5b67"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ocariel.msg": [
+      "FIX-202",
+      "4d5381c6312d5de7e0c87b23079671e5327ac0db5131e6abc24a0d0c90604748"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/qccurlng.msg": [
+      "FIX-202",
+      "8bf3f6af55a0d0ce27addd2a0a94ca37b30d831966857ead541254f246923ec4"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/rcdick.msg": [
+      "FIX-202",
+      "bea3479e1453b17672384df74b0eba43ee24c685e03fa6cc7e0e4bf802b7ac7a"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/rchakes.msg": [
+      "FIX-202",
+      "e1d0fd223db7f391e785b8e0946dadc3db66321a67373a95e0ba730e84e7dd74"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/sssign.msg": [
+      "FIX-202",
+      "1a1f4815ba1a08f1c15f22ffdba2d4e5bdbb8e8d30f7ccc256d4871ad9b6dbd7"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/vcrandal.msg": [
+      "FIX-202",
+      "808d58394e71e1e25f5c09c9ecfd065ce6862bed003c2fc9bf3b40205d72374a"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/game/cmbatai2.msg": [
+      "FIX-202",
+      "bea08117651754eb37796ee275a15176fabfdc8eabd401356227d624d13e2b10"
+    ],
+    "launcher_nextgen/ui/assets/new_reno_hero.webp": [
+      "UWE-1.1.4",
+      "dd9be23b86654d7476734be7cf1585188082bf87da02989f295bee09d8d11a84"
+    ],
+    "launcher_nextgen/ui/assets/posters/angela.webp": [
+      "UWE-1.1.4",
+      "9f53d370c7a62551a7fb3bd063d5279c2994f23d75925cb6d47a3bdcb80459cb"
+    ],
+    "launcher_nextgen/ui/assets/posters/armor.webp": [
+      "UWE-1.1.4",
+      "74cce37b7834d0e93753336c219590db5a54863371a6ed8e946f459169a1acf1"
+    ],
+    "launcher_nextgen/ui/assets/posters/audio_unlocked.webp": [
+      "UWE-1.1.4",
+      "55929a99f4de43dbf450837d9c3b7f58e9c3442c4cc14e61c646df61b363d36d"
+    ],
+    "launcher_nextgen/ui/assets/posters/balance_switch.webp": [
+      "UWE-1.1.4",
+      "09b1b5f7370a2c517d176426eaed3feb77c1e24b0bff93d25ebbc8f738200711"
+    ],
+    "launcher_nextgen/ui/assets/posters/cassidy.webp": [
+      "UWE-1.1.4",
+      "079e92ad4e64b1f289e268899cf2ee931904a8c350f8565f915d73b53d25e1fc"
+    ],
+    "launcher_nextgen/ui/assets/posters/combat_ballistics.webp": [
+      "UWE-1.1.4",
+      "30408642e5f7f68fda84b4d6830b41dea2340b2c31a19a0830edf522cdf3cc86"
+    ],
+    "launcher_nextgen/ui/assets/posters/community_fixes.webp": [
+      "UWE-1.1.4",
+      "cf2672784a131bea7859f85a050dd3d7580d1091a713db72eec3964b082e0dcd"
+    ],
+    "launcher_nextgen/ui/assets/posters/companion_roles_expansion.webp": [
+      "UWE-1.1.4",
+      "a981bea62db539bb8303c49b26691ed124f83e6e4e8d9c9cac17af94b755fbd0"
+    ],
+    "launcher_nextgen/ui/assets/posters/crafting.webp": [
+      "UWE-1.1.4",
+      "d81e7f7019d41bf5b247b46dc3e656c7021cfd67a9af14445dbe5b0b90d1ac51"
+    ],
+    "launcher_nextgen/ui/assets/posters/damage.webp": [
+      "UWE-1.1.4",
+      "72b59b3c9828312d807b4a1bff6e24523224bef15901b6a208dfde615910d1fa"
+    ],
+    "launcher_nextgen/ui/assets/posters/dlc_locations_craft.webp": [
+      "UWE-1.1.4",
+      "0e232ab7eb53d7e8f6924d896aac713e0c31a43f4f4080157c268c770c2e6b43"
+    ],
+    "launcher_nextgen/ui/assets/posters/doors.webp": [
+      "UWE-1.1.4",
+      "3334c030a7fa00e75f732c1f7aed61b143d8164e504443a63828d8065c6e5d4f"
+    ],
+    "launcher_nextgen/ui/assets/posters/dustlight.webp": [
+      "UWE-1.1.4",
+      "e96f5265bafe033bd493d351fd209123af5da8cf8ab1eb88f61acd09fc5b003f"
+    ],
+    "launcher_nextgen/ui/assets/posters/dynamic_theft.webp": [
+      "UWE-1.1.4",
+      "16226f33a83d9c4784db0376fe3e3a10510cf60528145998e3679aa7f2aa1c0f"
+    ],
+    "launcher_nextgen/ui/assets/posters/encounters.webp": [
+      "UWE-1.1.4",
+      "c5c168924573ba45fbe7b270086fbc8664e07175ffb5881af3489d591d17ee09"
+    ],
+    "launcher_nextgen/ui/assets/posters/foxx_pack.webp": [
+      "UWE-1.1.4",
+      "ec69da347606439bcc0bf7daae54028ced30e0e8ee1d7cd6033af250f2caef11"
+    ],
+    "launcher_nextgen/ui/assets/posters/graphics.webp": [
+      "UWE-1.1.4",
+      "8f24b930d39973ab7b90627495b9aaa0c00a0fc3cf27dc01a0ffe7dfa068a099"
+    ],
+    "launcher_nextgen/ui/assets/posters/highwayman.webp": [
+      "UWE-1.1.4",
+      "66d9dce631d0c0f626d862c54081be77694050c7fd471139b465a381fac2c8cf"
+    ],
+    "launcher_nextgen/ui/assets/posters/honest_loot_barter.webp": [
+      "UWE-1.1.4",
+      "8b08b0333bf08b02f2958f3a8c6b25261d9a483b28187eca0c1d82a74f869424"
+    ],
+    "launcher_nextgen/ui/assets/posters/hunting.webp": [
+      "UWE-1.1.4",
+      "e895f90baccf80213c5495a96ef4a8cd420d0f3c8176c5bb003f035d2ec97776"
+    ],
+    "launcher_nextgen/ui/assets/posters/inventory.webp": [
+      "UWE-1.1.4",
+      "28cb1a23b773030950649590c289538120276ebc5f15f3e9c3a4bb1c1ce44a46"
+    ],
+    "launcher_nextgen/ui/assets/posters/keys_help.webp": [
+      "UWE-1.1.4",
+      "9de4ee824daea2f2dc3a1d5b6d01a672de5476ea10b936b0e0b2ab4b7d0b18bf"
+    ],
+    "launcher_nextgen/ui/assets/posters/last_stand_ai.webp": [
+      "UWE-1.1.4",
+      "2d4070d710d1d38c0f34570d9d8f467a5efc04c3116fabb1c9d8ea43ddc7ba3b"
+    ],
+    "launcher_nextgen/ui/assets/posters/llb_skills_quests.webp": [
+      "UWE-1.1.4",
+      "50a1a200391cc0ff622877527d0da0ef30938edc6538543ae652fe32aad634a6"
+    ],
+    "launcher_nextgen/ui/assets/posters/mapblur.webp": [
+      "UWE-1.1.4",
+      "57567a95505fa5a20dddacb8ac5776b5822de293522b638540cae0806444f800"
+    ],
+    "launcher_nextgen/ui/assets/posters/marcus.webp": [
+      "UWE-1.1.4",
+      "bb005091cba82c406226ca3f8ff1b1fd41ee3a9f31b4af5d7ed0de69e293b3a4"
+    ],
+    "launcher_nextgen/ui/assets/posters/master_patch.webp": [
+      "UWE-1.1.4",
+      "151ba7142b0925bc00dd441c44bb1d387709b4aea6b085d360ed771d23ad0551"
+    ],
+    "launcher_nextgen/ui/assets/posters/miria.webp": [
+      "UWE-1.1.4",
+      "18db5a5cfee3751a0db09f6bcdffe58c277ad296b1a84682f6bb6c01fd8b374f"
+    ],
+    "launcher_nextgen/ui/assets/posters/music.webp": [
+      "UWE-1.1.4",
+      "cdc7da80be9fed735438006112301528b79d4f39ba1b9b9056a8a9e7bba19d99"
+    ],
+    "launcher_nextgen/ui/assets/posters/npc_variety.webp": [
+      "UWE-1.1.4",
+      "69406583fb6626f91b05d62c1643615f19d824a1b3d6245fdbbb8275d7491278"
+    ],
+    "launcher_nextgen/ui/assets/posters/party_equip.webp": [
+      "UWE-1.1.4",
+      "4cb3dcc168e2b2a9252da3911a8775160cbfa33e7ae73ac6c7777f00899cfabc"
+    ],
+    "launcher_nextgen/ui/assets/posters/party_orders.webp": [
+      "UWE-1.1.4",
+      "8171b97bd6485d3a557a7d8b72ea793eb0270d57e0604c7b03be55be1abebc11"
+    ],
+    "launcher_nextgen/ui/assets/posters/perks_special_revival.webp": [
+      "UWE-1.1.4",
+      "97cd717939e1144264607aa608d960c5e6be282957f957b2bdec9de0a1509af6"
+    ],
+    "launcher_nextgen/ui/assets/posters/pip_timers.webp": [
+      "UWE-1.1.4",
+      "a69031b395d45658027c96119a0c21f839d00eef49c724c8d7d7cb5c73b14c53"
+    ],
+    "launcher_nextgen/ui/assets/posters/qol_interface.webp": [
+      "UWE-1.1.4",
+      "29f77fdd24fbbb79b77abf1a0938a01103138a3b761141297b2386c8308e44f0"
+    ],
+    "launcher_nextgen/ui/assets/posters/rpg_balance_2026.webp": [
+      "UWE-1.1.4",
+      "372708280638d939da4af9bbcac5124c783220c1f8b7531864a42acfe5138770"
+    ],
+    "launcher_nextgen/ui/assets/posters/rpu.webp": [
+      "UWE-1.1.4",
+      "78439427297d2ef519cec93a626fd52c13a56b7cbf0fa55b3afb7bbeff33ba57"
+    ],
+    "launcher_nextgen/ui/assets/posters/rpu_explosions_stranger.webp": [
+      "UWE-1.1.4",
+      "54e0da8262528a1d5e50cd106ed8a880e465a75f535c4cb9201f66f57ec6edb3"
+    ],
+    "launcher_nextgen/ui/assets/posters/sfall.webp": [
+      "UWE-1.1.4",
+      "f27c70f93526b3ab44c1c1610080af9d51c7f60b3b411a93ec3ab940ddbf671e"
+    ],
+    "launcher_nextgen/ui/assets/posters/smooth_arrow.webp": [
+      "UWE-1.1.4",
+      "242dfb662c41734a2a5ab1de6099e348b0ca1ff69e29f749de0e5b0183342462"
+    ],
+    "launcher_nextgen/ui/assets/posters/stance_night_combat.webp": [
+      "UWE-1.1.4",
+      "e0f6e07f30363716567b4f26c945d9cb49d3db1d69870cd59c9ea157c0c8f846"
+    ],
+    "launcher_nextgen/ui/assets/posters/status_hud_bleeding.webp": [
+      "FIX-207",
+      "344f480c6b8ee60a4415c17502aa6e5ed2ac4e956f2c615b83af4d29c5a63f7f"
+    ],
+    "launcher_nextgen/ui/assets/posters/survival_medicine_revive.webp": [
+      "UWE-1.1.4",
+      "85aa1ebfc920a9043e4e7a2c424eed156299f2acd24fb8a420cceaaa5beb29a2"
+    ],
+    "launcher_nextgen/ui/assets/posters/tactical_combat_ai.webp": [
+      "UWE-1.1.4",
+      "70fe6b28fbeb0a829c964c949717f634fd715d36a4d977b1ed7bc291d675a643"
+    ],
+    "launcher_nextgen/ui/assets/posters/tactical_encounters.webp": [
+      "UWE-1.1.4",
+      "7d32c99609976a8517afa1e030b2bdf351eab025dd7dac53cb56eb25a0757744"
+    ],
+    "launcher_nextgen/ui/assets/posters/tactical_highlight.webp": [
+      "UWE-1.1.4",
+      "750dee6613583b58ade5695c22a3c94b998a24ede40210805a5cbc015658cfa3"
+    ],
+    "launcher_nextgen/ui/assets/posters/tactical_hud_qol.webp": [
+      "UWE-1.1.4",
+      "9b9cb80300681b8ce6ef1c18f9ec18294757a4d0a12172f18e4e5e56e82b041d"
+    ],
+    "launcher_nextgen/ui/assets/posters/tactical_lootable_armor.webp": [
+      "UWE-1.1.4",
+      "7453fdb1853adc719ec4660bfca96aa58e67c4c50463a35b18df7162a398e4ad"
+    ],
+    "launcher_nextgen/ui/assets/posters/talking_heads.webp": [
+      "UWE-1.1.4",
+      "bf64c519e486fd2f6e6d7587c78be3a49318f02a7d36ade4cb95ce15e365420b"
+    ],
+    "launcher_nextgen/ui/assets/posters/town_law_nonlethal.webp": [
+      "UWE-1.1.4",
+      "cda9945f94c7095ee160eb9ea72b742196535c31ccfb14560b5b44aa6a81c160"
+    ],
+    "launcher_nextgen/ui/assets/posters/track_b_vaultvox.webp": [
+      "UWE-1.1.4",
+      "5229867e2f5732dd25887ff301d25176b1357f58a6383d1222fee026c8af8a93"
+    ],
+    "launcher_nextgen/ui/assets/posters/uncensored.webp": [
+      "UWE-1.1.4",
+      "ac01f00222615c982eea1643210d157a185139d9bd32dff30ce4115f403db1e5"
+    ],
+    "launcher_nextgen/ui/assets/posters/upu.webp": [
+      "UWE-1.1.4",
+      "3d45de5c38a01e2292d676b17c293e167029c4ccfd455905d5806ed792dd2d62"
+    ],
+    "launcher_nextgen/ui/assets/posters/wasteland_voices.webp": [
+      "UWE-1.1.4",
+      "f0b9867be066bb801126771b126d09054714a6156d940988f1ad56f3a5868f07"
+    ],
+    "launcher_nextgen/ui/assets/posters/weapons.webp": [
+      "UWE-1.1.4",
+      "a620b2e8a01f9c70d15d8acf2b79426e5e894fe1394c91e927229ae39fcbb622"
+    ],
+    "launcher_nextgen/ui/assets/posters/world_replayability_v11.webp": [
+      "UWE-1.1.4",
+      "0b6b7e56f51d61a3b542b159d23b01c6c3f8e8c3b9b64d402ce57d21117d39ce"
+    ],
+    "launcher_nextgen/ui/assets/posters/worldmap.webp": [
+      "UWE-1.1.4",
+      "d843200c481a9645769a135d63547555597eb8be0fd96e9c31b9f54d068ad8df"
+    ],
+    "CHANGELOG_2026.txt": [
+      "UWE-1.1.4",
+      "0db7e8bcaabc09ff3729b85b84c7204cf901d048249e05762fd2d418941d007e"
+    ],
+    "Fallout2_Gameplay/CHANGELOG_2026.txt": [
+      "UWE-1.1.4",
+      "0db7e8bcaabc09ff3729b85b84c7204cf901d048249e05762fd2d418941d007e"
+    ],
+    "Fallout2_Gameplay/mods/DB_Enchanced_Miria.dat": [
+      "FIX-203",
+      "1b9e6425390eab72aebd62527e9aed990d2f8f4617f5bf96dbb35a9f4c4eaad1"
+    ],
+    "Fallout2_Gameplay/mods/combat_ballistics.dat": [
+      "FIX-207",
+      "30428d6bb01a614b4b26f505f9c10c6fe4e383b703a7429c34bfe0cc013c6743"
+    ],
+    "Fallout2_Gameplay/mods/ecco_top_compat.dat": [
+      "FIX-207",
+      "56db372eb7682d9b957c23901f18718040ef544d974641ad442b89c71d10292e"
+    ],
+    "Fallout2_Gameplay/mods/qa_ecCo_apcost_fix.dat": [
+      "FIX-207",
+      "c82c90cffdd5f8e5f23c35efafea5da1438f9a33b75ac0dff84565bba67e080a"
+    ],
+    "Fallout2_Gameplay/mods/qa_medicine_nagor_revive.dat": [
+      "FIX-207",
+      "ccd7f64af18cc75c1b86cc3dc60505076f2135f854e8653eba21c0af6d068372"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/english/game/scrnset.msg": [
+      "FIX-203",
+      "150f27447e82c6529959b1388861085c96ded071e18475a87159adb98b5b5725"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/dcjoey.msg": [
+      "FIX-202",
+      "8db94402f47dda1f837dd75efb9cc2c419cc8acf9492ff9ab076b97ad1f5a042"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ecbandit.msg": [
+      "FIX-202",
+      "10784ff5716e2a8672cb4e0bf7e0284a638c8c6e6aa5cb0eef0bfe174722d6e1"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/fccrocke.msg": [
+      "FIX-202",
+      "9925bbb506edf0ba4818744b1abad20c0af8a9ca24162b7de378c63953d0f747"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncangbis.msg": [
+      "FIX-202",
+      "b01a445c2a1153f354dab31cf6fdae6868abc32aeb7767c7ee95879fe4b7e29f"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncmason.msg": [
+      "FIX-202",
+      "b5cc3d5a6661dea8fde1b18c57abb0ce42ae534e3c003a9c33047c09c3e3e903"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/abjason.msg": [
+      "FIX-202",
+      "79c1aef28fb9a7459882839db54eb6d7a32ab6d32143899e5d2e7fad3c5fe790"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ccgrdpa.msg": [
+      "FIX-202",
+      "642c7cb8d2b7dadb89cd89d388f7114b3ecf4aa042917c07af8f8594a377a899"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ccmedgrd.msg": [
+      "FIX-202",
+      "1357e37f5ac9166a0c30c8e0f020000de5573e7c70cea6f95c8cf00f0a404942"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dcderek.msg": [
+      "FIX-202",
+      "2eff614ddf1a15ca17adff84205d01f4770974f1a2b69d0af15e892ea7ee359f"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dcjoey.msg": [
+      "FIX-202",
+      "d16fed6074cbecd4927e9514efbf7b3c6cb6b3958d530b50b830723e51b42239"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dcmetzge.msg": [
+      "FIX-202",
+      "7e8ece5aff22686e220b55eeeb8f3ef3aab0249d20a75c3ddef09a5a00d6b413"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dctyler.msg": [
+      "FIX-202",
+      "74627c27e14ed872e1e620bbb03fc288d625a793e737eab53e5b8fcdf02e55d4"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/gcpacoff.msg": [
+      "FIX-202",
+      "9f22217722a9b7e49ac056babdceab7919e2f744ddd2e94222347b5f86ffc3b2"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/gcwooz.msg": [
+      "FIX-202",
+      "b0ec77959de9d5cfcea18f0314150616123f0a31889fb9240f9deb6016461808"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/hcchad.msg": [
+      "FIX-202",
+      "d3f448573a56ab1dd9bd3f1ebcafae2099c2b171f30247062a203e28c557861c"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncactres.msg": [
+      "FIX-202",
+      "d9b8b3f63af843a52dbd96c8c6aa66ebae93c3eedcc7dbf52b1543ee28b02e47"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncbisgrd.msg": [
+      "FIX-202",
+      "82aebc5bd2e004f6f9b89dca9b4256c96557026df32b141c522c0c6c87295276"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncbishop.msg": [
+      "FIX-202",
+      "8a901fc68bb0955128c36efa0e316008c35399e2f7bfb2c72fb60cca3ad30934"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncbismen.msg": [
+      "FIX-202",
+      "7653608957abc6c1d3081048a29b9f71473593cabfc832836b6c43ecd7522a30"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/nccorbro.msg": [
+      "FIX-202",
+      "4f7bda4b729be595fb5419adf0de28e72256a1eba71e2c5c531af4ce97760e61"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncjules.msg": [
+      "FIX-202",
+      "a491726d06451344f4825c042a813d61b01158859e7ddd58eb6fee39758f6569"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncmason.msg": [
+      "FIX-202",
+      "63e593f39b3b50a304d95f01b629e6e18dd83008f351e0c74078b8b9744fc61e"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncmcgee.msg": [
+      "FIX-202",
+      "9ca46ecc6443f22e7e0bcec40ef9364aa31da2f5c39047765114108ae3fe88b5"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncmormen.msg": [
+      "FIX-202",
+      "345dd0e1b8b3d14195aac6f582726fb403041de8cc32289a1cd3084837282426"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncmyrgrd.msg": [
+      "FIX-202",
+      "2daf6386cd9c9a529d3d7ff77bc8afb305084c8a001b8398a670a562f1151af4"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/qccurlng.msg": [
+      "FIX-202",
+      "b49a409bbca2fe12afd8343cb42a323530d2314794431b2dd83c63fc3c6ae529"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/rcdick.msg": [
+      "FIX-202",
+      "df4ea2056452cf51903f4fb189f3ec69cfaf40c39c0b589f47760346f233667d"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/rchakes.msg": [
+      "FIX-202",
+      "6b74316031eac1dd0a4a3b344a6ab56fa9b481385920d753422f72012e84597d"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/vcrandal.msg": [
+      "FIX-202",
+      "e750e186c6ae041530351da8eb4cca43d019629b6fa59f4c824bb249a886cf5e"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/game/combat.msg": [
+      "UWE-1.1.4",
+      "56e327b9ca8b47e283ed3ce3fab5e115e5d865c9440d5d368ecdb086d0811a93"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/game/combatai.msg": [
+      "FIX-202",
+      "7036e5af84d9ee3cdd1ec61d6c213186a59f6cdbb0e9b09ff3f696d1bb3d4d9b"
+    ],
+    "Fallout2_Gameplay/mods/turn07_gameplay_fixes.dat": [
+      "FIX-203",
+      "c27f73f0fe02f7079210b4a2b986981b66023fd22ca8db720a9124ff57286283"
+    ],
+    "Fallout2_HD/CHANGELOG_2026.txt": [
+      "UWE-1.1.4",
+      "0db7e8bcaabc09ff3729b85b84c7204cf901d048249e05762fd2d418941d007e"
+    ],
+    "Fallout2_HD/mods/DB_Enchanced_Miria.dat": [
+      "FIX-203",
+      "1b9e6425390eab72aebd62527e9aed990d2f8f4617f5bf96dbb35a9f4c4eaad1"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/english/game/scrnset.msg": [
+      "FIX-203",
+      "150f27447e82c6529959b1388861085c96ded071e18475a87159adb98b5b5725"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/dcjoey.msg": [
+      "FIX-202",
+      "8db94402f47dda1f837dd75efb9cc2c419cc8acf9492ff9ab076b97ad1f5a042"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ecbandit.msg": [
+      "FIX-202",
+      "10784ff5716e2a8672cb4e0bf7e0284a638c8c6e6aa5cb0eef0bfe174722d6e1"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/fccrocke.msg": [
+      "FIX-202",
+      "9925bbb506edf0ba4818744b1abad20c0af8a9ca24162b7de378c63953d0f747"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncangbis.msg": [
+      "FIX-202",
+      "b01a445c2a1153f354dab31cf6fdae6868abc32aeb7767c7ee95879fe4b7e29f"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog/ncmason.msg": [
+      "FIX-202",
+      "b5cc3d5a6661dea8fde1b18c57abb0ce42ae534e3c003a9c33047c09c3e3e903"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/abjason.msg": [
+      "FIX-202",
+      "79c1aef28fb9a7459882839db54eb6d7a32ab6d32143899e5d2e7fad3c5fe790"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ccgrdpa.msg": [
+      "FIX-202",
+      "642c7cb8d2b7dadb89cd89d388f7114b3ecf4aa042917c07af8f8594a377a899"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ccmedgrd.msg": [
+      "FIX-202",
+      "1357e37f5ac9166a0c30c8e0f020000de5573e7c70cea6f95c8cf00f0a404942"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dcderek.msg": [
+      "FIX-202",
+      "2eff614ddf1a15ca17adff84205d01f4770974f1a2b69d0af15e892ea7ee359f"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dcjoey.msg": [
+      "FIX-202",
+      "d16fed6074cbecd4927e9514efbf7b3c6cb6b3958d530b50b830723e51b42239"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dcmetzge.msg": [
+      "FIX-202",
+      "7e8ece5aff22686e220b55eeeb8f3ef3aab0249d20a75c3ddef09a5a00d6b413"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/dctyler.msg": [
+      "FIX-202",
+      "74627c27e14ed872e1e620bbb03fc288d625a793e737eab53e5b8fcdf02e55d4"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/gcpacoff.msg": [
+      "FIX-202",
+      "9f22217722a9b7e49ac056babdceab7919e2f744ddd2e94222347b5f86ffc3b2"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/gcwooz.msg": [
+      "FIX-202",
+      "b0ec77959de9d5cfcea18f0314150616123f0a31889fb9240f9deb6016461808"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/hcchad.msg": [
+      "FIX-202",
+      "d3f448573a56ab1dd9bd3f1ebcafae2099c2b171f30247062a203e28c557861c"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncactres.msg": [
+      "FIX-202",
+      "d9b8b3f63af843a52dbd96c8c6aa66ebae93c3eedcc7dbf52b1543ee28b02e47"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncbisgrd.msg": [
+      "FIX-202",
+      "82aebc5bd2e004f6f9b89dca9b4256c96557026df32b141c522c0c6c87295276"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncbishop.msg": [
+      "FIX-202",
+      "8a901fc68bb0955128c36efa0e316008c35399e2f7bfb2c72fb60cca3ad30934"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncbismen.msg": [
+      "FIX-202",
+      "7653608957abc6c1d3081048a29b9f71473593cabfc832836b6c43ecd7522a30"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/nccorbro.msg": [
+      "FIX-202",
+      "4f7bda4b729be595fb5419adf0de28e72256a1eba71e2c5c531af4ce97760e61"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncjules.msg": [
+      "FIX-202",
+      "a491726d06451344f4825c042a813d61b01158859e7ddd58eb6fee39758f6569"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncmason.msg": [
+      "FIX-202",
+      "63e593f39b3b50a304d95f01b629e6e18dd83008f351e0c74078b8b9744fc61e"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncmcgee.msg": [
+      "FIX-202",
+      "9ca46ecc6443f22e7e0bcec40ef9364aa31da2f5c39047765114108ae3fe88b5"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncmormen.msg": [
+      "FIX-202",
+      "345dd0e1b8b3d14195aac6f582726fb403041de8cc32289a1cd3084837282426"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/ncmyrgrd.msg": [
+      "FIX-202",
+      "2daf6386cd9c9a529d3d7ff77bc8afb305084c8a001b8398a670a562f1151af4"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/qccurlng.msg": [
+      "FIX-202",
+      "b49a409bbca2fe12afd8343cb42a323530d2314794431b2dd83c63fc3c6ae529"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/rcdick.msg": [
+      "FIX-202",
+      "df4ea2056452cf51903f4fb189f3ec69cfaf40c39c0b589f47760346f233667d"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/rchakes.msg": [
+      "FIX-202",
+      "6b74316031eac1dd0a4a3b344a6ab56fa9b481385920d753422f72012e84597d"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/vcrandal.msg": [
+      "FIX-202",
+      "e750e186c6ae041530351da8eb4cca43d019629b6fa59f4c824bb249a886cf5e"
+    ],
+    "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/game/combatai.msg": [
+      "FIX-202",
+      "d750466fa9771ace3aaf9334aec38811389d56dad823652f818a26f2536f111c"
+    ],
+    "Fallout2_HD/mods/turn07_hd_common_fixes.dat": [
+      "FIX-203",
+      "bc76cafba398229e6a43cbe5f200d0f61423b327a38c77e3a3f074a6f5f4b86a"
+    ],
+    "Fallout2_NextGen_Launcher.exe": [
+      "UWE-1.1.4",
+      "0eca492fd070918984e8fc8b86f8a1428fcc22008d47a78acedfc6dfb67880fb"
+    ],
+    "MASTER_CHANGELOG.md": [
+      "UWE-1.1.4",
+      "0d45ae01df5a4f02737132a34c63df18e3f358239daddafd17f57c32848d853d"
+    ],
+    "balance_presets/rework_2026/ecco_config/combat.ini": [
+      "FIX-207",
+      "fa7e96639fad2849562853c45018cdc1f5b77bd4887ff74170c64902842f4550"
+    ],
+    "balance_presets/rework_2026/ecco_config/misc.ini": [
+      "UWE-1.1.4",
+      "141a16a8fbdc94dfb4258f6fbbe05d9cbff57a1c5102a0aa12b96c3740dc9bc7"
+    ],
+    "balance_presets/rework_2026/mods/dynamic_theft.ini": [
+      "UWE-1.1.4",
+      "1c685ec85d506911c9a93d647e90631bc87c05eb288cdb6a209fc0a868161a53"
+    ],
+    "balance_presets/rework_2026/sfall/perks.ini": [
+      "FIX-207",
+      "3f68564847f1afc64827c7ac2331c84c97ab42285e24e35e8552c29316fc4e42"
+    ],
+    "checksums.json": [
+      "UWE-1.1.4",
+      "783fe84e3f119ba2ee2ba4553421c555162369c26c24204ac902f4c216b41361"
+    ],
+    "launcher_nextgen/ui/assets/vault_boy_pipboy_crt.jpg": [
+      "UWE-1.1.4",
+      "89e18177be78ca40b3b8b407bc267ac0646c97ff87e7d81cdde1f541247a6a0c"
+    ],
+    "launcher_nextgen/ui/assets/vault_boy_thumbsup.png": [
+      "UWE-1.1.4",
+      "ce54c61645abc6dcaedcdcca808cc4598666568b79a760c9fd09474d62913033"
+    ],
+    "launcher_nextgen/ui/css/authentic-crt.css": [
+      "UWE-1.1.4",
+      "b34ebaa7f99fa13d3007406705d5edde0dbd3c8d7827e92f84ee1a8f2bab102a"
+    ],
+    "launcher_nextgen/ui/css/components.css": [
+      "UWE-1.1.4",
+      "96f571a69402745efa2abc8753a381c2a3cdde9f89b552ec1ca14c8c83eda0af"
+    ],
+    "launcher_nextgen/ui/index.html": [
+      "UWE-1.1.4",
+      "087a90844e2540d9cbc85df4fd858d6f896ab4628c491c943c3ad75e48dea72a"
+    ],
+    "launcher_nextgen/ui/js/app.js": [
+      "UWE-1.1.4",
+      "25bce03b750d932d36c344be1a32caa28b7bc41f3ed1290ed59b1c68658bd7db"
+    ],
+    "launcher_nextgen/ui/js/i18n.js": [
+      "UWE-1.1.4",
+      "a33371d94cb7ea85420ce294df14460d7716870dda21e9310faf65b2580a3e37"
+    ],
+    "launcher_nextgen/ui/js/mods_data.js": [
+      "UWE-1.1.4",
+      "3b13bb9cefe0b4614100e6f4f03ed19e576e66d9bd49140f79315b38f53844b7"
+    ],
+    "version.json": [
+      "UWE-1.1.4",
+      "d3b86ffba50a81f2052a99579ea89d4afb761146c601ecb7971e34202dd320b5"
+    ],
+    "Fallout2_Gameplay/ddraw.ini": [
+      "UWE-1.1.4",
+      "3b676c3e4ccecf962d6ce58b58c475b74f6c4b7c69aa7d7c200153c5c4c5a97b"
+    ],
+    "Fallout2_Gameplay/ecco_config/combat.ini": [
+      "FIX-207",
+      "fa7e96639fad2849562853c45018cdc1f5b77bd4887ff74170c64902842f4550"
+    ],
+    "Fallout2_Gameplay/mods/combat_ballistics.ini": [
+      "UWE-1.1.4",
+      "9c5aeaeb8617ea16eee3564d8ba6170a23dae5e7fdee9626ce001b44e631d631"
+    ],
+    "Fallout2_Gameplay/mods/companion_revive.ini": [
+      "UWE-1.1.4",
+      "3ce3684a53932eade878d4fac08f5890fcbb4477c4dae41806f676119187fd41"
+    ],
+    "Fallout2_Gameplay/mods/dynamic_theft.ini": [
+      "UWE-1.1.4",
+      "1c685ec85d506911c9a93d647e90631bc87c05eb288cdb6a209fc0a868161a53"
+    ],
+    "Fallout2_Gameplay/mods/mods_order.txt": [
+      "UWE-1.1.4",
+      "e4ad712974ad74f3c102d5181fb2b0c85b9f4a550ca1b8d35906a1caa99b2d55"
+    ],
+    "Fallout2_Gameplay/mods/npc_variety.ini": [
+      "UWE-1.1.4",
+      "11515fb65e3d68fa97aa746496ad824102e009591404617420c09b415d0a2c61"
+    ],
+    "Fallout2_Gameplay/mods/party_equip.ini": [
+      "UWE-1.1.4",
+      "3876e6bab9ee510beb434d182c2f9d24e0abcc8194c8092a728a612d286486a4"
+    ],
+    "Fallout2_Gameplay/mods/rpg_balance_2026.ini": [
+      "UWE-1.1.4",
+      "2c57dc8b0f8358920b91a57d9d2b098a5ee4504457ca37e4f652be8caa4f46b8"
+    ],
+    "Fallout2_Gameplay/mods/status_hud_bleeding.ini": [
+      "FIX-207",
+      "bac9ec670f0d3e206da66004733c877aeecad6d856d801c0605acedbfd6618a8"
+    ],
+    "Fallout2_Gameplay/mods/survival_rest.ini": [
+      "UWE-1.1.4",
+      "91ab292c7fc3ed0e90b592e96c1c20835c01ceb4d2509d837790b35a773c3be0"
+    ],
+    "Fallout2_Gameplay/sfall/perks.ini": [
+      "FIX-207",
+      "3f68564847f1afc64827c7ac2331c84c97ab42285e24e35e8552c29316fc4e42"
+    ],
+    "Fallout2_HD/ddraw.ini": [
+      "UWE-1.1.4",
+      "c99920ad2657b7949ef0cbb0ba79a00fcceb89cdbb132de8518c3e79ee9b7f78"
+    ]
+  }
+}

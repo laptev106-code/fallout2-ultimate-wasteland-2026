@@ -1,0 +1,11 @@
+﻿name,packet,distance,preference,target,min_hit
+PARTY SULIK AGGRESSIVE,74,on_your_own,no_pref,closest,10
+PARTY SULIK BERSERK,73,charge,melee_over_ranged,closest,10
+PARTY SULIK COWARD,76,snipe,no_pref,closest,10
+PARTY SULIK CUSTOM,77,charge,ranged_over_melee,strongest,10
+PARTY SULIK DEFENSIVE,75,stay_close,ranged_over_melee,whomever_attacking_me,10
+PARTY VIC AGGRESSIVE,54,snipe,ranged_over_melee,weakest,10
+PARTY VIC BERSERK,53,stay_close,unarmed,whomever,10
+PARTY VIC COWARD,56,snipe,no_pref,closest,10
+PARTY VIC CUSTOM,57,stay_close,ranged_over_melee,closest,10
+PARTY VIC DEFENSIVE,55,snipe,ranged_over_melee,whomever_attacking_me,10

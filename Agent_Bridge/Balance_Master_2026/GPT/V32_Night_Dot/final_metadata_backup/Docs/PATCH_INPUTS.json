@@ -1,0 +1,274 @@
+{
+  "base": "1.1.0",
+  "version": "1.1.3",
+  "inputs": {
+    "CHANGELOG_2026.txt": [
+      "DELIVERY",
+      "5e9ca08e153028f02fe5b7f9b2fd8f1acf3c0db96b127b329e2c059d639c852e"
+    ],
+    "Fallout2_Gameplay/01hub.wav": [
+      "BASE",
+      null
+    ],
+    "Fallout2_Gameplay/02mstrlr.wav": [
+      "BASE",
+      null
+    ],
+    "Fallout2_Gameplay/03world.wav": [
+      "BASE",
+      null
+    ],
+    "Fallout2_Gameplay/03wrldmp.wav": [
+      "BASE",
+      null
+    ],
+    "Fallout2_Gameplay/04brthrh.wav": [
+      "BASE",
+      null
+    ],
+    "Fallout2_Gameplay/05raider.wav": [
+      "BASE",
+      null
+    ],
+    "Fallout2_Gameplay/06vault.wav": [
+      "BASE",
+      null
+    ],
+    "Fallout2_Gameplay/07desert.wav": [
+      "BASE",
+      null
+    ],
+    "Fallout2_Gameplay/08vats.wav": [
+      "BASE",
+      null
+    ],
+    "Fallout2_Gameplay/09glow.wav": [
+      "BASE",
+      null
+    ],
+    "Fallout2_Gameplay/10labone.wav": [
+      "BASE",
+      null
+    ],
+    "Fallout2_Gameplay/11chilrn.wav": [
+      "BASE",
+      null
+    ],
+    "Fallout2_Gameplay/12junktn.wav": [
+      "BASE",
+      null
+    ],
+    "Fallout2_Gameplay/13carvrn.wav": [
+      "BASE",
+      null
+    ],
+    "Fallout2_Gameplay/14necro.wav": [
+      "BASE",
+      null
+    ],
+    "Fallout2_Gameplay/15shady.wav": [
+      "BASE",
+      null
+    ],
+    "Fallout2_Gameplay/16follow.wav": [
+      "BASE",
+      null
+    ],
+    "Fallout2_Gameplay/17arroyo.wav": [
+      "BASE",
+      null
+    ],
+    "Fallout2_Gameplay/18modoc.wav": [
+      "BASE",
+      null
+    ],
+    "Fallout2_Gameplay/19reno.wav": [
+      "BASE",
+      null
+    ],
+    "Fallout2_Gameplay/20car.wav": [
+      "BASE",
+      null
+    ],
+    "Fallout2_Gameplay/21sf.wav": [
+      "BASE",
+      null
+    ],
+    "Fallout2_Gameplay/22vcity.wav": [
+      "BASE",
+      null
+    ],
+    "Fallout2_Gameplay/23world.wav": [
+      "BASE",
+      null
+    ],
+    "Fallout2_Gameplay/24redd.wav": [
+      "BASE",
+      null
+    ],
+    "Fallout2_Gameplay/CHANGELOG_2026.txt": [
+      "DELIVERY",
+      "5e9ca08e153028f02fe5b7f9b2fd8f1acf3c0db96b127b329e2c059d639c852e"
+    ],
+    "Fallout2_Gameplay/abbey1.wav": [
+      "BASE",
+      null
+    ],
+    "Fallout2_Gameplay/akiss.wav": [
+      "BASE",
+      null
+    ],
+    "Fallout2_Gameplay/ddraw.ini": [
+      "BASE",
+      "41cf411d6884c6290058d202f29bb1ec1da8449b2f7ffb849412716cab9c207b"
+    ],
+    "Fallout2_Gameplay/ecco_config/misc.ini": [
+      "BASE",
+      "141a16a8fbdc94dfb4258f6fbbe05d9cbff57a1c5102a0aa12b96c3740dc9bc7"
+    ],
+    "Fallout2_Gameplay/maybe.wav": [
+      "BASE",
+      null
+    ],
+    "Fallout2_Gameplay/mods/combat_ballistics.dat": [
+      "FIX-198-NIGHT",
+      "359e63b29ff2cd0c43a39a4446f8005a1b21031ba572372caecb66d6dbe0e7ab"
+    ],
+    "Fallout2_Gameplay/mods/combat_ballistics.ini": [
+      "FIX-198-NIGHT",
+      "6fd292e8a45ceec54652c0b3d75da857d022d554000d370eabbc2c139780609d"
+    ],
+    "Fallout2_Gameplay/mods/companion_revive.ini": [
+      "BASE",
+      "3ce3684a53932eade878d4fac08f5890fcbb4477c4dae41806f676119187fd41"
+    ],
+    "Fallout2_Gameplay/mods/dynamic_theft.dat": [
+      "BASE",
+      "d9fa7f5a16be7d065bd655630b14f22d043801cb92d17403ea3a61430cb4b8e3"
+    ],
+    "Fallout2_Gameplay/mods/dynamic_theft.ini": [
+      "BASE",
+      "1c685ec85d506911c9a93d647e90631bc87c05eb288cdb6a209fc0a868161a53"
+    ],
+    "Fallout2_Gameplay/mods/ecco_top_compat.dat": [
+      "BASE",
+      "2f0440523b2eae8c1f3252ee0430981e92163db82c31712e3f046679fa3c2f98"
+    ],
+    "Fallout2_Gameplay/mods/mods_order.txt": [
+      "BASE",
+      "2d0cea6a81633ba98973430cca36d4ed6bfaa61980c40b43f0cb73d7cffdf40f"
+    ],
+    "Fallout2_Gameplay/mods/npc_variety.dat": [
+      "FIX-197",
+      "f146ecd709b46b7dd8b1a6b6c535274bcfaf61ccfa43c919c3b9c5e9a57cffdd"
+    ],
+    "Fallout2_Gameplay/mods/npc_variety.ini": [
+      "FIX-197",
+      "11515fb65e3d68fa97aa746496ad824102e009591404617420c09b415d0a2c61"
+    ],
+    "Fallout2_Gameplay/mods/party_equip.dat": [
+      "BASE",
+      "96b5fb5f991f4eb14f7a0015325ac1a513e87ef728f447c09de892aaffcaf31e"
+    ],
+    "Fallout2_Gameplay/mods/party_equip.ini": [
+      "BASE",
+      "3876e6bab9ee510beb434d182c2f9d24e0abcc8194c8092a728a612d286486a4"
+    ],
+    "Fallout2_Gameplay/mods/qa_dyn_blk.dat": [
+      "BASE",
+      null
+    ],
+    "Fallout2_Gameplay/mods/qa_medicine_nagor_revive.dat": [
+      "BASE",
+      "9ed82557a2592a8003c606ad39aa5506c1ca9cb225f23e2f196d9b9bcdc973a7"
+    ],
+    "Fallout2_Gameplay/mods/survival_rest.ini": [
+      "BASE",
+      "91ab292c7fc3ed0e90b592e96c1c20835c01ceb4d2509d837790b35a773c3be0"
+    ],
+    "Fallout2_Gameplay/mods/turn07_gameplay_fixes.dat": [
+      "FIX-197",
+      "67087e9f07ff57350a52a2d35822775ae56f015814894fb4332c915e8f0c2d00"
+    ],
+    "Fallout2_Gameplay/prmtribe.wav": [
+      "BASE",
+      null
+    ],
+    "Fallout2_Gameplay/sfall/perks.ini": [
+      "BASE",
+      "c59770f80580b188fc44c5d261cce7ab34a2f220d12ac328f96fd33f669813c6"
+    ],
+    "Fallout2_Gameplay/wind1.wav": [
+      "BASE",
+      null
+    ],
+    "Fallout2_Gameplay/wind2.wav": [
+      "BASE",
+      null
+    ],
+    "Fallout2_HD/CHANGELOG_2026.txt": [
+      "DELIVERY",
+      "5e9ca08e153028f02fe5b7f9b2fd8f1acf3c0db96b127b329e2c059d639c852e"
+    ],
+    "Fallout2_HD/ddraw.ini": [
+      "BASE",
+      "1715ec74ffe1ca4c64401a3dfe5d9576984653bf55a41c3dfe387f8496d2e4c9"
+    ],
+    "Fallout2_NextGen_Launcher.exe": [
+      "DELIVERY",
+      "25c0c187196f285c0ee9d6cabb2e2462c2b12c436a2e4bc157e1c58e27fdfae2"
+    ],
+    "MASTER_CHANGELOG.md": [
+      "DELIVERY",
+      "5b9fe6e00d4b59c6a982dd61f35cde37d6a11fcd4a0a0888d31bb30274ca0e9c"
+    ],
+    "balance_presets/rework_2026/ecco_config/misc.ini": [
+      "BASE",
+      "141a16a8fbdc94dfb4258f6fbbe05d9cbff57a1c5102a0aa12b96c3740dc9bc7"
+    ],
+    "balance_presets/rework_2026/mods/dynamic_theft.ini": [
+      "BASE",
+      "1c685ec85d506911c9a93d647e90631bc87c05eb288cdb6a209fc0a868161a53"
+    ],
+    "balance_presets/rework_2026/sfall/perks.ini": [
+      "BASE",
+      "c59770f80580b188fc44c5d261cce7ab34a2f220d12ac328f96fd33f669813c6"
+    ],
+    "checksums.json": [
+      "DELIVERY",
+      "821e33565052a6d87a24758849fcbf3084cc4426ea5ea18d59272128b3827456"
+    ],
+    "launcher_nextgen/ui/assets/posters/combat_ballistics.png": [
+      "DELIVERY",
+      "c1feebb82ea58d64c9340272c934d4997c3eec5ccd9b402b5459bc739fee46ad"
+    ],
+    "launcher_nextgen/ui/assets/posters/party_equip.png": [
+      "DELIVERY",
+      "127eed88eee8b5072bc82db39d89a17204af2869fcde343cb49ec817ec5fc0d4"
+    ],
+    "launcher_nextgen/ui/css/authentic-crt.css": [
+      "DELIVERY",
+      "b34ebaa7f99fa13d3007406705d5edde0dbd3c8d7827e92f84ee1a8f2bab102a"
+    ],
+    "launcher_nextgen/ui/index.html": [
+      "DELIVERY",
+      "344ab053543d7de3ed39a01173635ac8cb17298e50bc0c039fe669557a4dd751"
+    ],
+    "launcher_nextgen/ui/js/app.js": [
+      "DELIVERY",
+      "aafee3ff69166087a33fbe90d54caac67cf405879ea6e13d714391403760495b"
+    ],
+    "launcher_nextgen/ui/js/i18n.js": [
+      "DELIVERY",
+      "8350738a109153585c4d61acff22f3dcf5543d955f000d9d80205479c7b03fc7"
+    ],
+    "launcher_nextgen/ui/js/mods_data.js": [
+      "DELIVERY",
+      "345a186ac3c26153c40b5a21bf6b2613e7f077cb0025aa714dd262666031b1e3"
+    ],
+    "version.json": [
+      "DELIVERY",
+      "eec466a346fc3d00a90b633aedc521d63c217733ba41b9f1738caf1695da12a5"
+    ]
+  }
+}

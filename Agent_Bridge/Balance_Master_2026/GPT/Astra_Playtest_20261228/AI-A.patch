@@ -1,0 +1,38 @@
+diff --git a/standalone_mods/combat_ballistics/scripts/gl_combat_ballistics.ssl b/standalone_mods/combat_ballistics/scripts/gl_combat_ballistics.ssl
+index e9c1add..2c98b28 100644
+--- a/standalone_mods/combat_ballistics/scripts/gl_combat_ballistics.ssl
++++ b/standalone_mods/combat_ballistics/scripts/gl_combat_ballistics.ssl
+@@ -2554,10 +2554,13 @@ procedure try_companion_sidestep(variable comp) begin
+    if (cr_list == 0) then return;
+ 
+    foreach (en in cr_list) begin
+-      if (en == 0 or en == dude_obj or en == comp) then continue;
+-      if (is_critter_dead(en)) then continue;
+-      if (has_trait(TRAIT_OBJECT, en, OBJECT_TEAM_NUM) == TEAM_PLAYER) then continue;
+-      if (party_member_obj(obj_pid(en)) == en) then continue;
++      // ASTRA AI-A: conservative gate on existing party sidestep only.
++      if (en == comp or not lof3_hostile(en)) then continue;
++      if (elevation(en) != elev or not obj_can_see_obj(dude_obj,en)) then continue;
++      // A wall or another actor past the companion would still block the shot.
++      if (obj_blocking_line(comp,tile_num(en),BLOCKING_TYPE_SHOOT) != en) then continue;
++      // Do not break existing melee contact for a discretionary sidestep.
++      if (tile_distance_objs(comp,en) <= 1) then continue;
+ 
+       blk := obj_blocking_line(dude_obj, tile_num(en), BLOCKING_TYPE_SHOOT);
+       if (blk != comp) then continue;
+@@ -2566,7 +2569,14 @@ procedure try_companion_sidestep(variable comp) begin
+       en_dir := rotation_to_tile(d_tile, tile_num(en));
+       for (d := 0; d < 6; d++) begin
+          cand := tile_num_in_direction(c_tile, d, 1);
+-         if (cand <= 0 or cand == d_tile) then continue;
++         if (cand <= 0 or cand >= 40000 or cand == d_tile or tile_distance(c_tile,cand) != 1) then continue;
++         if (get_object_ai_data(comp,6) == 0 and tile_distance(d_tile,cand) > 5 and
++             tile_distance(d_tile,cand) > tile_distance(d_tile,c_tile)) then continue;
++         if (gun and obj_item_subtype(gun) == item_type_weapon and weapon_attack_mode1(obj_pid(gun)) >= ATTACK_MODE_SINGLE) then begin
++            if (tile_distance(c_tile,tile_num(en)) <= get_proto_data(obj_pid(gun),PROTO_WP_RANGE_1) and
++                tile_distance(cand,tile_num(en)) > get_proto_data(obj_pid(gun),PROTO_WP_RANGE_1)) then continue;
++            if (obj_blocking_line(en,cand,BLOCKING_TYPE_SHOOT)) then continue;
++         end
+          if (obj_blocking_tile(cand, elev, BLOCKING_TYPE_BLOCK) != 0) then continue;
+          if (lof3_door(cand,elev)) then continue;
+          // Prefer stepping perpendicular to the line of fire (off en_dir)

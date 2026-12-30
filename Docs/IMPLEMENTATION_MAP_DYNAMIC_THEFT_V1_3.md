@@ -1,5 +1,7 @@
 # Карта реализации: доработка динамического воровства и влияния свидетелей (`dynamic_theft v1.3` + `gl_pbs_steal`)
 
+> **Следующая доработка №1** — надёжность кражи, полномочий, сдачи и камеры. [Очередь](../PRODUCT.md) · [Карта «Закон Пустоши»](WASTELAND_LAW_IMPLEMENTATION_MAP_RU.md) · [Обоснование S12](UWE_115_SYSTEMS_RU.md). Ниже сохранена история v1.3.
+
 > **Статус:** `[НЕДОДЕЛАНО / ПРОШЛО ДВИЖКОВЫЙ АУДИТ — В ПЛАН ПАТЧА v1.1]` · **Профиль:** строго `Fallout2_Gameplay` (`Fallout2_HD` не затрагивается).  
 > **Проверено по исходникам движка и sFall 5.1.5.1:** `fallout2-ce/src/{interpreter_extra.cc, combat_ai.cc, skill.cc, inventory.cc, actions.cc}`, `sfall opcode list.md`, `sfall function notes.md`, `tools/hookscripts.md`, `tools/compile.exe`.  
 > **Связанные файлы:** [Fallout.md §7 п.15](file:///E:/FALLOUT%20Ult%20pjt/Fallout.md), [gl_dynamic_theft.ssl](file:///E:/FALLOUT%20Ult%20pjt/standalone_mods/dynamic_theft/scripts/gl_dynamic_theft.ssl), [gl_pbs_steal.ssl](file:///E:/FALLOUT%20Ult%20pjt/tools/gl_pbs_steal.ssl), [dynamic_theft.ini](file:///E:/Games/Fallout2_Ultimate/Fallout2_Gameplay/mods/dynamic_theft.ini), [ecco_config/misc.ini](file:///E:/Games/Fallout2_Ultimate/Fallout2_Gameplay/ecco_config/misc.ini).

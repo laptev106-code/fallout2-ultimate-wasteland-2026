@@ -1,0 +1,26 @@
+case,before,after
+clear,1,1
+civilian,1,0
+ally,0,0
+vic8,0,0
+vic9,1,1
+one round spare point,1,1
+reload and fire twice,0,0
+reload,1,1
+wall past ally,1,0
+wall in front,0,0
+door,0,0
+occupied,0,0
+line lost,1,0
+out of range,1,0
+unseen,1,0
+stay close boundary,1,0
+snipe,1,1
+stay,0,0
+charge melee,1,1
+melee in contact,1,0
+enemy turn,0,0
+bystander turn,0,0
+first callback after load,0,0
+incapacitated,0,0
+no reserve,0,0

@@ -131,12 +131,12 @@
       null
     ],
     "Fallout2_Gameplay/mods/combat_ballistics.dat": [
-      "FIX-198-NIGHT",
-      "359e63b29ff2cd0c43a39a4446f8005a1b21031ba572372caecb66d6dbe0e7ab"
+      "FIX-198-JOINT",
+      "eaedfd5fbf8cbf56643114ea4e9c45fd92625466298c8d2b5ce52a725841d5fb"
     ],
     "Fallout2_Gameplay/mods/combat_ballistics.ini": [
-      "FIX-198-NIGHT",
-      "6fd292e8a45ceec54652c0b3d75da857d022d554000d370eabbc2c139780609d"
+      "FIX-198-JOINT",
+      "9c5aeaeb8617ea16eee3564d8ba6170a23dae5e7fdee9626ce001b44e631d631"
     ],
     "Fallout2_Gameplay/mods/companion_revive.ini": [
       "BASE",
@@ -151,8 +151,8 @@
       "1c685ec85d506911c9a93d647e90631bc87c05eb288cdb6a209fc0a868161a53"
     ],
     "Fallout2_Gameplay/mods/ecco_top_compat.dat": [
-      "BASE",
-      "2f0440523b2eae8c1f3252ee0430981e92163db82c31712e3f046679fa3c2f98"
+      "FIX-200",
+      "0233e2a038241a0bcff1b860f9056ef58074db36c687d85e673f2f75f107e2d6"
     ],
     "Fallout2_Gameplay/mods/mods_order.txt": [
       "BASE",
@@ -187,8 +187,8 @@
       "91ab292c7fc3ed0e90b592e96c1c20835c01ceb4d2509d837790b35a773c3be0"
     ],
     "Fallout2_Gameplay/mods/turn07_gameplay_fixes.dat": [
-      "FIX-197",
-      "67087e9f07ff57350a52a2d35822775ae56f015814894fb4332c915e8f0c2d00"
+      "FIX-199",
+      "d70edb6a216b903b947fdde2247a848cda0c9c9fb21dab814a791e627449438c"
     ],
     "Fallout2_Gameplay/prmtribe.wav": [
       "BASE",
@@ -216,11 +216,11 @@
     ],
     "Fallout2_NextGen_Launcher.exe": [
       "DELIVERY",
-      "25c0c187196f285c0ee9d6cabb2e2462c2b12c436a2e4bc157e1c58e27fdfae2"
+      "76bdd65a1dbd909b26f5271c8feec1506f6b06541067d5ec37114e95471951dc"
     ],
     "MASTER_CHANGELOG.md": [
       "DELIVERY",
-      "33dee4f35538dc099ceda7d65615c0d7809e9abb5fbfaa06bc102918d0d9f587"
+      "11301c515e9a2940c541cb08e1236b8a752966c0e1bb5f76dbc0edacd38b4bf4"
     ],
     "balance_presets/rework_2026/ecco_config/misc.ini": [
       "BASE",
@@ -236,7 +236,7 @@
     ],
     "checksums.json": [
       "DELIVERY",
-      "821e33565052a6d87a24758849fcbf3084cc4426ea5ea18d59272128b3827456"
+      "cd5bcadb81c4c6cc6e45b8673ea0f68ea249015d78281913a52b2e3178ae60f9"
     ],
     "launcher_nextgen/ui/assets/posters/combat_ballistics.png": [
       "DELIVERY",
@@ -269,6 +269,14 @@
     "version.json": [
       "DELIVERY",
       "eec466a346fc3d00a90b633aedc521d63c217733ba41b9f1738caf1695da12a5"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/scripts/gl_laststand.int": [
+      "FIX-199",
+      "59d4ad61fa29dfa9bdb44a1ce55a02775e0dc156a5c1c01fabda1fec47a92f71"
+    ],
+    "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/game/combatai.msg": [
+      "FIX-199",
+      "7fa1b366a36c8b532fd2d7914b3b671c89c4b86143ce9c3293a75e2d65f276bf"
     ]
   }
 }

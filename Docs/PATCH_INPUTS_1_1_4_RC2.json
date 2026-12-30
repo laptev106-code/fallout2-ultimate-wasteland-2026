@@ -1,0 +1,130 @@
+{
+  "schema": "uwe_patch_inputs_1_1_4_rc2_v1",
+  "status": "CANDIDATE_RC2_RELEASE_HOLD_YES",
+  "release_hold": true,
+  "base_release_baseline": "1.1.0",
+  "compared_against_rc1": "E:\\Projects\\Fallout2_Dist\\Candidates\\v1.1.4\\stage\\manifest.json",
+  "version": "1.1.4",
+  "candidate_label": "v1.1.4-rc2",
+  "generated_at": "2026-12-29 21:42:02",
+  "total_stage_files": 2919,
+  "cumulative_delta_files_vs_110": 157,
+  "deleted_since_110": [
+    {
+      "path": "Fallout2_Gameplay/mods/qa_dyn_blk.dat",
+      "sha256": "0c92afad73429018f086ed7d0bd44eb8634e60d1cae24d01b1f8ea31a3b5821c"
+    }
+  ],
+  "changed_vs_rc1_count": 18,
+  "changed_vs_rc1": [
+    {
+      "rel_path": "Fallout2_Gameplay/mods/combat_ballistics.dat",
+      "rc1_sha256": "30428d6bb01a614b4b26f505f9c10c6fe4e383b703a7429c34bfe0cc013c6743",
+      "rc2_sha256": "630e5cfb4b95344de69b682ebe42f741750c4f1f04a2e21a3badf95ac66db321",
+      "rc2_size": 40527
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/companion_revive.ini",
+      "rc1_sha256": "3ce3684a53932eade878d4fac08f5890fcbb4477c4dae41806f676119187fd41",
+      "rc2_sha256": "53983bdc97be45caf1eabafb025d83f430265779c3ee0439341fbe49a12081b1",
+      "rc2_size": 1147
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/ecco_top_compat.dat",
+      "rc1_sha256": "56db372eb7682d9b957c23901f18718040ef544d974641ad442b89c71d10292e",
+      "rc2_sha256": "1a76f46cbca9d7303be78315a8c6b809ef1982a655eb12e895999cdd48becd4c",
+      "rc2_size": 272542
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/qa_ecCo_apcost_fix.dat",
+      "rc1_sha256": "c82c90cffdd5f8e5f23c35efafea5da1438f9a33b75ac0dff84565bba67e080a",
+      "rc2_sha256": "d2aff429a4339fb95ba6ade083eb66815ef1226f29b024d2792db583f66075e1",
+      "rc2_size": 3876
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/qa_medicine_nagor_revive.dat",
+      "rc1_sha256": "ccd7f64af18cc75c1b86cc3dc60505076f2135f854e8653eba21c0af6d068372",
+      "rc2_sha256": "81cf6d8d51121ed756b3da6d4317df6cb1470ff4da1f485a8aaf9bbcd7277b3d",
+      "rc2_size": 57208
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/resurrection_interface.dat",
+      "rc1_sha256": "b93618f6c698bfaaf3f3cae9d5e220c624fa9b7679495d3882527a9ff9302454",
+      "rc2_sha256": "f3c0882acc7bf89b14cb33c899c24df3e7d0beaa6139d2a557a423e015adfdee",
+      "rc2_size": 731512
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/status_hud_bleeding.dat",
+      "rc1_sha256": "6800d87bfb6c296f6cb3c1dca0ac1f7319ae07ec0b6bc2435bd4f5ac1ac9dc01",
+      "rc2_sha256": "a25ff3596d85602207a6427acf1ede9153c7d84d2f100cd0ae016c4c9d4fa96f",
+      "rc2_size": 14486
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/talking_heads_that_rpu_map_update_patch.dat",
+      "rc1_sha256": "19173dad3f5ff214d07ad3be310f0f6ba9bf9ec4316f658e42db7d93ea09b219",
+      "rc2_sha256": "0070f0383949c89c6ef31a58cb6cd006de6290cbeb5f0bc79857e127ef860ce7",
+      "rc2_size": 841340
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/resurrection_interface.dat",
+      "rc1_sha256": "b93618f6c698bfaaf3f3cae9d5e220c624fa9b7679495d3882527a9ff9302454",
+      "rc2_sha256": "f3c0882acc7bf89b14cb33c899c24df3e7d0beaa6139d2a557a423e015adfdee",
+      "rc2_size": 731512
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/talking_heads_that_rpu_map_update_patch.dat",
+      "rc1_sha256": "19173dad3f5ff214d07ad3be310f0f6ba9bf9ec4316f658e42db7d93ea09b219",
+      "rc2_sha256": "0070f0383949c89c6ef31a58cb6cd006de6290cbeb5f0bc79857e127ef860ce7",
+      "rc2_size": 841340
+    },
+    {
+      "rel_path": "Fallout2_NextGen_Launcher.exe",
+      "rc1_sha256": "0eca492fd070918984e8fc8b86f8a1428fcc22008d47a78acedfc6dfb67880fb",
+      "rc2_sha256": "210f7cde64839af9fe483a1dcff4567b6e1443dc7d5de9340ec2a2811da052da",
+      "rc2_size": 24867920
+    },
+    {
+      "rel_path": "MASTER_CHANGELOG.md",
+      "rc1_sha256": "0d45ae01df5a4f02737132a34c63df18e3f358239daddafd17f57c32848d853d",
+      "rc2_sha256": "796f7ed865dd09ff5d8085b5f526ed89a6e2976958e826f563b4a1d7bbc5998b",
+      "rc2_size": 329301
+    },
+    {
+      "rel_path": "PRODUCT.md",
+      "rc1_sha256": "90a1587fd274e05ebcffd268dc2c6ab7d839ef6de651e464d59bda155a854cee",
+      "rc2_sha256": "8b781f3a47dc6c0d3c2ff5332c23b410a3befb857178a32cd3636b889a790d97",
+      "rc2_size": 22843
+    },
+    {
+      "rel_path": "PROJECT_MAP.md",
+      "rc1_sha256": "ae5823ffbb857295efe3499f7c083592a2c031414c72eef90094ac0c38887fe2",
+      "rc2_sha256": "f0fd9cca0687d3910608e2dbd23c80ebd1ccbc200fd88bdc69e5e363d3cc4e98",
+      "rc2_size": 59782
+    },
+    {
+      "rel_path": "checksums.json",
+      "rc1_sha256": "783fe84e3f119ba2ee2ba4553421c555162369c26c24204ac902f4c216b41361",
+      "rc2_sha256": "9ae4ddac7919502b925b4dd8de092cb6bbf0b0e36157e8db0b75aadf3b8b038e",
+      "rc2_size": 24339
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/index.html",
+      "rc1_sha256": "087a90844e2540d9cbc85df4fd858d6f896ab4628c491c943c3ad75e48dea72a",
+      "rc2_sha256": "c855cf3f03cd8f7a9344f3520894c290db460fc6366cc0815af3ea0531a10e5d",
+      "rc2_size": 73457
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/js/mods_data.js",
+      "rc1_sha256": "3b13bb9cefe0b4614100e6f4f03ed19e576e66d9bd49140f79315b38f53844b7",
+      "rc2_sha256": "64a83be9f82c20e947899fe2c6b829dc8fe654a18decb14552bd6f8c8d077875",
+      "rc2_size": 134327
+    },
+    {
+      "rel_path": "version.json",
+      "rc1_sha256": "d3b86ffba50a81f2052a99579ea89d4afb761146c601ecb7971e34202dd320b5",
+      "rc2_sha256": "a15ab8c95bb28b2a5c9ce28e7a9a37a67450516045f3a6e3bc5836f9ae2587fe",
+      "rc2_size": 105
+    }
+  ],
+  "note": "Live E:\\Games\\Fallout2_Ultimate was NOT modified. Historical PATCH_INPUTS.json and PATCH_INPUTS_1_1_4.json were preserved untouched."
+}
