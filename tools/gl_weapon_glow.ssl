@@ -1,0 +1,359 @@
+/*
+   [TESTING] Equipped Energy/Flamer Moderate Glow (MR gl_Tesla_Lance_Glow adapted)
+   Module: mods\status_hud_bleeding.dat
+   - Reads PID=intensity,radius from mods\status_hud_bleeding.ini [WeaponGlow]
+   - Lights ONLY when wielded in active hand with ammo > 0
+   - Preserves stronger existing light (e.g. flare/torch); never zeroes foreign light
+   - Symmetric rule for hero, companions, and enemies (note engine subtracts dude self-light on to-hit)
+*/
+
+#pragma sce
+#define SCRIPT_REALNAME "gl_weapon_glow"
+
+#include "headers/define.h"
+#include "headers/command.h"
+#include "headers/sfall/sfall.h"
+#include "headers/sfall/define_extra.h"
+
+#define INI_PATH        "mods\\status_hud_bleeding.ini"
+#define MAX_LIGHT_PCT   (100)
+
+variable cfg_on := 0;
+variable glow_cfg := 0;     // map: pid -> (intensity * 256 + radius)
+variable owner_prev := 0;   // map: obj -> [prev_int, prev_rad, our_int, our_rad]
+variable pending_glow := 0; // session-only map: critter -> polls left (after HOOK_AFTERHITROLL)
+variable pending_on := 0;
+variable last_dude_hand := -1;
+variable last_dude_packed := -1;
+
+procedure start;
+procedure load_cfg;
+procedure get_active_glow(variable critter);
+procedure apply_glow(variable critter);
+procedure queue_glow(variable critter);
+procedure flush_pending_glow(variable force_all);
+procedure clear_pending_glow;
+procedure update_all_party;
+procedure update_all_critters;
+procedure invenwield_hook;
+procedure afterhitroll_hook;
+procedure combatturn_hook;
+procedure ondeath_hook;
+procedure keypress_hook;
+procedure mouseclick_hook;
+procedure gamemode_hook;
+procedure map_enter_p_proc;
+
+procedure load_cfg begin
+   variable sect, k, v, parts, inten, rad;
+   cfg_on := (get_ini_setting(INI_PATH + "|General|Enabled") != 0 and
+              get_ini_setting(INI_PATH + "|WeaponGlow|Enabled") != 0);
+   if (glow_cfg) then begin free_array(glow_cfg); glow_cfg := 0; end
+   if (not cfg_on) then return;
+
+   glow_cfg := create_array_map;
+   sect := get_ini_section(INI_PATH, "WeaponGlow");
+   if (sect) then begin
+      foreach (k: v in sect) begin
+         if (k == "Enabled" or k == "enabled") then continue;
+         parts := string_split(v, ",");
+         if (len_array(parts) >= 2) then begin
+            inten := atoi(parts[0]);
+            rad := atoi(parts[1]);
+            if (inten > MAX_LIGHT_PCT) then inten := MAX_LIGHT_PCT;
+            if (inten < 0) then inten := 0;
+            if (rad > 8) then rad := 8;
+            if (rad < 0) then rad := 0;
+            if (inten > 0 and rad > 0) then
+               glow_cfg[atoi(k)] := (inten * 256) + rad;
+         end
+      end
+   end
+   if (len_array(glow_cfg) == 0) then cfg_on := 0;
+end
+
+procedure get_active_glow(variable critter) begin
+   variable slot, w, pid, packed;
+   if (not critter or critter <= 0) then return 0;
+   if (obj_type(critter) != OBJ_TYPE_CRITTER) then return 0;
+   if (is_critter_dead(critter)) then return 0;
+
+   if (critter == dude_obj) then
+      slot := INVEN_TYPE_LEFT_HAND if (active_hand == 0) else INVEN_TYPE_RIGHT_HAND;
+   else
+      slot := INVEN_TYPE_RIGHT_HAND;
+
+   w := critter_inven_obj(critter, slot);
+   if (not w or w <= 0) then return 0;
+   if (obj_item_subtype(w) != item_type_weapon) then return 0;
+   pid := obj_pid(w);
+   packed := glow_cfg[pid];
+   if (packed <= 0) then return 0;
+   // Must have fuel/charge loaded
+   if (get_weapon_ammo_count(w) <= 0) then return 0;
+   return packed;
+end
+
+procedure apply_glow(variable critter) begin
+   variable packed, our_int, our_rad, cur_int, cur_rad, rec, prev_int, prev_rad;
+   if (not cfg_on or not critter or critter <= 0) then return;
+   if (obj_type(critter) != OBJ_TYPE_CRITTER) then return;
+
+   packed := get_active_glow(critter);
+   our_int := ((packed / 256) * 65536) / 100; // exact pct -> engine scale (65536 = 100%)
+   if (packed / 256 >= 100) then our_int := 65536;
+   our_rad := packed % 256;
+
+   cur_int := get_object_data(critter, OBJ_DATA_LIGHT_INTENSITY);
+   cur_rad := get_object_data(critter, OBJ_DATA_LIGHT_DISTANCE);
+   rec := owner_prev[critter];
+
+   if (packed > 0) then begin
+      if (rec) then begin
+         // Already managed by us; refresh only if someone else didn't raise light above ours
+         if (cur_int == rec[2] and cur_rad == rec[3]) then begin
+            if (cur_int != our_int or cur_rad != our_rad) then begin
+               obj_set_light_level(critter, packed / 256, our_rad);
+               rec[2] := get_object_data(critter, OBJ_DATA_LIGHT_INTENSITY);
+               rec[3] := get_object_data(critter, OBJ_DATA_LIGHT_DISTANCE);
+            end
+         end else if (cur_int < our_int or (cur_int == our_int and cur_rad < our_rad)) then begin
+            rec[0] := cur_int; rec[1] := cur_rad;
+            obj_set_light_level(critter, packed / 256, our_rad);
+            rec[2] := get_object_data(critter, OBJ_DATA_LIGHT_INTENSITY);
+            rec[3] := get_object_data(critter, OBJ_DATA_LIGHT_DISTANCE);
+         end
+      end else begin
+         // Yield to stronger existing light (brighter intensity, or equal intensity with >= radius)
+         if (cur_int > our_int or (cur_int == our_int and cur_rad >= our_rad)) then return;
+         rec := create_array_list(4);
+         rec[0] := cur_int;
+         rec[1] := cur_rad;
+         obj_set_light_level(critter, packed / 256, our_rad);
+         rec[2] := get_object_data(critter, OBJ_DATA_LIGHT_INTENSITY);
+         rec[3] := get_object_data(critter, OBJ_DATA_LIGHT_DISTANCE);
+         owner_prev[critter] := rec;
+      end
+   end else if (rec) then begin
+      // Restore ONLY if current light still matches what we applied (rounded to nearest %)
+      if (cur_int == rec[2] and cur_rad == rec[3]) then begin
+         prev_int := (rec[0] * 100 + 32768) / 65536;
+         prev_rad := rec[1];
+         if (prev_int < 0) then prev_int := 0;
+         if (prev_int > 100) then prev_int := 100;
+         obj_set_light_level(critter, prev_int, prev_rad);
+      end
+      free_array(rec);
+      unset_array(owner_prev, critter);
+   end
+   if (critter == dude_obj) then begin
+      last_dude_hand := active_hand;
+      last_dude_packed := packed;
+   end
+end
+
+procedure clear_pending_glow begin
+   if (pending_glow) then clear_array(pending_glow);
+   pending_on := 0;
+   set_global_script_repeat(0);
+end
+
+procedure queue_glow(variable critter) begin
+   if (not cfg_on or not critter or critter <= 0 or not pending_glow) then return;
+   // _combat_anim_finished() deducts ammo AFTER HOOK_AFTERHITROLL (combat.cc:5346-5355).
+   // Poll up to 30 frames*5 (~2.5s @ 120 FPS, ~5s @ 60 FPS) and flush on turn/mode events.
+   pending_glow[critter] := 30;
+   if (not pending_on) then begin
+      pending_on := 1;
+      set_global_script_repeat(5);
+   end
+end
+
+procedure flush_pending_glow(variable force_all) begin
+   variable list, alive, c, rem, to_del, n := 0, i;
+   if (not cfg_on or not pending_on or not pending_glow) then return;
+   if (len_array(pending_glow) == 0) then begin
+      call clear_pending_glow;
+      return;
+   end
+   // Validate every queued pointer against live critters on this map before dereferencing.
+   alive := temp_array_map;
+   if (dude_obj) then alive[dude_obj] := 1;
+   list := list_as_array(LIST_CRITTERS);
+   if (list) then begin
+      foreach (c in list) begin
+         if (c and c > 0) then alive[c] := 1;
+      end
+   end
+   to_del := temp_array_list(0);
+   foreach (c: rem in pending_glow) begin
+      if (not alive[c]) then begin
+         // Critter vanished/unloaded: clean owner_prev entry without dereferencing stale pointer
+         if (owner_prev and owner_prev[c]) then begin
+            free_array(owner_prev[c]);
+            unset_array(owner_prev, c);
+         end
+         resize_array(to_del, n + 1); to_del[n] := c; n += 1;
+         continue;
+      end
+      call apply_glow(c);
+      if (force_all or get_active_glow(c) == 0 or rem <= 1) then begin
+         resize_array(to_del, n + 1); to_del[n] := c; n += 1;
+      end else begin
+         pending_glow[c] := rem - 1;
+      end
+   end
+   for (i := 0; i < n; i += 1) begin
+      unset_array(pending_glow, to_del[i]);
+   end
+   if (force_all or len_array(pending_glow) == 0) then
+      call clear_pending_glow;
+end
+
+procedure update_all_party begin
+   variable c;
+   if (not cfg_on) then return;
+   call apply_glow(dude_obj);
+   foreach (c in party_member_list(false)) begin
+      if (c and c != dude_obj) then call apply_glow(c);
+   end
+end
+
+procedure update_all_critters begin
+   variable list, c;
+   if (not cfg_on) then return;
+   call apply_glow(dude_obj);
+   list := list_as_array(LIST_CRITTERS);
+   if (list) then begin
+      foreach (c in list) begin
+         if (c and c != dude_obj) then call apply_glow(c);
+      end
+   end
+end
+
+procedure invenwield_hook begin
+   variable critter := get_sfall_arg;
+   if (not cfg_on) then return;
+   if (critter) then call apply_glow(critter);
+end
+
+procedure afterhitroll_hook begin
+   variable attacker := get_sfall_arg_at(1);
+   if (not cfg_on or not attacker or attacker <= 0) then return;
+   if (attacker == dude_obj or obj_type(attacker) == OBJ_TYPE_CRITTER) then
+      call queue_glow(attacker);
+end
+
+procedure combatturn_hook begin
+   variable evt := get_sfall_arg;
+   variable actor := get_sfall_arg;
+   if (not cfg_on) then return;
+   if (evt == -2 or evt == -1) then
+      call flush_pending_glow(1);
+   else
+      call flush_pending_glow(0);
+   if (actor and (evt == 0 or evt == 1)) then call apply_glow(actor);
+end
+
+procedure ondeath_hook begin
+   variable critter := get_sfall_arg;
+   if (not cfg_on or not critter) then return;
+   if (pending_glow) then unset_array(pending_glow, critter);
+   call apply_glow(critter);
+end
+
+procedure keypress_hook begin
+   variable pressed := get_sfall_arg;
+   // Read-only observer: never calls set_sfall_return, so original input is untouched.
+   if (not cfg_on or pressed != 0 or is_loading_game) then return;
+   if (active_hand != last_dude_hand or get_active_glow(dude_obj) != last_dude_packed) then
+      call apply_glow(dude_obj);
+end
+
+procedure mouseclick_hook begin
+   variable pressed := get_sfall_arg;
+   // Read-only observer: never calls set_sfall_return, so original input is untouched.
+   if (not cfg_on or pressed != 0 or is_loading_game) then return;
+   if (active_hand != last_dude_hand or get_active_glow(dude_obj) != last_dude_packed) then
+      call apply_glow(dude_obj);
+end
+
+procedure gamemode_hook begin
+   variable evt := get_sfall_arg;
+   if (not cfg_on or is_loading_game) then return;
+   if (evt == 2) then begin
+      if (owner_prev) then begin
+         variable k, r;
+         foreach (k: r in owner_prev) begin
+            if (r) then free_array(r);
+         end
+         clear_array(owner_prev);
+      end
+      call clear_pending_glow;
+      last_dude_hand := -1;
+      last_dude_packed := -1;
+      return;
+   end
+   call flush_pending_glow(0);
+   call update_all_party;
+end
+
+procedure map_enter_p_proc begin
+   variable kept, p, rec, c_int, c_rad, old_k, old_r;
+   if (not cfg_on) then return;
+   call clear_pending_glow;
+   // Preserve original light records for hero and living party members across map transitions;
+   // drop stale non-party NPC pointers cleanly (freeing sub-arrays).
+   kept := create_array_map;
+   if (owner_prev) then begin
+      rec := owner_prev[dude_obj];
+      if (rec) then begin
+         c_int := get_object_data(dude_obj, OBJ_DATA_LIGHT_INTENSITY);
+         c_rad := get_object_data(dude_obj, OBJ_DATA_LIGHT_DISTANCE);
+         if (c_int == rec[2] and c_rad == rec[3]) then kept[dude_obj] := rec;
+      end
+      foreach (p in party_member_list(false)) begin
+         if (p and p != dude_obj) then begin
+            rec := owner_prev[p];
+            if (rec) then begin
+               c_int := get_object_data(p, OBJ_DATA_LIGHT_INTENSITY);
+               c_rad := get_object_data(p, OBJ_DATA_LIGHT_DISTANCE);
+               if (c_int == rec[2] and c_rad == rec[3]) then kept[p] := rec;
+            end
+         end
+      end
+      foreach (old_k: old_r in owner_prev) begin
+         if (old_r and kept[old_k] != old_r) then free_array(old_r);
+      end
+      free_array(owner_prev);
+   end
+   owner_prev := kept;
+   call update_all_critters;
+end
+
+procedure start begin
+   if (game_loaded) then begin
+      call load_cfg;
+      if (owner_prev) then free_array(owner_prev);
+      owner_prev := create_array_map;
+      if (pending_glow) then free_array(pending_glow);
+      pending_glow := create_array_map;
+      pending_on := 0;
+      last_dude_hand := -1;
+      last_dude_packed := -1;
+      set_global_script_type(0);
+      set_global_script_repeat(0);
+      if (not cfg_on) then return;
+      register_hook_proc(HOOK_INVENWIELD, invenwield_hook);
+      register_hook_proc(HOOK_AFTERHITROLL, afterhitroll_hook);
+      register_hook_proc(HOOK_COMBATTURN, combatturn_hook);
+      register_hook_proc(HOOK_ONDEATH, ondeath_hook);
+      register_hook_proc(HOOK_KEYPRESS, keypress_hook);
+      register_hook_proc(HOOK_MOUSECLICK, mouseclick_hook);
+      register_hook_proc(HOOK_GAMEMODECHANGE, gamemode_hook);
+      call update_all_critters;
+      return;
+   end
+   if (not pending_on or is_loading_game) then return;
+   call flush_pending_glow(0);
+end

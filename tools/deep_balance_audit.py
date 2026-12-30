@@ -81,7 +81,9 @@ def audit_profile_balance(profile_name, profile_path, *, preset=None, presets_di
         print(f'[PROJECTED] Using mods/ replacements and order from {overlay}; other files remain original.')
     vfs, collisions, order, source_stats = build_profile_vfs(profile_path,overlay=overlay)
     is_ecco = any(x.lower() == 'rpu_y_ecco.dat' for x in order)
-    print(f"[*] Total VFS indexed files: {len(vfs)} | Mode: {'EcCo (Gameplay)' if is_ecco else 'Canon/Clean (Vanilla RPU)'}")
+    has_ballistics = any(x.lower() == 'combat_ballistics.dat' for x in order)
+    balance_label = ('UWE Ballistics' if has_ballistics else 'Classic EcCo') if is_ecco else 'Canon/Clean (Vanilla RPU)'
+    print(f"[*] Total VFS indexed files: {len(vfs)} | Mode: {balance_label}")
 
     if is_ecco != (profile_name == 'Gameplay'):
         return [f'{profile_name}: incorrect active mode (EcCo={is_ecco})']
@@ -121,16 +123,17 @@ def audit_profile_balance(profile_name, profile_path, *, preset=None, presets_di
 
     # 2. Weapon Ballistics Audit (Fallout 2 .pro files are BIG-ENDIAN: min@0x3d, max@0x41, rng1@0x49, ap1@0x59)
     if is_ecco:
+        shotgun_expected = (242, "Combat Shotgun", 14, 26, 26, 5) if has_ballistics else (242, "Combat Shotgun", 15, 30, 16, 5)
         weapon_checks = [
             (8, "10mm Pistol", 5, 10, 18, 4),
             (10, "Hunting Rifle", 12, 20, 40, 5),
             (23, "Assault Rifle", 10, 16, 40, 5),
-            (242, "Combat Shotgun", 14, 26, 26, 5), # FIX-184: combat_ballistics.dat (extended range + falloff)
+            shotgun_expected,
             (16, "Laser Rifle", 16, 26, 30, 4),
             (115, "Super Sledge", 22, 54, 2, 4),
             (299, "Pistol/Weapon 299", 7, 15, 25, 5),
         ]
-        target_mode = "EcCo Overhaul"
+        target_mode = "UWE Overhaul (combat_ballistics)" if has_ballistics else "Classic EcCo (no combat_ballistics)"
     else:
         weapon_checks = [
             (8, "10mm Pistol", 5, 12, 25, 5),

@@ -1,0 +1,181 @@
+// UWE 1.1.5. Gameplay-only distance policy. No AI packet or team writes.
+#pragma sce
+#define SCRIPT_REALNAME "gl_uwe_range"
+#include "define.h"
+#include "define_extra.h"
+#include "command.h"
+#include "sfall.h"
+#define ARG(n) get_sfall_arg_at(n)
+#define FLAGS(w) get_object_data(w,OBJ_DATA_DAMAGE_FLAGS)
+#define STATE(w) get_object_data(w,OBJ_DATA_COMBAT_STATE)
+#define STOCK(w) get_weapon_ammo_count(w)
+#define OPT "combat_ballistics.ini|RangeAI|"
+variable escort := 0, leader_tile := -1, anchor := -1, floor_id := -1, radius := 0, stride := 0;
+variable protect := 1, advance := 1, twelve := 1;
+
+procedure active_human(variable c) begin
+   variable kind;
+   if (c <= 0 or c == dude_obj or obj_type(c) != OBJ_TYPE_CRITTER or elevation(c) != elevation(dude_obj)) then return 0;
+   if ((STATE(c) bwand 4) or (get_flags(c) bwand FLAG_HIDDEN)) then return 0;
+   if (FLAGS(c) bwand (DAM_KNOCKED_OUT bwor DAM_KNOCKED_DOWN bwor DAM_CRIP_LEG_LEFT bwor DAM_CRIP_LEG_RIGHT bwor DAM_DEAD bwor DAM_BLIND bwor DAM_LOSE_TURN)) then return 0;
+   kind := critter_kill_type(c);
+   return (kind == KILL_TYPE_men_kills or kind == KILL_TYPE_women_kills) and get_proto_data(obj_pid(c),PROTO_CR_BODY_TYPE) == CR_BODY_BIPED;
+end
+
+// Scope is one native turn of one shooter. Never replace a real blocker.
+// Only test integer tiles here. Path queries inside this hook would recurse.
+procedure escort_limit begin
+   variable dest;
+   if (escort <= 0 or ARG(0) != escort or ARG(2) != floor_id or ARG(3) or sfall_func0("get_sfall_return")) then return;
+   dest := ARG(1);
+   if (dest < 0 or dest >= 40000 or dest == anchor) then return;
+   if (tile_distance(anchor,dest) > stride or tile_distance(leader_tile,dest) > radius) then set_sfall_return(escort);
+end
+
+procedure clear_escort begin
+   if (escort > 0) then begin
+      escort := 0;
+      register_hook_proc(HOOK_HEXMOVEBLOCKING,0);
+   end
+end
+
+procedure bind_escort(variable c, variable order) begin
+   variable pref := get_object_ai_data(c,AI_CAP_BEST_WEAPON), gap := tile_distance_objs(c,dude_obj);
+   if (not protect or (pref != ai_weapon_ranged_over_melee and pref != ai_weapon_ranged)) then return;
+   if (order != ai_distance_stay_close and order != ai_distance_on_your_own and order != ai_distance_snipe) then return;
+   if (order == ai_distance_on_your_own and get_object_ai_data(c,AI_CAP_DISPOSITION) != ai_disposition_custom) then return;
+   if (get_critter_stat(c,35) * 3 <= get_critter_stat(c,7) or get_critter_stat(c,35) <= get_object_ai_data(c,AI_CAP_MIN_HP)) then return;
+   if (FLAGS(c) bwand (DAM_CRIP_ARM_LEFT bwor DAM_CRIP_ARM_RIGHT)) then return;
+   // Do not trap a threatened shooter in melee. Respect native fallback and fleeing.
+   variable near := objects_in_radius(tile_num(c),1,elevation(c),LIST_CRITTERS), x;
+   foreach (x in near) begin
+      if (x != c and not is_critter_dead(x) and has_trait(TRAIT_OBJECT,x,OBJECT_TEAM_NUM) != TEAM_PLAYER) then return;
+   end
+   leader_tile := tile_num(dude_obj);
+   anchor := tile_num(c);
+   floor_id := elevation(c);
+   radius := 5 if order == ai_distance_stay_close else 7;
+   stride := 3;
+   // When separated allow a return route and lateral movement, not a second rush.
+   if (gap > radius) then begin radius := gap; stride := gap; end
+   if (order == ai_distance_snipe) then begin radius := gap + 3; stride := 3; end
+   escort := c;
+   register_hook_proc_spec(HOOK_HEXMOVEBLOCKING,escort_limit);
+end
+
+// Only stable terrain between shooter and target counts. No allied bodies as cover.
+procedure shelter(variable t, variable z, variable enemy_tile) begin
+   variable d := rotation_to_tile(t,enemy_tile), j, h, ob;
+   for (j := 5; j <= 7; j++) begin
+      h := tile_num_in_direction(t,(d+j)%6,1);
+      if (h < 0 or h >= 40000) then continue;
+      ob := obj_blocking_tile(h,z,BLOCKING_TYPE_BLOCK);
+      if (ob > 0 and (obj_type(ob) == OBJ_TYPE_WALL or (obj_type(ob) == OBJ_TYPE_SCENERY and not obj_is_openable(ob)))) then return 1;
+   end
+   return 0;
+end
+
+procedure safe_tile(variable c, variable foe, variable t, variable z) begin
+   variable group, x, allies := 0;
+   if (t <= 0 or t >= 40000 or tile_distance(tile_num(c),t) != 1) then return 0;
+   if (obj_blocking_tile(t,z,BLOCKING_TYPE_BLOCK) or obj_blocking_line(foe,t,BLOCKING_TYPE_SHOOT)) then return 0;
+   group := objects_in_radius(t,1,z,LIST_SCENERY);
+   foreach (x in group) begin
+      if (tile_num(x) == t and obj_is_openable(x)) then return 0;
+   end
+   group := objects_in_radius(t,2,z,LIST_CRITTERS);
+   foreach (x in group) begin
+      if (x == c or is_critter_dead(x)) then continue;
+      if (has_trait(TRAIT_OBJECT,x,OBJECT_TEAM_NUM) != has_trait(TRAIT_OBJECT,c,OBJECT_TEAM_NUM)) then return 0;
+      if (tile_distance(t,tile_num(x)) <= 1) then allies += 1;
+   end
+   return allies == 0;
+end
+
+procedure seek_band(variable c, variable gun, variable order) begin
+   variable pid := obj_pid(gun), ammo := get_weapon_ammo_pid(gun), band, range, gun_anim, foe, dist, z, t, tile, ft, score, best := -1, high := 0, d, price, ap, burst, protected_here;
+   if (not advance or not (STATE(c) bwand 1) or order == ai_distance_stay or order == ai_distance_snipe or order == ai_distance_stay_close) then return;
+   if (has_trait(TRAIT_OBJECT,c,OBJECT_TEAM_NUM) == TEAM_PLAYER or get_critter_stat(c,35)*2 <= get_critter_stat(c,7) or get_critter_stat(c,35) <= get_object_ai_data(c,AI_CAP_MIN_HP)) then return;
+   if (FLAGS(c) bwand (DAM_CRIP_ARM_LEFT bwor DAM_CRIP_ARM_RIGHT)) then return;
+   // Only the engine's existing, visible party target. Never acquire a new victim.
+   foe := get_object_data(c,OBJ_DATA_WHO_HIT_ME);
+   if (foe <= 0 or obj_type(foe) != OBJ_TYPE_CRITTER or elevation(foe) != elevation(c) or is_critter_dead(foe) or is_critter_prone(foe)) then return;
+   if (foe != dude_obj and not sfall_func1("is_party_member",foe)) then return;
+   if ((get_flags(foe) bwand FLAG_HIDDEN) or not obj_can_see_obj(c,foe)) then return;
+   if (obj_blocking_line(c,tile_num(foe),BLOCKING_TYPE_SHOOT) != foe) then return;
+   range := get_proto_data(pid,PROTO_WP_RANGE_1);
+   gun_anim := get_proto_data(pid,PROTO_WP_ANIM);
+   if (get_proto_data(pid,PROTO_WP_CALIBER) == 11 and twelve) then begin
+      if (ammo == 95) then band := 8;
+      else if (ammo == 614) then band := 16;
+      else if (ammo == 641) then band := 10;
+      else return;
+   end else if (get_proto_data(pid,PROTO_WP_CALIBER) != 11 and get_proto_data(pid,PROTO_WP_DMG_TYPE) == DMG_normal_dam) then begin
+      if (gun_anim == WPN_ANIM_PISTOL) then band := 12;
+      else if (gun_anim == WPN_ANIM_SMG and pid != 350 and not (get_proto_data(pid,PROTO_FLAG_EXT) bwand WEAPON_2HAND)) then band := 10;
+      else return;
+   end else return;
+   dist := tile_distance_objs(c,foe);
+   if (dist <= band or dist > range) then return;
+   price := get_proto_data(pid,PROTO_WP_APCOST_1);
+   ap := get_critter_current_ap(c);
+   if (price < 1 or ap <= price or (ap-1)/price < ap/price) then return;
+   burst := get_proto_data(pid,PROTO_WP_APCOST_2);
+   if (weapon_attack_mode2(pid) == ATTACK_MODE_BURST and burst > 0 and ap >= burst and (ap-1)/burst < ap/burst) then return;
+   tile := tile_num(c); ft := tile_num(foe); z := elevation(c);
+   protected_here := shelter(tile,z,ft);
+   for (d := 0; d < 6; d++) begin
+      t := tile_num_in_direction(tile,d,1);
+      if (t <= 0 or t >= 40000 or tile_distance(t,ft) != dist-1) then continue;
+      if (not safe_tile(c,foe,t,z)) then continue;
+      score := shelter(t,z,ft);
+      if (protected_here and not score) then continue;
+      if (not score and dist <= band+2) then continue;
+      score += 1;
+      if (score > high) then begin high := score; best := t; end
+   end
+   if (best < 0) then return;
+   move_to(c,best,z);
+   if (tile_num(c) == best) then set_critter_current_ap(c,ap-1);
+end
+
+// A direct shot takes precedence over stowing the firearm for a knife.
+// Leave locked decisions, empty magazines, close defence and blocked shots alone.
+procedure ranged_choice begin
+   variable w, g, target, pid;
+   if (escort <= 0 or ARG(0) != escort or not ARG(3) or sfall_func0("get_sfall_return")) then return;
+   w := ARG(1);
+   if (w <= 0 or obj_item_subtype(w) != item_type_weapon or weapon_attack_mode1(obj_pid(w)) >= ATTACK_MODE_THROW) then return;
+   g := critter_inven_obj(escort,INVEN_TYPE_RIGHT_HAND);
+   if (g <= 0 or obj_item_subtype(g) != item_type_weapon or STOCK(g) < 1) then return;
+   pid := obj_pid(g);
+   if (weapon_attack_mode1(pid) != ATTACK_MODE_SINGLE or get_proto_data(pid,PROTO_WP_DMG_TYPE) != DMG_normal_dam or get_critter_current_ap(escort) < get_proto_data(pid,PROTO_WP_APCOST_1)) then return;
+   target := get_object_data(escort,OBJ_DATA_WHO_HIT_ME);
+   if (target <= 0 or target == dude_obj or obj_type(target) != OBJ_TYPE_CRITTER or elevation(target) != floor_id or is_critter_dead(target) or has_trait(TRAIT_OBJECT,target,OBJECT_TEAM_NUM) == TEAM_PLAYER) then return;
+   if (tile_distance_objs(escort,target) <= 1 or tile_distance_objs(escort,target) > get_proto_data(pid,PROTO_WP_RANGE_1)) then return;
+   if (obj_can_see_obj(escort,target) and obj_blocking_line(escort,tile_num(target),BLOCKING_TYPE_SHOOT) == target) then set_sfall_return(0);
+end
+
+procedure range_turn begin
+   variable c := ARG(1), gun, order;
+   call clear_escort;
+   if (ARG(0) != 1 or ARG(2) or is_loading_game or not combat_is_initialized or dude_obj <= 0 or sfall_func0("get_sfall_return")) then return;
+   if (not active_human(c)) then return;
+   gun := critter_inven_obj(c,INVEN_TYPE_RIGHT_HAND);
+   if (gun <= 0 or obj_item_subtype(gun) != item_type_weapon or STOCK(gun) <= 0 or weapon_attack_mode1(obj_pid(gun)) != ATTACK_MODE_SINGLE) then return;
+   order := get_object_ai_data(c,AI_CAP_DISTANCE);
+   if (sfall_func1("is_party_member",c)) then call bind_escort(c,order);
+   else call seek_band(c,gun,order);
+end
+
+procedure start begin
+   if (not game_loaded) then return;
+   call clear_escort;
+   set_global_script_repeat(0);
+   if (get_ini_setting("rpg_balance_2026.ini|BalanceMode|ClassicCombat") == 1) then return;
+   protect := get_ini_setting(OPT + "Escort") != 0;
+   advance := get_ini_setting(OPT + "Advance") != 0;
+   twelve := get_ini_setting("combat_ballistics.ini|ShotgunFalloff|Enabled") != 0;
+   if (protect) then register_hook_proc_spec(HOOK_CANUSEWEAPON,ranged_choice);
+   if (protect or advance) then register_hook_proc_spec(HOOK_COMBATTURN,range_turn);
+end

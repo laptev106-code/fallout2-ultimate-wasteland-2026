@@ -379,7 +379,7 @@ procedure combatturn_handler begin
    end
 
    if (event_type != 1 or cr == 0 or cr == dude_obj) then return;
-   if (is_critter_dead(cr)) then return;
+   if (is_critter_dead(cr) or is_critter_prone(cr) or (get_object_data(cr, OBJ_DATA_DAMAGE_FLAGS) bwand (DAM_KNOCKED_OUT bwor DAM_KNOCKED_DOWN))) then return;
 
    // Skip turn cleanly for enemies that already escaped off the map edge
    if (escaped_list != 0) then begin

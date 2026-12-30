@@ -32,7 +32,29 @@
 variable
    ini_unarmed_special_attacks,
    ini_reload_cost,
-   ini_carry_unspent_ap;
+   ini_carry_unspent_ap,
+   ini_reload_table,
+   ini_reload_table_on := 0,
+   ini_reload_default := 3,
+   ini_classic_combat := 0;
+
+procedure get_weapon_reload_cost(variable weapon, variable fast_flag) begin
+   variable pid, cost, override;
+   cost := ini_reload_cost if ini_reload_cost >= 0 else 2;
+   if (ini_reload_table_on and not ini_classic_combat) then begin
+      cost := ini_reload_default;
+      if (weapon and weapon != -1 and obj_type(weapon) == OBJ_TYPE_ITEM and obj_item_subtype(weapon) == item_type_weapon) then begin
+         pid := obj_pid(weapon);
+         override := ini_reload_table[pid] if ini_reload_table else 0;
+         if (override > 0) then cost := override;
+      end
+   end
+   if (fast_flag) then begin
+      cost := cost / 2;
+      if (cost < 1) then cost := 1;
+   end
+   return cost;
+end
 
 
 /*
@@ -430,10 +452,7 @@ procedure inventorymove_handler begin
          willReload := (oldAmmoPid == ammoPid and oldAmmoCount < mag_size(weaponPid)) or
                        (oldAmmoPid != ammoPid and oldAmmoCount == 0 and ammo_caliber(ammoPid) == weapon_caliber(weaponPid));
          if (willReload) then begin
-            cost := ini_reload_cost if ini_reload_cost >= 0 else 2;
-            if (get_proto_data(obj_pid(replaced), PROTO_WP_PERK) == PERK_weapon_fast_reload) then begin
-               cost := cost / 2;
-            end
+            cost := get_weapon_reload_cost(replaced, get_proto_data(obj_pid(replaced), PROTO_WP_PERK) == PERK_weapon_fast_reload);
          end else begin
             cost := 0;
          end
@@ -475,19 +494,23 @@ procedure apcost_handler begin
    cost := -1;
    if (ini_unarmed_special_attacks > 0) then begin
       if (type == ATKTYPE_PALMSTRIKE) or (type == ATKTYPE_PIERCINGSTRIKE) or (type == ATKTYPE_JAB) then begin
-         cost := 4 - (has_trait(TRAIT_PERK, dude_obj, PERK_bonus_hth_attacks) > 0);
+         cost := 4 - (has_trait(TRAIT_PERK, critter, PERK_bonus_hth_attacks) > 0);
       end
       if (type == ATKTYPE_HIPKICK) or (type == ATKTYPE_HOOKKICK) or (type == ATKTYPE_PIERCINGKICK) then begin
-         cost := 5 - (has_trait(TRAIT_PERK, dude_obj, PERK_bonus_hth_attacks) > 0);
+         cost := 5 - (has_trait(TRAIT_PERK, critter, PERK_bonus_hth_attacks) > 0);
       end
       if (cost != -1 and aimed) then 
          cost++;
    end
-   if (ini_reload_cost >= 0) then begin
+   if (ini_reload_cost >= 0 or (ini_reload_table_on and not ini_classic_combat)) then begin
       if (type == ATKTYPE_LWEP_RELOAD or type == ATKTYPE_RWEP_RELOAD) then begin
-         cost := ini_reload_cost;
-         if (normalCost == 1) then 
-            cost := cost / 2;
+         if (not weapon or weapon == -1) then begin
+            if (type == ATKTYPE_LWEP_RELOAD) then
+               weapon := critter_inven_obj(critter, INVEN_TYPE_LEFT_HAND);
+            else
+               weapon := critter_inven_obj(critter, INVEN_TYPE_RIGHT_HAND);
+         end
+         cost := get_weapon_reload_cost(weapon, normalCost == 1);
       end
    end
    if (cost != -1) then begin 
@@ -563,6 +586,22 @@ procedure start begin
       int_from_apcost_ini(unarmed_special_attacks);
       int_from_apcost_ini(reload_cost);
       int_from_apcost_ini(carry_unspent_ap);
+      ini_classic_combat := (get_ini_setting("mods\\rpg_balance_2026.ini|BalanceMode|ClassicCombat") > 0);
+      ini_reload_table_on := (get_ini_setting("ecco_config\\combat.ini|RELOAD_COST|Enabled") > 0);
+      ini_reload_default := get_ini_setting("ecco_config\\combat.ini|RELOAD_COST|Default");
+      if (ini_reload_default <= 0) then ini_reload_default := ini_reload_cost if ini_reload_cost > 0 else 3;
+      ini_reload_table := create_array_map;
+      if (ini_reload_table_on) then begin
+         variable rc_sect, rc_k, rc_v;
+         rc_sect := get_ini_section("ecco_config\\combat.ini", "RELOAD_COST");
+         if (rc_sect) then begin
+            foreach (rc_k: rc_v in rc_sect) begin
+               if (rc_k != "Enabled" and rc_k != "enabled" and rc_k != "Default" and rc_k != "default") then begin
+                  if (atoi(rc_v) > 0) then ini_reload_table[atoi(rc_k)] := atoi(rc_v);
+               end
+            end
+         end
+      end
       critter_ap_map := create_array_map;
 
       repeat := get_int_from_ini(MED_INI, "Combat", "RepeatStimApPenalty");

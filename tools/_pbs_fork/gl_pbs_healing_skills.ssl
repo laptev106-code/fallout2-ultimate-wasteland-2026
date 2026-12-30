@@ -270,7 +270,8 @@ procedure use_healing_skill(variable user, variable target, variable skill, vari
    variable isRepair := skill == SKILL_REPAIR;
    variable curHp, maxHp, capPct, hpLimit, eff, hpChance, critChance, critFailMult;
    variable injuries, canFix, limbMask, i, need, ap, doHP, docLeft, roll, amount, beforeHp, gained;
-   variable tries := 0, spent := 0;
+   variable tries := 0, spent := 0, healSucceeded := 0;
+   variable hasBleed := 0, bleedMsgId := -1, bleedStopped := 0;
 
    if (not user or not target) then return -1;
    if (not obj_is_critter(user) or not obj_is_critter(target)) then begin
@@ -327,6 +328,12 @@ procedure use_healing_skill(variable user, variable target, variable skill, vari
          display_msg(string_format2(get_surv_msg(111), eff, 65));
    end
 
+   if (isFirstAid and target == dude_obj and get_sfall_global_int("BL_WND") > 0 and
+       get_ini_setting("mods\\status_hud_bleeding.ini|General|Enabled") != 0 and
+       get_ini_setting("mods\\status_hud_bleeding.ini|Bleeding|Enabled") != 0 and
+       get_ini_setting("mods\\rpg_balance_2026.ini|BalanceMode|ClassicCombat") <= 0) then
+      hasBleed := 1;
+
    doHP := curHp < hpLimit;
    if (isDoctor and doHP) then begin
       docLeft := qa_doc_left(user,0);
@@ -336,7 +343,7 @@ procedure use_healing_skill(variable user, variable target, variable skill, vari
          if (not canFix) then return -1;
       end
    end
-   if (not doHP and not canFix) then begin
+   if (not doHP and not canFix and not hasBleed) then begin
       if (user == dude_obj) then begin
          if (capPct and curHp < maxHp) then display_msg(string_format1(get_surv_msg(110), capPct));
          else display_msg(mstr_skill(501) if (target == dude_obj) else sprintf(mstr_skill(502), obj_name(target)));
@@ -372,6 +379,7 @@ procedure use_healing_skill(variable user, variable target, variable skill, vari
          if (user == dude_obj) then display_uncrippled_msg(i, 520 if (target == dude_obj) else 521);
          tries += 1;
          spent += 1;
+         healSucceeded := 1;
          if (maxAttempts < 0) then call qa_award_once(user,skill);
       end
    end
@@ -394,6 +402,7 @@ procedure use_healing_skill(variable user, variable target, variable skill, vari
          if (gained > 0) then begin
             clear_critter_combat_flag(target, COMBAT_STATE_FLEEING);
             spent += 1;
+            healSucceeded := 1;
             if (maxAttempts < 0) then call qa_award_once(user,skill);
             if (isDoctor) then docLeft := qa_doc_left(user,1);
             if (user == dude_obj) then begin
@@ -415,6 +424,37 @@ procedure use_healing_skill(variable user, variable target, variable skill, vari
             end else if (item and maxAttempts > spent and ini_crit_fail_max_charges > 0) then begin
                spent += random(1,math_min(ini_crit_fail_max_charges,maxAttempts-spent));
             end
+         end
+      end
+   end
+
+   // MR-adapted bleeding bandage: piggyback on same First Aid action without extra roll/AP/XP/time.
+   // When at full HP or bare-hand HP cap, run one First Aid check strictly to stop bleeding.
+   if (hasBleed and not bleedStopped) then begin
+      if (tries == 0) then begin
+         tries += 1;
+         hpChance := eff + (get_critter_stat(user, STAT_lu) - 5) * 3;
+         if (not inCombat) then hpChance := math_max(hpChance, 15);
+         roll := roll_check_ext(hpChance, get_critter_stat(user, STAT_crit_chance) + critChanceBonus, ini_crit_success_chance_mult, (difficulty_level + 1) * ini_crit_fail_chance_mult);
+         if (is_success(roll)) then begin
+            bleedStopped := 1;
+            spent += 1;
+            if (maxAttempts < 0) then call qa_award_once(user, skill);
+         end else if (user == dude_obj) then begin
+            display_msg(mstr_skill(503));
+         end
+      end else if (healSucceeded) then begin
+         bleedStopped := 1;
+      end
+      if (bleedStopped) then begin
+         set_sfall_global("BL_WND", 0);
+         set_sfall_global("BL_BCT", 0);
+         set_sfall_global("BL_MTR", 0);
+         set_sfall_global("BL_TRV", 0);
+         set_sfall_global("BL_PRV", game_time);
+         if (user == dude_obj) then begin
+            bleedMsgId := add_extra_msg_file("status_hud_bleeding.msg");
+            if (bleedMsgId >= 0) then display_msg(message_str_game(bleedMsgId, 102));
          end
       end
    end

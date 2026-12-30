@@ -54,6 +54,8 @@ procedure lof3_roll;
 procedure lof3_secondary(variable a, variable t, variable z, variable m, variable base);
 procedure cb_str(variable msg_num);
 procedure cv2_chance(variable B, variable C, variable zone);
+procedure v32_init;
+procedure v32_compute_tohit(variable attacker, variable target, variable src_tile, variable t_tile, variable d, variable w, variable pid, variable cls, variable zone, variable atk_type, variable ranged_mode, variable arm_mod, variable cover_pen, variable raw_hit, variable capped_hit, variable near_mod, variable anatomy);
 
 // FIX-193: no save data, no direct writes to the attack structure.
 variable f193_aim, f193_hpct, f193_hmax, f193_epct, f193_emax;
@@ -65,6 +67,19 @@ variable f196_on, f196_eye_min_close, f196_eye_min_far;
 variable f196_melee_d1, f196_melee_d2, f196_gun_close, f196_gun_mid, f196_gun_far;
 variable f196_throw_close, f196_throw_far, f196_enemy_melee, f196_enemy_gun;
 variable f196_melee_d1_floor, f196_gun_d1_floor;
+// Ballistics V3.2 Final: unified player aimed/torso curves & Scope Range ramp
+#define V32_R_MELEE 1
+#define V32_R_THROW 2
+#define V32_R_HAND  3
+#define V32_R_SMG   4
+#define V32_R_BUCK  5
+#define V32_R_SLUG  6
+#define V32_R_LONG  7
+#define V32_R_SCOPE 8
+#define V32_R_HEAVY 9
+#define V32_R_BOZAR 10
+variable v32_on := 1, v32_scale := 100;
+variable v32_d_anchors := 0, v32_sk_anchors := 0, v32_sk_gains := 0, v32_profiles := 0;
 variable cb_msg_id := -1;
 
 // FIX-186: one spec TOHIT owner. Native #55 accepts a zone BEFORE the
@@ -90,7 +105,7 @@ variable cb_atk_wpn := 0, cb_quote_ap, cb_atk_mode, cb_from_tile, cb_to_tile;
 variable cb_unexplained := 0;
 
 // Shotgun falloff config
-variable cfg_sg_enabled := 1;
+variable cfg_sg_enabled := 1, sg_blend := 0;
 variable cfg_buck_short := 75;
 variable cfg_buck_mid := 45;
 variable cfg_buck_long := 20;
@@ -120,6 +135,8 @@ variable cfg_wpn_ready_bonus := 2;
 variable cfg_sneak_bonus := 4;
 variable cfg_show_msg := 1;
 variable cfg_debug := 0;
+variable night_on := 0, night_quote_pen := 0, night_grn_on := 0, night_grn_wpns := 0, night_grn_ammo := 0;
+procedure night_penalty(variable attacker, variable target, variable w, variable atk_type);
 
 // Companion LOF sidestep config
 variable cfg_lof_enabled := 1;
@@ -619,8 +636,8 @@ procedure cb_arm_penalty(variable actor, variable w, variable cls, variable d, v
       if (d > cb_throw_limit(actor)) then return 0;
    end else if (get_proto_data(pid, PROTO_WP_MAG_SIZE) > 0) then begin
       ammo_cost := 1;
-      if (pid == 24 or pid == 406) then ammo_cost := 2;
-      if (pid == 396) then ammo_cost := 3;
+      if (pid == 24 or pid == 406 or pid == 15 or pid == 233 or pid == 399 or pid == 407 or pid == 648) then ammo_cost := 2;
+      else if (pid == 396 or pid == 397) then ammo_cost := 3;
       if (get_weapon_ammo_count(w) < ammo_cost) then return 0;
    end
    return 20;
@@ -629,7 +646,7 @@ end
 // TeamX RVA 030D2C/0321C0: native AI may already quote an aimed zone.
 // TOHIT previews can also be from a planned tile: never use those as quotes.
 // Do not force a roll or call a native chance function from a hook.
-procedure cb_ai_remember(variable actor, variable victim, variable w, variable hitmode, variable from_tile, variable to_tile, variable cls, variable d, variable base, variable cover, variable maxhit) begin
+procedure cb_ai_remember(variable actor, variable victim, variable w, variable hitmode, variable from_tile, variable to_tile, variable cls, variable d, variable base, variable cover, variable maxhit, variable npen) begin
    if (not cb_called or actor == dude_obj or actor != cb_turn) then return;
    if (from_tile != tile_num(actor) or elevation(actor) != elevation(victim)) then return;
    cb_atk := actor;
@@ -640,6 +657,7 @@ procedure cb_ai_remember(variable actor, variable victim, variable w, variable h
    cb_to_tile := to_tile;
    cb_quote_ap := get_critter_current_ap(actor);
    cb_quote_base := base;
+   night_quote_pen := npen;
    cb_quote_cover := cover;
    cb_quote_cap := maxhit;
    cb_quote_elev := elevation(actor);
@@ -1089,12 +1107,160 @@ procedure f191_single begin
    return 1;
 end
 
+// PLAYTEST-MOVE. Gameplay test. No save keys, no direct AP writes.
+// Previous turn: 1=verified discounted shot, 2=earned credit, no exposure, 3=maneuver.
+variable mt_paid := 0, mt_charge := 0, mt_mode := -1, mt_gun := 0;
+variable mt_on := 0, mt_states := 0, mt_tiles := 0, mt_ids := 0;
+variable mt_actor := 0, mt_start := -1, mt_anchor := -1, mt_elev := -1;
+variable mt_moved := 0, mt_shot := 0, mt_quote := 0, mt_credit := 0;
+variable mt_committed := 0, mt_debit_ap := -1, mt_pre := -1, mt_walk := 0, mt_inflight := 0;
+
+procedure mt_clear begin
+   mt_actor := 0;
+   if (mt_states) then begin
+      clear_array(mt_states);
+      clear_array(mt_tiles);
+      clear_array(mt_ids);
+   end
+end
+
+procedure mt_ok(variable who) begin
+   if (not who or who == -1 or not cb_organic(who)) then return 0;
+   if (is_critter_dead(who) or is_critter_prone(who)) then return 0;
+   return 1;
+end
+
+procedure mt_prior(variable who) begin
+   if (not mt_states or not mt_states[who]) then return 0;
+   if (mt_ids[who] != get_object_data(who,OBJ_DATA_ID)) then return 0;
+   if (mt_tiles[who] != tile_num(who)+40000*elevation(who)) then return 0;
+   if (not mt_ok(who)) then return 0;
+   return mt_states[who];
+end
+
+// A price preview is never a payment. Require phase 1 AND the AP debit.
+// Some engines debit after phase 1: sample again before next attack/end.
+// An ambiguous delta (e.g. another spend) grants NO exposure.
+procedure mt_receipt begin
+   if (mt_actor and mt_committed and mt_charge > 0 and
+       mt_debit_ap - get_critter_current_ap(mt_actor) == mt_charge) then mt_paid := 1;
+end
+
+procedure mt_turn(variable ev, variable who, variable loaded) begin
+   variable here, tag := 0;
+   if (not mt_on) then return;
+   if (ev < 0 or loaded or is_loading_game) then begin
+      call mt_clear;
+      return;
+   end
+   if (ev == 1) then begin
+      mt_actor := 0;
+      if (not who or who == -1) then return;
+      if (mt_ok(who) and not sfall_func0("get_sfall_return")) then begin
+         mt_actor := who;
+         mt_start := tile_num(who);
+         mt_anchor := mt_start;
+         mt_elev := elevation(who);
+         mt_credit := (mt_prior(who) == 2);
+         mt_moved := 0;
+         mt_walk := 0;
+         mt_shot := 0;
+         mt_committed := 0;
+         mt_quote := 0;
+         mt_inflight := 0;
+         mt_pre := -1;
+         mt_charge := 0;
+         mt_paid := 0;
+         mt_gun := 0;
+         mt_mode := -1;
+      end
+      mt_states[who] := 0;
+      return;
+   end
+   if (ev != 0 or not mt_actor or who != mt_actor) then return;
+   call mt_receipt;
+   mt_actor := 0;
+   if (not mt_ok(who) or elevation(who) != mt_elev) then return;
+   here := tile_num(who);
+   if (mt_walk and tile_distance(mt_anchor,here) >= 2 and tile_distance(mt_start,here) >= 2) then tag := 3;
+   else if (mt_shot and not mt_moved and here == mt_start) then begin
+      if (mt_paid) then tag := 1;
+      if (not mt_committed and get_critter_current_ap(who) == 0) then tag := 2;
+   end
+   mt_states[who] := tag;
+   mt_tiles[who] := here + 40000*mt_elev;
+   mt_ids[who] := get_object_data(who,OBJ_DATA_ID);
+end
+
+// MOVECOST can be a quote. Never count a quote as a step or as AP spent.
+procedure mt_move begin
+   if (not mt_actor or get_sfall_arg_at(0) != mt_actor or get_sfall_arg_at(1) != 1) then return;
+   mt_walk := 1;
+   if (tile_num(mt_actor) != mt_start) then mt_moved := 1;
+end
+
+procedure mt_price begin
+   variable who := get_sfall_arg_at(0), mode := get_sfall_arg_at(1), base := get_sfall_arg_at(3);
+   variable gun := get_sfall_arg_at(4), cls;
+   if (not mt_actor or who != mt_actor or not mt_credit or mt_moved or base < 4) then return;
+   if (mt_shot and (not mt_committed or get_critter_current_ap(who) != mt_debit_ap)) then return;
+   if (mode < 0 or mode > ATKTYPE_RWEP2 or sfall_func0("get_sfall_return")) then return;
+   if (tile_num(who) != mt_start or elevation(who) != mt_elev or not mt_ok(who)) then return;
+   if (not gun) then gun := cb_hand(who,mode);
+   if (not gun or gun != cb_hand(who,mode)) then return;
+   cls := cb_class(gun,mode);
+   if (cls < CB_C_SHORT or cls > CB_C_HEAVY) then return;
+   if ((mt_inflight or mt_committed) and mode == mt_mode and gun == mt_gun) then mt_charge := base - 1;
+   set_sfall_return(base - 1);
+end
+
+procedure mt_attack begin
+   variable phase := get_sfall_arg_at(0), who := get_sfall_arg_at(1), cls;
+   if (not mt_actor or who != mt_actor) then return;
+   if (phase == 0) then begin
+      call mt_receipt;
+      mt_charge := 0;
+      mt_mode := get_sfall_arg_at(5);
+      mt_gun := get_sfall_arg_at(3);
+      if (mt_shot) then mt_credit := 0;
+      mt_inflight := 1;
+      mt_pre := get_critter_current_ap(who);
+      if (tile_num(who) != mt_start) then mt_moved := 1;
+      cls := cb_class(get_sfall_arg_at(3),get_sfall_arg_at(5));
+      mt_quote := (cls >= CB_C_SHORT and cls <= CB_C_HEAVY);
+   end else if (phase == 1 and mt_inflight) then begin
+      mt_inflight := 0;
+      mt_anchor := tile_num(who);
+      mt_walk := 0;
+      if (mt_shot or not mt_quote) then mt_credit := 0;
+      if (mt_quote) then begin
+         if (mt_credit and not mt_moved) then begin
+            mt_committed := 1;
+            mt_debit_ap := mt_pre;
+            call mt_receipt;
+         end
+         mt_shot := 1;
+      end
+   end
+end
+
+// Apply once, after legal/cover/light/zone calculations. No changes to raw/arg7.
+procedure mt_hit(variable who, variable cls, variable hit, variable cover, variable ceiling) begin
+   variable tag;
+   if (not mt_on or cls < CB_C_SHORT or cls > CB_C_HEAVY or hit <= 2) then return hit;
+   tag := mt_prior(who);
+   if (tag == 3) then return cb_clip(hit - (2 if cover > 0 else 5),2,hit);
+   if (tag == 1 and cover <= 0 and hit < ceiling) then return cb_clip(hit+4,hit,ceiling);
+   return hit;
+end
+
 procedure cb_attack_phase begin
    variable phase := get_sfall_arg_at(0), ready := cb_ai_open;
    variable actor, victim, w, part, hitmode, ctd, cls, pid, reach, dt;
    variable from_tile, to_tile, centers, d, cover, ranged_mode := 0;
    variable zone, maxhit := 999, eye_limit := 999;
    cb_ai_open := 0;
+   if (mt_on) then call mt_attack;
    if (f193_aim) then call f193_attack;
    if (lof3_duck) then call lof3_attack;
    if (c189_on) then call c189_attack;
@@ -1149,6 +1315,7 @@ procedure cb_attack_phase begin
    if (ready == 1 and actor == cb_atk and victim == cb_victim and w == cb_atk_wpn and hitmode == cb_atk_mode and
        from_tile == cb_from_tile and to_tile == cb_to_tile and d == cb_quote_d and cls == cb_quote_cls and
        cover == cb_quote_cover and maxhit == cb_quote_cap and cb_quote_ap == get_critter_current_ap(actor) and
+       night_quote_pen == night_penalty(actor,victim,w,hitmode) and
        cb_quote_map == cur_map_index and cb_quote_elev == elevation(actor) and
        cb_quote_actor_id == get_object_data(actor, OBJ_DATA_ID) and cb_quote_victim_id == get_object_data(victim, OBJ_DATA_ID)) then begin
       zone := cb_ai_choose(actor, w, hitmode, cb_quote_base, ranged_mode, cover, maxhit, eye_limit);
@@ -1219,6 +1386,13 @@ procedure combatdamage_falloff_handler begin
    end else begin
       if (dist <= 4) then pct := 100;
       else if (dist <= 8) then pct := cfg_buck_short;
+      // UWE: smooth only the original buckshot preset. Preserve custom bands.
+      else if (sg_blend and ammo_pid == PID_AMMO_12GA_BUCK and cfg_buck_short == 75 and cfg_buck_mid == 45 and cfg_buck_long == 20 and cfg_buck_ext == 10) then begin
+         if (dist <= 12) then pct := 45 + (12-dist)*4;
+         else if (dist <= 16) then pct := 22 + (16-dist)*4;
+         else if (dist <= 18) then pct := 13 + (18-dist)*3;
+         else pct := 10;
+      end
       else if (dist <= 12) then pct := cfg_buck_mid;
       else if (dist <= 16) then pct := cfg_buck_long;
       else pct := cfg_buck_ext;
@@ -1230,7 +1404,7 @@ procedure combatdamage_falloff_handler begin
    if (new_dmg < 1) then new_dmg := 1;
 
    new_kb := amountKnockback;
-   if (pct <= 45) then begin
+   if (pct <= 45 or (sg_blend and ammo_pid == PID_AMMO_12GA_BUCK and dist >= 9 and dist <= 12 and cfg_buck_mid == 45)) then begin
       new_kb := 0;
    end else if (new_kb > 0) then begin
       new_kb := (new_kb * pct + 50) / 100;
@@ -1250,6 +1424,519 @@ procedure combatdamage_falloff_handler begin
    set_sfall_arg(10, new_kb);
 end
 
+procedure v32_min(variable a, variable b) begin
+   return a if a < b else b;
+end
+
+procedure v32_max(variable a, variable b) begin
+   return a if a > b else b;
+end
+
+procedure v32_add_prof(variable idx, variable arr) begin
+   fix_array(arr);
+   v32_profiles[idx] := arr;
+end
+
+procedure v32_init begin
+   variable val, i;
+   val := cb_ini("AimedV32|Enabled");
+   if (val < 0) then v32_on := 1;
+   else v32_on := cb_clip(val, 0, 1);
+   val := cb_ini("AimedV32|CurveScalePct");
+   if (val < 10 or val > 200) then v32_scale := 100;
+   else v32_scale := val;
+
+   if (v32_d_anchors) then free_array(v32_d_anchors);
+   if (v32_sk_anchors) then free_array(v32_sk_anchors);
+   if (v32_sk_gains) then free_array(v32_sk_gains);
+   if (v32_profiles) then begin
+      for (i := 1; i <= 10; i++) begin
+         if (v32_profiles[i]) then free_array(v32_profiles[i]);
+      end
+      free_array(v32_profiles);
+   end
+
+   v32_d_anchors := [1, 5, 9, 13, 17, 25, 33, 41, 50];
+   v32_sk_anchors := [1, 50, 80, 90, 130, 160, 190, 210, 250, 300];
+   v32_sk_gains := [24, 40, 59, 68, 100, 109, 115, 118, 123, 126];
+   fix_array(v32_d_anchors);
+   fix_array(v32_sk_anchors);
+   fix_array(v32_sk_gains);
+
+   v32_profiles := create_array(11, 0);
+   fix_array(v32_profiles);
+   call v32_add_prof(V32_R_MELEE, [64, 48, 32, 15,  5,  2,  2,  2,  2]);
+   call v32_add_prof(V32_R_THROW, [46, 38, 26, 15,  8,  2,  2,  2,  2]);
+   call v32_add_prof(V32_R_HAND,  [56, 45, 33, 21, 13,  5,  2,  2,  2]);
+   call v32_add_prof(V32_R_SMG,   [49, 39, 28, 17, 10,  3,  2,  2,  2]);
+   call v32_add_prof(V32_R_BUCK,  [44, 30, 16,  7,  3,  2,  2,  2,  2]);
+   call v32_add_prof(V32_R_SLUG,  [48, 42, 33, 24, 16,  6,  2,  2,  2]);
+   call v32_add_prof(V32_R_LONG,  [25, 38, 47, 48, 44, 31, 16,  6,  2]);
+   call v32_add_prof(V32_R_SCOPE, [18, 30, 42, 49, 53, 45, 26, 10,  3]);
+   call v32_add_prof(V32_R_HEAVY, [16, 28, 36, 37, 32, 21, 10,  3,  2]);
+   call v32_add_prof(V32_R_BOZAR, [12, 25, 37, 44, 46, 36, 19,  7,  2]);
+end
+
+procedure v32_lerp(variable xs, variable ys, variable x) begin
+   variable n := len_array(xs), i, x0, x1, y0, y1, dx;
+   if (x <= xs[0]) then return ys[0];
+   if (x >= xs[n - 1]) then return ys[n - 1];
+   for (i := 0; i < n - 1; i++) begin
+      x1 := xs[i + 1];
+      if (x <= x1) then begin
+         x0 := xs[i];
+         y0 := ys[i];
+         if (x == x0) then return y0;
+         y1 := ys[i + 1];
+         if (x == x1) then return y1;
+         dx := x1 - x0;
+         return (2 * y0 * dx + 2 * (x - x0) * (y1 - y0) + dx) / (2 * dx);
+      end
+   end
+   return ys[n - 1];
+end
+
+procedure v32_role(variable w, variable hitmode, variable cls) begin
+   variable pid, wp_anim;
+   if (cls == CB_C_MELEE) then return V32_R_MELEE;
+   if (cls == CB_C_THROW) then return V32_R_THROW;
+   if (not w or w == -1) then return V32_R_MELEE;
+   pid := obj_pid(w);
+   if (cls == CB_C_12GA) then begin
+      if (get_weapon_ammo_pid(w) == PID_AMMO_12GA_SLUG) then return V32_R_SLUG;
+      return V32_R_BUCK;
+   end
+   if (pid == 350) then return V32_R_BOZAR;
+   if (cls == CB_C_HEAVY) then return V32_R_HEAVY;
+   if (cls == CB_C_SCOPE) then return V32_R_SCOPE;
+   if (pid == 352 or pid == 391) then return V32_R_LONG;
+   if (pid == 22 or pid == 241) then return V32_R_HAND;
+   wp_anim := get_proto_data(pid, PROTO_WP_ANIM);
+   if (pid == 283 or wp_anim == WPN_ANIM_SMG) then return V32_R_SMG;
+   if (cls == CB_C_SHORT) then return V32_R_HAND;
+   if (cls == CB_C_LONG) then return V32_R_LONG;
+   return 0;
+end
+
+procedure v32_hand_penalty(variable role, variable pid, variable d, variable is_torso, variable is_ko) begin
+   variable amp := 0, span := 1;
+   if (is_ko) then return 0;
+   if (role == V32_R_LONG or pid == 283 or pid == 352 or pid == 391) then begin
+      amp := 12; span := 4;
+   end else if (role == V32_R_SCOPE) then begin
+      amp := 16 if is_torso else 20;
+      span := 8;
+   end else if (role == V32_R_HEAVY) then begin
+      amp := 26; span := 5;
+   end else if (role == V32_R_BOZAR) then begin
+      amp := 30; span := 8;
+   end
+   if (amp <= 0 or d > span) then return 0;
+   return (amp * (span + 1 - d)) / span;
+end
+
+procedure v32_light_penalty(variable target, variable t_tile, variable w_perk) begin
+   variable amb_l, tile_l;
+   if (w_perk == PERK_weapon_night_sight) then return 0;
+   amb_l := get_light_level;
+   tile_l := sfall_func2("tile_light", elevation(target), t_tile);
+   if (amb_l > tile_l) then tile_l := amb_l;
+   if (tile_l > 65536) then tile_l := 65536;
+   if (tile_l <= 26214) then return 40;
+   if (tile_l <= 39321) then return 25;
+   if (tile_l <= 52428) then return 10;
+   return 0;
+end
+
+// FIX-198-NIGHT: add only the missing NPC light component; never alter hero R2.
+procedure night_ini_ints(variable key) begin
+   variable txt, fields, el, n := 0, vals := temp_array_list(0);
+   txt := get_ini_string(key);
+   if (typeof(txt) != VALTYPE_STR or txt == "") then return vals;
+   fields := string_split(txt, ",");
+   foreach el in fields begin
+      if (el != "") then begin
+         resize_array(vals, n + 1);
+         vals[n] := atoi(el);
+         n++;
+      end
+   end
+   return vals;
+end
+
+procedure night_grenade_override(variable w) begin
+   variable ammo_pid;
+   if (not night_grn_on or w <= 0 or obj_type(w) != OBJ_TYPE_ITEM or obj_item_subtype(w) != item_type_weapon) then return 0;
+   if (night_grn_wpns and is_in_array(obj_pid(w), night_grn_wpns)) then return 1;
+   ammo_pid := get_weapon_ammo_pid(w);
+   if (ammo_pid > 0 and night_grn_ammo and is_in_array(ammo_pid, night_grn_ammo)) then return 1;
+   return 0;
+end
+
+procedure night_init begin
+   night_on := 0;
+   night_grn_on := 0;
+   if (night_grn_wpns) then begin free_array(night_grn_wpns); night_grn_wpns := 0; end
+   if (night_grn_ammo) then begin free_array(night_grn_ammo); night_grn_ammo := 0; end
+   if (cb_ini("NightFairness|Enabled") != 1) then return;
+   if (read_int(0x47A9C4) != 0x1F7CC085 or read_int(0x47A9CF) != 0xFA81167C or read_int(0x47A9DF) != 0x9490848B) then begin
+      if (cfg_debug) then debug_msg("FIX-198-NIGHT: unknown executable, disabled");
+      return;
+   end
+   night_grn_on := (get_ini_setting("mods\\fo2tweaks.ini|main|improved_grenades") == 1);
+   if (night_grn_on) then begin
+      night_grn_wpns := night_ini_ints("mods\\fo2tweaks.ini|improved_grenades|weapons");
+      fix_array(night_grn_wpns);
+      night_grn_ammo := night_ini_ints("mods\\fo2tweaks.ini|improved_grenades|ammo");
+      fix_array(night_grn_ammo);
+   end
+   night_on := 1;
+end
+
+procedure night_exempt(variable who) begin
+   variable kt := critter_kill_type(who), sid;
+   if (kt == KILL_TYPE_robot_kills or get_proto_data(obj_pid(who), PROTO_CR_BODY_TYPE) == CR_BODY_ROBOTIC) then return 1;
+   // Narrow design allowlist: natural low-light specialists, not all nonhumans.
+   if (kt == KILL_TYPE_rat_kills or kt == KILL_TYPE_dog_kills or kt == KILL_TYPE_radscorpion_kills or kt == KILL_TYPE_deathclaw_kills) then return 1;
+   if (kt == KILL_TYPE_men_kills or kt == KILL_TYPE_women_kills or kt == KILL_TYPE_children_kills) then begin
+      sid := get_object_data(who, OBJ_DATA_SCRIPT_INDEX); // raw zero-based scripts.lst index, not object script-instance ID
+      return (sid == 106 or sid == 108 or sid == 584 or sid == 586 or sid == 817 or sid == 818);
+   end
+   return 0;
+end
+
+procedure night_penalty(variable attacker, variable target, variable w, variable atk_type) begin
+   variable elev, t_tile, amb, lit, rank, wp;
+   if (not night_on or is_loading_game or attacker == dude_obj or dude_obj != real_dude_obj) then return 0;
+   if (attacker <= 0 or target <= 0 or attacker == target) then return 0;
+   if (obj_type(attacker) != OBJ_TYPE_CRITTER or obj_type(target) != OBJ_TYPE_CRITTER) then return 0;
+   if (is_critter_dead(attacker) or is_critter_dead(target) or elevation(attacker) != elevation(target)) then return 0;
+   if (atk_type < 0 or atk_type > ATKTYPE_PIERCINGKICK or atk_type == ATKTYPE_LWEP_RELOAD or atk_type == ATKTYPE_RWEP_RELOAD) then return 0;
+   elev := elevation(target); t_tile := tile_num(target);
+   if (elev < 0 or elev > 2 or t_tile < 0 or t_tile >= 40000) then return 0;
+   if (w > 0 and obj_type(w) == OBJ_TYPE_ITEM and obj_item_subtype(w) == item_type_weapon) then begin
+      wp := get_proto_data(obj_pid(w), PROTO_WP_PERK);
+      if (wp == PERK_weapon_night_sight) then return 0;
+   end
+   if (night_exempt(attacker)) then return 0;
+   // Engine ambient already includes the hero perk. At saturation with rank 1
+   // the physical ambient >= 52429, so unassisted shooters have no light penalty.
+   amb := cb_clip(get_light_level, 16384, 65536);
+   rank := cb_clip(has_trait(TRAIT_PERK, dude_obj, PERK_night_vision), 0, 1);
+   amb := cb_clip(amb - 13107 * rank, 16384, 65536);
+   if (lof3_party(attacker)) then begin
+      rank := cb_clip(has_trait(TRAIT_PERK, attacker, PERK_night_vision), 0, 1);
+      amb := cb_clip(amb + 13107 * rank, 16384, 65536);
+   end
+   // True tile before clipping; native visible light subtracts hero self-light
+   // only at the hero target, preserving independent lights on that tile.
+   if (target == dude_obj) then begin
+      lit := read_int(0x59E994 + (elev * 40000 + t_tile) * 4);
+      lit := lit - get_object_data(dude_obj, OBJ_DATA_LIGHT_INTENSITY);
+   end else lit := sfall_func2("tile_light", elev, t_tile);
+   lit := cb_clip(v32_max(amb, lit), 0, 65536);
+   if (lit <= 26214) then return 40;
+   if (lit <= 39321) then return 25;
+   if (lit <= 52428) then return 10;
+   return 0;
+end
+
+// Contract with the only recognized near-range EcCo modifier. Never invent a delta.
+procedure night_near(variable attacker, variable target, variable w) begin
+   variable pid;
+   if (w <= 0 or obj_type(w) != OBJ_TYPE_ITEM or obj_item_subtype(w) != item_type_weapon) then return 0;
+   if (tile_distance_objs(attacker, target) > 1) then return 0;
+   pid := obj_pid(w);
+   if (is_in_array(get_proto_data(pid, PROTO_WP_ANIM), cb_pb_anims) and not is_in_array(pid, cb_pb_exclude)) then return cb_pb_npc;
+   return 0;
+end
+
+procedure night_contract(variable arg0, variable raw, variable near) begin
+   variable prior := sfall_func0("get_sfall_return"), expected;
+   if (prior > 0 and sfall_func1("get_sfall_return",0) != arg0) then return 0;
+   expected := v32_min(raw,95);
+   if (near) then expected := cb_clip(raw+near,-100,95);
+   return (arg0 == expected);
+end
+
+// FIX-198-P2. Last (spec) TOHIT handler. Both regular handlers leave
+// arg7 at the AC-restored raw chance. NEVER infer order from arg0=95.
+// Accept only the two known projections; rebuild EcCo near exactly once.
+procedure joint_launcher(variable a, variable t, variable w, variable mode, variable zone, variable capped, variable raw, variable npen) begin
+   variable pid, near, total, result;
+   if (not night_on or not night_grn_on or not w or w == -1 or a == t or is_loading_game) then return 0;
+   if (zone < 0 or zone > BODY_UNCALLED or mode < 0 or mode > ATKTYPE_RWEP2 or elevation(a) != elevation(t)) then return 0;
+   if (tile_distance_objs(a,t) > 1 or not night_grenade_override(w)) then return 0;
+   pid := obj_pid(w);
+   if (pid != 630 and pid != 634 and not ((pid == 13 or pid == 270) and get_weapon_ammo_pid(w) == 14)) then return 0;
+   if (not is_in_array(get_proto_data(pid,PROTO_WP_ANIM),cb_pb_anims) or is_in_array(pid,cb_pb_exclude)) then return 0;
+   near := cb_pb_npc;
+   if (a == dude_obj) then near := cb_pb_hero;
+   if (not near) then return 0;
+   if (not night_contract(capped,raw,near) and not night_contract(capped,raw,0)) then return 1;
+   total := raw + near - npen;
+   result := cb_clip(total,-100,95);
+   set_sfall_return(result);
+   set_sfall_arg(0,result);
+   set_sfall_arg(7,total);
+   return 1;
+end
+
+procedure v32_scope_delta(variable d, variable w_perk, variable melee_mode, variable p, variable blind) begin
+   variable far_v32, low, top, mid, ramp, far_nat;
+   if (melee_mode or w_perk != PERK_weapon_scope_range or d > 16) then return 0;
+   far_v32 := v32_min(8 * p, 4 * (5 * (p - 2) - d));
+   low := 8 * v32_max(0, p - 7);
+   top := 8 * p;
+   mid := v32_min(top, low + 16);
+   if (d <= 9) then ramp := low + 2 * (d - 1);
+   else ramp := mid + ((top - mid) * (d - 9) + 3) / 7;
+   far_v32 := v32_min(ramp, far_v32);
+   if (blind and far_v32 < 0) then far_v32 := far_v32 * 3;
+   if (d < 8) then far_nat := -4 * (d + 8);
+   else far_nat := v32_min(8 * p, 4 * (5 * (p - 2) - d));
+   if (blind and far_nat < 0) then far_nat := far_nat * 3;
+   return far_v32 - far_nat;
+end
+
+procedure v32_apply_cover(variable hit, variable cover_pen, variable zone, variable role, variable arm_cap) begin
+   if (cover_pen <= 0 or role == V32_R_MELEE or role == V32_R_THROW) then return hit;
+   if (cv2_algo == 2) then return cv2_chance(hit, cover_pen, zone);
+   return cb_clip(hit - cover_pen, 0, arm_cap);
+end
+
+// FIX-198-R2. All divisions below have nonnegative numerators.
+// One PE-scaled bonus per anchor. No second long-weapon gain.
+procedure r2_anchor(variable ix, variable sk, variable gain, variable fac, variable knocked, variable prone) begin
+   variable x0, extra, k0, k1, fall, u;
+   if (ix == 0) then begin
+      x0 := 52; extra := 0; k0 := 14; k1 := 0; fall := 7;
+   end else if (ix == 1) then begin
+      x0 := 46; extra := 5; k0 := 13; k1 := 2; fall := 4;
+   end else if (ix == 2) then begin
+      x0 := 33; extra := 14; k0 := 12; k1 := 7; fall := 3;
+   end else if (ix == 3) then begin
+      x0 := 12; extra := 28; k0 := 15; k1 := 14; fall := 3;
+   end else begin
+      x0 := 3; extra := 31; k0 := 12; k1 := 17; fall := 3;
+   end
+   u := ((x0 * gain * 17 + 10 * extra * cb_clip(sk - 130, 0, 170)) * fac + 85000) / 170000;
+   u := v32_min(82, (u * v32_scale + 50) / 100);
+   if (knocked) then return v32_min(82, u + k0 + (k1 * cb_clip(sk - 130, 0, 60) + 30) / 60);
+   if (prone) then return u + fall;
+   return u;
+end
+
+procedure r2_scope(variable d, variable sk, variable gain, variable fac, variable knocked, variable prone) begin
+   variable cur, nxt, ix, start_d := 16, span;
+   cur := r2_anchor(0, sk, gain, fac, knocked, prone);
+   if (d <= 16) then return cur;
+   for (ix := 1; ix <= 4; ix++) begin
+      span := 10;
+      if (ix == 1) then span := 8;
+      if (ix == 2) then span := 6;
+      nxt := v32_min(cur, r2_anchor(ix, sk, gain, fac, knocked, prone));
+      if (d <= start_d + span) then return cur - ((cur - nxt) * (d - start_d) + span / 2) / span;
+      cur := nxt;
+      start_d += span;
+   end
+   return cur;
+end
+
+procedure r2_zone_raw(variable base_v, variable gap, variable pen, variable d, variable blind, variable knocked, variable prone) begin
+   variable val := base_v + cb_clip(gap, -4, 4);
+   if (knocked) then begin
+      if (not blind and d < 11) then val += (pen * (11 - d)) / 15;
+   end else if (prone) then begin
+      val -= 24;
+      if (not blind and d < 7) then val += (pen * (7 - d)) / 24;
+   end
+   return val;
+end
+
+procedure v32_compute_tohit(variable attacker, variable target, variable src_tile, variable t_tile, variable d, variable w, variable pid, variable cls, variable zone, variable atk_type, variable ranged_mode, variable arm_mod, variable cover_pen, variable raw_hit, variable capped_hit, variable near_mod, variable anatomy) begin
+   variable role, melee_mode, sk, pe, sharp, p, ag_a, ag_t, blind, dmg_flags, is_ko, is_kd;
+   variable w_perk := -1, ammo_pid := 0, ammo_ac := 0, arm_cap, scope_delta, raw_base;
+   variable h_tor, pre_tor, torso_hit, new_hit := 0, reach, ammo_cost, blk, legal := 1;
+   variable pen, raw_zone, E0, G, F, b, top_k, near_v, close_v, t_step, step1, finish_v;
+   variable eyes, other, z_max, z_base, z_off, T_val, goal, weight, head_raw, head_pen, lim, st_add;
+   variable armor, light_pen, penalty, cap_v, h_aim, pre_aim, lucky;
+
+   role := v32_role(w, atk_type, cls);
+   if (not role) then return;
+   melee_mode := (role == V32_R_MELEE);
+   sk := cb_skill(attacker, w, atk_type);
+   if (sk < 0) then sk := 0;
+   pe := get_critter_stat(attacker, STAT_pe);
+   sharp := has_trait(TRAIT_PERK, attacker, PERK_sharpshooter);
+   p := pe + 2 * sharp;
+   ag_a := get_critter_stat(attacker, STAT_ag);
+   ag_t := get_critter_stat(target, STAT_ag);
+   blind := ((get_object_data(attacker, OBJ_DATA_DAMAGE_FLAGS) bwand DAM_BLIND) != 0);
+   dmg_flags := get_object_data(target, OBJ_DATA_DAMAGE_FLAGS);
+   is_ko := anatomy and ((dmg_flags bwand DAM_KNOCKED_OUT) != 0);
+   is_kd := anatomy and (not is_ko) and ((dmg_flags bwand DAM_KNOCKED_DOWN) != 0);
+
+   if (w) then begin
+      w_perk := get_proto_data(pid, PROTO_WP_PERK);
+      ammo_pid := get_weapon_ammo_pid(w);
+      if (ammo_pid > 0) then ammo_ac := get_proto_data(ammo_pid, PROTO_AM_AC_MOD);
+   end
+   arm_cap := 75 if arm_mod else 95;
+   scope_delta := v32_scope_delta(d, w_perk, melee_mode, p, blind);
+   raw_base := raw_hit + scope_delta - arm_mod;
+
+   // Compute legal status (identical to final32 legal flag before 1-2% lucky floor)
+   if (elevation(attacker) != elevation(target) or is_critter_dead(target)) then legal := 0;
+   else begin
+      if (w) then begin
+         reach := cb_pro_range(pid, atk_type);
+         if (cls == CB_C_THROW) then reach := v32_min(reach, cb_throw_limit(attacker));
+         if (weapon_is_unusable(w)) then legal := 0;
+         else if (get_proto_data(pid, PROTO_WP_MAG_SIZE) > 0) then begin
+            ammo_cost := 1;
+            if (pid == 24 or pid == 406 or pid == 15 or pid == 233 or pid == 399 or pid == 407 or pid == 648) then ammo_cost := 2;
+            else if (pid == 396 or pid == 397) then ammo_cost := 3;
+            if (get_weapon_ammo_count(w) < ammo_cost) then legal := 0;
+         end
+      end else begin
+         reach := 2 if (get_proto_data(obj_pid(attacker), PROTO_CR_FLAGS) bwand 0x2000) else 1;
+      end
+      if (d > reach) then legal := 0;
+      else if (src_tile == tile_num(attacker)) then begin
+         blk := obj_blocking_line(attacker, t_tile, BLOCKING_TYPE_SHOOT);
+         if (blk and blk != target and obj_type(blk) != OBJ_TYPE_CRITTER) then legal := 0;
+      end
+   end
+
+   pen := -cb_body_mod(zone, ranged_mode);
+   h_tor := v32_hand_penalty(role, pid, d, 1, is_ko);
+   pre_tor := cb_clip(v32_min(raw_base + pen, 95) - h_tor, 0, arm_cap);
+   torso_hit := v32_apply_cover(pre_tor, cover_pen, BODY_HIT_TORSO, role, arm_cap);
+
+   if (zone == BODY_HIT_TORSO or zone == BODY_UNCALLED or not cfg_aim_enabled) then begin
+      new_hit := torso_hit if legal else 0;
+      if (mt_on) then new_hit := mt_hit(target,cls,new_hit,cover_pen,v32_min(95-h_tor,arm_cap));
+      if (legal and cv2_algo == 2 and cover_pen > 0 and role != V32_R_MELEE and role != V32_R_THROW) then begin
+         call cv2_log(src_tile, t_tile, pre_tor, new_hit, BODY_HIT_TORSO);
+      end
+      if (new_hit != capped_hit or near_mod != 0 or arm_mod != 0 or scope_delta != 0) then begin
+         set_sfall_return(new_hit);
+         set_sfall_arg(0, new_hit);
+         if (raw_base != raw_hit) then set_sfall_arg(7, raw_base);
+      end
+      return;
+   end
+
+   // Use weapon geometry for every critter. No human injury bonuses for
+   // turrets, animals, or excluded anatomy. Never invent a called shot.
+   raw_zone := raw_base;
+   if (anatomy) then raw_zone := r2_zone_raw(raw_base, ag_a - ag_t, pen, d, blind, is_ko, is_kd);
+
+   E0 := v32_lerp(v32_d_anchors, v32_profiles[role], d);
+   G := v32_lerp(v32_sk_anchors, v32_sk_gains, sk);
+   if (melee_mode) then F := 100;
+   else F := cb_clip(100 + v32_min(8 * (p - 8), 5 * (p - 8)), 44, 110);
+   b := (E0 * G * F + 5000) / 10000;
+   if (role >= V32_R_LONG and role != V32_R_SCOPE and d >= 18) then begin
+      b += (cb_clip(sk - 130, 0, 120) * cb_clip((d - 16) / 2, 0, 12) + 60) / 120;
+   end
+   b := (b * v32_scale + 50) / 100;
+   if (b > 82) then b := 82;
+
+   if (role == V32_R_MELEE) then top_k := 94;
+   else if (role == V32_R_HAND) then top_k := 92;
+   else if (role == V32_R_SMG or role == V32_R_BUCK) then top_k := 90;
+   else if (role == V32_R_SLUG) then top_k := 89;
+   else if (role == V32_R_THROW or role == V32_R_LONG) then top_k := 87;
+   else if (role == V32_R_SCOPE) then top_k := 86;
+   else top_k := 85;
+
+   near_v := top_k - (v32_max(0, 130 - sk) * 2) / 5 + v32_min(4, v32_max(0, sk - 130) / 20);
+   close_v := near_v - 31 - 3 * (d - 1);
+   t_step := v32_min(15, d - 1);
+   if (role == V32_R_SCOPE) then step1 := (4 * t_step + 1) / 3;
+   else if (role == V32_R_LONG or role == V32_R_HEAVY or role == V32_R_BOZAR) then step1 := 2 * t_step;
+   else step1 := 3 * t_step;
+   finish_v := near_v - step1 - 3 * v32_max(0, d - 16);
+
+   if (is_ko) then eyes := v32_max(finish_v, b + v32_max(5, 22 - d / 2));
+   else if (is_kd) then eyes := v32_max(close_v, b + v32_max(3, 12 - d / 3));
+   else eyes := b;
+
+   if (zone == BODY_HIT_HEAD) then begin
+      z_max := 90; z_base := 50; z_off := 0;
+   end else if (zone == BODY_HIT_LEFT_ARM or zone == BODY_HIT_RIGHT_ARM) then begin
+      z_max := 93; z_base := 56; z_off := 5;
+   end else if (zone == BODY_HIT_LEFT_LEG or zone == BODY_HIT_RIGHT_LEG) then begin
+      z_max := 95; z_base := 60; z_off := 7;
+   end else begin
+      z_max := 88; z_base := 46; z_off := -4;
+   end
+
+   other := v32_min(z_max, z_base + b / 2);
+   if (role == V32_R_SCOPE or role == V32_R_LONG) then begin
+      T_val := 85 - v32_max(0, 170 - sk) / 5 - (3 if role == V32_R_LONG else 0);
+      goal := T_val + z_off;
+      weight := cb_clip(d - 4, 0, 8);
+      other := (other * (8 - weight) + goal * weight + 4) / 8;
+      if (role == V32_R_SCOPE) then begin
+         if (d >= 16 or is_ko) then eyes := r2_scope(d, sk, G, F, is_ko, is_kd);
+         if (is_ko) then eyes := v32_max(finish_v, eyes);
+      end
+   end
+
+   if (role == V32_R_HAND or role == V32_R_SMG or role == V32_R_HEAVY or role == V32_R_BOZAR or role == V32_R_BUCK) then begin
+      if (role == V32_R_BUCK) then lim := 18;
+      else if (role == V32_R_HEAVY) then lim := 32;
+      else if (role == V32_R_BOZAR) then lim := 40;
+      else lim := 21;
+      st_add := 5 if is_ko else (2 if is_kd else 0);
+      eyes := v32_min(eyes, 1 + 4 * v32_max(0, lim - d) + st_add);
+   end
+
+   other := v32_max(other + (14 if is_ko else (8 if is_kd else 0)), eyes + 4);
+   armor := v32_max(0, get_critter_stat(target, STAT_ac) + ammo_ac);
+   light_pen := v32_light_penalty(target, t_tile, w_perk);
+   penalty := (light_pen + arm_mod + v32_max(0, armor - 15) + (25 if blind else 0)) / 3;
+   cap_v := (eyes if zone == BODY_HIT_EYES else other) - penalty;
+
+   h_aim := v32_hand_penalty(role, pid, d, 0, is_ko);
+   pre_aim := v32_min(raw_zone, 95);
+   // Restore Heave Ho! aimed non-eye throwing accuracy (+2/+4) previously shadowed by V3.2 early return
+   if (anatomy and cls == CB_C_THROW and zone != BODY_HIT_EYES) then begin
+      variable hh_ranks := has_trait(TRAIT_PERK, attacker, PERK_heave_ho);
+      if (hh_ranks > 0 and cb_pro_range(pid, atk_type) > 0 and cb_throw_limit(attacker) >= cb_pro_range(pid, atk_type)) then
+         pre_aim := pre_aim + cb_clip(2 * hh_ranks, 0, 4);
+   end
+   pre_aim := cb_clip(v32_min(pre_aim - h_aim, cap_v), 0, arm_cap);
+   new_hit := v32_apply_cover(pre_aim, cover_pen, zone, role, arm_cap);
+
+   if (legal) then begin
+      // Only a legal, visible eye shot may borrow 1-2%. Never above head.
+      if (anatomy and zone == BODY_HIT_EYES and not blind and cap_v > 0 and new_hit < 2 and src_tile == tile_num(attacker)) then begin
+         head_pen := -cb_body_mod(BODY_HIT_HEAD, ranged_mode);
+         head_raw := r2_zone_raw(raw_base + pen - head_pen, ag_a - ag_t, head_pen, d, blind, is_ko, is_kd);
+         // Head ceiling is >= eyes + 4; only raw/handling/cover can bind below 2.
+         head_raw := cb_clip(v32_min(head_raw, 95) - h_aim, 0, arm_cap);
+         head_raw := v32_apply_cover(head_raw, cover_pen, BODY_HIT_HEAD, role, arm_cap);
+         lucky := v32_min(v32_min(2, (torso_hit + 4) / 5), v32_min(cap_v, head_raw));
+         new_hit := v32_max(new_hit, lucky);
+      end
+      if (cv2_algo == 2 and cover_pen > 0 and role != V32_R_MELEE and role != V32_R_THROW) then begin
+         call cv2_log(src_tile, t_tile, pre_aim, new_hit, zone);
+      end
+   end else begin
+      new_hit := 0;
+   end
+
+   if (mt_on) then new_hit := mt_hit(target,cls,new_hit,cover_pen,v32_min(cap_v,v32_min(95-h_aim,arm_cap)));
+   set_sfall_return(new_hit);
+   set_sfall_arg(0, new_hit);
+   // Publish the adjusted engine base only. Zone bonuses are local to ret0.
+   if (raw_base != raw_hit) then set_sfall_arg(7, raw_base);
+end
+
 procedure tohit_cover_handler begin
    variable
       capped_hit := get_sfall_arg,
@@ -1261,6 +1948,7 @@ procedure tohit_cover_handler begin
       use_dist   := get_sfall_arg,
       raw_hit    := get_sfall_arg;
    variable t_tile, centers, d, w, pid := 0, cls, ranged_mode := 0, cover_pen, near_mod := 0;
+   variable night_pen := 0, night_n := 0, night_base := 0;
    variable prior, expect, arm_mod, zone, eye_limit := 999, cap := 999, new_hit, uncapped;
     variable resolving := (cb_ai_open == -1);
     variable cq := -1, cd, cold, expected, raw193;
@@ -1269,14 +1957,30 @@ procedure tohit_cover_handler begin
 
    if (lof3_duck) then call lof3_secondary(attacker,target,bodypart,atk_type,capped_hit);
    cb_ai_open := 0; // invalidate even on a failed or hypothetical preview
-   if (not use_dist or not attacker or not target or attacker == -1 or target == -1 or src_tile < 0 or src_tile >= 40000) then return;
+   // AI no-range probes need the same missing component, but no geometry/cover.
+   if (not use_dist) then begin
+      if (night_on and attacker > 0 and target > 0 and attacker != dude_obj and attacker != target and bodypart >= 0 and bodypart <= BODY_UNCALLED and src_tile >= 0 and src_tile < 40000 and obj_type(attacker) == OBJ_TYPE_CRITTER and obj_type(target) == OBJ_TYPE_CRITTER) then begin
+         if (night_contract(capped_hit, raw_hit, 0)) then begin
+            night_pen := night_penalty(attacker,target,cb_hand(attacker,atk_type),atk_type);
+            if (night_pen > 0) then begin
+               night_base := raw_hit - night_pen;
+               new_hit := v32_min(night_base,95); // negative raw never becomes a positive quote
+               set_sfall_return(new_hit); set_sfall_arg(0,new_hit); set_sfall_arg(7,night_base);
+            end
+         end
+      end
+      return;
+   end
+   if (not attacker or not target or attacker == -1 or target == -1 or src_tile < 0 or src_tile >= 40000) then return;
    if (obj_type(attacker) != OBJ_TYPE_CRITTER or obj_type(target) != OBJ_TYPE_CRITTER) then return;
    t_tile := tile_num(target);
    if (t_tile < 0 or t_tile >= 40000) then return;
    centers := tile_distance(src_tile, t_tile);
     w := cb_hand(attacker, atk_type);
     cls := cb_class(w, atk_type);
+    if (bodypart >= 0 and bodypart <= BODY_UNCALLED) then night_pen := night_penalty(attacker,target,w,atk_type);
      cover_pen := cb_cover_dispatch(attacker, target, src_tile, t_tile, centers, w, atk_type);
+    if (not cls and joint_launcher(attacker,target,w,atk_type,bodypart,capped_hit,raw_hit,night_pen)) then return;
     if (f193_cqb and f193_apply and bodypart >= 0 and bodypart <= BODY_UNCALLED and attacker != target and
         elevation(attacker) == elevation(target) and (obj_pid(attacker) bwand 0x00FFFFFF) != 483 and
         (obj_pid(target) bwand 0x00FFFFFF) != 483 and not is_loading_game) then begin
@@ -1295,11 +1999,38 @@ procedure tohit_cover_handler begin
     end
     if (cq >= 0 and not cls and cover_pen <= 0) then begin
        // Only verified direct bursts can enter this branch; F/HX are excluded.
-       new_hit := f193_hit(attacker,cb_clip(raw_hit,0,95),cq,cd);
-       if (new_hit != capped_hit) then begin set_sfall_return(new_hit); set_sfall_arg(0,new_hit); end
+       new_hit := f193_hit(attacker,cb_clip(raw_hit-night_pen,0,95),cq,cd);
+       if (new_hit != capped_hit or night_pen > 0) then begin
+          set_sfall_return(new_hit); set_sfall_arg(0,new_hit);
+          if (night_pen > 0) then set_sfall_arg(7,raw_hit-night_pen);
+       end
        return;
     end
    if (not cls or bodypart < 0 or bodypart > BODY_UNCALLED or attacker == target) then begin
+      // Unclassified/area/spray: a known native/EcCo raw pair admits the missing
+      // light component without new aimed curves. Unknown upstream falls through.
+      if (night_pen > 0 and bodypart >= 0 and bodypart <= BODY_UNCALLED and attacker != target) then begin
+         night_n := night_near(attacker,target,w);
+         if (night_contract(capped_hit,raw_hit,night_n)) then begin
+            night_base := raw_hit + night_n - night_pen;
+            new_hit := cb_clip(night_base,-100,95) if night_n else v32_min(night_base,95);
+            if (cover_pen > 0) then begin
+               if (cv2_algo == 2) then begin
+                  // Keep the original CoverV2 eligibility, even when near differs.
+                  if (capped_hit > 0 and capped_hit == cb_clip(raw_hit,0,95) and new_hit > 0) then begin
+                     new_hit := cv2_chance(new_hit,cover_pen,bodypart);
+                     call cv2_log(src_tile,t_tile, v32_min(night_base,95),new_hit,bodypart);
+                  end
+               end else begin
+                  // Legacy FIX-185 is exactly clamp(raw-cover), without EcCo near.
+                  night_base := raw_hit - night_pen - cover_pen;
+                  new_hit := cb_clip(night_base,0,95);
+               end
+            end
+            set_sfall_return(new_hit); set_sfall_arg(0,new_hit); set_sfall_arg(7,night_base);
+            return;
+         end
+      end
       // Unclassified/area/spray: preserve the old FIX-185 calculation exactly,
       // including FO2Tweaks' already-adjusted grenade raw, never call AI/aim.
        if (cover_pen <= 0) then return;
@@ -1355,7 +2086,7 @@ procedure tohit_cover_handler begin
 
    zone := bodypart;
    arm_mod := cb_arm_penalty(attacker, w, cls, d, atk_type);
-   uncapped := raw_hit + near_mod - arm_mod;
+   uncapped := raw_hit + near_mod - arm_mod - night_pen;
    if (arm_mod) then cap := 75;
    anatomy := cb_organic(target);
 
@@ -1363,7 +2094,7 @@ procedure tohit_cover_handler begin
    // already selected the authoritative part and computed a NEW raw value.
    // Never reconstruct the final roll from a preview or change arg3 here.
    if (not resolving and cb_called and attacker == cb_turn and attacker != dude_obj) then begin
-      call cb_ai_remember(attacker, target, w, atk_type, src_tile, t_tile, cls, d, uncapped - cb_body_mod(bodypart, ranged_mode), cover_pen, cap);
+      call cb_ai_remember(attacker, target, w, atk_type, src_tile, t_tile, cls, d, uncapped - cb_body_mod(bodypart, ranged_mode), cover_pen, cap, night_pen);
    end
 
    if (cfg_aim_enabled and attacker != dude_obj and zone == BODY_HIT_EYES) then begin
@@ -1372,6 +2103,11 @@ procedure tohit_cover_handler begin
       if (eye_limit < cap) then cap := eye_limit;
       active_aim := 1;
    end
+   if (v32_on and attacker == dude_obj) then begin
+      call v32_compute_tohit(attacker, target, src_tile, t_tile, d, w, pid, cls, zone, atk_type, ranged_mode, arm_mod, cover_pen, raw_hit, capped_hit, near_mod, anatomy);
+      return;
+   end
+
    if (cfg_aim_enabled and attacker == dude_obj and anatomy and zone != BODY_HIT_TORSO and zone != BODY_UNCALLED) then begin
       sk := cb_skill(attacker, w, atk_type);
       if (sk >= 0) then begin
@@ -1517,12 +2253,13 @@ procedure tohit_cover_handler begin
 
       if (f196_cap_min > 0 and f196_cap_min > cap) then cap := f196_cap_min;
       if (f196_bonus != 0) then uncapped := uncapped + f196_bonus;
+      if (night_pen > 0) then f196_floor := v32_max(0, f196_floor - night_pen);
       f196_active := (f196_bonus != 0 or f196_floor > 0);
    end
 
     if (cv2_algo == 2) then begin
        variable B := capped_hit;
-       if (active_aim or arm_mod or f196_active) then begin
+       if (active_aim or arm_mod or f196_active or night_pen > 0) then begin
           B := uncapped;
           if (B > cap) then B := cap;
           B := cb_clip(B, 0, 95);
@@ -1534,15 +2271,16 @@ procedure tohit_cover_handler begin
         end
         new_hit := cv2_chance(B, cover_pen, zone);
         if (f196_floor > 0 and new_hit < f196_floor) then new_hit := cb_clip(f196_floor, 0, 95);
-        if (new_hit == capped_hit and (not (active_aim or arm_mod or f196_active) or uncapped == raw_hit)) then return;
+        if (mt_on) then new_hit := mt_hit(target,cls,new_hit,cover_pen,cb_clip(cap,0,95));
+        if (night_pen == 0 and new_hit == capped_hit and (not (active_aim or arm_mod or f196_active) or uncapped == raw_hit)) then return;
        call cv2_log(src_tile, t_tile, B, new_hit, zone);
        set_sfall_return(new_hit);
        set_sfall_arg(0, new_hit);
-       if ((active_aim or arm_mod or f196_active) and uncapped != raw_hit) then set_sfall_arg(7, uncapped);
+       if ((active_aim or arm_mod or f196_active or night_pen > 0) and uncapped != raw_hit) then set_sfall_arg(7, uncapped);
        return;
     end
     // Old, untargeted FIX-185 semantics are clamp(raw-C), not min(raw,95)-C.
-   if (not active_aim and not arm_mod and not f196_active and cover_pen <= 0) then return;
+   if (not active_aim and not arm_mod and not f196_active and cover_pen <= 0 and night_pen == 0) then return;
    new_hit := uncapped;
    if (new_hit > cap) then new_hit := cap;
    new_hit := cb_clip(new_hit - cover_pen, 0, 95);
@@ -1934,8 +2672,18 @@ procedure cb_ag16_can_step_ap(variable comp, variable cur_ap, variable gun) begi
    if (base_ap < 1) then base_ap := cur_ap;
    reload_cost := get_ini_setting("ecco_config\\combat.ini|APCOST|reload_cost");
    if (reload_cost < 0) then reload_cost := 2;
-   // Match gl_pbs_apcost.ssl:434-436, 487-490 (Fast Reload halves reload cost).
-   if (get_proto_data(wpid, PROTO_WP_PERK) == PERK_weapon_fast_reload) then reload_cost := reload_cost / 2;
+   if (get_ini_setting("ecco_config\\combat.ini|RELOAD_COST|Enabled") > 0 and get_ini_setting("mods\\rpg_balance_2026.ini|BalanceMode|ClassicCombat") <= 0) then begin
+      variable rc_def, rc_ov;
+      rc_def := get_ini_setting("ecco_config\\combat.ini|RELOAD_COST|Default");
+      if (rc_def > 0) then reload_cost := rc_def;
+      rc_ov := get_ini_setting("ecco_config\\combat.ini|RELOAD_COST|" + wpid);
+      if (rc_ov > 0) then reload_cost := rc_ov;
+   end
+   // Match gl_pbs_apcost.ssl (Fast Reload halves reload cost, min 1 AP).
+   if (get_proto_data(wpid, PROTO_WP_PERK) == PERK_weapon_fast_reload) then begin
+      reload_cost := reload_cost / 2;
+      if (reload_cost < 1) then reload_cost := 1;
+   end
    carry_cap := get_ini_setting("ecco_config\\combat.ini|APCOST|carry_unspent_ap");
    if (carry_cap < 0) then carry_cap := 0;
    if (carry_cap > 10) then carry_cap := 10;
@@ -1994,6 +2742,8 @@ procedure try_companion_sidestep(variable comp) begin
    variable cur_ap, elev, d_tile, c_tile, cr_list, en, blk, en_dir, d, cand, best_tile := 0, best_score := -999, sc, gun, cost191, threat191;
    if (lof3_move) then call lof3_shadow(comp);
    if (cfg_lof_enabled == 0) then return;
+   // Do not discard an earned first-shot discount for an optional sidestep.
+   if (mt_on and mt_actor == comp and mt_credit) then return;
    if (not lof3_can_step(comp)) then return;
    if (comp == 0 or comp == dude_obj) then return;
    if (is_critter_dead(comp) or is_critter_prone(comp) or is_critter_dead(dude_obj)) then return;
@@ -2039,10 +2789,13 @@ procedure try_companion_sidestep(variable comp) begin
    if (cr_list == 0) then return;
 
    foreach (en in cr_list) begin
-      if (en == 0 or en == dude_obj or en == comp) then continue;
-      if (is_critter_dead(en)) then continue;
-      if (has_trait(TRAIT_OBJECT, en, OBJECT_TEAM_NUM) == TEAM_PLAYER) then continue;
-      if (party_member_obj(obj_pid(en)) == en) then continue;
+      // ASTRA AI-A: conservative gate on existing party sidestep only.
+      if (en == comp or not lof3_hostile(en)) then continue;
+      if (elevation(en) != elev or not obj_can_see_obj(dude_obj,en)) then continue;
+      // A wall or another actor past the companion would still block the shot.
+      if (obj_blocking_line(comp,tile_num(en),BLOCKING_TYPE_SHOOT) != en) then continue;
+      // Do not break existing melee contact for a discretionary sidestep.
+      if (tile_distance_objs(comp,en) <= 1) then continue;
 
       blk := obj_blocking_line(dude_obj, tile_num(en), BLOCKING_TYPE_SHOOT);
       if (blk != comp) then continue;
@@ -2051,7 +2804,14 @@ procedure try_companion_sidestep(variable comp) begin
       en_dir := rotation_to_tile(d_tile, tile_num(en));
       for (d := 0; d < 6; d++) begin
          cand := tile_num_in_direction(c_tile, d, 1);
-         if (cand <= 0 or cand == d_tile) then continue;
+         if (cand <= 0 or cand >= 40000 or cand == d_tile or tile_distance(c_tile,cand) != 1) then continue;
+         if (get_object_ai_data(comp,6) == 0 and tile_distance(d_tile,cand) > 5 and
+             tile_distance(d_tile,cand) > tile_distance(d_tile,c_tile)) then continue;
+         if (gun and obj_item_subtype(gun) == item_type_weapon and weapon_attack_mode1(obj_pid(gun)) >= ATTACK_MODE_SINGLE) then begin
+            if (tile_distance(c_tile,tile_num(en)) <= get_proto_data(obj_pid(gun),PROTO_WP_RANGE_1) and
+                tile_distance(cand,tile_num(en)) > get_proto_data(obj_pid(gun),PROTO_WP_RANGE_1)) then continue;
+            if (obj_blocking_line(en,cand,BLOCKING_TYPE_SHOOT)) then continue;
+         end
          if (obj_blocking_tile(cand, elev, BLOCKING_TYPE_BLOCK) != 0) then continue;
          if (lof3_door(cand,elev)) then continue;
          // Prefer stepping perpendicular to the line of fire (off en_dir)
@@ -2081,6 +2841,7 @@ procedure combatturn_handler begin
    variable loaded_in_combat := get_sfall_arg;
    variable dude_score, enemy_score, rhand, lhand;
 
+   if (mt_on) then call mt_turn(event_type,critter,loaded_in_combat);
    f193_state := 0;
    call cb_msg_reset;
    if (lof3_warn or lof3_duck) then call lof3_reset;
@@ -2156,6 +2917,7 @@ procedure start begin
        ini_path := INI_PRIMARY;
        val := cb_ini("ShotgunFalloff|Enabled");
       if (val >= 0) then cfg_sg_enabled := val; else cfg_sg_enabled := 1;
+      sg_blend := (get_ini_setting("rpg_balance_2026.ini|BalanceMode|ClassicCombat") != 1 and get_ini_setting("combat_ballistics.ini|RangeAI|SmoothBuckshot") != 0);
 
       val := cb_ini("ShotgunFalloff|BuckshotShortPct");
       if (val > 0) then cfg_buck_short := val;
@@ -2197,6 +2959,7 @@ procedure start begin
       if (val >= 0) then cfg_show_msg := val;
       val := cb_ini("Initiative|DebugLog");
       if (val >= 0) then cfg_debug := val;
+      call night_init;
 
       val := cb_ini("LineOfFire|Enabled");
       if (val >= 0) then cfg_lof_enabled := val;
@@ -2213,6 +2976,7 @@ procedure start begin
 
         call c189_settings;
         call f193_init;
+        call v32_init;
         f196_on := cb_clip(cb_ini("ProneEyes|Enabled"), 0, 1);
         if (cb_ini("ProneEyes|Enabled") < 0) then f196_on := 1;
         f196_eye_min_close := cb_ini("ProneEyes|EyeMinClose");
@@ -2241,17 +3005,28 @@ procedure start begin
         if (f196_melee_d1_floor < 0) then f196_melee_d1_floor := 25;
         f196_gun_d1_floor := cb_ini("ProneEyes|GunD1Floor");
         if (f196_gun_d1_floor < 0) then f196_gun_d1_floor := 20;
-       if (cb_called or cfg_limb_crit_enabled or c189_on or lof3_duck or f193_aim) then register_hook_proc(CB_ATTACK_PHASE, cb_attack_phase);
+       mt_on := (v32_on and cv2_algo == 2 and cb_ini("PlaytestMove|Enabled") == 1);
+       if (mt_on) then begin
+          if (not mt_states) then begin
+             mt_states := create_array_map;
+             mt_tiles := create_array_map;
+             mt_ids := create_array_map;
+          end
+          call mt_clear;
+          register_hook_proc(HOOK_MOVECOST,mt_move);
+          register_hook_proc_spec(HOOK_CALCAPCOST,mt_price);
+       end
+       if (mt_on or cb_called or cfg_limb_crit_enabled or c189_on or lof3_duck or f193_aim) then register_hook_proc(CB_ATTACK_PHASE, cb_attack_phase);
        if (cfg_lof_enabled) then register_hook_proc_spec(HOOK_FINDTARGET, f191_find);
        if (c189_on or lof3_duck or f193_aim) then register_hook_proc(56, c189_roll);
        if (c189_on or f193_aim) then register_hook_proc(HOOK_GAMEMODECHANGE, c189_mode_hook);
        if (cfg_sg_enabled or cfg_limb_crit_enabled or c189_on or f193_aim) then begin
          register_hook_proc_spec(HOOK_COMBATDAMAGE, combatdamage_falloff_handler);
       end
-      if (cfg_cover_enabled or cfg_aim_enabled or cfg_arm_penalty_enabled or cb_called or lof3_duck or f193_cqb or f196_on) then begin
+      if (cfg_cover_enabled or cfg_aim_enabled or cfg_arm_penalty_enabled or cb_called or lof3_duck or f193_cqb or f196_on or v32_on or night_on) then begin
          register_hook_proc_spec(HOOK_TOHIT, tohit_cover_handler);
       end
-       if (cfg_init_enabled or cfg_lof_enabled or cb_called or cfg_limb_crit_enabled or c189_on or f193_aim) then begin
+       if (mt_on or cfg_init_enabled or cfg_lof_enabled or cb_called or cfg_limb_crit_enabled or c189_on or f193_aim) then begin
          register_hook_proc(HOOK_COMBATTURN, combatturn_handler);
       end
       if (lof3_warn) then begin

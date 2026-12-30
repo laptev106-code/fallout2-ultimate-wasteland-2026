@@ -51,6 +51,7 @@ variable ini_path := INI_PRIMARY;
 variable rpg_msg_id := -1;
 
 variable cfg_enabled := 0;
+variable cfg_classic_combat := 0;
 variable cfg_show_msgs := 1;
 
 // Charisma Leadership
@@ -89,6 +90,7 @@ procedure load_config begin
    if (cfg_enabled == 0) then return;
 
    cfg_show_msgs       := read_ini_int("General", "ShowMessages", 1);
+   cfg_classic_combat  := (read_ini_int("BalanceMode", "ClassicCombat", 0) > 0);
 
    cfg_ch_enabled      := read_ini_int("CharismaLeadership", "Enabled", 1);
    cfg_ch_aura_range   := read_ini_int("CharismaLeadership", "AuraRange", 12);
@@ -379,6 +381,7 @@ procedure useobj_handler begin
    max_allowed := cfg_max_books + ((has_trait(TRAIT_PERK, dude_obj, PERK_comprehension_perk) > 0) * cfg_comp_extra);
    if (max_allowed > 15) then max_allowed := 15;
 
+   // Checks effective skill (including temp modifiers & game difficulty), not raw base skill.
    cur_skill := has_skill(dude_obj, skill_id);
 
    if (cur_cnt >= max_allowed) then begin
@@ -409,10 +412,12 @@ procedure start begin
 
       rpg_msg_id := add_extra_msg_file("rpg26.msg");
 
-      if (cfg_ch_enabled) then
-         register_hook_proc(HOOK_TOHIT, tohit_handler);
-      if (cfg_en_enabled) then
-         register_hook_proc_spec(HOOK_COMBATDAMAGE, combatdamage_handler);
+      if (not cfg_classic_combat) then begin
+         if (cfg_ch_enabled) then
+            register_hook_proc(HOOK_TOHIT, tohit_handler);
+         if (cfg_en_enabled) then
+            register_hook_proc_spec(HOOK_COMBATDAMAGE, combatdamage_handler);
+      end
       if (cfg_books_enabled) then
          register_hook_proc(HOOK_USEOBJ, useobj_handler);
    end

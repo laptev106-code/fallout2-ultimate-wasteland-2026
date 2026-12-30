@@ -1,7 +1,8 @@
 /*
-   [TESTIRUETSYA] NPC Crowd Variety (gl_npc_variety)
+   [TESTIRUETSYA] NPC Crowd Variety v2.0 (gl_npc_variety)
    Fallout 2: Ultimate Wasteland Edition (2026)
    Standalone global script for Fallout2_Gameplay (sFall 5.1.5.1)
+   Adds lore-accurate town/faction/tier-locked appearance variety using Black Isle + Mutants Rising + Sonora assets.
 */
 
 #pragma sce
@@ -16,34 +17,43 @@
 #include "headers/sfall/lib.arrays.h"
 
 #define INI_FILE        "mods\\npc_variety.ini"
-#define SAVED_MAPS_KEY  "NV_MAPS5"
-#define LEGACY_MAPS_KEY "NV_MAPS4"
+#define SAVED_MAPS_KEY  "NV_MAPS6"
+#define LEGACY_MAPS_KEY "NV_MAPS5"
 
-// Social classes
+// Social / Role classes
 #define CLS_NONE        (0)
 #define CLS_CITIZEN     (1)
 #define CLS_POOR        (2)
 #define CLS_SLAVE       (3)
 #define CLS_RAIDER      (4)
 #define CLS_GUARD       (5)
+#define CLS_PROSTITUTE  (6)
+#define CLS_CHILD       (7)
+#define CLS_WORKER      (8)
+#define CLS_PUNK        (9)
+#define CLS_FAMILY      (10)
+#define CLS_VAULT       (11)
 
 // Base critter FID indices (critters.lst, 0-based)
+#define NVFID_HAPOWR      (1)
+#define NVFID_HAROBE      (2)
+#define NVFID_HFCMBT      (3)
+#define NVFID_HFJMPS      (4)
 #define NVFID_HFLTHR      (5)
 #define NVFID_HFMAXX      (6)
 #define NVFID_HFMETL      (7)
+#define NVFID_HMBJMP      (8)
+#define NVFID_HMBMET      (9)
 #define NVFID_HMCMBT      (10)
 #define NVFID_HMJMPS      (11)
 #define NVFID_HMLTHR      (12)
 #define NVFID_HMMAXX      (13)
 #define NVFID_HMMETL      (14)
-#define NVFID_HFCMBT      (3)
-#define NVFID_HFJMPS      (4)
-#define NVFID_HMBJMP      (8)
-#define NVFID_HMBMET      (9)
-#define NVFID_HAPOWR      (1)
-#define NVFID_HAROBE      (2)
 
 #define NVFID_NABLUE      (26)
+#define NVFID_NACHLD      (27)
+#define NVFID_NAGHUL      (28)
+#define NVFID_NAGLOW      (29)
 #define NVFID_NAPOWR      (30)
 #define NVFID_NAROBE      (31)
 #define NVFID_NFBRLP      (33)
@@ -61,7 +71,7 @@
 #define NVFID_NMMAXX      (45)
 #define NVFID_NMPEAS      (48)
 #define NVFID_NABRWN      (56)
-#define NVFID_NMLABB      (89)
+#define NVFID_NMDOCC      (57)
 #define NVFID_HFPRIM      (61)
 #define NVFID_HMWARR      (62)
 #define NVFID_NFPRIM      (63)
@@ -73,10 +83,12 @@
 #define NVFID_NFVALT      (74)
 #define NVFID_NMBONC      (77)
 #define NVFID_NMBRSR      (78)
+#define NVFID_NAVGUL      (79)
 #define NVFID_NMASIA      (82)
 #define NVFID_NFLYNN      (83)
 #define NVFID_NAWHIT      (84)
 #define NVFID_NMCOPP      (87)
+#define NVFID_NMLABB      (89)
 #define NVFID_NMFATT      (91)
 #define NVFID_NMRGNG      (92)
 #define NVFID_NMGANG      (93)
@@ -85,108 +97,185 @@
 #define NVFID_NMBOXX      (96)
 #define NVFID_NMOLDD      (98)
 #define NVFID_HAENRO      (104)
+#define NVFID_NFCHLD      (120)
 #define NVFID_NMMAXZ      (130)
+#define NVFID_NMLTBB      (131)
 #define NVFID_NMMETB      (132)
+#define NVFID_NMCALJ      (135)
+#define NVFID_NMJMPB      (136)
 #define NVFID_NMCANA      (138)
 #define NVFID_NMKROM      (139)
 #define NVFID_NMMAX8      (145)
+#define NVFID_LAGHUL      (146)
+#define NVFID_NAGPLT      (147)
+#define NVFID_HMBOXS      (148)
+#define NVFID_HMBOXL      (149)
+#define NVFID_HMBOXB      (150)
 #define NVFID_NMCMBT      (151)
 #define NVFID_HABRBE      (152)
 #define NVFID_HFMIDF      (153)
-// Ported Sonora glowing ghoul models (appended at 157..160, no index shift)
-#define NVFID_NFD2GL      (157)
-#define NVFID_NFDGLW      (158)
-#define NVFID_NMDGLW      (159)
-#define NVFID_NMGHLW      (160)
-// Ported Nevada boy/child model (appended at 161, no index shift)
-#define NVFID_NMCHLD      (161)
-#define NVFID_NACHLD      (27)
-#define NVFID_NFCHLD      (120)
+#define NVFID_HFMILA      (154)
+#define NVFID_HFMILJ      (155)
+#define NVFID_HFMIMA      (156)
 
-// Whitelisted 0-based script indices from scripts.lst
+// Ported Sonora HUMAN townsfolk (note: NOT ghouls!) & Nevada boy
+#define NVFID_NFD2GL      (157) // Tribal/nomad woman in brown rags
+#define NVFID_NFDGLW      (158) // Woman in red dress/coat
+#define NVFID_NMDGLW      (159) // Man in dark-blue suit/jacket
+#define NVFID_NMGHLW      (160) // Bearded hooded hunter in dark leather
+#define NVFID_NMCHLD      (161) // Wasteland boy (Nevada)
+
+// Ported Mutants Rising v1.0.1 authentic Black Isle style sprites (162..188)
+#define NVFID_NMLALH      (162) // Wasteland scout/guard green leather
+#define NVFID_NMRAID      (163) // Spiked metal wasteland raider
+#define NVFID_HMLTHB      (164) // Olive/black combat leather
+#define NVFID_HMMAX1      (165) // Long-haired leather jacket
+#define NVFID_HMLMK2      (166) // Leather armor Mk2 male
+#define NVFID_HFLMK2      (167) // Leather armor Mk2 female
+#define NVFID_HFCABL      (168) // Dark combat leather female
+#define NVFID_HMCMBL      (169) // Dark combat armor male
+#define NVFID_HMCMBR      (170) // Crimson combat armor male
+#define NVFID_HMMET2      (171) // Dark metal armor male
+#define NVFID_HMMAX2      (172) // Bald dark leather jacket male
+#define NVFID_NMBLEC      (173) // Rugged shirtless dark worker/thug
+#define NVFID_NMEVCA      (174) // Shirtless punk/fighter
+#define NVFID_NMUCAS      (175) // Desert vest raider/merc
+#define NVFID_NMKHAN      (176) // Long-haired leather vest
+#define NVFID_NFMRED      (177) // Redhead female light armor/vest
+#define NVFID_NFMIRI      (178) // Female wastelander brown vest/pants
+#define NVFID_NFVAL2      (179) // Female grey Vault/tech jumpsuit
+#define NVFID_NMVAL2      (180) // Male grey Vault/tech jumpsuit
+#define NVFID_NFVAL3      (181) // Female red Vault/tech jumpsuit
+#define NVFID_NMVAL3      (182) // Male red Vault/tech jumpsuit
+#define NVFID_NAGHU2      (183) // Real ghoul variant (brown)
+#define NVFID_GLCMBT      (184) // Real ghoul in combat armor
+#define NVFID_NMLOBO      (185) // Hooded/goggles scrap wastelander
+#define NVFID_NFCHL2      (186) // Girl in dark dress/apron (renamed from MR nfchld)
+#define NVFID_HAROB2      (187) // Blue robe
+#define NVFID_HMWAR2      (188) // Bearded tribal warrior
+
+// Verified 0-based script indices from scripts.lst
 #define SCR_KCITIZEN    (78)
+#define SCR_KCHILD      (77)
+#define SCR_KCTRAPR     (113)
 #define SCR_KCGGCUST    (296)
 #define SCR_KCBGIRL     (299)
 #define SCR_DCPEASNT    (1374)
 #define SCR_DCPESNT2    (1376)
 #define SCR_DCGAMBLE    (905)
 #define SCR_DCCUSTMR    (37)
+#define SCR_DCORPHAN    (39)
+#define SCR_DCORPHN2    (1375)
+#define SCR_DCTUBFRI    (904)
+#define SCR_DCCRAPS     (74)
+#define SCR_DCADDICT    (35)
+#define SCR_DCADDCT2    (1372)
+#define SCR_DCPROSTI    (1493)
+#define SCR_DCSLAVE     (906)
+#define SCR_DCTHUG      (38)
+#define SCR_DCSLAVER    (46)
+#define SCR_DCREBGRD    (982)
+#define SCR_DCG1GRD     (42)
+#define SCR_DCG2GRD     (36)
 #define SCR_MCPERSON    (816)
 #define SCR_MCTRADER    (815)
 #define SCR_VCCRTOUT    (88)
 #define SCR_VCOUTPRS    (387)
 #define SCR_VCBARPAT    (841)
+#define SCR_VCCITPRS    (388)
+#define SCR_VCGENFAM    (389)
+#define SCR_VCCRTGRD    (89)
+#define SCR_VCINGRD     (90)
+#define SCR_VCSLAVE     (843)
+#define SCR_VCSLAV2     (1046)
+#define SCR_GCFOLK      (144)
+#define SCR_GCWANDER    (754)
+#define SCR_GCGUARD     (404)
+#define SCR_GCYGUARD    (403)
+#define SCR_GCRGHUL     (759)
+#define SCR_GCRGHOUL    (392)
+#define SCR_GCRGLOW     (141)
 #define SCR_RCGENPES    (690)
 #define SCR_RCGAMBLE    (875)
+#define SCR_RCASCGRD    (1113)
+#define SCR_HCGUARD     (1383)
+#define SCR_HCGUARD2    (1384)
+#define SCR_HCHENCH     (1193)
+#define SCR_HCMALE      (597)
+#define SCR_HCFEMALE    (592)
+#define SCR_HCGHOUL     (595)
+#define SCR_HCOLDGHL    (1192)
 #define SCR_NCPERSON    (402)
 #define SCR_NCCASPAT    (327)
 #define SCR_NCBOXFAN    (325)
-#define SCR_SCPEAON     (1170)
-#define SCR_SCWRHAND    (468)
-#define SCR_FCBADPEA    (743)
-#define SCR_FCGUDPEA    (746)
-#define SCR_GCFOLK      (144)
-#define SCR_GCWANDER    (754)
-#define SCR_DCADDICT    (35)
-#define SCR_DCADDCT2    (1372)
-#define SCR_DCPROSTI    (1493)
 #define SCR_NCJUNKIE    (329)
 #define SCR_NCPROSTI    (336)
-#define SCR_NIDCEGRL    (410)
-#define SCR_DCSLAVE     (906)
+#define SCR_NCACTRES    (339)
+#define SCR_NCFLUFFE    (340)
+#define SCR_NCBITCH     (445)
 #define SCR_NCSLAVE     (337)
-#define SCR_VCSLAVE     (843)
-#define SCR_VCSLAV2     (1046)
-#define SCR_SCSLAVES    (300)
-#define SCR_ECSLAVE     (627)
-#define SCR_ZCSLAVE     (70)
-#define SCR_DCTHUG      (38)
-#define SCR_DCSLAVER    (46)
 #define SCR_NCBAND      (1119)
-#define SCR_ECRAIDER    (255)
-#define SCR_ECBANDIT    (623)
-#define SCR_ECGANGS     (773)
-#define SCR_RAIDERS1    (798)
-#define SCR_RAIDERS2    (799)
-#define SCR_ECSLAVER    (507)
-#define SCR_VCCRTGRD    (89)
-#define SCR_HCGUARD     (1383)
-#define SCR_HCGUARD2    (1384)
+#define SCR_NIDCEGRL    (410)
+#define SCR_ZIDCEGRL    (409)
+#define SCR_NCWRICHI    (377)
+#define SCR_NCWRIPLY    (446)
+#define SCR_NCMORMEN    (348)
+#define SCR_NCBISMEN    (347)
+#define SCR_NCWRITEE    (349)
+#define SCR_NCSALMEN    (346)
+#define SCR_NCHSGSAL    (1039)
+#define SCR_NCSCIENT    (323)
+#define SCR_NCDRGDLR    (326)
+#define SCR_NCCASBOU    (350)
+#define SCR_SCPEAON     (1170)
+#define SCR_SCWRHAND    (468)
+#define SCR_SCSLAVES    (300)
+#define SCR_SCSLVGRD    (373)
 #define SCR_SCMRKGRD    (379)
 #define SCR_SCCARGRD    (384)
 #define SCR_SCBGRD      (1182)
-#define SCR_ECGUARD     (258)
-#define SCR_FCLOGRD     (1150)
-#define SCR_DCREBGRD    (982)
-#define SCR_DCG1GRD     (42)
-#define SCR_DCG2GRD     (36)
-#define SCR_DCCRAPS     (74)
-#define SCR_DCTUBFRI    (904)
-#define SCR_DCORPHAN    (39)
-#define SCR_ZIDCEGRL    (409)
 #define SCR_SCCOP       (447)
 #define SCR_SCCGTGRD    (386)
-#define SCR_NCMORMEN    (348)
-#define SCR_NCDRGDRL    (326)
-#define SCR_NCCASBOU    (350)
+#define SCR_FCBADPEA    (743)
+#define SCR_FCGUDPEA    (746)
+#define SCR_FCDOKWRK    (745)
+#define SCR_FCDOCSQA    (1256)
+#define SCR_FCDOCKID    (1257)
+#define SCR_FCSLABTE    (752)
+#define SCR_FCFEMPNK    (989)
+#define SCR_FCMALPNK    (990)
+#define SCR_FCLOGRD     (1150)
 #define SCR_FCSHIGRD    (747)
+#define SCR_ICMERC      (795)
+#define SCR_ECSLAVE     (627)
+#define SCR_ZCSLAVE     (70)
+#define SCR_ECRAIDER    (255)
+#define SCR_ECBANDIT    (623)
+#define SCR_ECGANGS     (773)
+#define SCR_ECSLAVER    (507)
+#define SCR_ECGUARD     (258)
 
 variable cfg_loaded;
 variable cfg_enabled;
 variable cfg_keep_classic;
 variable cfg_per_model_cap;
+variable cfg_adaptive_cap;
 variable cfg_debug;
 
 procedure load_config;
 procedure is_excluded_map(variable m);
 procedure is_random_encounter_map(variable m);
-procedure is_protected_fid(variable fidx);
-procedure is_legacy_vault_leak(variable fidx, variable m);
+procedure is_hard_protected_fid(variable fidx, variable cls);
+procedure is_legacy_leak(variable fidx, variable m, variable ktype);
+procedure is_combat_fid(variable fidx);
+procedure is_metal_fid(variable fidx);
 procedure is_leather_fid(variable fidx);
 procedure is_companion_pid(variable pid);
 procedure get_script_class(variable sidx);
+procedure crowd_pid(variable pid, variable sidx, variable rnd);
 procedure critter_supports_fid(variable cr, variable fidx);
-procedure build_pool(variable m, variable cls, variable gender, variable is_leather);
+procedure add_pool(variable arr, variable f1, variable f2, variable f3, variable f4, variable f5, variable f6);
+procedure build_pool(variable m, variable cls, variable sidx, variable gender, variable is_combat, variable is_metal, variable is_leather, variable orig_idx);
 procedure apply_variety_on_map;
 procedure start;
 procedure map_enter_p_proc;
@@ -199,11 +288,15 @@ procedure load_config begin
    val := get_ini_setting(INI_FILE + "|General|Enabled");
    if (val >= 0) then cfg_enabled := val; else cfg_enabled := 1;
 
-   val := get_ini_setting(INI_FILE + "|General|KeepClassicPct");
-   if (val >= 0 and val <= 100) then cfg_keep_classic := val; else cfg_keep_classic := 50;
+   val := get_ini_setting(INI_FILE + "|General|VarietyKeepPct");
+   if (val < 0 or val > 100) then val := get_ini_setting(INI_FILE + "|General|KeepClassicPct");
+   if (val >= 0 and val <= 100) then cfg_keep_classic := val; else cfg_keep_classic := 20;
+
+   val := get_ini_setting(INI_FILE + "|General|AdaptiveCap");
+   if (val >= 0) then cfg_adaptive_cap := val; else cfg_adaptive_cap := 1;
 
    val := get_ini_setting(INI_FILE + "|General|PerModelCap");
-   if (val >= 1 and val <= 10) then cfg_per_model_cap := val; else cfg_per_model_cap := 2;
+   if (val >= 0 and val <= 10) then cfg_per_model_cap := val; else cfg_per_model_cap := 0;
 
    val := get_ini_setting(INI_FILE + "|General|DebugLog");
    if (val >= 0) then cfg_debug := val; else cfg_debug := 0;
@@ -242,19 +335,26 @@ procedure is_random_encounter_map(variable m) begin
    return false;
 end
 
-procedure is_protected_fid(variable fidx) begin
+procedure is_hard_protected_fid(variable fidx, variable cls) begin
+   // Untouchable uniforms, Power Armor, Robes, Boxers, Player Vault Jumpsuits
    if (fidx == NVFID_HAPOWR or fidx == NVFID_HANPWR or fidx == NVFID_HAENRO or fidx == NVFID_NAPOWR or fidx == NVFID_HABRBE) then return true;
+   if (fidx == NVFID_HAROBE or fidx == NVFID_NAROBE or fidx == NVFID_HAROB2) then return true;
    if (fidx == NVFID_HMJMPS or fidx == NVFID_HFJMPS or fidx == NVFID_HMBJMP) then return true;
-   if (fidx == NVFID_NMVALT or fidx == NVFID_NFVALT or fidx == NVFID_NMLABB) then return true;
-   if (fidx == NVFID_HAROBE or fidx == NVFID_NAROBE) then return true;
-   if (fidx == NVFID_HFPRIM or fidx == NVFID_NFPRIM or fidx == NVFID_HMWARR or fidx == NVFID_NMWARR) then return true;
-   if (fidx == NVFID_HMMETL or fidx == NVFID_HFMETL or fidx == NVFID_HMBMET or fidx == NVFID_NMMETB or fidx == NVFID_NFMETL) then return true;
-   if (fidx == NVFID_HMCMBT or fidx == NVFID_HFCMBT or fidx == NVFID_NMCMBT) then return true;
+   if (fidx == NVFID_HMBOXS or fidx == NVFID_HMBOXL or fidx == NVFID_HMBOXB or fidx == NVFID_NMBOXX) then return true;
+   if (fidx == NVFID_NMCOPP or fidx == NVFID_NMFATT or fidx == NVFID_NMCANA or fidx == NVFID_NMKROM) then return true;
+   // Protect lab coats & Vault suits outside dedicated Vault/Worker classes
+   if (fidx == NVFID_NMLABB and cls != CLS_WORKER and cls != CLS_VAULT) then return true;
+   if ((fidx == NVFID_NMVALT or fidx == NVFID_NFVALT or fidx == NVFID_NMVAL2 or fidx == NVFID_NFVAL2 or fidx == NVFID_NMVAL3 or fidx == NVFID_NFVAL3) and cls != CLS_VAULT and cls != CLS_WORKER) then return true;
    return false;
 end
 
-// Sprites from Vault 13/8 or unfitting robes/suits that must be purged from existing saves outside Vault 13
-procedure is_legacy_vault_leak(variable fidx, variable m) begin
+// Legacy leaks from Vault 13/8, human sprites forced on Gecko ghouls, or nfmaxx on Vault City peasants
+procedure is_legacy_leak(variable fidx, variable m, variable ktype) begin
+   if (ktype == KILL_TYPE_ghoul_kills) then begin
+      if (fidx == NVFID_NFD2GL or fidx == NVFID_NFDGLW or fidx == NVFID_NMDGLW or fidx == NVFID_NMGHLW) then return true;
+      return false;
+   end
+   if (m == MAP_VAULTCITY_COURTYARD and fidx == NVFID_NFMAXX) then return true;
    if (fidx == NVFID_NFVRED or fidx == NVFID_NMGRCH or fidx == NVFID_NFLYNN) then return true;
    if (fidx == NVFID_NABLUE or fidx == NVFID_NABRWN or fidx == NVFID_NAWHIT) then return true;
    if (fidx == NVFID_NMNICE or fidx == NVFID_NFNICE) then begin
@@ -265,8 +365,19 @@ procedure is_legacy_vault_leak(variable fidx, variable m) begin
    return false;
 end
 
+procedure is_combat_fid(variable fidx) begin
+   return (fidx == NVFID_HMCMBT or fidx == NVFID_HFCMBT or fidx == NVFID_NMCMBT or fidx == NVFID_HMCMBL or fidx == NVFID_HMCMBR);
+end
+
+procedure is_metal_fid(variable fidx) begin
+   return (fidx == NVFID_HMMETL or fidx == NVFID_HFMETL or fidx == NVFID_HMBMET or fidx == NVFID_NMMETB or fidx == NVFID_HMMET2 or fidx == NVFID_HFMIMA);
+end
+
 procedure is_leather_fid(variable fidx) begin
-   return (fidx == NVFID_HMLTHR or fidx == NVFID_NMLTHR or fidx == NVFID_HFLTHR or fidx == NVFID_HMMAXX or fidx == NVFID_HFMAXX or fidx == NVFID_NMMAXX or fidx == NVFID_NFMAXX);
+   if (fidx == NVFID_HMLTHR or fidx == NVFID_NMLTHR or fidx == NVFID_HFLTHR or fidx == NVFID_HMMAXX or fidx == NVFID_HFMAXX) then return true;
+   if (fidx == NVFID_NMMAXX or fidx == NVFID_NFMAXX or fidx == NVFID_NMMAX8 or fidx == NVFID_NMMAXZ) then return true;
+   if (fidx == NVFID_HMLTHB or fidx == NVFID_HMMAX1 or fidx == NVFID_HMMAX2 or fidx == NVFID_HMLMK2 or fidx == NVFID_HFLMK2 or fidx == NVFID_HFCABL) then return true;
+   return false;
 end
 
 procedure is_companion_pid(variable pid) begin
@@ -280,21 +391,82 @@ procedure is_companion_pid(variable pid) begin
 end
 
 procedure get_script_class(variable sidx) begin
-   // Citizens
-   if (sidx == SCR_KCITIZEN or sidx == SCR_KCGGCUST or sidx == SCR_DCPEASNT or sidx == SCR_DCPESNT2 or sidx == SCR_DCGAMBLE or sidx == SCR_DCCUSTMR) then return CLS_CITIZEN;
-   if (sidx == SCR_MCPERSON or sidx == SCR_MCTRADER or sidx == SCR_VCCRTOUT or sidx == SCR_VCOUTPRS or sidx == SCR_VCBARPAT) then return CLS_CITIZEN;
-   if (sidx == SCR_RCGENPES or sidx == SCR_RCGAMBLE or sidx == SCR_NCPERSON or sidx == SCR_NCCASPAT or sidx == SCR_NCBOXFAN) then return CLS_CITIZEN;
-   if (sidx == SCR_SCPEAON or sidx == SCR_SCWRHAND or sidx == SCR_FCBADPEA or sidx == SCR_FCGUDPEA or sidx == SCR_GCFOLK or sidx == SCR_GCWANDER) then return CLS_CITIZEN;
-   if (sidx == SCR_DCCRAPS or sidx == SCR_DCTUBFRI or sidx == SCR_DCORPHAN) then return CLS_CITIZEN;
-   // Poor / Addicts / Prosti
-   if (sidx == SCR_KCBGIRL or sidx == SCR_DCADDICT or sidx == SCR_DCADDCT2 or sidx == SCR_DCPROSTI or sidx == SCR_NCJUNKIE or sidx == SCR_NCPROSTI or sidx == SCR_NIDCEGRL or sidx == SCR_ZIDCEGRL) then return CLS_POOR;
-   // Slaves
+   // Keep unique Reno Band, NCR Police uniform, craps dealer, dice girls untouched
+   if (sidx == SCR_NCBAND or sidx == SCR_SCCOP or sidx == SCR_SCCGTGRD or sidx == SCR_DCCRAPS or sidx == SCR_NIDCEGRL or sidx == SCR_ZIDCEGRL or sidx == SCR_SCWRHAND) then return CLS_NONE;
+
+   if (sidx == SCR_KCITIZEN or sidx == SCR_KCGGCUST or sidx == SCR_KCBGIRL) then return CLS_CITIZEN;
+   if (sidx == SCR_DCPEASNT or sidx == SCR_DCPESNT2 or sidx == SCR_DCGAMBLE or sidx == SCR_DCCUSTMR or sidx == SCR_DCTUBFRI) then return CLS_CITIZEN;
+   if (sidx == SCR_MCPERSON or sidx == SCR_MCTRADER) then return CLS_CITIZEN;
+   if (sidx == SCR_VCCRTOUT or sidx == SCR_VCOUTPRS or sidx == SCR_VCBARPAT) then return CLS_CITIZEN;
+   if (sidx == SCR_RCGENPES or sidx == SCR_RCGAMBLE) then return CLS_CITIZEN;
+   if (sidx == SCR_NCPERSON or sidx == SCR_NCCASPAT or sidx == SCR_NCBOXFAN) then return CLS_CITIZEN;
+   if (sidx == SCR_SCPEAON) then return CLS_CITIZEN;
+   if (sidx == SCR_FCBADPEA or sidx == SCR_FCGUDPEA) then return CLS_CITIZEN;
+   if (sidx == SCR_GCFOLK or sidx == SCR_GCWANDER or sidx == SCR_GCRGHUL or sidx == SCR_GCRGHOUL or sidx == SCR_GCRGLOW) then return CLS_CITIZEN;
+   if (sidx == SCR_HCMALE or sidx == SCR_HCFEMALE or sidx == SCR_HCGHOUL or sidx == SCR_HCOLDGHL) then return CLS_CITIZEN;
+
+   if (sidx == SCR_VCCITPRS or sidx == SCR_VCGENFAM) then return CLS_VAULT;
+   if (sidx == SCR_DCADDICT or sidx == SCR_DCADDCT2 or sidx == SCR_NCJUNKIE) then return CLS_POOR;
+   if (sidx == SCR_DCPROSTI or sidx == SCR_NCPROSTI or sidx == SCR_NCACTRES or sidx == SCR_NCFLUFFE or sidx == SCR_NCBITCH) then return CLS_PROSTITUTE;
+   if (sidx == SCR_DCORPHAN or sidx == SCR_DCORPHN2 or sidx == SCR_KCHILD or sidx == SCR_NCWRICHI or sidx == SCR_NCWRIPLY or sidx == SCR_FCDOCKID) then return CLS_CHILD;
+   if (sidx == SCR_FCDOKWRK or sidx == SCR_FCDOCSQA or sidx == SCR_FCSLABTE or sidx == SCR_NCSCIENT) then return CLS_WORKER;
+   if (sidx == SCR_FCFEMPNK or sidx == SCR_FCMALPNK or sidx == SCR_NCWRITEE) then return CLS_PUNK;
    if (sidx == SCR_DCSLAVE or sidx == SCR_NCSLAVE or sidx == SCR_VCSLAVE or sidx == SCR_VCSLAV2 or sidx == SCR_SCSLAVES or sidx == SCR_ECSLAVE or sidx == SCR_ZCSLAVE) then return CLS_SLAVE;
-   // Raiders / Bandits / Thugs
-   if (sidx == SCR_DCTHUG or sidx == SCR_DCSLAVER or sidx == SCR_NCBAND or sidx == SCR_ECRAIDER or sidx == SCR_ECBANDIT or sidx == SCR_ECGANGS or sidx == SCR_RAIDERS1 or sidx == SCR_RAIDERS2 or sidx == SCR_ECSLAVER or sidx == SCR_NCMORMEN or sidx == SCR_NCDRGDRL) then return CLS_RAIDER;
-   // Guards
-   if (sidx == SCR_VCCRTGRD or sidx == SCR_HCGUARD or sidx == SCR_HCGUARD2 or sidx == SCR_SCMRKGRD or sidx == SCR_SCCARGRD or sidx == SCR_SCBGRD or sidx == SCR_ECGUARD or sidx == SCR_FCLOGRD or sidx == SCR_DCREBGRD or sidx == SCR_DCG1GRD or sidx == SCR_DCG2GRD or sidx == SCR_SCCOP or sidx == SCR_SCCGTGRD or sidx == SCR_NCCASBOU or sidx == SCR_FCSHIGRD) then return CLS_GUARD;
+
+   if (sidx == SCR_NCMORMEN or sidx == SCR_NCBISMEN or sidx == SCR_NCSALMEN or sidx == SCR_NCHSGSAL or sidx == SCR_NCDRGDLR or sidx == SCR_NCCASBOU) then return CLS_FAMILY;
+
+   if (sidx == SCR_DCTHUG or sidx == SCR_DCSLAVER or sidx == SCR_ECRAIDER or sidx == SCR_ECBANDIT or sidx == SCR_ECGANGS or sidx == SCR_ECSLAVER) then return CLS_RAIDER;
+   if (sidx == SCR_HCHENCH or sidx == SCR_ICMERC or sidx == SCR_KCTRAPR or sidx == SCR_SCSLVGRD or sidx == SCR_SCMRKGRD or sidx == SCR_SCCARGRD or sidx == SCR_SCBGRD) then return CLS_RAIDER;
+
+   if (sidx == SCR_ECGUARD or sidx == SCR_VCCRTGRD or sidx == SCR_VCINGRD or sidx == SCR_DCREBGRD or sidx == SCR_DCG1GRD or sidx == SCR_DCG2GRD) then return CLS_GUARD;
+   if (sidx == SCR_RCASCGRD or sidx == SCR_FCSHIGRD or sidx == SCR_FCLOGRD or sidx == SCR_HCGUARD or sidx == SCR_HCGUARD2) then return CLS_GUARD;
+   if (sidx == SCR_GCGUARD or sidx == SCR_GCYGUARD) then return CLS_GUARD;
+
    return CLS_NONE;
+end
+
+// Strict positive PID gate: never mutate named/quest NPCs sharing generic scripts (Angela Bishop 398, Tandi 144, Mysterious Stranger 283/285, Player female 2, merchants etc.)
+procedure crowd_pid(variable pid, variable sidx, variable rnd) begin
+   variable p := pid bwand 0xFFFFFF;
+   variable cls := get_script_class(sidx);
+
+   if (p == 2 or p == 398 or p == 144 or p == 440 or p == 283 or p == 285) then return false;
+   if (rnd) then return true;
+
+   if (cls == CLS_CHILD) then return (p == 50 or p == 51 or p == 52 or p == 53 or p == 298 or p == 299);
+   if (cls == CLS_VAULT) then return (p == 91 or p == 92 or p == 455 or p == 456);
+   if (cls == CLS_PROSTITUTE) then return (p == 447 or p == 448 or p == 436 or p == 19 or p == 64 or p == 66);
+   if (cls == CLS_PUNK) then begin
+      if (sidx == SCR_NCWRITEE) then return (p >= 416 and p <= 419);
+      return (p == 362 or p == 363);
+   end
+   if (cls == CLS_WORKER) then begin
+      if (sidx == SCR_FCDOKWRK) then return (p == 307);
+      if (sidx == SCR_FCDOCSQA) then return (p == 303 or p == 304);
+      if (sidx == SCR_FCSLABTE) then return (p == 301);
+      if (sidx == SCR_NCSCIENT) then return (p == 451);
+      return false;
+   end
+   if (cls == CLS_FAMILY) then begin
+      return ((p >= 400 and p <= 403) or (p >= 407 and p <= 409) or p == 422 or p == 423 or p == 438 or p == 439 or p == 441 or p == 442 or p == 69);
+   end
+   if (sidx == SCR_GCFOLK or sidx == SCR_GCWANDER or sidx == SCR_GCGUARD or sidx == SCR_GCYGUARD or sidx == SCR_GCRGHUL or sidx == SCR_GCRGHOUL or sidx == SCR_GCRGLOW or sidx == SCR_HCGHOUL or sidx == SCR_HCOLDGHL) then begin
+      return (p == 101 or p == 102 or p == 103 or p == 159 or p == 178 or p == 179);
+   end
+   if (sidx == SCR_FCBADPEA or sidx == SCR_FCGUDPEA) then return (p >= 303 and p <= 306);
+   if (sidx == SCR_FCSHIGRD) then return (p == 302);
+   if (sidx == SCR_FCLOGRD) then return (p == 478);
+   if (sidx == SCR_VCCRTGRD or sidx == SCR_VCINGRD) then return (p >= 459 and p <= 465);
+   if (sidx == SCR_HCHENCH) then return (p == 38 or p == 39);
+   if (sidx == SCR_ICMERC) then return (p == 359 or p == 360);
+   if (sidx == SCR_SCSLVGRD) then return (p == 140);
+   if (sidx == SCR_SCMRKGRD or sidx == SCR_SCCARGRD or sidx == SCR_SCBGRD) then return (p == 137 or p == 138 or p == 139 or p == 261);
+   if (sidx == SCR_RCASCGRD or sidx == SCR_DCREBGRD or sidx == SCR_DCG1GRD or sidx == SCR_DCG2GRD) then return (p == 40 or p == 41 or p == 46 or p == 47);
+   if (sidx == SCR_DCTHUG or sidx == SCR_DCSLAVER) then return (p == 35 or p == 36 or p == 46 or p == 71);
+   if (sidx == SCR_RCGENPES and (p == 169 or p == 220 or p == 236)) then return true;
+   if (sidx == SCR_MCTRADER and (p == 69 or p == 71 or p == 72)) then return true;
+   if (cls == CLS_SLAVE and ((p >= 3 and p <= 4) or (p >= 17 and p <= 28))) then return true;
+   return ((p >= 54 and p <= 56) or (p >= 63 and p <= 68) or p == 60 or p == 25 or p == 35 or p == 69 or p == 71);
 end
 
 procedure critter_supports_fid(variable cr, variable fidx) begin
@@ -342,106 +514,221 @@ procedure add_pool(variable arr, variable f1, variable f2, variable f3, variable
    if (f6 > 0) then call array_push(arr, f6);
 end
 
-procedure build_pool(variable m, variable cls, variable gender, variable is_leather) begin
+procedure build_pool(variable m, variable cls, variable sidx, variable gender, variable is_combat, variable is_metal, variable is_leather, variable orig_idx) begin
    variable arr;
    arr := temp_array(0, 0);
 
-   // Tier Lock: leather-armored NPCs never downgrade to plain clothes
+   // Tier Lock 1: Combat armor stays Combat armor
+   if (is_combat) then begin
+      if (gender == GENDER_MALE) then
+         call add_pool(arr, NVFID_HMCMBT, NVFID_HMCMBL, NVFID_HMCMBR, NVFID_NMCMBT, 0, 0);
+      else
+         call add_pool(arr, NVFID_HFCMBT, 0, 0, 0, 0, 0);
+      return arr;
+   end
+
+   // Tier Lock 2: Metal armor stays Metal armor (Vault City Guards, heavy guards)
+   if (is_metal) then begin
+      if (gender == GENDER_MALE) then
+         call add_pool(arr, NVFID_HMMETL, NVFID_HMBMET, NVFID_HMMET2, NVFID_NMMETB, 0, 0);
+      else
+         call add_pool(arr, NVFID_HFMETL, NVFID_HFMIMA, 0, 0, 0, 0);
+      return arr;
+   end
+
+   // Tier Lock 3: Leather armor stays Leather / Armored Jacket
    if (is_leather) then begin
       if (gender == GENDER_MALE) then begin
-         call add_pool(arr, NVFID_NMLTHR, NVFID_HMLTHR, NVFID_NMMAXX, NVFID_HMMAXX, NVFID_NMCANA, NVFID_NMKROM);
-         if (cls == CLS_RAIDER) then call add_pool(arr, NVFID_NMRGNG, NVFID_NMGANG, NVFID_NMMAX8, NVFID_NMMAXZ, 0, 0);
+         if (m == MAP_SAN_FRAN_CHINATOWN) then begin
+            call add_pool(arr, NVFID_NMLTHR, NVFID_HMLTHR, NVFID_HMMAX2, NVFID_HMLMK2, NVFID_NMLALH, 0);
+         end else begin
+            call add_pool(arr, NVFID_NMLTHR, NVFID_HMLTHR, NVFID_NMMAXX, NVFID_HMMAXX, NVFID_HMLMK2, NVFID_HMLTHB);
+            call add_pool(arr, NVFID_HMMAX1, NVFID_HMMAX2, NVFID_NMMAXZ, NVFID_NMLALH, 0, 0);
+            if (cls == CLS_RAIDER) then call add_pool(arr, NVFID_NMRAID, NVFID_NMMAX8, NVFID_NMUCAS, NVFID_NMKHAN, 0, 0);
+         end
       end else begin
-         call add_pool(arr, NVFID_HFLTHR, NVFID_HFMAXX, NVFID_NFMAXX, NVFID_HFMIDF, 0, 0);
+         call add_pool(arr, NVFID_HFLTHR, NVFID_HFMAXX, NVFID_NFMAXX, NVFID_HFLMK2, NVFID_HFCABL, NVFID_NFMRED);
+         if (m != MAP_SAN_FRAN_CHINATOWN) then call add_pool(arr, NVFID_HFMILA, NVFID_HFMILJ, 0, 0, 0, 0);
       end
       return arr;
    end
 
+   // Vault City Downtown Citizens (strict jumpsuit / lab palette)
+   if (cls == CLS_VAULT) then begin
+      if (gender == GENDER_MALE) then
+         call add_pool(arr, NVFID_NMVALT, NVFID_NMVAL2, NVFID_NMVAL3, NVFID_NMJMPB, NVFID_NMLABB, 0);
+      else
+         call add_pool(arr, NVFID_NFVALT, NVFID_NFVAL2, NVFID_NFVAL3, 0, 0, 0);
+      return arr;
+   end
+
+   // Children (Den, Klamath, Reno, SF Dock)
+   if (cls == CLS_CHILD) then begin
+      if (gender == GENDER_FEMALE) then
+         call add_pool(arr, NVFID_NFCHLD, NVFID_NFCHL2, 0, 0, 0, 0);
+      else
+         call add_pool(arr, NVFID_NMCHLD, NVFID_NACHLD, 0, 0, 0, 0);
+      return arr;
+   end
+
+   // Slaves
    if (cls == CLS_SLAVE) then begin
       if (gender == GENDER_MALE) then
-         call add_pool(arr, NVFID_NMBPEA, NVFID_NMBRLP, NVFID_NMLOSR, NVFID_NMPEAS, 0, 0);
+         call add_pool(arr, NVFID_NMWARR, NVFID_HMWAR2, NVFID_NMBPEA, NVFID_NMBRLP, NVFID_NMLOSR, NVFID_NMPEAS);
       else
-         call add_pool(arr, NVFID_NFBRLP, NVFID_NFTRMP, NVFID_NFPEAS, 0, 0, 0);
+         call add_pool(arr, NVFID_NFPRIM, NVFID_NFD2GL, NVFID_NFBRLP, NVFID_NFTRMP, NVFID_NFPEAS, 0);
       return arr;
    end
 
+   // Prostitutes (Den / New Reno — no western farm rags in Strip casinos, no high-fashion on Den streets)
+   if (cls == CLS_PROSTITUTE) then begin
+      if (m >= MAP_NEW_RENO_1 and m <= MAP_NEW_RENO_4) then
+         call add_pool(arr, NVFID_NFTRMP, NVFID_NFDGLW, NVFID_NFNICE, NVFID_NFMIRI, NVFID_NFPEAS, 0);
+      else
+         call add_pool(arr, NVFID_NFTRMP, NVFID_NFDGLW, NVFID_NFMIRI, NVFID_NFD2GL, NVFID_NFPEAS, 0);
+      return arr;
+   end
+
+   // Workers & Scientists (SF Docks, Shi Labs, Reno Stables)
+   if (cls == CLS_WORKER) then begin
+      if (sidx == SCR_FCSLABTE or sidx == SCR_NCSCIENT) then begin
+         if (gender == GENDER_MALE) then
+            call add_pool(arr, NVFID_NMLABB, NVFID_NMDOCC, NVFID_NMVAL2, NVFID_NMVAL3, NVFID_NMDGLW, 0);
+         else
+            call add_pool(arr, NVFID_NFVAL2, NVFID_NFVAL3, NVFID_NFMIRI, 0, 0, 0);
+      end else begin
+         // SF Dock workers & helpers
+         if (gender == GENDER_MALE) then
+            call add_pool(arr, NVFID_NMPEAS, NVFID_NMBPEA, NVFID_NMBLEC, NVFID_NMEVCA, NVFID_NMLOBO, NVFID_NMBRLP);
+         else
+            call add_pool(arr, NVFID_NFASIA, NVFID_NFPEAS, NVFID_NFMIRI, NVFID_NFBRLP, 0, 0);
+      end
+      return arr;
+   end
+
+   // Tanker Punks & Wright Toughs
+   if (cls == CLS_PUNK) then begin
+      if (m == MAP_SAN_FRAN_TANKER or sidx == SCR_FCFEMPNK or sidx == SCR_FCMALPNK) then begin
+         if (gender == GENDER_MALE) then
+            call add_pool(arr, NVFID_NMMAXX, NVFID_HMMAXX, NVFID_NMMAX8, NVFID_NMEVCA, NVFID_NMBLEC, NVFID_HMMAX1);
+         else
+            call add_pool(arr, NVFID_NFMAXX, NVFID_HFMAXX, NVFID_HFLMK2, NVFID_HFCABL, NVFID_NFMRED, 0);
+      end else begin
+         // Wright kids: mixed street & padded clothes, no punk Mohawks
+         if (gender == GENDER_MALE) then
+            call add_pool(arr, NVFID_NMBRLP, NVFID_NMPEAS, NVFID_NMBSNP, NVFID_NMBPEA, NVFID_NMEVCA, NVFID_NMLALH);
+         else
+            call add_pool(arr, NVFID_NFBRLP, NVFID_NFPEAS, NVFID_NFMIRI, NVFID_NFTRMP, 0, 0);
+      end
+      return arr;
+   end
+
+   // New Reno Mob Families, Bouncers & Drug Dealers
+   if (cls == CLS_FAMILY) then begin
+      if (gender == GENDER_MALE) then begin
+         call add_pool(arr, NVFID_NMNICE, NVFID_NMBONC, NVFID_NMBRSR, NVFID_NMMEXI, NVFID_NMDGLW, NVFID_NMLTHR);
+         call add_pool(arr, NVFID_HMLTHR, NVFID_HMMAX1, NVFID_HMMAX2, NVFID_HMLMK2, 0, 0);
+      end else begin
+         call add_pool(arr, NVFID_NFNICE, NVFID_NFDGLW, NVFID_HFLMK2, NVFID_HFCABL, 0, 0);
+      end
+      return arr;
+   end
+
+   // Guards (Shi, Lo Pan, Den, Redding, Encounters)
    if (cls == CLS_GUARD) then begin
-      if (gender == GENDER_MALE) then
-         call add_pool(arr, NVFID_NMCOPP, NVFID_NMLTHR, NVFID_HMLTHR, NVFID_HMMAXX, NVFID_NMCANA, NVFID_NMKROM);
-      else
-         call add_pool(arr, NVFID_HFLTHR, NVFID_HFMAXX, NVFID_NFMAXX, NVFID_HFMIDF, 0, 0);
+      if (m == MAP_SAN_FRAN_CHINATOWN or m == MAP_SAN_FRAN_DOCK) then begin
+         call add_pool(arr, NVFID_NMGANG, NVFID_NMRGNG, NVFID_HMCMBL, NVFID_HMLTHB, NVFID_HMMAX2, NVFID_NMLALH);
+      end else begin
+         if (gender == GENDER_MALE) then
+            call add_pool(arr, NVFID_NMLTHR, NVFID_HMLTHR, NVFID_HMLMK2, NVFID_HMLTHB, NVFID_NMLALH, NVFID_HMMAXX);
+         else
+            call add_pool(arr, NVFID_HFLTHR, NVFID_HFMAXX, NVFID_NFMAXX, NVFID_HFLMK2, NVFID_HFCABL, 0);
+      end
       return arr;
    end
 
+   // Raiders, Slavers, Caravan Guards & Mercs
    if (cls == CLS_RAIDER) then begin
       if (gender == GENDER_MALE) then begin
          if (m >= MAP_NEW_RENO_1 and m <= MAP_NEW_RENO_4) then
-            call add_pool(arr, NVFID_NMRGNG, NVFID_NMGANG, NVFID_NMMAX8, NVFID_NMMAXZ, NVFID_NMBRSR, NVFID_NMBONC);
-         else
-            call add_pool(arr, NVFID_NMRGNG, NVFID_NMGANG, NVFID_NMLTHR, NVFID_NMMAXX, NVFID_NMMAX8, NVFID_NMMEXI);
+            call add_pool(arr, NVFID_NMMAX8, NVFID_NMMAXZ, NVFID_HMMAX1, NVFID_HMMAX2, NVFID_NMEVCA, NVFID_NMMEXI);
+         else begin
+            call add_pool(arr, NVFID_NMLTHR, NVFID_NMMAXX, NVFID_HMLMK2, NVFID_NMRAID, NVFID_NMUCAS, NVFID_NMKHAN);
+            call add_pool(arr, NVFID_NMLALH, NVFID_NMBLEC, NVFID_NMEVCA, NVFID_NMMAX8, 0, 0);
+         end
       end else begin
-         call add_pool(arr, NVFID_HFLTHR, NVFID_HFMAXX, NVFID_NFMAXX, NVFID_HFMIDF, 0, 0);
+         call add_pool(arr, NVFID_HFLTHR, NVFID_HFMAXX, NVFID_NFMAXX, NVFID_HFLMK2, NVFID_HFCABL, NVFID_NFMRED);
       end
       return arr;
    end
 
+   // Poor / Addicts / Drunks (Den, Reno, Klamath)
    if (cls == CLS_POOR) then begin
       if (gender == GENDER_MALE) then begin
          if (m == MAP_KLAMATH_1 or m == MAP_KLAMATH_MALL) then
-            call add_pool(arr, NVFID_NMBPEA, NVFID_NMBRLP, NVFID_NMPEAS, NVFID_NMLOSR, 0, 0);
+            call add_pool(arr, NVFID_NMBPEA, NVFID_NMBRLP, NVFID_NMPEAS, NVFID_NMLOSR, NVFID_NMLOBO, NVFID_NMGHLW);
          else if (m >= MAP_NEW_RENO_1 and m <= MAP_NEW_RENO_4) then
-            call add_pool(arr, NVFID_NMLOSR, NVFID_NMBSNP, NVFID_NMPEAS, NVFID_NMBPEA, 0, 0);
+            call add_pool(arr, NVFID_NMLOSR, NVFID_NMBSNP, NVFID_NMPEAS, NVFID_NMBPEA, NVFID_NMBLEC, NVFID_NMEVCA);
          else
-            call add_pool(arr, NVFID_NMLOSR, NVFID_NMBPEA, NVFID_NMBRLP, NVFID_NMBSNP, NVFID_NMPEAS, 0);
+            call add_pool(arr, NVFID_NMLOSR, NVFID_NMBPEA, NVFID_NMBRLP, NVFID_NMBSNP, NVFID_NMBLEC, NVFID_NMEVCA);
       end else begin
-         if (m == MAP_KLAMATH_1 or m == MAP_KLAMATH_MALL) then
-            call add_pool(arr, NVFID_NFPEAS, NVFID_NFTRMP, NVFID_NFBRLP, 0, 0, 0);
-         else if (m >= MAP_NEW_RENO_1 and m <= MAP_NEW_RENO_4) then
-            call add_pool(arr, NVFID_NFTRMP, NVFID_NFPEAS, NVFID_NFASIA, NVFID_NFBRLP, 0, 0);
-         else
-            call add_pool(arr, NVFID_NFTRMP, NVFID_NFPEAS, NVFID_NFBRLP, NVFID_NFASIA, 0, 0);
+         call add_pool(arr, NVFID_NFTRMP, NVFID_NFPEAS, NVFID_NFBRLP, NVFID_NFMIRI, NVFID_NFD2GL, 0);
       end
       return arr;
    end
 
-   // Ghouls in Gecko (only when caller is a ghoul)
-   if (cls == CLS_CITIZEN and (m == MAP_GECKO_SETTLEMENT or m == MAP_GECKO_POWER_PLANT or m == MAP_GECKO_JUNKYARD)) then begin
-      // Handled via ktype check in apply_variety_on_map; fallback human pool below if human
-   end
-
-   // CLS_CITIZEN (location-aware, zero Vault 13/8 sprites)
+   // CLS_CITIZEN (strictly region-curated human citizens)
    if (m == MAP_KLAMATH_1 or m == MAP_KLAMATH_MALL) then begin
-      if (gender == GENDER_MALE) then call add_pool(arr, NVFID_NMPEAS, NVFID_NMBPEA, NVFID_NMBRLP, NVFID_NMLTHR, 0, 0);
-      else call add_pool(arr, NVFID_NFPEAS, NVFID_NFTRMP, NVFID_NFBRLP, 0, 0, 0);
+      if (gender == GENDER_MALE) then
+         call add_pool(arr, NVFID_NMPEAS, NVFID_NMBPEA, NVFID_NMBRLP, NVFID_NMGHLW, NVFID_NMLOBO, NVFID_NMOLDD);
+      else
+         call add_pool(arr, NVFID_NFPEAS, NVFID_NFTRMP, NVFID_NFBRLP, NVFID_NFMIRI, NVFID_NFD2GL, 0);
    end else if (m == MAP_MODOC_MAINSTREET or m == MAP_MODOC_BEDNBREAKFAST) then begin
-      if (gender == GENDER_MALE) then call add_pool(arr, NVFID_NMPEAS, NVFID_NMBPEA, NVFID_NMBRLP, NVFID_NMOLDD, 0, 0);
-      else call add_pool(arr, NVFID_NFPEAS, NVFID_NFBRLP, NVFID_NFTRMP, 0, 0, 0);
+      if (gender == GENDER_MALE) then
+         call add_pool(arr, NVFID_NMPEAS, NVFID_NMBPEA, NVFID_NMBRLP, NVFID_NMOLDD, NVFID_NMGHLW, NVFID_NMLOBO);
+      else
+         call add_pool(arr, NVFID_NFPEAS, NVFID_NFBRLP, NVFID_NFTRMP, NVFID_NFMIRI, NVFID_NFD2GL, 0);
    end else if (m == MAP_VAULTCITY_COURTYARD) then begin
-      if (gender == GENDER_MALE) then call add_pool(arr, NVFID_NMPEAS, NVFID_NMBPEA, NVFID_NMBSNP, NVFID_NMOLDD, NVFID_NMFATT, NVFID_NMBRLP);
-      else call add_pool(arr, NVFID_NFPEAS, NVFID_NFTRMP, NVFID_NFBRLP, NVFID_NFASIA, NVFID_HFMIDF, NVFID_NFMAXX);
+      // Courtyard outsiders/peasants: no leather armor nfmaxx, no Vault suits
+      if (gender == GENDER_MALE) then
+         call add_pool(arr, NVFID_NMPEAS, NVFID_NMBPEA, NVFID_NMBSNP, NVFID_NMOLDD, NVFID_NMBRLP, NVFID_NMDGLW);
+      else
+         call add_pool(arr, NVFID_NFPEAS, NVFID_NFTRMP, NVFID_NFBRLP, NVFID_NFMIRI, 0, 0);
    end else if (m == MAP_REDDING_DOWNTOWN or m == MAP_REDDING_MINE_ENT) then begin
-      if (gender == GENDER_MALE) then call add_pool(arr, NVFID_NMPEAS, NVFID_NMBPEA, NVFID_NMBRLP, NVFID_NMOLDD, NVFID_NMBSNP, NVFID_NMFATT);
-      else call add_pool(arr, NVFID_NFPEAS, NVFID_NFTRMP, NVFID_NFBRLP, 0, 0, 0);
+      if (gender == GENDER_MALE) then
+         call add_pool(arr, NVFID_NMPEAS, NVFID_NMBPEA, NVFID_NMBRLP, NVFID_NMOLDD, NVFID_NMBSNP, NVFID_NMLOBO);
+      else
+         call add_pool(arr, NVFID_NFPEAS, NVFID_NFTRMP, NVFID_NFBRLP, NVFID_NFMIRI, NVFID_NFD2GL, 0);
    end else if (m >= MAP_NEW_RENO_1 and m <= MAP_NEW_RENO_4) then begin
-      if (gender == GENDER_MALE) then call add_pool(arr, NVFID_NMNICE, NVFID_NMBOXX, NVFID_NMPEAS, NVFID_NMFATT, NVFID_NMOLDD, NVFID_NMASIA);
-      else call add_pool(arr, NVFID_NFNICE, NVFID_NFASIA, NVFID_NFTRMP, NVFID_NFPEAS, NVFID_NFBRLP, 0);
+      if (gender == GENDER_MALE) then
+         call add_pool(arr, NVFID_NMNICE, NVFID_NMDGLW, NVFID_NMBSNP, NVFID_NMPEAS, NVFID_NMOLDD, NVFID_NMEVCA);
+      else
+         call add_pool(arr, NVFID_NFNICE, NVFID_NFDGLW, NVFID_NFTRMP, NVFID_NFPEAS, NVFID_NFMIRI, 0);
    end else if (m >= MAP_NCR_DOWNTOWN and m <= MAP_NCR_BAZAAR) then begin
-      if (gender == GENDER_MALE) then call add_pool(arr, NVFID_NMPEAS, NVFID_NMBPEA, NVFID_NMBSNP, NVFID_NMOLDD, NVFID_NMFATT, NVFID_NMNICE);
-      else call add_pool(arr, NVFID_NFPEAS, NVFID_NFTRMP, NVFID_NFBRLP, NVFID_NFASIA, 0, 0);
+      if (gender == GENDER_MALE) then
+         call add_pool(arr, NVFID_NMPEAS, NVFID_NMBPEA, NVFID_NMBSNP, NVFID_NMOLDD, NVFID_NMNICE, NVFID_NMDGLW);
+      else
+         call add_pool(arr, NVFID_NFPEAS, NVFID_NFTRMP, NVFID_NFBRLP, NVFID_NFMIRI, NVFID_NFDGLW, 0);
    end else if (m == MAP_SAN_FRAN_TANKER or m == MAP_SAN_FRAN_DOCK or m == MAP_SAN_FRAN_CHINATOWN) then begin
-      if (gender == GENDER_MALE) then call add_pool(arr, NVFID_NMASIA, NVFID_NMBOXX, NVFID_NMFATT, NVFID_NMPEAS, NVFID_NMOLDD, 0);
-      else call add_pool(arr, NVFID_NFASIA, NVFID_NFPEAS, NVFID_NFTRMP, NVFID_NFBRLP, 0, 0);
+      // Chinatown citizens: Asian + fitting workers/elders/scholars (zero frontier cowboys)
+      if (gender == GENDER_MALE) then
+         call add_pool(arr, NVFID_NMASIA, NVFID_NMPEAS, NVFID_NMOLDD, NVFID_NMVAL2, NVFID_NMDGLW, 0);
+      else
+         call add_pool(arr, NVFID_NFASIA, NVFID_NFPEAS, NVFID_NFMIRI, NVFID_NFVAL2, 0, 0);
    end else begin
-      // Den & general wasteland (no Vault 13/8 sprites, no casino suits)
-      if (gender == GENDER_MALE) then call add_pool(arr, NVFID_NMPEAS, NVFID_NMBPEA, NVFID_NMBSNP, NVFID_NMBRLP, NVFID_NMFATT, NVFID_NMOLDD);
-      else call add_pool(arr, NVFID_NFPEAS, NVFID_NFTRMP, NVFID_NFBRLP, NVFID_NFASIA, NVFID_HFMIDF, 0);
+      // Den, Broken Hills & general wasteland
+      if (gender == GENDER_MALE) then
+         call add_pool(arr, NVFID_NMPEAS, NVFID_NMBPEA, NVFID_NMBSNP, NVFID_NMBRLP, NVFID_NMOLDD, NVFID_NMLOBO);
+      else
+         call add_pool(arr, NVFID_NFPEAS, NVFID_NFTRMP, NVFID_NFBRLP, NVFID_NFMIRI, NVFID_NFDGLW, 0);
    end
    return arr;
 end
 
 procedure apply_variety_on_map begin
    variable m, maps_done, legacy_maps, sanitize_only, is_rnd, elig_list, cr, pid, ktype, head_fid, orig_idx, sidx, cls;
-   variable elig_cnt, eff_cap, eff_keep, cap_map, i, gender, is_leather, is_leak, pool, valid, j, cand_idx, chosen, changed;
+   variable elig_cnt, cap_map, i, gender, is_cbt, is_met, is_lth, is_leak, stock_fid, pool, eff_cap, eff_keep;
+   variable valid, min_used, best, j, cand_idx, ucnt, chosen, changed;
 
    call load_config;
    if (not cfg_enabled) then return;
@@ -452,7 +739,6 @@ procedure apply_variety_on_map begin
    sanitize_only := 0;
    is_rnd := is_random_encounter_map(m);
    if (is_rnd) then begin
-      // Random encounters: only diversify on initial entry, never re-roll on F5->F9 load
       if (is_loading_game) then return;
    end else begin
       maps_done := load_array(SAVED_MAPS_KEY);
@@ -462,30 +748,33 @@ procedure apply_variety_on_map begin
       end
       if (get_array(maps_done, m) == 1) then return;
 
-      // If this map was already processed under NV_MAPS4, only sanitize legacy Vault/suit leaks
-      legacy_maps := load_array(LEGACY_MAPS_KEY);
-      if (legacy_maps != 0) then begin
-         if (get_array(legacy_maps, m) == 1) then sanitize_only := 1;
+      if (is_loading_game) then begin
+         // Only sanitize broken legacy leaks (human sprites on Gecko ghouls, Vault leaks, nfmaxx on VC peasants) on existing save load;
+         // never randomly re-roll crowds during F5->F9 reload.
+         legacy_maps := load_array(LEGACY_MAPS_KEY);
+         if (legacy_maps == 0) then return;
+         if (get_array(legacy_maps, m) != 1) then return;
+         sanitize_only := 1;
       end
    end
 
    elig_list := temp_array(0, 0);
+   cap_map := temp_array(-1, 0);
    foreach cr in list_as_array(LIST_CRITTERS) begin
       if (cr != 0 and cr != dude_obj) then begin
-         if (not is_critter_dead(cr)) then begin
+         if (not is_critter_dead(cr) and not (get_object_data(cr, OBJ_DATA_FLAGS) bwand 1)) then begin
+            orig_idx := obj_art_fid(cr) bwand 0xFFF;
+            set_array(cap_map, orig_idx, get_array(cap_map, orig_idx) + 1);
             pid := obj_pid(cr);
             if (not is_companion_pid(pid)) then begin
                ktype := critter_kill_type(cr);
-               if (ktype == KILL_TYPE_men_kills or ktype == KILL_TYPE_women_kills or (ktype == KILL_TYPE_children_kills and get_object_data(cr, OBJ_DATA_SCRIPT_INDEX) == SCR_DCORPHAN) or (ktype == KILL_TYPE_ghoul_kills and (m == MAP_GECKO_SETTLEMENT or m == MAP_GECKO_POWER_PLANT or m == MAP_GECKO_JUNKYARD))) then begin
+               if (ktype == KILL_TYPE_men_kills or ktype == KILL_TYPE_women_kills or ktype == KILL_TYPE_children_kills or ktype == KILL_TYPE_ghoul_kills) then begin
                   head_fid := get_proto_data(pid, PROTO_CR_HEAD_FID);
                   if (head_fid <= 0) then begin
-                     orig_idx := obj_art_fid(cr) bwand 0xFFF;
-                     if (not is_protected_fid(orig_idx)) then begin
-                        sidx := get_object_data(cr, OBJ_DATA_SCRIPT_INDEX);
-                        cls := get_script_class(sidx);
-                        if (cls != CLS_NONE) then begin
-                           call array_push(elig_list, cr);
-                        end
+                     sidx := get_object_data(cr, OBJ_DATA_SCRIPT_INDEX);
+                     cls := get_script_class(sidx);
+                     if (cls != CLS_NONE and crowd_pid(pid, sidx, is_rnd) and not is_hard_protected_fid(orig_idx, cls)) then begin
+                        call array_push(elig_list, cr);
                      end
                   end
                end
@@ -495,61 +784,99 @@ procedure apply_variety_on_map begin
    end
 
    elig_cnt := len_array(elig_list);
-   if (elig_cnt <= 0) then return;
-
-   eff_cap := cfg_per_model_cap;
-   if (elig_cnt >= 30) then eff_cap := cfg_per_model_cap + 1;
+   if (elig_cnt <= 0) then begin
+      if (not is_rnd and not is_loading_game) then set_array(maps_done, m, 1);
+      return;
+   end
 
    eff_keep := cfg_keep_classic;
-   if (elig_cnt <= 20) then eff_keep := cfg_keep_classic / 2;
+   if (elig_cnt <= 16) then eff_keep := cfg_keep_classic / 2;
 
-   cap_map := temp_array(-1, 0);
    changed := 0;
-
    i := 0;
    while (i < elig_cnt) do begin
       cr := get_array(elig_list, i);
+      pid := obj_pid(cr);
+      ktype := critter_kill_type(cr);
       orig_idx := obj_art_fid(cr) bwand 0xFFF;
-      is_leak := is_legacy_vault_leak(orig_idx, m);
-      if (is_leak or ((not sanitize_only) and random(0, 99) >= eff_keep)) then begin
+      stock_fid := get_proto_data(pid, PROTO_FID) bwand 0xFFF;
+      is_leak := is_legacy_leak(orig_idx, m, ktype);
+
+      // Keep unique 1-of-a-kind NPCs or small KeepClassicPct share, unless it is a broken legacy leak or excess clone
+      if (is_leak or ((not sanitize_only) and (orig_idx == stock_fid) and (get_array(cap_map, orig_idx) >= 2) and (random(0, 99) >= eff_keep))) then begin
          sidx := get_object_data(cr, OBJ_DATA_SCRIPT_INDEX);
          cls := get_script_class(sidx);
          gender := get_critter_stat(cr, STAT_gender);
-         is_leather := is_leather_fid(orig_idx);
+         is_cbt := is_combat_fid(orig_idx);
+         is_met := is_metal_fid(orig_idx);
+         is_lth := is_leather_fid(orig_idx);
 
-         pool := build_pool(m, cls, gender, is_leather);
-         if (critter_kill_type(cr) == KILL_TYPE_ghoul_kills) then begin
+         if (ktype == KILL_TYPE_ghoul_kills) then begin
             pool := temp_array(0, 0);
-            if (gender == GENDER_FEMALE) then call add_pool(pool, NVFID_NFD2GL, NVFID_NFDGLW, 0, 0, 0, 0);
-            else call add_pool(pool, NVFID_NMDGLW, NVFID_NMGHLW, 0, 0, 0, 0);
-         end else if (critter_kill_type(cr) == KILL_TYPE_children_kills) then begin
+            if (sidx == SCR_GCRGLOW or orig_idx == NVFID_NAGLOW or orig_idx == NVFID_NAGPLT) then begin
+               call add_pool(pool, NVFID_NAGLOW, NVFID_NAGPLT, 0, 0, 0, 0);
+            end else if (sidx == SCR_GCGUARD or sidx == SCR_GCYGUARD or orig_idx == NVFID_GLCMBT) then begin
+               call add_pool(pool, NVFID_GLCMBT, NVFID_NAGHUL, NVFID_NAVGUL, NVFID_LAGHUL, NVFID_NAGHU2, 0);
+            end else begin
+               call add_pool(pool, NVFID_NAGHUL, NVFID_NAVGUL, NVFID_LAGHUL, NVFID_NAGHU2, 0, 0);
+            end
+         end else if (ktype == KILL_TYPE_children_kills) then begin
             pool := temp_array(0, 0);
-            call add_pool(pool, NVFID_NMCHLD, NVFID_NACHLD, NVFID_NFCHLD, 0, 0, 0);
+            if (gender == GENDER_FEMALE) then call add_pool(pool, NVFID_NFCHLD, NVFID_NFCHL2, 0, 0, 0, 0);
+            else call add_pool(pool, NVFID_NMCHLD, NVFID_NACHLD, 0, 0, 0, 0);
+         end else begin
+            pool := build_pool(m, cls, sidx, gender, is_cbt, is_met, is_lth, orig_idx);
          end
-         valid := temp_array(0, 0);
-         j := 0;
-         while (j < len_array(pool)) do begin
-            cand_idx := get_array(pool, j);
-            if (cand_idx != orig_idx and (is_leak or get_array(cap_map, cand_idx) < eff_cap)) then begin
-               if (critter_supports_fid(cr, cand_idx)) then begin
-                  call array_push(valid, cand_idx);
+
+         if (len_array(pool) > 0) then begin
+            if (cfg_adaptive_cap <= 0 and cfg_per_model_cap > 0) then
+               eff_cap := cfg_per_model_cap;
+            else
+               eff_cap := (elig_cnt + len_array(pool) - 1) / len_array(pool) + 1;
+            if (eff_cap < 2) then eff_cap := 2;
+
+            valid := temp_array(0, 0);
+            min_used := 9999;
+            j := 0;
+            while (j < len_array(pool)) do begin
+               cand_idx := get_array(pool, j);
+               ucnt := get_array(cap_map, cand_idx);
+               if (cand_idx != orig_idx and ucnt < eff_cap) then begin
+                  if (critter_supports_fid(cr, cand_idx)) then begin
+                     call array_push(valid, cand_idx);
+                     if (ucnt < min_used) then min_used := ucnt;
+                  end
+               end
+               j += 1;
+            end
+
+            if (len_array(valid) > 0) then begin
+               // Least-used-first random spread prevents clustering onto 1-2 sprites
+               best := temp_array(0, 0);
+               j := 0;
+               while (j < len_array(valid)) do begin
+                  cand_idx := get_array(valid, j);
+                  if (get_array(cap_map, cand_idx) == min_used) then call array_push(best, cand_idx);
+                  j += 1;
+               end
+               if (len_array(best) == 0) then best := valid;
+               chosen := get_array(best, random(0, len_array(best) - 1));
+               art_change_fid_num(cr, 0x01000000 + chosen);
+               if ((obj_art_fid(cr) bwand 0xFFF) == chosen) then begin
+                  set_array(cap_map, orig_idx, get_array(cap_map, orig_idx) - 1);
+                  set_array(cap_map, chosen, get_array(cap_map, chosen) + 1);
+                  changed += 1;
                end
             end
-            j += 1;
-         end
-
-         if (len_array(valid) > 0) then begin
-            chosen := get_array(valid, random(0, len_array(valid) - 1));
-            art_change_fid_num(cr, 0x01000000 + chosen);
-            set_array(cap_map, chosen, get_array(cap_map, chosen) + 1);
-            changed += 1;
          end
       end
       i += 1;
    end
 
-   if (not is_rnd) then set_array(maps_done, m, 1);
-    if (changed > 0) then tile_refresh_display;
+   if (not is_rnd) then begin
+      set_array(maps_done, m, 1);
+   end
+   if (changed > 0) then tile_refresh_display;
 
    if (cfg_debug) then begin
       debug_msg("[gl_npc_variety] map=" + m + " elig=" + elig_cnt + " changed=" + changed);

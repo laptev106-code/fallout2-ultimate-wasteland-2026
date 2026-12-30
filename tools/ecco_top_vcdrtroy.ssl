@@ -150,6 +150,7 @@ procedure Node063a;
 /* Local Variables which are saved. All Local Variables need to be
    prepended by LVAR_ */
 #define LVAR_Flags                      (4)
+#define LVAR_TROY_CONSULT_BIT           (1024)
 #define LVAR_Looked_Before              (5)
 #define LVAR_Doctor                     (6)
 #define LVAR_Antidote_Time              (7)
@@ -173,7 +174,8 @@ variable Insta_Kill_Player:=0;
 variable From_29:=0;
 variable unhealthy_members:=0;
 
-#define dude_needs_healing                        ( (Is_Injured(dude_obj)) or ( dude_is_poisoned ) or ( dude_is_irradiated ) or ( dude_is_crippled ) )
+#define troy_bleed_active                           ((get_sfall_global_int("BL_WND") > 0) and (get_ini_setting("mods\\status_hud_bleeding.ini|General|Enabled") != 0) and (get_ini_setting("mods\\status_hud_bleeding.ini|Bleeding|Enabled") != 0) and (get_ini_setting("mods\\rpg_balance_2026.ini|BalanceMode|ClassicCombat") <= 0))
+#define dude_needs_healing                        ( (Is_Injured(dude_obj)) or ( dude_is_poisoned ) or ( dude_is_irradiated ) or ( dude_is_crippled ) or (troy_bleed_active) )
 #define If_Companion_Needs_Healing                unhealthy_members := 0;         \
                                                    if (Vic_In_Party) then                              \
                                                       if ((Is_Injured(Vic_Ptr)) or (get_poison(Vic_Ptr) > 0) or (get_rads(Vic_Ptr)) or (Is_Crippled(Vic_Ptr)) ) then                   \
@@ -721,7 +723,7 @@ procedure Node020 begin
        NOption(180,Node022,004);
    if ((dude_trait(TRAIT_drug_addict)) or (drug_influence(dude_obj))) then begin
        NOption(181,Node021,004);
-       if (((local_var(LVAR_Flags) bwand 512) == 0) and ((has_skill(dude_obj, SKILL_DOCTOR) >= 60) or (dude_iq >= 7))) then
+       if (((local_var(LVAR_Flags) bwand LVAR_TROY_CONSULT_BIT) == 0) and ((has_skill(dude_obj, SKILL_DOCTOR) >= 60) or (dude_iq >= 7))) then
            NOption(750, Node021a, 004);
    end
    NOption(182,Node999,004);
@@ -734,7 +736,7 @@ procedure Node021 begin
    //if (global_var(GVAR_VAULT_JET_SOURCE) > 0) then
    if ( jet_source > jet_source_none ) then
        NOption(185,Node022,004);
-   if (((local_var(LVAR_Flags) bwand 512) == 0) and ((has_skill(dude_obj, SKILL_DOCTOR) >= 60) or (dude_iq >= 7))) then
+   if (((local_var(LVAR_Flags) bwand LVAR_TROY_CONSULT_BIT) == 0) and ((has_skill(dude_obj, SKILL_DOCTOR) >= 60) or (dude_iq >= 7))) then
        NOption(750, Node021a, 004);
    NOption(186,Node999,004);
 end
@@ -1043,7 +1045,7 @@ procedure Node044 begin
    else
        Reply(285);
 
-   if ( (dude_cur_hits < dude_max_hits) or  ( dude_is_crippled ) ) then //added  ( dude_is_crippled ) - killap
+   if ( (dude_cur_hits < dude_max_hits) or  ( dude_is_crippled ) or (troy_bleed_active) ) then //added  ( dude_is_crippled ) - killap
        NLowOption(286,Node054);
    NLowOption(287,Node054);
    NLowOption(288,Node999);
@@ -1106,7 +1108,7 @@ end
 procedure Node049 begin
    Reply(301);
 
-   if ( (dude_cur_hits < dude_max_hits) or ( dude_is_crippled ) ) then //added  ( dude_is_crippled ) - killap
+   if ( (dude_cur_hits < dude_max_hits) or ( dude_is_crippled ) or (troy_bleed_active) ) then //added  ( dude_is_crippled ) - killap
        NOption(302,Node052,004);
    if (dude_is_poisoned) then
        NOption(303,Node052,004);
@@ -1130,7 +1132,7 @@ procedure Node050 begin
 
    Reply(308);
 
-   if ( (dude_cur_hits < dude_max_hits) or ( dude_is_crippled ) ) then //added  ( dude_is_crippled ) - killap
+   if ( (dude_cur_hits < dude_max_hits) or ( dude_is_crippled ) or (troy_bleed_active) ) then //added  ( dude_is_crippled ) - killap
        NOption(309,Node052,004);
    if (dude_is_poisoned) then
        NOption(310,Node052,004);
@@ -1142,7 +1144,7 @@ end
 procedure Node051 begin
    Reply(313);
 
-   if ( (dude_cur_hits < dude_max_hits) or ( dude_is_crippled ) ) then //added  ( dude_is_crippled ) - killap
+   if ( (dude_cur_hits < dude_max_hits) or ( dude_is_crippled ) or (troy_bleed_active) ) then //added  ( dude_is_crippled ) - killap
        NOption(314,Node052,004);
    if (dude_is_poisoned) then
        NOption(315,Node052,004);
@@ -1524,6 +1526,13 @@ end
 procedure Node064 begin
    critter_heal(dude_obj,dude_max_hits-dude_cur_hits);
    critter_uninjure(dude_obj, (DAM_CRIP_LEG_LEFT bwor DAM_CRIP_LEG_RIGHT bwor DAM_CRIP_ARM_LEFT bwor DAM_CRIP_ARM_RIGHT));
+   if (troy_bleed_active) then begin
+      set_sfall_global("BL_WND", 0);
+      set_sfall_global("BL_BCT", 0);
+      set_sfall_global("BL_MTR", 0);
+      set_sfall_global("BL_TRV", 0);
+      set_sfall_global("BL_PRV", game_time);
+   end
 
    NMessage(380);
 
@@ -1578,10 +1587,10 @@ end
 //xxxxxxxxxxxxxxxxxxxx
 
 procedure Node021a begin
-   if ((local_var(LVAR_Flags) bwand 512) == 0) then begin
+   if ((local_var(LVAR_Flags) bwand LVAR_TROY_CONSULT_BIT) == 0) then begin
       give_xp(500);
       inc_general_rep(5);
-      set_local_var(LVAR_Flags, local_var(LVAR_Flags) bwor 512);
+      set_local_var(LVAR_Flags, local_var(LVAR_Flags) bwor LVAR_TROY_CONSULT_BIT);
    end
    Reply(751);
    NOption(752, Node044, 004);
@@ -1590,6 +1599,13 @@ end
 
 procedure Node054b begin
    critter_heal(dude_obj, dude_max_hits - dude_cur_hits);
+   if (troy_bleed_active) then begin
+      set_sfall_global("BL_WND", 0);
+      set_sfall_global("BL_BCT", 0);
+      set_sfall_global("BL_MTR", 0);
+      set_sfall_global("BL_TRV", 0);
+      set_sfall_global("BL_PRV", game_time);
+   end
    Reply(761);
    NLowOption(762, Node999);
 end

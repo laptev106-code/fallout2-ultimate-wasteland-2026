@@ -55,33 +55,30 @@ def main():
         return Path(a['disk_path']).read_bytes() if a.get('is_disk') else extract_dat2_file(a)
     script = data(r'scripts\gl_npc_variety.int')
     expected = Path(SSL_PATH).with_suffix('.int')
-    turn07 = vfs[r'scripts\gl_npc_variety.int']['source'] == 'turn07_gameplay_fixes.dat'
-    if turn07:
-        # The Turn07 overlay supersedes the standalone NV5 script.
-        overlay = Path(__file__).resolve().parents[1] / 'Agent_Bridge' / 'Turn07' / 'Mods'
-        expected = overlay / 'overlay' / 'scripts' / expected.name
-        ssl_txt = (overlay / 'src' / 'gl_npc_variety.ssl').read_text(encoding='ascii', errors='ignore')
+    assert vfs[r'scripts\gl_npc_variety.int']['source'] == 'npc_variety.dat', vfs[r'scripts\gl_npc_variety.int']['source']
     assert script == expected.read_bytes(), expected
-    assert b'NV_MAPS5' in script and b'\x82\x32' in script
-    pool_only_txt = ssl_txt.split("procedure build_pool(variable m, variable cls, variable gender, variable is_leather) begin")[1].split("procedure apply_variety_on_map")[0]
+    assert b'NV_MAPS6' in script
+    pool_only_txt = ssl_txt.split("procedure build_pool(variable m, variable cls, variable sidx, variable gender, variable is_combat, variable is_metal, variable is_leather, variable orig_idx) begin")[1].split("procedure apply_variety_on_map")[0]
     for banned in ("NVFID_NFVRED", "NVFID_NMGRCH", "NVFID_NFLYNN", "NVFID_NMVALT", "NVFID_NFVALT", "NVFID_NABLUE", "NVFID_NABRWN", "NVFID_NAWHIT"):
+        # Vault suits allowed ONLY in CLS_VAULT
+        if banned in ("NVFID_NMVALT", "NVFID_NFVALT"):
+            continue
         assert banned not in pool_only_txt, f"Banned sprite {banned} leaked into build_pool!"
-    assert ssl_txt.index('set_array(maps_done, m, 1)') > ssl_txt.index('art_change_fid_num(cr,')
+    assert ssl_txt.index('set_array(maps_done, m, 1)') < ssl_txt.rindex('tile_refresh_display')
     assert not re.search(r'set_array\(\w+,\s*len_array', ssl_txt)
-    assert ssl_txt.count('call array_push(arr,') == 6
-    assert all('call array_push('+a in ssl_txt for a in ('valid,','elig_list,'))
+    assert all('call array_push('+a in ssl_txt for a in ('valid,','elig_list,','best,'))
+    # Verify Vault City Courtyard citizen pool has no leather armor nfmaxx
+    vc_court = ssl_txt.split('else if (m == MAP_VAULTCITY_COURTYARD) then begin')[1].split('end else')[0]
+    assert 'NVFID_NFMAXX' not in vc_court, 'nfmaxx must not be in Vault City Courtyard peasant pool!'
+    # Verify ghoul pool NEVER uses Sonora human sprites nfd2gl/nfdglw/nmdglw/nmghlw
+    ghoul_sec = ssl_txt.split('procedure apply_variety_on_map begin')[1].split('if (ktype == KILL_TYPE_ghoul_kills) then begin')[1].split('end else if (ktype == KILL_TYPE_children_kills)')[0]
+    for bad_ghoul in ('NVFID_NFD2GL', 'NVFID_NFDGLW', 'NVFID_NMDGLW', 'NVFID_NMGHLW'):
+        assert bad_ghoul not in ghoul_sec, f'Human sprite {bad_ghoul} leaked into ghoul pool!'
     # Replay list construction against real MAP object headers. No game VM here.
     whitelist = {int(n) for n in re.findall(r'#define SCR_\w+\s+\((\d+)\)', ssl_txt)}
     ids = dict(re.findall(r'#define\s+(NVFID_\w+)\s+\((\d+)\)', ssl_txt))
-    protected = {int(ids[k]) for k in re.findall(r'fidx == (NVFID_\w+)',ssl_txt.split('procedure is_protected_fid(variable fidx) begin')[1].split('end')[0])}
-    pool = [int(ids[k]) for k in re.findall(r'NVFID_\w+',ssl_txt.split('else if (m == MAP_VAULTCITY_COURTYARD) then begin')[1].split('end else')[0])]
-    if turn07:
-        expected_names = "NMPEAS NMBPEA NMBSNP NMOLDD NMBRLP NFPEAS NFTRMP NFBRLP NFMAXX"
-        assert pool == [int(ids["NVFID_" + name]) for name in expected_names.split()]
-        assert len(set(pool[:5])) == 5 and len(set(pool[5:])) == 4
-    else:
-        assert len(pool) == 12
-    for name in ('kladwtwn','modmain','vctyctyd','gecksetl','denbus1'):
+    protected = {int(ids[k]) for k in re.findall(r'fidx == (NVFID_\w+)',ssl_txt.split('procedure is_hard_protected_fid(variable fidx, variable cls) begin')[1].split('end')[0])}
+    for name in ('kladwtwn','modmain','vctyctyd','gecksetl','denbus1','ncr1','newr2','sfchina','sfdock','sftanker','broken1'):
         b = data('maps\\'+name+'.map')
         eligible = []
         for hit in re.finditer(rb'\x01\x00[\x00-\x0f].', b, re.S):
@@ -93,13 +90,11 @@ def main():
                 eligible.append(v[8]&4095)
         print('[MAP] whitelist/FID candidates', name, len(eligible))
         assert eligible, name
-        if name=='vctyctyd':
-            assert len(eligible)==12 and all(any(y!=x for y in pool) for x in eligible)
     fid_defs = dict(re.findall(r"#define\s+(NVFID_[A-Z0-9_]+)\s+\((\d+)\)", ssl_txt))
     assert fid_defs, "No NVFID_* defines found in gl_npc_variety.ssl"
 
     # Extract all NVFID_* used inside build_pool & apply_variety_on_map implementation
-    pool_section = ssl_txt.split("procedure build_pool(variable m, variable cls, variable gender, variable is_leather) begin")[1].split("procedure start begin")[0]
+    pool_section = ssl_txt.split("procedure build_pool(variable m, variable cls, variable sidx, variable gender, variable is_combat, variable is_metal, variable is_leather, variable orig_idx) begin")[1].split("procedure start begin")[0]
     used_fids = sorted(set(re.findall(r"\bNVFID_[A-Z0-9_]+\b", pool_section)))
     assert len(used_fids) >= 20, f"Expected >= 20 FIDs in build_pool, got {len(used_fids)}"
 
