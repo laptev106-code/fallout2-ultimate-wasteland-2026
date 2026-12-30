@@ -18,13 +18,68 @@ FIELDS = {
  'X':'side pid uid','K':'skill','U':'item',
  'S':'reason level hp maxhp money stim super powder kit bag jhp a34 a363 buck slug ec armor right left',
  'P':'level st pe en ch iq ag lk '+' '.join('skill'+str(i) for i in range(18)),
- 'V':'move rapid action_boy sharpshooter'
+ 'V':'move rapid action_boy sharpshooter',
+ 'Y':'start side uid prior dt_ms ap hp wnd psn',
+ 'O':'capped raw ret bodypart dist_flag atk_type src_tile attack_ms',
+ 'N':'ticks pid tile elev res prior dt_ms',
+ 'C':'ctype ref before_a after_a before_b after_b before_c after_c prior extra',
+ 'J':'why knife spear sharp_spear pole throw_knife rock frag plasma pulse molotov flare brass spiked fist mega sledge crowbar wakizashi antidote radaway dynamite plastic'
 }
 FIELDS={k:v.split() for k,v in FIELDS.items()}
 COMMON='segment battle turn attack map time'.split()
 ZONES=['Голова','Левая рука','Правая рука','Корпус','Правая нога','Левая нога','Глаза','Пах','Без прицела']
-WEAPONS={18:'Пустынный орёл',236:'Боевой нож',629:'9 мм ПП',0:'Без оружия',8:'Пистолет 10 мм',10:'Охотничья винтовка',23:'Штурмовая винтовка',94:'Дробовик',
- 143:'Снайперская винтовка',233:'Турбоплазма',242:'Боевой дробовик',350:'Бозар',392:'Гаусс'}
+WEAPONS={
+ 0:'Без оружия',4:'Нож',5:'Дубинка',6:'Кувалда',7:'Копьё',8:'Пистолет 10 мм',9:'10 мм ПП',
+ 10:'Охотничья винтовка',13:'Ракетница',18:'Пустынный орёл',19:'Камень',20:'Монтировка',
+ 21:'Кастет',23:'Штурмовая винтовка',25:'Осколочная граната',26:'Плазменная граната',
+ 27:'Импульсная граната',45:'Метательный нож',51:'Динамит',79:'Фальшфейер',85:'Пластид',
+ 94:'Дробовик',115:'Суперкувалда',116:'Потрошитель',143:'Снайперская винтовка',
+ 159:'Коктейль Молотова',160:'Электрокнут',206:'Активный динамит',209:'Активный пластид',
+ 233:'Турбоплазма',234:'Шипастый кастет',235:'Силовой кастет',236:'Боевой нож',
+ 242:'Боевой дробовик',280:'Заточенное копьё',319:'Выкидной нож',320:'Заострённая палка',
+ 350:'Бозар',383:'Заточка',384:'Гаечный ключ',386:'Бейсбольная бита',392:'Гаусс',
+ 407:'Мегасиловой кастет',522:'Вакидзаси',629:'9 мм ПП'
+}
+MELEE_THROW_PIDS={0,4,5,6,7,19,20,21,25,26,27,45,79,115,116,159,160,234,235,236,280,319,320,383,384,386,407,522}
+RES_EXT={
+ 'knife':'Нож','spear':'Копьё','sharp_spear':'Заточенное копьё','pole':'Заострённая палка',
+ 'throw_knife':'Метательный нож','rock':'Камень','frag':'Осколочная граната',
+ 'plasma':'Плазменная граната','pulse':'Импульсная граната','molotov':'Коктейль Молотова',
+ 'flare':'Фальшфейер','brass':'Кастет','spiked':'Шипастый кастет','fist':'Силовой кастет',
+ 'mega':'Мегасиловой кастет','sledge':'Кувалда','crowbar':'Монтировка','wakizashi':'Вакидзаси',
+ 'antidote':'Антидот','radaway':'Антирадин','dynamite':'Динамит','plastic':'Пластид'
+}
+ITEM_NAMES={
+ 40:'Стимулятор',144:'Суперстимулятор',273:'Порошок',47:'Аптечка',91:'Сумка врача',
+ 48:'Антирадин',49:'Антидот',109:'Рад-X',53:'Ментаты',87:'Баффут',110:'Психо',259:'Винт',
+ 408:'Полевая аптечка',409:'Сумка парамедика',51:'Динамит',85:'Пластид',79:'Фальшфейер',
+ 206:'Активный динамит',209:'Активный пластид'
+}
+SKILL_NAMES={0:'Лёгкое оружие',1:'Тяжёлое оружие',2:'Энергооружие',3:'Без оружия',4:'Холодное оружие',
+ 5:'Метание',6:'Первая помощь',7:'Доктор',8:'Скрытность',9:'Взлом',10:'Кража',11:'Ловушки',
+ 12:'Наука',13:'Ремонт',14:'Красноречие',15:'Торговля',16:'Азартные игры',17:'Натуралист'}
+def load_weapon_names(folder):
+    names=dict(WEAPONS)
+    if folder is None: return names
+    candidates=[
+        folder.parent/'mods'/'rpu_russian_uncensored.dat'/'text'/'russian'/'game'/'pro_item.msg',
+        folder.parent/'text'/'russian'/'game'/'pro_item.msg',
+        folder.parent/'data'/'text'/'russian'/'game'/'pro_item.msg',
+    ]
+    pat=re.compile(r'\{(\d+)\}\{\}\{([^}]*)\}')
+    for path in candidates:
+        if not path.is_file(): continue
+        try:
+            text=path.read_bytes().decode('cp1251','replace')
+            for m in pat.finditer(text):
+                mid=int(m.group(1))
+                if mid%100==0 and mid>=100:
+                    label=m.group(2).strip()
+                    if label: names[mid//100]=label
+            break
+        except OSError:
+            continue
+    return names
 RES={'money':'Деньги','stim':'Стимуляторы','super':'Суперстимуляторы','powder':'Порошок','kit':'Аптечки','bag':'Сумки врача','jhp':'10 мм #29','a34':'Патрон #34','a363':'Патрон #363','buck':'Дробь #95','slug':'Пуля #614','ec':'2 мм #358'}
 def read(folder):
     events=[]; errors=Counter()
@@ -86,7 +141,8 @@ def aggregate(events):
         s,b,t,a=(e[k] for k in COMMON[:4])
         k=e['kind']
         if e.get('unreliable'): unresolved.add((s,b,t))
-        if k in 'ARDF': by[s,b,t,a][k].append(dict(e,_pos=pos))
+        if k in 'AORDF': by[s,b,t,a][k].append(dict(e,_pos=pos))
+        if k=='C' and e['ctype']==7: by[s,b,t,a]['C'].append(dict(e,_pos=pos))
         if k=='T': turns[s,b,t].append(dict(e,_pos=pos))
         if k=='B': fights.add((s,b))
     for (s,b,t,a),group in by.items():
@@ -99,13 +155,35 @@ def aggregate(events):
         pair=turns.get(key,[])
         if len(pair)==2 and not pair[0]['_pos']<x['_pos']<group['F'][0]['_pos']<pair[1]['_pos']:
             issues['Атака вне границ хода']+=1; unresolved.add(key); continue
-        if r['actual']!=x['target'] or r['prior']!=0:
-            issues['Перенаправление или вмешательство']+=1; unresolved.add(key); continue
+        if r['actual']!=x['target']:
+            issues['Перенаправление цели']+=1; unresolved.add(key); continue
         x.update({k:r[k] for k in FIELDS['R']})
+        x['intervened']=int(r['prior']!=0)
         x['hit']=int(r['roll']>=2)
-        ds=[d for d in group['D'] if d['victim']==x['target']]
-        if len(ds)==1 and x['hit']:
-            x['damage']=ds[0]['computed']; x['effects']=ds[0]['effects']
+        all_d=group['D']
+        ds=[d for d in all_d if d['victim']==x['target']]
+        if ds and x['hit']:
+            x['damage']=sum(d['computed'] for d in ds)
+            eff=0
+            for d in ds: eff|=d['effects']
+            x['effects']=eff
+        if all_d:
+            x['damage_total']=sum(d['computed'] for d in all_d)
+            x['targets_hit']=len({d['victim'] for d in all_d})
+            x['damage_hits']=len(all_d)
+        if group['O']:
+            o=group['O'][-1]
+            x['tohit_capped']=o['capped']; x['tohit_raw']=o['raw']; x['tohit_ret']=o['ret']
+            x['tohit_dist_flag']=o['dist_flag']; x['attack_ms']=o['attack_ms']
+        if group['C']:
+            prim=[c for c in group['C'] if c['ref']==x['target']]
+            if prim:
+                p=prim[-1]
+                x['hp_after']=p['after_a']
+                x['hp_loss']=max(0,p['before_a']-p['after_a'])
+                if 'attack_ms' not in x and p['extra']>=0: x['attack_ms']=p['extra']
+            x['hp_loss_total']=sum(max(0,c['before_a']-c['after_a']) for c in group['C'])
+            x['post_targets']=len({c['ref'] for c in group['C']})
         f=group['F'][0]
         if f['gun_after']==x['weapon'] and 0<=f['mag_after']<x['mag']:
             x['spent']=x['mag']-f['mag_after']
@@ -147,7 +225,8 @@ def actor(x):
     for name,pid,start,end in [('Вик',16777278,589,594),('Сулик',16777313,526,531),('Ленни',16777323,532,534),('Горис',16777368,535,540),('Майрон',16777376,541,544),('Маркус',16777377,545,549),('Кэссиди',16777305,554,557)]:
         if p==pid or start<=p-16777000<=end: return name
     return 'Спутник #'+str(p)
-def describe(events,errors):
+def describe(events,errors,weapons=None):
+    wmap=weapons if weapons is not None else WEAPONS
     shots,turns,fights,issues=aggregate(events)
     hero=[x for x in shots if x['side']==0]; own=[x for x in turns if x['side']==0]
     hits=sum(x['hit'] for x in hero); miss=sum(x['single'] for x in own)
@@ -179,7 +258,7 @@ def describe(events,errors):
     rows=[]
     for (name,wp,mode,aim),v in buckets(shots,lambda x:(actor(x),x['weapon'],x['mode'],x['aimed'])):
         costs=[x['debit'] for x in v if 'debit' in x]
-        rows.append([name,WEAPONS.get(wp,wp),mode,aim,len(v),len(costs),avg(costs),sum(x['hit'] for x in v)])
+        rows.append([name,wmap.get(wp,wp),mode,aim,len(v),len(costs),avg(costs),sum(x['hit'] for x in v)])
     html+=table(['Кто','Оружие','Режим №','Прицел №','Атак','Замеров ОД','Средняя убыль ОД','Успех'],rows)
     samples=[e for e in events if e['kind']=='M']
     if samples:
@@ -203,9 +282,87 @@ def describe(events,errors):
     rows=[]
     for wp,v in buckets(hero,lambda x:x['weapon']):
         damage=[x['damage'] for x in v if 'damage' in x]
-        rows.append([WEAPONS.get(wp,'#'+str(wp)),len(v),sum(x['hit'] for x in v),sum(x['roll']==3 for x in v),avg(damage),damage.count(0),len(damage),sum(x.get('spent',0) for x in v),sum('spent' in x for x in v)])
-    html+=table(['Оружие','Атак','Успех','Крит','Ср. урон*','Нулевой*','Замеров*','Убыль магазина','Замеров убыли'],rows)
-    html+='<p>* Расчёт по основной цели до завершения анимации. Конечную потерю здоровья могут изменить другие скрипты. Убыль магазина видна только при подтверждённой разнице счётчиков.</p>'
+        losses=[x['hp_loss'] for x in v if 'hp_loss' in x]
+        totals=[x['damage_total'] for x in v if 'damage_total' in x]
+        rows.append([wmap.get(wp,'#'+str(wp)),len(v),sum(x['hit'] for x in v),sum(x['roll']==3 for x in v),avg(damage),avg(losses),sum(totals) if totals else 'н/д',damage.count(0),sum(x.get('intervened',0) for x in v),sum(x.get('spent',0) for x in v),sum('spent' in x for x in v)])
+    html+=table(['Оружие','Атак','Успех','Крит','Ср. урон*','Ср. потеря ОЗ','Сумм. урон (все цели)','Нулевой*','Вмеш. хука','Убыль магазина','Замеров убыли'],rows)
+    html+='<p>* Расчёт из HOOK_COMBATDAMAGE (для очередей и взрывов суммируются все попадания). Реальная потеря ОЗ берётся после анимации (событие C/7). Убыль магазина видна только при подтверждённой разнице счётчиков.</p>'
+    mt=[x for x in hero if x['weapon'] in MELEE_THROW_PIDS or x['mode'] in (0,1,4,5)]
+    js=[e for e in events if e['kind']=='J']
+    if mt or js:
+        html+='<h2>Холодный бой и метание</h2>'
+        mrows=[]
+        for wp,v in buckets(mt,lambda x:x['weapon']):
+            losses=[x['hp_loss'] for x in v if 'hp_loss' in x]
+            dists=[x['distance'] for x in v if 0<=x['distance']<40000]
+            mrows.append([wmap.get(wp,'#'+str(wp)),len(v),pct(sum(x['hit'] for x in v),len(v)),avg(dists),avg(losses),sum(x.get('targets_hit',0)>1 for x in v)])
+        html+=table(['Оружие','Атак','Успех','Ср. дист.','Ср. потеря ОЗ','Мультицель'],mrows)
+        jstock=[]
+        for sid,v in buckets(js,lambda x:x['segment']):
+            if len(v)>1:
+                for k,label in RES_EXT.items():
+                    a,b=v[0][k],v[-1][k]
+                    if a!=b: jstock.append([sid,label,a,b,f'{b-a:+}'])
+        if jstock:
+            html+=table(['Отрезок','Предмет','Начало','Конец','Разница'],jstock[-100:])
+    ys=[e for e in events if e['kind']=='Y']
+    if ys:
+        html+='<h2>Перехват инициативы и пропуски хода</h2>'
+        yrows=[]
+        for side_id,v in buckets(ys,lambda x:x['side']):
+            starts=[x for x in v if x['start']==1]
+            ends=[x for x in v if x['start']==0]
+            skips=sum(x['prior']==1 for x in starts)
+            forced_end=sum(x['prior']==-1 for x in ends)
+            yrows.append([{0:'Герой',1:'Спутник',2:'Враг/NPC'}.get(side_id,'?'),len(starts),skips,forced_end])
+        html+=table(['Сторона','Начал ходов','Пропуски хода','Принуд. конец боя'],yrows)
+    os_hits=[x for x in hero if 'tohit_capped' in x]
+    if os_hits:
+        html+='<h2>Укрытия и расчёт шанса (HOOK_TOHIT)</h2>'
+        orows=[[wmap.get(x['weapon'],'#'+str(x['weapon'])),x['distance'],x['tohit_capped'],x['tohit_raw'],x['tohit_ret'],x['tohit_ret']-x['tohit_capped'],x['tohit_dist_flag'],x['hit']] for x in os_hits[-60:]]
+        html+=table(['Оружие','Дист.','База (cap)','Raw','Итог хуков','Дельта','Учёт дист.','Попал'],orows)
+        html+='<p>Примечание: gl_combat_ballistics.ssl может заранее перезаписывать arg0 через set_sfall_arg(0, new_hit), поэтому для оценки общего сдвига (укрытие/ночь/потолок) сравнивайте Raw и Итог хуков.</p>'
+    ns=[e for e in events if e['kind']=='N']
+    if ns:
+        html+='<h2>Таймеры взрывчатки (HOOK_EXPLOSIVETIMER)</h2>'
+        nrows=[[x['segment'],wmap.get(x['pid'],ITEM_NAMES.get(x['pid'],'#'+str(x['pid']))),x['ticks'],x['tile'],x['elev'],{1:'Провал',2:'Успех'}.get(x['res'],str(x['res'])),x['prior']] for x in ns[-60:]]
+        html+=table(['Отрезок','Взрывчатка','Тики','Клетка','Этаж','Результат','Override'],nrows)
+    cs_all=[e for e in events if e['kind']=='C']
+    med=[e for e in cs_all if e['ctype'] in (1,2,3,4)]
+    if med:
+        html+='<h2>Результаты медицины и навыков (до -> после)</h2>'
+        mrows=[]
+        for (ct,ref),v in buckets(med,lambda x:(x['ctype'],x['ref'])):
+            lbl={1:'Навык на цель (K): '+SKILL_NAMES.get(ref,'#'+str(ref)),2:'Предмет на цель (U): '+ITEM_NAMES.get(ref,'#'+str(ref)),3:'Навык (hook 21): '+SKILL_NAMES.get(ref,'#'+str(ref)),4:'Предмет (hook 18): '+ITEM_NAMES.get(ref,'#'+str(ref))}[ct]
+            dhp=[x['after_a']-x['before_a'] for x in v]
+            dwnd=[x['after_b']-x['before_b'] for x in v]
+            dpsn=[x['after_c']-x['before_c'] for x in v]
+            mrows.append([lbl,len(v),sum(d>0 for d in dhp),avg(dhp),sum(dwnd),sum(dpsn),sum(x['prior']>=0 for x in v)])
+        html+=table(['Действие','Попыток','С ростом ОЗ','Ср. dОЗ','dРан','dЯд','Перехватов хуком'],mrows)
+    reloads=[e for e in cs_all if e['ctype']==5]
+    cfgs=[e for e in cs_all if e['ctype']==8]
+    if reloads or cfgs:
+        html+='<h2>Перезарядка в бою</h2>'
+        if cfgs:
+            c=cfgs[-1]
+            html+=f'<p>Конфиг: RELOAD_COST={c["ref"]} (база {c["before_a"]} ОД), R1 штраф={c["after_a"]} ОД, IgnoreCreatures={c["before_b"]}, SneakOrRange={c["after_b"]}, MinDist={c["before_c"]}, Cover={c["after_c"]}, PlaytestMove={c["extra"]}.</p>'
+        if reloads:
+            html+=table(['Отрезок','Бой','Ход','Оружие','Магазин','ОД до -> после','Цена ОД','Рука'],[
+                [x['segment'],x['battle'],x['turn'],wmap.get(x['ref'],'#'+str(x['ref'])),f'{x["before_a"]} -> {x["after_a"]}',f'{x["before_b"]} -> {x["after_b"]}',x['before_c'],{1:'Правая',2:'Левая'}.get(x['after_c'],'?')] for x in reloads[-60:]])
+    non_atk=[e for e in cs_all if e['ctype']==6]
+    if non_atk:
+        html+='<h2>Потеря ОЗ вне атаки</h2>'
+        causes={0:'Другое/скрипт',1:'Яд',2:'Раны/кровотечение',3:'Яд + раны'}
+        html+=table(['Отрезок','Причина','ОЗ до -> после','dОЗ','Ран до -> после','Яд до -> после','dВремя'],[
+            [x['segment'],causes.get(x['ref'],str(x['ref'])),f'{x["before_a"]} -> {x["after_a"]}',f'{x["after_a"]-x["before_a"]:+}',f'{x["before_b"]} -> {x["after_b"]}',f'{x["before_c"]} -> {x["after_c"]}',x['extra']] for x in non_atk[-60:]])
+    y_ms=[e['dt_ms'] for e in ys if e['dt_ms']>=0]
+    o_ms=[x['attack_ms'] for x in shots if 'attack_ms' in x and x['attack_ms']>=0]
+    if y_ms or o_ms:
+        html+='<h2>Производительность (get_uptime, мс)</h2>'
+        prows=[]
+        if y_ms: prows.append(['Ход / промежуток (Y)',len(y_ms),avg(y_ms),max(y_ms),sum(v>=250 for v in y_ms)])
+        if o_ms: prows.append(['Атака A..R/F',len(o_ms),avg(o_ms),max(o_ms),sum(v>=250 for v in o_ms)])
+        html+=table(['Метрика','Замеров','Среднее, мс','Макс, мс','Скачков >=250 мс'],prows)
     html+='<h2>Участники боя</h2>'
     rows=[]
     for name in sorted(set(map(actor,shots+turns))):
@@ -226,7 +383,7 @@ def describe(events,errors):
             free=max((x['clear'] for x in trace if x['kind']=='Q'),default='?')
             pref={3:'Стрельба в приоритете',4:'Стрельба',0:'Любое',1:'Ближний бой',2:'Ближний в приоритете'}.get(e['preference'],str(e['preference']))
             spacing={0:'Рядом',1:'Сближение',2:'Дистанция',3:'Самостоятельно',4:'Стоять'}.get(e['spacing'],'?')
-            rows.append([str(e['segment'])+'/'+str(e['turn']),actor(dict(e,side=1)),pref,spacing,e['gap'],WEAPONS.get(e['weapon'],e['weapon']),e['mag'],e['reserve'],free,end.get('weapon','?')])
+            rows.append([str(e['segment'])+'/'+str(e['turn']),actor(dict(e,side=1)),pref,spacing,e['gap'],wmap.get(e['weapon'],e['weapon']),e['mag'],e['reserve'],free,end.get('weapon','?')])
         html+='<h2>Приказы и оружие спутников</h2>'+table(['Загрузка / ход','Кто','Приоритет','Приказ','До героя','В начале','Магазин','Запас','Чистых линий','В конце, №'],rows)
         html+='<p>Запас по калибру, до 128 позиций. Чистая линия в пределах дальности не гарантирует выстрела. Знак вопроса означает отсутствие замера. Последние 100 ходов.</p>'
     html+='<h2>Сравнение режимов для героя</h2>'
@@ -272,7 +429,7 @@ def publish(path,write):
     try: os.replace(f.name,path)
     finally: Path(f.name).unlink(missing_ok=True)
 def health(folder,events,errors,segment=None):
-    warnings=[]; rows=[]; build=None; cfg=configparser.ConfigParser(interpolation=None)
+    warnings=[]; info=[]; rows=[]; build=None; cfg=configparser.ConfigParser(interpolation=None)
     if segment is None:
         try:
             cfg.read_string((folder/'local.ini').read_text('utf-8-sig'))
@@ -285,7 +442,12 @@ def health(folder,events,errors,segment=None):
             ver=folder.parent.parent/'version.json'
             if ver.exists():
                 actual=json.loads(ver.read_text('utf-8-sig'))['game_version']
-                if str(build)!=actual.replace('.',''): warnings.append('Версия игры отличается от метки сборщика.')
+                digits=actual.replace('.','')
+                if str(build)!=digits:
+                    if digits.isdecimal() and build>int(digits):
+                        info.append(f'Локальная сборка Build {build} поверх базы {actual} (предрелизные правки).')
+                    else:
+                        warnings.append('Версия игры отличается от метки сборщика.')
         except (ValueError,OSError,configparser.Error,KeyError,AttributeError):
             warnings.append('Не удалось проверить настройки записи или версию игры.')
     if errors: warnings.append('Ошибки структуры журнала. Не использовать повреждённые отрезки для баланса.')
@@ -300,16 +462,18 @@ def health(folder,events,errors,segment=None):
         if num==groups[-1][0]:
             if counts['L']!=1 or not counts['H']: warnings.append('Нет подтверждения полного запуска последнего отрезка.')
             if build is not None and label!=build: warnings.append('Последняя запись относится к другой сборке.')
-            if rev!=4: warnings.append('Новая версия сборщика ещё не записала загрузку.')
+            if rev not in (4,5): warnings.append('Новая версия сборщика ещё не записала загрузку.')
             if not counts['A']: warnings.append('В последней загрузке пока нет атак.')
             elif not shots: warnings.append('В последней загрузке нет пригодных для расчёта атак.')
             if counts['A']!=counts['R'] or counts['A']!=counts['F']: warnings.append('Часть атак не имеет полной пары броска и окончания.')
             if counts['B']!=counts['E']: warnings.append('Есть бой без отметки выхода. Возможно, бой ещё идёт.')
             if any(x['kind']=='T' and x['side']==1 for x in v) and not counts['G']:
                 warnings.append('Есть ходы спутников без данных об экипировке.')
-            if rev==4 and not counts['M']: warnings.append('Нет снимков здоровья.')
+            if rev in (4,5) and not counts['M']: warnings.append('Нет снимков здоровья.')
     if not groups: warnings.append('Записей пока нет.')
-    return ('<h2>Проверка записи</h2>'+''.join('<p style="color:#ffb88a">'+escape(w)+'</p>' for w in warnings)
+    return ('<h2>Проверка записи</h2>'
+        +''.join('<p style="color:#ffb88a">'+escape(w)+'</p>' for w in warnings)
+        +''.join('<p style="color:#87dbc2">'+escape(n)+'</p>' for n in info)
         +'<p>Это история записей. Она не доказывает, что сборщик активен сейчас. Повторные загрузки считаются отдельными попытками. Прерывание не означает победу или поражение.</p>'
         +table(['Загрузка','Версия','Сборщик','Отклик','Бои','Штатный выход','Прерывание или выход по состоянию','Атаки','Броски','Концы атак','В расчёте','Снимки ОЗ','Экипировка','Выбор цели','Выбор оружия'],rows[-30:])
         +(table(['Ошибки чтения','Число'],sorted(errors.items())) if errors else ''))
@@ -328,11 +492,12 @@ def generate(folder,segment=None):
     groups=defaultdict(list)
     for _,group in buckets(events,lambda e:e['segment']):
         groups[cohort(group)].extend(group)
-    if not groups: html+=describe([],errors)
+    weapons=load_weapon_names(folder)
+    if not groups: html+=describe([],errors,weapons)
     for (diff,classic,stance,build),group in sorted(groups.items(),key=lambda pair:pair[1][-1]['segment'],reverse=True):
         label={0:'UWE',1:'EcCo'}.get(classic,'режим неизвестен')
         html+=f'<hr><h2>Запись {build} · {label} · сложность {diff} · стойка {stance}</h2>'
-        html+=describe(group,Counter())
+        html+=describe(group,Counter(),weapons)
     def export(f):
         names=['page','row','kind','unreliable']+COMMON+list(dict.fromkeys(i for fields in FIELDS.values() for i in fields))
         w=csv.DictWriter(f,fieldnames=names);w.writeheader();w.writerows(events)

@@ -8,11 +8,14 @@ PREVIOUS_RELEASE: 1.1.2 (ручной pre-release)
 BRANCH: main
 RELEASE_OWNER: UNASSIGNED
 RELEASE_HOLD: YES
-LAST_UPDATED: 2026-12-28
-UPDATED_BY: Antigravity
+LAST_UPDATED: 2026-12-30
+UPDATED_BY: Antigravity (Work PC)
+NEXT_TARGET_VERSION: 1.1.5
 ```
 
 **Выпуск остановлен.** E: Gameplay, FIX-198-JOINT eaedfd5fbf8c на базе NIGHT. Устаревшие stage, EXE, ZIP и установщик не использовать. Сначала игровая приёмка и единая пересборка обоих каналов.
+
+- **2026-12-30 15:40 UTC · [Antigravity (Work PC)] · `FIX-208` (`v1.1.5`, `RELEASE_HOLD: YES`) · `[TESTING · ИСПРАВЛЕНО НА РАБОЧЕМ ПК, НУЖНА ПЕРЕСБОРКА НА ДОМАШНЕМ ПК И ЖИВОЙ ТЕСТ]`** — Закрыты P0/P1 баги живого теста 30.12, ИИ от оружия, баг `DriveNotFoundException` в `publish_update.py` и очистка 5 внутренних `.md` из `release_allowlist.json`. Подробности и SHA-256: `PATCHES_REGISTRY.md` (`FIX-208`), `Docs/WORK_HANDOFF_20261230_RU.md`. Локально на рабочем ПК установлен анализатор `patch099.dat` (`692ee8b22de8...`, вне релиза и Git).
 
 - **2026-12-30 02:56 UTC · [Antigravity] · `DOT-114 RC2` · `[К ПРОХОДУ ASTRA · RELEASE_HOLD: YES]`** — Отдельный кандидат 4 каналов собран в `E:\Projects\Fallout2_Dist\Candidates\v1.1.4_RC2\` (`REPORT_RC2_RU.md`, [Docs/PATCH_INPUTS_1_1_4_RC2.json](Docs/PATCH_INPUTS_1_1_4_RC2.json), `EXE 210f7cde6483`, `manifest.unsigned.json` неподписан). Старый `Candidates\v1.1.4\`, живая `E:`, `D:`, старые `PATCH_INPUTS*.json` и `HOLD` сохранены нетронутыми; `63/63` unittest, `11/11` `apply_patch.ps1`, `0` запрещённых путей, `innounp exit=0`. Игровые сцены открыты, старые задачи `READY` не помечались.
 

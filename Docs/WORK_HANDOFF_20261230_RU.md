@@ -110,3 +110,54 @@ e4d56b4787ce78ba256097684f1fc7f326f70271c71b1c1c3ce794951067550c  109887652   ma
 22ab8d96672e49c5ca7af759b8c3b82d0abc224e9d8cdab032fb797deb760b84  693         modpack_no_launcher/README_RU.md
 91c50652361e6e211c903e3cbef3814b7c4d8c99173080c1b5ceaf63244d1602  2964068192  modpack_no_launcher/UWE_v1.1.4_Modpack_NoLauncher.zip
 ```
+
+
+---
+
+## 6. Обновление с рабочего ПК (30.12.2026 15:40 UTC · `FIX-208` · цель `v1.1.5`)
+
+**Статус:** `TESTING · RELEASE_HOLD: YES` (требуется пересборка 4 каналов `1.1.5` на домашнем ПК, живой тест `SLOT49`, проверка `Heap Warning 9115 Б`, ревью `Astra` и подпись `Ed25519`).
+
+### Что исправлено и проверено локально на рабочем ПК
+1. **Локальный анализатор `UWE Analytics` (`patch099.dat`, вне Git и релизов):** пересобран `tools/uwe_analytics/build.py` (точный SHA-256 `692ee8b22de81bca8f25319dff369482878296600e2efcc67b6c66b4b3cd24d9`), установлен в `C:\AG Projekt\Fallout2_Ultimate\Fallout2_Gameplay\patch099.dat`, создан `UWE_Analytics\Refresh.cmd` (`--folder "%~dp0."`). `test_report.py`: `22/22 OK`.
+2. **P0 `npc_variety.dat` (`17cd569ba3ad6e037a87ce90215a515ca5186b554b91d99ae38d39d45673f1cc`, `2 592` записи, `73 202 656` Б):** добавлены `462` донорских анимации `ba, bb, bd, bo, bp` (+ `ch, cj` для `nfmiri`, `.fr0..fr5`/`.frm`) из `Mutants Rising v1.0.2` для `15` моделей; из активных `add_pool` в `standalone_mods/npc_variety/scripts/gl_npc_variety.ssl` (`0f0e7163abbf`) временно убраны `8` моделей с неустранимыми пропусками (`HMCMBL`, `HMCMBR`, `HMWAR2`, `NFCHL2`, `NMRAID`, `NMBRSR`, `NFD2GL`, `NFDGLW`). В `tools/test_npc_variety_pools.py` добавлена проверка `ba..bp` + `ch/cj` для `nfmiri` -> `[PASS] (74 FID, 0 ошибок)`.
+3. **P1 `tools/gl_companion_revive.ssl` (`d7db7fa9334c`, `qa_medicine_nagor_revive.dat 87879d2a5105c6b37281bb8a298760f427cde6e879b77436bacdfdcc1654f228`) + `tools/ecco_top_vcdrtroy.ssl` (`5cc733f1be10`, `ecco_top_compat.dat f05da54c7df6ba15466e4d0a1b1b4468b388c770444c76f4fc7cd94c1e9b199d`):** добавлены `cur_hp > 1` гард в `is_critter_downed()`, `wake_if_externally_healed(c)` и `TROY_CLEAR_KO` (`OBJ_DATA_DAMAGE_FLAGS = 0x44`) для всех `17` спутников у Доктора Троя.
+4. **Weapon-role AI (`standalone_mods/combat_ballistics/scripts/gl_pbs_ai.ssl` -> `697f3d517cb7`, `combat_ballistics.dat 6c4b54fbac36e7866341f89cb31afea42d815ed73f4cbe0ca569bd57e7406821`):** добавлены `HOOK_COMBATTURN` (без мутации `OBJECT_AI_PACKET`), `HOOK_FINDTARGET` и весовые поправки `HOOK_BESTWEAPON` для дробовиков (`caliber=11`, PID `94, 242, 268, 354, 385`) и винтовок (`range >= 25`). Новый ключ `ecco_config/combat.ini [AI] weapon_role_ai=1` (выкл. при `ClassicCombat=1`).
+5. **`tools/publish_update.py:298-301`:** добавлен `Test-Path -LiteralPath $c -PathType Container -ErrorAction SilentlyContinue` перед `Join-Path` (исправлен `DriveNotFoundException` на ПК без диска `E:`; проверено в PS 5.1).
+6. **`tools/release_staging.py` + `installer/release_allowlist.json` (`2 919 -> 2 914`):** исключены `5` внутренних `.md` (`ENGINE_AUDIT_PROTOCOL.md`, `PROJECT_MAP.md`, `PRODUCT.md`, `FALLOUT_LORE_CANON.md`, `MASTER_CHANGELOG.md`) из поставки игрокам (в Git оставлены).
+
+### Что осталось сделать на домашнем ПК
+- Перенести/пересобрать `npc_variety.dat` (импортировать те же `462` `.fr0..fr5`/`.frm` из `Mutants Rising v1.0.2`), `qa_medicine_nagor_revive.dat`, `ecco_top_compat.dat`, `combat_ballistics.dat`.
+- Проверить `Heap Warning: Could not allocate block of 9115 bytes` после правки `npc_variety.dat`.
+- Прогнать полный `unittest discover` (на рабочем ПК нет `cryptography`, `webview`, `PyInstaller`), пересобрать 4 канала **`v1.1.5`**, провести живой тест (`SLOT49`, Сулик `75/77 HP`, охрана ГУ с дробовиками), отдать на ревью `Astra` и подписать `Ed25519`.
+
+### 7. Дополнение `FIX-209` (30.12.2026 17:10 UTC · цель `v1.1.5`)
+- **R1 Initiative (`standalone_mods/combat_ballistics/scripts/gl_combat_ballistics.ssl` -> `gl_combat_ballistics.int` `132 414` Б `66ad31e8ae3d906f4e3f63c7dbec8b8c5359dfc0ef50cf0b75de74c37961fb21`, `combat_ballistics.dat` `42 165` Б `9f80ae31e97cf02222829e8e58b39956dd05abd8c7bdef39f71ff1d734418189`):** убраны пропуск полного хода (`set_sfall_return(1)`) и двойной учёт `STAT_ag * 2`. Новые правила по умолчанию: `IgnoreCreatures=1` (только `men/women/children/super_mutant/ghoul/robot`), `RequireSneakOrRange=1` (скрытность или дистанция `>= MinInterceptDist=6`), учёт `ClassicCombat=1`, штраф ОД `ApPenalty=2` с полом `MinEnemyAP=2` через `set_critter_current_ap` (старый пропуск только при `ApPenalty=0`). Добавлена строка `{102}` (RU `CP1251` / EN `Latin-1`) в `combat_ballistics.msg`. В `combat_ballistics.dat` сохранён `FIX-208` `gl_pbs_ai.int` (`697f3d517cb7`) и подтянут `RC2` `COMBAT-LAST-CHARGE` (`PID 399`/`407`). Бэкап: `Backups/pre_fix209_20261230/`.
+- **Находки живого теста Храма 30.12.2026:**
+  - `Heap Warning: Could not allocate block of 16740/11190 bytes` и `Out of memory in lips_load_file` воспроизводятся уже в `ARTEMPLE`/`ARCAVES` (не от `npc_variety.dat`).
+  - В локальной `UWE_Analytics\` создан `local.ini` (`Enabled=1`, `Pages=0`, `Build=115`) — требуется перезапуск игры для старта записи `p1.ini`.
+  - В `gl_zzuwestat.ssl:268`, `gl_combat_ballistics.ssl:2920`, `gl_uwe_range.ssl:175,178` обнаружен пропуск префикса `mods\` у `get_ini_setting` (сверить строку `L` первого `p1.ini`).
+
+### 8. Обновление анализатора `LOCAL-STATS v5` (30.12.2026 17:30 UTC · вне релизов)
+- **Артефакт (только локально, вне Git):** `tools/uwe_analytics/patch099.dat` -> `C:\AG Projekt\Fallout2_Ultimate\Fallout2_Gameplay\patch099.dat` (`27 007` Б, SHA-256 `a3d3656c6345e1ef8a4674f70c560bf24cc2fd3b66b6774adcf5272f2c94a078`). Бэкап v4: `Backups\pre_analytics_v5_20261230\patch099.dat` (`692ee8b22de81bca8f25319dff369482878296600e2efcc67b6c66b4b3cd24d9`). `patch098.dat` не тронут (`300a1bf73a04...`).
+- **Исправлено в `gl_zzuwestat.ssl` (strict observer-only, без `set_sfall_return`/RNG/динамических массивов/записи в объекты):**
+  - Префикс `mods\` в `L`: `mods\rpg_balance_2026.ini|BalanceMode|ClassicCombat` и `mods\combat_ballistics.ini|PlaytestMove|Enabled` + конфиг-снимок `C,8`.
+  - Новые аддитивные события (старые схемы `v1..v4` сохранены без изменений): `Y` (`HOOK_COMBATTURN` `prior` и `dt_ms` для R1/пропусков), `O` (`HOOK_TOHIT` 1 раз на атаку в `watch_roll` без hover-спама + `attack_ms`), `N` (`HOOK_EXPLOSIVETIMER`), `C` (`1..4` исход медицины/навыков `HOOK_USESKILL`/`HOOK_USEOBJ` по `dude_obj` до->после, `5` перезарядка в бою, `6` потеря ОЗ вне атаки по яду/ранам, `7` `hp_after` основной + до 5 доп. целей, `8` конфиг), `J` (запасы `22` предметов ближнего боя/метания/гранат/взрывчатки/антирадина/антидота).
+  - Буфер записи в память (`FLUSH_SOFT_LEN=200`, `FLUSH_HARD_LEN=220`, `FLUSH_MAX_CNT=4`, сброс на `L/I/H/E/F/M/X/N/T(0)`, `watch_mode`, `map_exit_p_proc` и при простое `>=1000` мс).
+- **Исправлено в `report.py`:**
+  - Выстрелы с `r['prior'] != 0` по исходной цели больше не выбрасываются (`intervened=1`); отклоняется только `actual != target`.
+  - Агрегируются все `D` (очереди, дробовики, взрывы, мультицель) + реальная потеря ОЗ из `C/7`.
+  - Расширенный словарь `WEAPONS` + автозагрузка `pro_item.msg` (`CP1251`, на живой сборке загружено `641` имя).
+  - `health()` принимает `rev in (4, 5)` и выводит `Build > version.json` информационной строкой (`#87dbc2`) вместо ложного предупреждения.
+  - Новые разделы отчёта: холодный бой/метание, перехват инициативы/пропуски хода, укрытия/`HOOK_TOHIT`, таймеры взрывчатки, результаты медицины/навыков, перезарядка, потеря ОЗ вне атаки, производительность (`get_uptime`, мс).
+- **Проверки:** `compile.exe -O2` exit 0 (0 ошибок, 0 предупреждений), `unittest` `28/28 OK`, живой `report.py --folder ...\UWE_Analytics` OK (`0` событий до первого запуска игры с `local.ini`), `check_patch_board.py` exit 0.
+- **Оставшиеся замечания вне области анализатора:** пропуск `mods\` подтверждён в `standalone_mods/combat_ballistics/scripts/gl_combat_ballistics.ssl:2956` (сдвинулось с `2920` после `FIX-209`) и `standalone_mods/combat_ballistics/scripts/gl_uwe_range.ssl:175,178`. Исход медицины (`C,1..4`) отслеживает только `dude_obj` (не указатели на спутников, чтобы исключить риск устаревших ссылок); в таблице `HOOK_TOHIT` `gl_combat_ballistics.ssl:2009` перезаписывает `arg0` до `watch_tohit`, поэтому общий сдвиг следует смотреть по `Raw` vs `Итог хуков`.
+- **Следующий шаг:** 1 запуск игры + загрузка сейва для создания `p1.ini`, затем прогнать `UWE_Analytics\Refresh.cmd` и проверить все новые разделы по реальным данным; решить, коммитить/пушить ли `FIX-208` + `FIX-209` + исходники `LOCAL-STATS v5` в `origin/main` (без `patch099.dat`/`UWE_Analytics/`).
+
+### 9. Синхронизация на дом с рабочего ПК (30.12.2026 17:38 UTC)
+- **Ветка:** `main` (`origin/main`), всё запушено для продолжения дома.
+- **Очередь правок с живого плейтеста (готовые спецификации без повторного анализа):** [Docs/PLAYTEST_FIX_QUEUE_20261230_RU.md](PLAYTEST_FIX_QUEUE_20261230_RU.md) (`FIX-210` P0 вырубленный геккон/негуманоиды + мёртвый `ProneEyes` при `V3.2`, `FIX-211` P1 мягкая дальность `320/7/280`, `STATS-V5.1` P1 `C,7` без `prior` и `sfall_func1("get_sfall_return", 0)`, `INI-MODS-PREFIX` P2 `gl_combat_ballistics.ssl:2956` + `gl_uwe_range.ssl:175,178`, `BAL-THROW-CRIT` P2 баланс критов на метании).
+- **Сейв владельца (ПЕРВЫЙ СЛОТ!):** [Agent_Bridge/Work_Sync_20261230/SAVEGAME/SLOT00/](../Agent_Bridge/Work_Sync_20261230/SAVEGAME/SLOT00/) (`slotdat.ini`: `ListNum=0`, `PageOffset=0`, герой `RSnich`, Арройо, время файла `30.12.2026 19:59:14`, `215 233` Б; см. `README_SLOT01_RU.md`).
+- **Логи плейтеста `UWE_Analytics`:** `Agent_Bridge/Work_Sync_20261230/UWE_Analytics/{local.ini,p1.ini,p2.ini}` (`16` атак, `A#1..A#16`). При переносе домой не затереть свои старые страницы `p1/p2` без бэкапа.
+- **Только локально (`.dat` вне Git, пересобрать дома):** `npc_variety.dat`, `qa_medicine_nagor_revive.dat`, `ecco_top_compat.dat`, `combat_ballistics.dat`, `patch099.dat` (`tools/uwe_analytics/build.py`), `patch098.dat`.
+- **Важно про приватность:** репозиторий `laptev106-code/fallout2-ultimate-wasteland-2026` имеет видимость `PUBLIC`; в `SLOT00` и `p1/p2.ini` только игровое состояние без паролей/ключей/путей ОС.

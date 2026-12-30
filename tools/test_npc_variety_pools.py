@@ -40,11 +40,23 @@ def main():
     cr_lines = [l.strip().split(",")[0].strip().lower() for l in txt.splitlines() if l.strip()]
 
     frm_anims = defaultdict(set)
+    fr_dirs = defaultdict(lambda: defaultdict(set))
     for k in vfs:
-        if k.startswith("art\\critters\\") and k.endswith(".frm"):
-            fn = os.path.basename(k)[:-4]
-            if len(fn) >= 8:
-                frm_anims[fn[:6]].add(fn[6:8])
+        kl = k.lower().replace("/", "\\")
+        if kl.startswith("art\\critters\\"):
+            fn = os.path.basename(kl)
+            if "." in fn:
+                stem, ext = fn.rsplit(".", 1)
+                if len(stem) >= 8:
+                    pref, anim = stem[:6], stem[6:8]
+                    if ext == "frm":
+                        frm_anims[pref].add(anim)
+                    elif ext in ("fr0", "fr1", "fr2", "fr3", "fr4", "fr5"):
+                        fr_dirs[pref][anim].add(ext)
+    for pref, amap in fr_dirs.items():
+        for anim, exts in amap.items():
+            if len(exts) == 6:
+                frm_anims[pref].add(anim)
 
     ssl_txt = open(SSL_PATH, "r", encoding="ascii", errors="ignore").read()
     import struct
@@ -112,6 +124,20 @@ def main():
         anims = frm_anims.get(pref, set())
         if "aa" not in anims:
             errors.append(f"{name} ({pref}) missing base aa.frm")
+
+    # Verify every active pool model has complete fall/death animations (ba, bb, bd, bo, bp)
+    # as either .frm or complete .fr0..fr5, plus ch/cj for nfmiri (FIX-208 regression guard).
+    req_death = ("ba", "bb", "bd", "bo", "bp")
+    for name in used_fids:
+        pref = cr_lines[int(fid_defs[name])]
+        anims = frm_anims.get(pref, set())
+        miss_death = [a for a in req_death if a not in anims]
+        if miss_death:
+            errors.append(f"{name} ({pref}) missing fall/death animations: {miss_death}")
+        if pref == "nfmiri":
+            miss_stand = [a for a in ("ch", "cj") if a not in anims]
+            if miss_stand:
+                errors.append(f"{name} ({pref}) missing standup animations: {miss_stand}")
 
     # Verify leather / guard / raider pools have at least pistol or melee animations
     for name in used_fids:

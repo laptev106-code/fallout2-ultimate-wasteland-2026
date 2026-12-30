@@ -521,7 +521,7 @@ procedure build_pool(variable m, variable cls, variable sidx, variable gender, v
    // Tier Lock 1: Combat armor stays Combat armor
    if (is_combat) then begin
       if (gender == GENDER_MALE) then
-         call add_pool(arr, NVFID_HMCMBT, NVFID_HMCMBL, NVFID_HMCMBR, NVFID_NMCMBT, 0, 0);
+         call add_pool(arr, NVFID_HMCMBT, 0, 0, NVFID_NMCMBT, 0, 0);
       else
          call add_pool(arr, NVFID_HFCMBT, 0, 0, 0, 0, 0);
       return arr;
@@ -544,7 +544,7 @@ procedure build_pool(variable m, variable cls, variable sidx, variable gender, v
          end else begin
             call add_pool(arr, NVFID_NMLTHR, NVFID_HMLTHR, NVFID_NMMAXX, NVFID_HMMAXX, NVFID_HMLMK2, NVFID_HMLTHB);
             call add_pool(arr, NVFID_HMMAX1, NVFID_HMMAX2, NVFID_NMMAXZ, NVFID_NMLALH, 0, 0);
-            if (cls == CLS_RAIDER) then call add_pool(arr, NVFID_NMRAID, NVFID_NMMAX8, NVFID_NMUCAS, NVFID_NMKHAN, 0, 0);
+            if (cls == CLS_RAIDER) then call add_pool(arr, 0, NVFID_NMMAX8, NVFID_NMUCAS, NVFID_NMKHAN, 0, 0);
          end
       end else begin
          call add_pool(arr, NVFID_HFLTHR, NVFID_HFMAXX, NVFID_NFMAXX, NVFID_HFLMK2, NVFID_HFCABL, NVFID_NFMRED);
@@ -565,7 +565,7 @@ procedure build_pool(variable m, variable cls, variable sidx, variable gender, v
    // Children (Den, Klamath, Reno, SF Dock)
    if (cls == CLS_CHILD) then begin
       if (gender == GENDER_FEMALE) then
-         call add_pool(arr, NVFID_NFCHLD, NVFID_NFCHL2, 0, 0, 0, 0);
+         call add_pool(arr, NVFID_NFCHLD, 0, 0, 0, 0, 0);
       else
          call add_pool(arr, NVFID_NMCHLD, NVFID_NACHLD, 0, 0, 0, 0);
       return arr;
@@ -574,18 +574,18 @@ procedure build_pool(variable m, variable cls, variable sidx, variable gender, v
    // Slaves
    if (cls == CLS_SLAVE) then begin
       if (gender == GENDER_MALE) then
-         call add_pool(arr, NVFID_NMWARR, NVFID_HMWAR2, NVFID_NMBPEA, NVFID_NMBRLP, NVFID_NMLOSR, NVFID_NMPEAS);
+         call add_pool(arr, NVFID_NMWARR, 0, NVFID_NMBPEA, NVFID_NMBRLP, NVFID_NMLOSR, NVFID_NMPEAS);
       else
-         call add_pool(arr, NVFID_NFPRIM, NVFID_NFD2GL, NVFID_NFBRLP, NVFID_NFTRMP, NVFID_NFPEAS, 0);
+         call add_pool(arr, NVFID_NFPRIM, 0, NVFID_NFBRLP, NVFID_NFTRMP, NVFID_NFPEAS, 0);
       return arr;
    end
 
    // Prostitutes (Den / New Reno — no western farm rags in Strip casinos, no high-fashion on Den streets)
    if (cls == CLS_PROSTITUTE) then begin
       if (m >= MAP_NEW_RENO_1 and m <= MAP_NEW_RENO_4) then
-         call add_pool(arr, NVFID_NFTRMP, NVFID_NFDGLW, NVFID_NFNICE, NVFID_NFMIRI, NVFID_NFPEAS, 0);
+         call add_pool(arr, NVFID_NFTRMP, 0, NVFID_NFNICE, NVFID_NFMIRI, NVFID_NFPEAS, 0);
       else
-         call add_pool(arr, NVFID_NFTRMP, NVFID_NFDGLW, NVFID_NFMIRI, NVFID_NFD2GL, NVFID_NFPEAS, 0);
+         call add_pool(arr, NVFID_NFTRMP, 0, NVFID_NFMIRI, 0, NVFID_NFPEAS, 0);
       return arr;
    end
 
@@ -626,10 +626,10 @@ procedure build_pool(variable m, variable cls, variable sidx, variable gender, v
    // New Reno Mob Families, Bouncers & Drug Dealers
    if (cls == CLS_FAMILY) then begin
       if (gender == GENDER_MALE) then begin
-         call add_pool(arr, NVFID_NMNICE, NVFID_NMBONC, NVFID_NMBRSR, NVFID_NMMEXI, NVFID_NMDGLW, NVFID_NMLTHR);
+         call add_pool(arr, NVFID_NMNICE, NVFID_NMBONC, 0, NVFID_NMMEXI, NVFID_NMDGLW, NVFID_NMLTHR);
          call add_pool(arr, NVFID_HMLTHR, NVFID_HMMAX1, NVFID_HMMAX2, NVFID_HMLMK2, 0, 0);
       end else begin
-         call add_pool(arr, NVFID_NFNICE, NVFID_NFDGLW, NVFID_HFLMK2, NVFID_HFCABL, 0, 0);
+         call add_pool(arr, NVFID_NFNICE, 0, NVFID_HFLMK2, NVFID_HFCABL, 0, 0);
       end
       return arr;
    end
@@ -637,7 +637,7 @@ procedure build_pool(variable m, variable cls, variable sidx, variable gender, v
    // Guards (Shi, Lo Pan, Den, Redding, Encounters)
    if (cls == CLS_GUARD) then begin
       if (m == MAP_SAN_FRAN_CHINATOWN or m == MAP_SAN_FRAN_DOCK) then begin
-         call add_pool(arr, NVFID_NMGANG, NVFID_NMRGNG, NVFID_HMCMBL, NVFID_HMLTHB, NVFID_HMMAX2, NVFID_NMLALH);
+         call add_pool(arr, NVFID_NMGANG, NVFID_NMRGNG, 0, NVFID_HMLTHB, NVFID_HMMAX2, NVFID_NMLALH);
       end else begin
          if (gender == GENDER_MALE) then
             call add_pool(arr, NVFID_NMLTHR, NVFID_HMLTHR, NVFID_HMLMK2, NVFID_HMLTHB, NVFID_NMLALH, NVFID_HMMAXX);
@@ -653,7 +653,7 @@ procedure build_pool(variable m, variable cls, variable sidx, variable gender, v
          if (m >= MAP_NEW_RENO_1 and m <= MAP_NEW_RENO_4) then
             call add_pool(arr, NVFID_NMMAX8, NVFID_NMMAXZ, NVFID_HMMAX1, NVFID_HMMAX2, NVFID_NMEVCA, NVFID_NMMEXI);
          else begin
-            call add_pool(arr, NVFID_NMLTHR, NVFID_NMMAXX, NVFID_HMLMK2, NVFID_NMRAID, NVFID_NMUCAS, NVFID_NMKHAN);
+            call add_pool(arr, NVFID_NMLTHR, NVFID_NMMAXX, NVFID_HMLMK2, 0, NVFID_NMUCAS, NVFID_NMKHAN);
             call add_pool(arr, NVFID_NMLALH, NVFID_NMBLEC, NVFID_NMEVCA, NVFID_NMMAX8, 0, 0);
          end
       end else begin
@@ -672,7 +672,7 @@ procedure build_pool(variable m, variable cls, variable sidx, variable gender, v
          else
             call add_pool(arr, NVFID_NMLOSR, NVFID_NMBPEA, NVFID_NMBRLP, NVFID_NMBSNP, NVFID_NMBLEC, NVFID_NMEVCA);
       end else begin
-         call add_pool(arr, NVFID_NFTRMP, NVFID_NFPEAS, NVFID_NFBRLP, NVFID_NFMIRI, NVFID_NFD2GL, 0);
+         call add_pool(arr, NVFID_NFTRMP, NVFID_NFPEAS, NVFID_NFBRLP, NVFID_NFMIRI, 0, 0);
       end
       return arr;
    end
@@ -682,12 +682,12 @@ procedure build_pool(variable m, variable cls, variable sidx, variable gender, v
       if (gender == GENDER_MALE) then
          call add_pool(arr, NVFID_NMPEAS, NVFID_NMBPEA, NVFID_NMBRLP, NVFID_NMGHLW, NVFID_NMLOBO, NVFID_NMOLDD);
       else
-         call add_pool(arr, NVFID_NFPEAS, NVFID_NFTRMP, NVFID_NFBRLP, NVFID_NFMIRI, NVFID_NFD2GL, 0);
+         call add_pool(arr, NVFID_NFPEAS, NVFID_NFTRMP, NVFID_NFBRLP, NVFID_NFMIRI, 0, 0);
    end else if (m == MAP_MODOC_MAINSTREET or m == MAP_MODOC_BEDNBREAKFAST) then begin
       if (gender == GENDER_MALE) then
          call add_pool(arr, NVFID_NMPEAS, NVFID_NMBPEA, NVFID_NMBRLP, NVFID_NMOLDD, NVFID_NMGHLW, NVFID_NMLOBO);
       else
-         call add_pool(arr, NVFID_NFPEAS, NVFID_NFBRLP, NVFID_NFTRMP, NVFID_NFMIRI, NVFID_NFD2GL, 0);
+         call add_pool(arr, NVFID_NFPEAS, NVFID_NFBRLP, NVFID_NFTRMP, NVFID_NFMIRI, 0, 0);
    end else if (m == MAP_VAULTCITY_COURTYARD) then begin
       // Courtyard outsiders/peasants: no leather armor nfmaxx, no Vault suits
       if (gender == GENDER_MALE) then
@@ -698,17 +698,17 @@ procedure build_pool(variable m, variable cls, variable sidx, variable gender, v
       if (gender == GENDER_MALE) then
          call add_pool(arr, NVFID_NMPEAS, NVFID_NMBPEA, NVFID_NMBRLP, NVFID_NMOLDD, NVFID_NMBSNP, NVFID_NMLOBO);
       else
-         call add_pool(arr, NVFID_NFPEAS, NVFID_NFTRMP, NVFID_NFBRLP, NVFID_NFMIRI, NVFID_NFD2GL, 0);
+         call add_pool(arr, NVFID_NFPEAS, NVFID_NFTRMP, NVFID_NFBRLP, NVFID_NFMIRI, 0, 0);
    end else if (m >= MAP_NEW_RENO_1 and m <= MAP_NEW_RENO_4) then begin
       if (gender == GENDER_MALE) then
          call add_pool(arr, NVFID_NMNICE, NVFID_NMDGLW, NVFID_NMBSNP, NVFID_NMPEAS, NVFID_NMOLDD, NVFID_NMEVCA);
       else
-         call add_pool(arr, NVFID_NFNICE, NVFID_NFDGLW, NVFID_NFTRMP, NVFID_NFPEAS, NVFID_NFMIRI, 0);
+         call add_pool(arr, NVFID_NFNICE, 0, NVFID_NFTRMP, NVFID_NFPEAS, NVFID_NFMIRI, 0);
    end else if (m >= MAP_NCR_DOWNTOWN and m <= MAP_NCR_BAZAAR) then begin
       if (gender == GENDER_MALE) then
          call add_pool(arr, NVFID_NMPEAS, NVFID_NMBPEA, NVFID_NMBSNP, NVFID_NMOLDD, NVFID_NMNICE, NVFID_NMDGLW);
       else
-         call add_pool(arr, NVFID_NFPEAS, NVFID_NFTRMP, NVFID_NFBRLP, NVFID_NFMIRI, NVFID_NFDGLW, 0);
+         call add_pool(arr, NVFID_NFPEAS, NVFID_NFTRMP, NVFID_NFBRLP, NVFID_NFMIRI, 0, 0);
    end else if (m == MAP_SAN_FRAN_TANKER or m == MAP_SAN_FRAN_DOCK or m == MAP_SAN_FRAN_CHINATOWN) then begin
       // Chinatown citizens: Asian + fitting workers/elders/scholars (zero frontier cowboys)
       if (gender == GENDER_MALE) then
@@ -720,7 +720,7 @@ procedure build_pool(variable m, variable cls, variable sidx, variable gender, v
       if (gender == GENDER_MALE) then
          call add_pool(arr, NVFID_NMPEAS, NVFID_NMBPEA, NVFID_NMBSNP, NVFID_NMBRLP, NVFID_NMOLDD, NVFID_NMLOBO);
       else
-         call add_pool(arr, NVFID_NFPEAS, NVFID_NFTRMP, NVFID_NFBRLP, NVFID_NFMIRI, NVFID_NFDGLW, 0);
+         call add_pool(arr, NVFID_NFPEAS, NVFID_NFTRMP, NVFID_NFBRLP, NVFID_NFMIRI, 0, 0);
    end
    return arr;
 end
@@ -822,7 +822,7 @@ procedure apply_variety_on_map begin
             end
          end else if (ktype == KILL_TYPE_children_kills) then begin
             pool := temp_array(0, 0);
-            if (gender == GENDER_FEMALE) then call add_pool(pool, NVFID_NFCHLD, NVFID_NFCHL2, 0, 0, 0, 0);
+            if (gender == GENDER_FEMALE) then call add_pool(pool, NVFID_NFCHLD, 0, 0, 0, 0, 0);
             else call add_pool(pool, NVFID_NMCHLD, NVFID_NACHLD, 0, 0, 0, 0);
          end else begin
             pool := build_pool(m, cls, sidx, gender, is_cbt, is_met, is_lth, orig_idx);

@@ -295,10 +295,11 @@ if ($procs) {{
 }}
 
 $default = $null
-foreach ($c in @("E:\\Games\\Fallout2_Ultimate", "D:\\Games\\Fallout2_Ultimate", "C:\\AI\\Fallout2_Ultimate", "$env:LOCALAPPDATA\\Games\\Fallout2_Ultimate")) {{
-    if (Test-Path (Join-Path $c "Fallout2_NextGen_Launcher.exe")) {{ $default = $c; break }}
-    if (Test-Path (Join-Path $c "Fallout2_Gameplay\\master.dat")) {{ $default = $c; break }}
-    if (Test-Path (Join-Path $c "Fallout2_HD\\master.dat")) {{ $default = $c; break }}
+foreach ($c in @("E:\\Games\\Fallout2_Ultimate", "D:\\Games\\Fallout2_Ultimate", "C:\\Games\\Fallout2_Ultimate", "C:\\AI\\Fallout2_Ultimate", "$env:LOCALAPPDATA\\Games\\Fallout2_Ultimate")) {{
+    if (-not (Test-Path -LiteralPath $c -PathType Container -ErrorAction SilentlyContinue)) {{ continue }}
+    if (Test-Path -LiteralPath (Join-Path $c "Fallout2_NextGen_Launcher.exe")) {{ $default = $c; break }}
+    if (Test-Path -LiteralPath (Join-Path $c "Fallout2_Gameplay\\master.dat")) {{ $default = $c; break }}
+    if (Test-Path -LiteralPath (Join-Path $c "Fallout2_HD\\master.dat")) {{ $default = $c; break }}
 }}
 if ($default) {{
     $inputDir = Read-Host "Папка игры [$default] (Enter = использовать)"

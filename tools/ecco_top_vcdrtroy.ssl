@@ -174,6 +174,8 @@ variable Insta_Kill_Player:=0;
 variable From_29:=0;
 variable unhealthy_members:=0;
 
+#define TROY_OBJ_DAMAGE_FLAGS (0x44)
+#define TROY_CLEAR_KO(PTR) if (get_object_data(PTR, TROY_OBJ_DAMAGE_FLAGS) bwand (DAM_KNOCKED_OUT bwor DAM_KNOCKED_DOWN)) then set_object_data(PTR, TROY_OBJ_DAMAGE_FLAGS, get_object_data(PTR, TROY_OBJ_DAMAGE_FLAGS) bwand bwnot(DAM_KNOCKED_OUT bwor DAM_KNOCKED_DOWN))
 #define troy_bleed_active                           ((get_sfall_global_int("BL_WND") > 0) and (get_ini_setting("mods\\status_hud_bleeding.ini|General|Enabled") != 0) and (get_ini_setting("mods\\status_hud_bleeding.ini|Bleeding|Enabled") != 0) and (get_ini_setting("mods\\rpg_balance_2026.ini|BalanceMode|ClassicCombat") <= 0))
 #define dude_needs_healing                        ( (Is_Injured(dude_obj)) or ( dude_is_poisoned ) or ( dude_is_irradiated ) or ( dude_is_crippled ) or (troy_bleed_active) )
 #define If_Companion_Needs_Healing                unhealthy_members := 0;         \
@@ -1336,6 +1338,7 @@ procedure Node062 begin
    if (Vic_In_Party) then begin
       if (Is_Injured(Vic_Ptr) or Is_Crippled(Vic_Ptr)) then begin
          critter_heal(Vic_Ptr,Injured_How_Much(Vic_Ptr));
+         TROY_CLEAR_KO(Vic_Ptr);
          poison(Vic_Ptr,-(get_poison(Vic_Ptr)));
          radiation_dec(Vic_Ptr,get_rads(Vic_Ptr));
          critter_uninjure(Vic_Ptr, (DAM_CRIP_LEG_LEFT bwor DAM_CRIP_LEG_RIGHT bwor DAM_CRIP_ARM_LEFT bwor DAM_CRIP_ARM_RIGHT));
@@ -1344,6 +1347,7 @@ procedure Node062 begin
    if (Myron_In_Party) then begin
       if (Is_Injured(Myron_Ptr) or Is_Crippled(Myron_Ptr)) then begin
          critter_heal(Myron_Ptr,Injured_How_Much(Myron_Ptr));
+         TROY_CLEAR_KO(Myron_Ptr);
          poison(Myron_Ptr,-(get_poison(Myron_Ptr)));
          radiation_dec(Myron_Ptr,get_rads(Myron_Ptr));
          critter_uninjure(Myron_Ptr, (DAM_CRIP_LEG_LEFT bwor DAM_CRIP_LEG_RIGHT bwor DAM_CRIP_ARM_LEFT bwor DAM_CRIP_ARM_RIGHT));
@@ -1352,6 +1356,7 @@ procedure Node062 begin
    if (Marcus_In_Party) then begin
       if (Is_Injured(Marcus_Ptr) or Is_Crippled(Marcus_Ptr)) then begin
          critter_heal(Marcus_Ptr,Injured_How_Much(Marcus_Ptr));
+         TROY_CLEAR_KO(Marcus_Ptr);
          poison(Marcus_Ptr,-(get_poison(Marcus_Ptr)));
          radiation_dec(Marcus_Ptr,get_rads(Marcus_Ptr));
          critter_uninjure(Marcus_Ptr, (DAM_CRIP_LEG_LEFT bwor DAM_CRIP_LEG_RIGHT bwor DAM_CRIP_ARM_LEFT bwor DAM_CRIP_ARM_RIGHT));
@@ -1360,6 +1365,7 @@ procedure Node062 begin
    if (MacRae_In_Party) then begin
       if (Is_Injured(MacRae_Ptr) or Is_Crippled(MacRae_Ptr)) then begin
          critter_heal(MacRae_Ptr,Injured_How_Much(MacRae_Ptr));
+         TROY_CLEAR_KO(MacRae_Ptr);
          poison(MacRae_Ptr,-(get_poison(MacRae_Ptr)));
          radiation_dec(MacRae_Ptr,get_rads(MacRae_Ptr));
          critter_uninjure(MacRae_Ptr, (DAM_CRIP_LEG_LEFT bwor DAM_CRIP_LEG_RIGHT bwor DAM_CRIP_ARM_LEFT bwor DAM_CRIP_ARM_RIGHT));
@@ -1368,6 +1374,7 @@ procedure Node062 begin
    if (Sulik_In_Party) then begin
       if (Is_Injured(Sulik_Ptr) or Is_Crippled(Sulik_Ptr)) then begin
          critter_heal(Sulik_Ptr,Injured_How_Much(Sulik_Ptr));
+         TROY_CLEAR_KO(Sulik_Ptr);
          poison(Sulik_Ptr,-(get_poison(Sulik_Ptr)));
          radiation_dec(Sulik_Ptr,get_rads(Sulik_Ptr));
          critter_uninjure(Sulik_Ptr, (DAM_CRIP_LEG_LEFT bwor DAM_CRIP_LEG_RIGHT bwor DAM_CRIP_ARM_LEFT bwor DAM_CRIP_ARM_RIGHT));
@@ -1376,6 +1383,7 @@ procedure Node062 begin
    if (Lenny_In_Party) then begin
       if (Is_Injured(Lenny_Ptr) or Is_Crippled(Lenny_Ptr)) then begin
          critter_heal(Lenny_Ptr,Injured_How_Much(Lenny_Ptr));
+         TROY_CLEAR_KO(Lenny_Ptr);
          poison(Lenny_Ptr,-(get_poison(Lenny_Ptr)));
          radiation_dec(Lenny_Ptr,get_rads(Lenny_Ptr));
          critter_uninjure(Lenny_Ptr, (DAM_CRIP_LEG_LEFT bwor DAM_CRIP_LEG_RIGHT bwor DAM_CRIP_ARM_LEFT bwor DAM_CRIP_ARM_RIGHT));
@@ -1384,6 +1392,7 @@ procedure Node062 begin
    if (Cyberdog_In_Party) then begin
       if (Is_Injured(Cyberdog_Ptr) or Is_Crippled(Cyberdog_Ptr)) then begin
          critter_heal(Cyberdog_Ptr,Injured_How_Much(Cyberdog_Ptr));
+         TROY_CLEAR_KO(Cyberdog_Ptr);
          poison(Cyberdog_Ptr,-(get_poison(Cyberdog_Ptr)));
          radiation_dec(Cyberdog_Ptr,get_rads(Cyberdog_Ptr));
          critter_uninjure(Cyberdog_Ptr, (DAM_CRIP_LEG_LEFT bwor DAM_CRIP_LEG_RIGHT bwor DAM_CRIP_ARM_LEFT bwor DAM_CRIP_ARM_RIGHT));
@@ -1392,6 +1401,7 @@ procedure Node062 begin
    if (Doc_In_Party) then begin
       if (Is_Injured(Doc_Ptr) or Is_Crippled(Doc_Ptr)) then begin
          critter_heal(Doc_Ptr,Injured_How_Much(Doc_Ptr));
+         TROY_CLEAR_KO(Doc_Ptr);
          poison(Doc_Ptr,-(get_poison(Doc_Ptr)));
          radiation_dec(Doc_Ptr,get_rads(Doc_Ptr));
          critter_uninjure(Doc_Ptr, (DAM_CRIP_LEG_LEFT bwor DAM_CRIP_LEG_RIGHT bwor DAM_CRIP_ARM_LEFT bwor DAM_CRIP_ARM_RIGHT));
@@ -1400,6 +1410,7 @@ procedure Node062 begin
    if (Goris_In_Party) then begin
       if (Is_Injured(Goris_Ptr) or Is_Crippled(Goris_Ptr)) then begin
          critter_heal(Goris_Ptr,Injured_How_Much(Goris_Ptr));
+         TROY_CLEAR_KO(Goris_Ptr);
          poison(Goris_Ptr,-(get_poison(Goris_Ptr)));
          radiation_dec(Goris_Ptr,get_rads(Goris_Ptr));
          critter_uninjure(Goris_Ptr, (DAM_CRIP_LEG_LEFT bwor DAM_CRIP_LEG_RIGHT bwor DAM_CRIP_ARM_LEFT bwor DAM_CRIP_ARM_RIGHT));
@@ -1408,6 +1419,7 @@ procedure Node062 begin
    if (Davin_In_Party) then begin
       if (Is_Injured(Davin_Ptr) or Is_Crippled(Davin_Ptr)) then begin
          critter_heal(Davin_Ptr,Injured_How_Much(Davin_Ptr));
+         TROY_CLEAR_KO(Davin_Ptr);
          poison(Davin_Ptr,-(get_poison(Davin_Ptr)));
          radiation_dec(Davin_Ptr,get_rads(Davin_Ptr));
          critter_uninjure(Davin_Ptr, (DAM_CRIP_LEG_LEFT bwor DAM_CRIP_LEG_RIGHT bwor DAM_CRIP_ARM_LEFT bwor DAM_CRIP_ARM_RIGHT));
@@ -1416,6 +1428,7 @@ procedure Node062 begin
    if (Miria_In_Party) then begin
       if (Is_Injured(Miria_Ptr) or Is_Crippled(Miria_Ptr)) then begin
          critter_heal(Miria_Ptr,Injured_How_Much(Miria_Ptr));
+         TROY_CLEAR_KO(Miria_Ptr);
          poison(Miria_Ptr,-(get_poison(Miria_Ptr)));
          radiation_dec(Miria_Ptr,get_rads(Miria_Ptr));
          critter_uninjure(Miria_Ptr, (DAM_CRIP_LEG_LEFT bwor DAM_CRIP_LEG_RIGHT bwor DAM_CRIP_ARM_LEFT bwor DAM_CRIP_ARM_RIGHT));
@@ -1424,6 +1437,7 @@ procedure Node062 begin
    if (Robobrain_In_Party) then begin
       if (Is_Injured(Robobrain_Ptr) or Is_Crippled(Robobrain_Ptr)) then begin
          critter_heal(Robobrain_Ptr,Injured_How_Much(Robobrain_Ptr));
+         TROY_CLEAR_KO(Robobrain_Ptr);
          poison(Robobrain_Ptr,-(get_poison(Robobrain_Ptr)));
          radiation_dec(Robobrain_Ptr,get_rads(Robobrain_Ptr));
          critter_uninjure(Robobrain_Ptr, (DAM_CRIP_LEG_LEFT bwor DAM_CRIP_LEG_RIGHT bwor DAM_CRIP_ARM_LEFT bwor DAM_CRIP_ARM_RIGHT));
@@ -1433,6 +1447,7 @@ procedure Node062 begin
    if (Dogmeat_In_Party) then begin
       if (Is_Injured(Dogmeat_Ptr) or Is_Crippled(Dogmeat_Ptr)) then begin
          critter_heal(Dogmeat_Ptr,Injured_How_Much(Dogmeat_Ptr));
+         TROY_CLEAR_KO(Dogmeat_Ptr);
          poison(Dogmeat_Ptr,-(get_poison(Dogmeat_Ptr)));
          radiation_dec(Dogmeat_Ptr,get_rads(Dogmeat_Ptr));
          critter_uninjure(Dogmeat_Ptr, (DAM_CRIP_LEG_LEFT bwor DAM_CRIP_LEG_RIGHT bwor DAM_CRIP_ARM_LEFT bwor DAM_CRIP_ARM_RIGHT));
@@ -1441,6 +1456,7 @@ procedure Node062 begin
    if (K9_In_Party) then begin
       if (Is_Injured(K9_Ptr) or Is_Crippled(K9_Ptr)) then begin
          critter_heal(K9_Ptr,Injured_How_Much(K9_Ptr));
+         TROY_CLEAR_KO(K9_Ptr);
          poison(K9_Ptr,-(get_poison(K9_Ptr)));
          radiation_dec(K9_Ptr,get_rads(K9_Ptr));
          critter_uninjure(K9_Ptr, (DAM_CRIP_LEG_LEFT bwor DAM_CRIP_LEG_RIGHT bwor DAM_CRIP_ARM_LEFT bwor DAM_CRIP_ARM_RIGHT));
@@ -1449,6 +1465,7 @@ procedure Node062 begin
    if (Kitsune_In_Party) then begin
       if (Is_Injured(Kitsune_Ptr) or Is_Crippled(Kitsune_Ptr)) then begin
          critter_heal(Kitsune_Ptr,Injured_How_Much(Kitsune_Ptr));
+         TROY_CLEAR_KO(Kitsune_Ptr);
          poison(Kitsune_Ptr,-(get_poison(Kitsune_Ptr)));
          radiation_dec(Kitsune_Ptr,get_rads(Kitsune_Ptr));
          critter_uninjure(Kitsune_Ptr, (DAM_CRIP_LEG_LEFT bwor DAM_CRIP_LEG_RIGHT bwor DAM_CRIP_ARM_LEFT bwor DAM_CRIP_ARM_RIGHT));
@@ -1457,6 +1474,7 @@ procedure Node062 begin
    if (Dex_In_Party) then begin
       if (Is_Injured(Dex_Ptr) or Is_Crippled(Dex_Ptr)) then begin
          critter_heal(Dex_Ptr,Injured_How_Much(Dex_Ptr));
+         TROY_CLEAR_KO(Dex_Ptr);
          poison(Dex_Ptr,-(get_poison(Dex_Ptr)));
          radiation_dec(Dex_Ptr,get_rads(Dex_Ptr));
          critter_uninjure(Dex_Ptr, (DAM_CRIP_LEG_LEFT bwor DAM_CRIP_LEG_RIGHT bwor DAM_CRIP_ARM_LEFT bwor DAM_CRIP_ARM_RIGHT));
@@ -1465,6 +1483,7 @@ procedure Node062 begin
    if (Cat_Jules_In_Party) then begin
       if (Is_Injured(Cat_Jules_Ptr) or Is_Crippled(Cat_Jules_Ptr)) then begin
          critter_heal(Cat_Jules_Ptr,Injured_How_Much(Cat_Jules_Ptr));
+         TROY_CLEAR_KO(Cat_Jules_Ptr);
          poison(Cat_Jules_Ptr,-(get_poison(Cat_Jules_Ptr)));
          radiation_dec(Cat_Jules_Ptr,get_rads(Cat_Jules_Ptr));
          critter_uninjure(Cat_Jules_Ptr, (DAM_CRIP_LEG_LEFT bwor DAM_CRIP_LEG_RIGHT bwor DAM_CRIP_ARM_LEFT bwor DAM_CRIP_ARM_RIGHT));

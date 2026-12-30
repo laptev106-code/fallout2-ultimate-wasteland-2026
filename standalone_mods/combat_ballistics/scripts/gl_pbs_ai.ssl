@@ -26,6 +26,41 @@
 
 variable begin
    ini_bestweapon_ref_armor_pid;
+   ini_weapon_role_ai := 1;
+   role_turn_actor := 0;
+   role_turn_kind := 0; // 0 = neutral, 1 = shotgun, 2 = rifle
+end
+
+#define SHOTGUN_CALIBER  (11)
+#define ROLE_TEAM_PLAYER (0)
+
+procedure is_shotgun_wpn(variable weapon) begin
+   variable pid;
+   if (not weapon or obj_item_subtype(weapon) != item_type_weapon) then return 0;
+   pid := obj_pid(weapon);
+   if (get_proto_data(pid, PROTO_WP_CALIBER) == SHOTGUN_CALIBER) then return 1;
+   return (pid == 94 or pid == 242 or pid == 268 or pid == 354 or pid == 385);
+end
+
+procedure is_rifle_wpn(variable weapon) begin
+   variable pid;
+   if (not weapon or obj_item_subtype(weapon) != item_type_weapon) then return 0;
+   if (is_shotgun_wpn(weapon)) then return 0;
+   pid := obj_pid(weapon);
+   if (weapon_attack_mode(pid, ATKTYPE_RWEP1) < ATTACK_MODE_SINGLE) then return 0;
+   return get_proto_data(pid, PROTO_WP_RANGE_1) >= 25;
+end
+
+procedure is_role_ai_eligible(variable critter) begin
+   variable flags;
+   if (not ini_weapon_role_ai or critter <= 0 or critter == dude_obj) then return 0;
+   if (obj_type(critter) != OBJ_TYPE_CRITTER) then return 0;
+   if (get_ini_setting("mods\\rpg_balance_2026.ini|BalanceMode|ClassicCombat") > 0) then return 0;
+   if (has_trait(TRAIT_OBJECT, critter, OBJECT_TEAM_NUM) == ROLE_TEAM_PLAYER) then return 0;
+   if (is_critter_dead(critter) or critter_is_fleeing(critter)) then return 0;
+   flags := get_object_data(critter, OBJ_DATA_DAMAGE_FLAGS);
+   if (flags bwand (DAM_KNOCKED_OUT bwor DAM_KNOCKED_DOWN bwor DAM_BLIND)) then return 0;
+   return 1;
 end
 
 #define ref_armor_dtdr(offset, dmgType)    (get_proto_data(ini_bestweapon_ref_armor_pid, offset + dmgType * 4) if ini_bestweapon_ref_armor_pid > 0 else 0)
@@ -66,6 +101,17 @@ procedure weapon_rank(variable critter, variable weapon, variable target) begin
          rangeFactor := -10;
       else // Reduce range factor depending on actual distance to target
          rangeFactor := range * 2 * math_min(dist, 50) / 50;
+      // FIX-208: Weapon-role range weighting (shotgun favors close range, rifle favors distance)
+      if (is_role_ai_eligible(critter)) then begin
+         if (is_shotgun_wpn(weapon)) then begin
+            if (dist <= 5) then rangeFactor += 8;
+            else if (dist <= 7) then rangeFactor += 4;
+            else if (dist >= 10) then rangeFactor -= 10;
+         end else if (is_rifle_wpn(weapon)) then begin
+            if (dist >= 8) then rangeFactor += 6;
+            else if (dist <= 3) then rangeFactor -= 6;
+         end
+      end
    end else 
       rangeFactor := range;
 
@@ -129,10 +175,82 @@ end
 #define INI_FILE     INI_COMBAT
 #define INI_SECTION  "AI"
 
+/*
+HOOK_COMBATTURN
+Tracks the active hostile critter's weapon role (shotgun vs rifle) for the duration
+of its turn without mutating persistent AI packets.
+*/
+procedure combatturn_handler begin
+   variable event := get_sfall_arg_at(0),
+            actor := get_sfall_arg_at(1),
+            wpn;
+   if (event != 1 or not is_role_ai_eligible(actor)) then begin
+      role_turn_actor := 0;
+      role_turn_kind := 0;
+      return;
+   end
+   wpn := critter_inven_obj(actor, INVEN_TYPE_RIGHT_HAND);
+   if (not wpn or obj_item_subtype(wpn) != item_type_weapon) then
+      wpn := critter_inven_obj(actor, INVEN_TYPE_LEFT_HAND);
+   role_turn_actor := actor;
+   if (is_shotgun_wpn(wpn)) then
+      role_turn_kind := 1;
+   else if (is_rifle_wpn(wpn)) then
+      role_turn_kind := 2;
+   else
+      role_turn_kind := 0;
+end
+
+/*
+HOOK_FINDTARGET
+Prefers close, softer clear-LOF targets for shotgunners and mid/long clear-LOF
+targets for riflemen among the engine's candidate list.
+*/
+procedure findtarget_handler begin
+   variable critter := get_sfall_arg_at(0),
+            k, cand, best := 0, best_score := -9999,
+            w, wrange, dist, armor_pen, score;
+   if (not is_role_ai_eligible(critter) or critter != role_turn_actor or role_turn_kind == 0) then return;
+   if (sfall_func0("get_sfall_return")) then return;
+   w := critter_inven_obj(critter, INVEN_TYPE_RIGHT_HAND);
+   if (not w or obj_item_subtype(w) != item_type_weapon) then
+      w := critter_inven_obj(critter, INVEN_TYPE_LEFT_HAND);
+   if (not w or obj_item_subtype(w) != item_type_weapon) then return;
+   wrange := get_proto_data(obj_pid(w), PROTO_WP_RANGE_1);
+   if (wrange <= 0) then return;
+   for (k := 1; k <= 4; k++) begin
+      cand := get_sfall_arg_at(k);
+      if (cand <= 0 or obj_type(cand) != OBJ_TYPE_CRITTER) then continue;
+      if (is_critter_dead(cand) or elevation(cand) != elevation(critter)) then continue;
+      if (not obj_can_see_obj(critter, cand)) then continue;
+      dist := tile_distance_objs(critter, cand);
+      if (dist <= 0 or dist > wrange) then continue;
+      if (obj_blocking_line(critter, tile_num(cand), BLOCKING_TYPE_SHOOT) != cand) then continue;
+      if (role_turn_kind == 1) then begin
+         // Shotgun: prefer closer and softer target (lower normal DT/DR)
+         armor_pen := get_critter_stat(cand, STAT_dmg_thresh) + (get_critter_stat(cand, STAT_dmg_resist) / 2);
+         score := (24 - dist) * 2 - armor_pen;
+      end else begin
+         // Rifle: prefer clear mid/long-range target over point-blank
+         score := 10 if dist >= 6 else (dist * 2 - 4);
+      end
+      if (score > best_score) then begin
+         best_score := score;
+         best := cand;
+      end
+   end
+   if (best > 0) then set_sfall_return(best);
+end
+
 procedure start begin
    if not game_loaded then return;
+   ini_weapon_role_ai := get_ini_value_def(INI_FILE, INI_SECTION, "weapon_role_ai", 1);
    if (get_ini_value_def(INI_FILE, INI_SECTION, "bestweapon_tweaks", 0)) then begin
       load_num_from_ini_unclamped(bestweapon_ref_armor_pid, 0);
       register_hook_proc(HOOK_BESTWEAPON, bestweapon_handler);
+   end
+   if (ini_weapon_role_ai) then begin
+      register_hook_proc(HOOK_COMBATTURN, combatturn_handler);
+      register_hook_proc(HOOK_FINDTARGET, findtarget_handler);
    end
 end

@@ -12,3 +12,4 @@
 {117}{}{Fracture: %s's leg.}
 
 {118}{}{%s is in the line of fire.}
+{102}{}{[Reaction: you caught %s off guard (-%d AP)!]}

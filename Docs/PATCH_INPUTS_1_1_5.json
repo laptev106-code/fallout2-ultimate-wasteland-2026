@@ -1,0 +1,47 @@
+{
+  "version": "1.1.5",
+  "base": "1.1.4",
+  "fix_ids": ["FIX-208", "FIX-209"],
+  "date_utc": "2026-12-30T17:10:00Z",
+  "status": "TESTING",
+  "release_hold": true,
+  "origin": "Work PC (Antigravity)",
+  "notes": "FIX-208 (P0 npc_variety donor anims + pool guards, P1 gl_companion_revive cur_hp>1 + TROY_CLEAR_KO, weapon-role AI HOOK_COMBATTURN/FINDTARGET/BESTWEAPON, publish_update.py DriveNotFoundException guard, 5 internal .md removed from release_allowlist.json) + FIX-209 (fair R1 Initiative: IgnoreCreatures=1, RequireSneakOrRange=1, MinInterceptDist=6, ApPenalty=2 floor MinEnemyAP=2 instead of full-turn skip, no AG*2 double-count, msg #102 RU/EN). Needs home PC 4-channel rebuild, Heap Warning ARTEMPLE/ARCAVES root cause check, full unittest with cryptography/webview/PyInstaller, live playtest, Astra review, and Ed25519 signing.",
+  "local_artifacts_sha256": {
+    "Fallout2_Gameplay/mods/npc_variety.dat": "17cd569ba3ad6e037a87ce90215a515ca5186b554b91d99ae38d39d45673f1cc",
+    "Fallout2_Gameplay/mods/qa_medicine_nagor_revive.dat": "87879d2a5105c6b37281bb8a298760f427cde6e879b77436bacdfdcc1654f228",
+    "Fallout2_Gameplay/mods/ecco_top_compat.dat": "f05da54c7df6ba15466e4d0a1b1b4468b388c770444c76f4fc7cd94c1e9b199d",
+    "Fallout2_Gameplay/mods/combat_ballistics.dat": "9f80ae31e97cf02222829e8e58b39956dd05abd8c7bdef39f71ff1d734418189"
+  },
+  "excluded_local_only": [
+    "Fallout2_Gameplay/patch099.dat (692ee8b22de81bca8f25319dff369482878296600e2efcc67b6c66b4b3cd24d9)",
+    "Fallout2_Gameplay/UWE_Analytics/"
+  ],
+  "removed_from_release_allowlist": [
+    "ENGINE_AUDIT_PROTOCOL.md",
+    "PROJECT_MAP.md",
+    "PRODUCT.md",
+    "FALLOUT_LORE_CANON.md",
+    "MASTER_CHANGELOG.md"
+  ],
+  "source_changes": [
+    "standalone_mods/npc_variety/scripts/gl_npc_variety.ssl",
+    "standalone_mods/npc_variety/scripts/gl_npc_variety.int",
+    "tools/test_npc_variety_pools.py",
+    "tools/gl_companion_revive.ssl",
+    "tools/ecco_top_vcdrtroy.ssl",
+    "standalone_mods/combat_ballistics/scripts/gl_pbs_ai.ssl",
+    "standalone_mods/combat_ballistics/scripts/gl_pbs_ai.int",
+    "standalone_mods/combat_ballistics/scripts/gl_combat_ballistics.ssl",
+    "standalone_mods/combat_ballistics/scripts/gl_combat_ballistics.int",
+    "standalone_mods/combat_ballistics/text/english/game/combat_ballistics.msg",
+    "standalone_mods/combat_ballistics/text/russian/game/combat_ballistics.msg",
+    "standalone_mods/combat_ballistics/combat_ballistics.ini",
+    "installer/release_defaults/Fallout2_Gameplay/mods/combat_ballistics.ini",
+    "installer/release_defaults/Fallout2_Gameplay/ecco_config/combat.ini",
+    "balance_presets/rework_2026/ecco_config/combat.ini",
+    "tools/publish_update.py",
+    "tools/release_staging.py",
+    "installer/release_allowlist.json"
+  ]
+}

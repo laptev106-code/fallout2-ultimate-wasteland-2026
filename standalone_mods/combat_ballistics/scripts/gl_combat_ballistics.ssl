@@ -128,11 +128,16 @@ variable cv2_guard := 1, cv2_threshold := 15, cv2_diag := 0;
 variable cv2_count := 0, cv2_last_s := -1, cv2_last_t := -1;
 variable cv2_last_b := -1, cv2_last_p := -1, cv2_last_zone := -1;
 
-// Initiative config
+// Initiative config (FIX-209: fair tactical contest, AP penalty instead of full-turn skip)
 variable cfg_init_enabled := 1;
 variable cfg_enemy_surprise := 3;
 variable cfg_wpn_ready_bonus := 2;
 variable cfg_sneak_bonus := 4;
+variable cfg_init_ignore_creatures := 1;
+variable cfg_init_require_tactical := 1;
+variable cfg_init_min_dist := 6;
+variable cfg_init_ap_penalty := 2;
+variable cfg_init_min_ap := 2;
 variable cfg_show_msg := 1;
 variable cfg_debug := 0;
 variable night_on := 0, night_quote_pen := 0, night_grn_on := 0, night_grn_wpns := 0, night_grn_ammo := 0;
@@ -2877,9 +2882,25 @@ procedure combatturn_handler begin
 
    if (loaded_in_combat != 0) then return;
    if (critter == 0 or critter == dude_obj) then return;
+   if (get_ini_setting("mods\\rpg_balance_2026.ini|BalanceMode|ClassicCombat") > 0) then return;
+   if (has_trait(TRAIT_OBJECT, critter, OBJECT_TEAM_NUM) == 0) then return;
    if (is_critter_dead(dude_obj) or is_critter_prone(dude_obj)) then return;
+   if (is_critter_dead(critter) or is_critter_prone(critter)) then return;
 
-   dude_score := get_critter_stat(dude_obj, STAT_sequence) + (get_critter_stat(dude_obj, STAT_ag) * 2) + random(1, 10);
+   // FIX-209: Disable intercept for non-humanoid creatures/insects/plants (prevents free win in caves/Temple).
+   if (cfg_init_ignore_creatures != 0) then begin
+      variable ktype := critter_kill_type(critter);
+      if (ktype != KILL_TYPE_men_kills and ktype != KILL_TYPE_women_kills and ktype != KILL_TYPE_children_kills
+          and ktype != KILL_TYPE_super_mutant_kills and ktype != KILL_TYPE_ghoul_kills and ktype != KILL_TYPE_robot_kills) then return;
+   end
+
+   // FIX-209: Require real tactical edge (sneaking OR enemy not at point-blank range).
+   if (cfg_init_require_tactical != 0) then begin
+      if (not dude_is_sneaking and tile_distance_objs(dude_obj, critter) < cfg_init_min_dist) then return;
+   end
+
+   // Balanced reaction roll (no AG*2 double-count on top of PE-based STAT_sequence).
+   dude_score := get_critter_stat(dude_obj, STAT_sequence) + get_critter_stat(dude_obj, STAT_ag) + random(1, 10);
    rhand := critter_inven_obj(dude_obj, INVEN_TYPE_RIGHT_HAND);
    lhand := critter_inven_obj(dude_obj, INVEN_TYPE_LEFT_HAND);
    if ((rhand != 0 and obj_item_subtype(rhand) == item_type_weapon) or (lhand != 0 and obj_item_subtype(lhand) == item_type_weapon)) then begin
@@ -2889,17 +2910,32 @@ procedure combatturn_handler begin
       dude_score := dude_score + cfg_sneak_bonus;
    end
 
-   enemy_score := get_critter_stat(critter, STAT_sequence) + (get_critter_stat(critter, STAT_ag) * 2) + cfg_enemy_surprise + random(1, 10);
+   enemy_score := get_critter_stat(critter, STAT_sequence) + get_critter_stat(critter, STAT_ag) + cfg_enemy_surprise + random(1, 10);
 
    if (cfg_debug) then begin
       debug_msg("gl_combat_ballistics: R1 initiative dude=" + dude_score + " vs " + obj_name(critter) + "=" + enemy_score);
    end
 
    if (dude_score > enemy_score) then begin
-      if (cfg_show_msg) then begin
-         display_msg(sprintf(cb_str(100), obj_name(critter)));
+      if (cfg_init_ap_penalty > 0) then begin
+         variable cur_ap := get_critter_current_ap(critter), new_ap, lost_ap;
+         if (cur_ap <= cfg_init_min_ap) then return;
+         new_ap := cur_ap - cfg_init_ap_penalty;
+         if (new_ap < cfg_init_min_ap) then new_ap := cfg_init_min_ap;
+         lost_ap := cur_ap - new_ap;
+         if (lost_ap > 0) then begin
+            set_critter_current_ap(critter, new_ap);
+            if (cfg_show_msg) then begin
+               display_msg(string_format2(cb_str(102), obj_name(critter), lost_ap));
+            end
+         end
+      end else begin
+         // Legacy opt-in only (ApPenalty=0): skips enemy opening turn.
+         if (cfg_show_msg) then begin
+            display_msg(sprintf(cb_str(100), obj_name(critter)));
+         end
+         set_sfall_return(1);
       end
-      set_sfall_return(1);
    end
 end
 
@@ -2955,6 +2991,16 @@ procedure start begin
       if (val >= 0) then cfg_wpn_ready_bonus := val;
       val := cb_ini("Initiative|PlayerSneakBonus");
       if (val >= 0) then cfg_sneak_bonus := val;
+      val := cb_ini("Initiative|IgnoreCreatures");
+      if (val >= 0) then cfg_init_ignore_creatures := val;
+      val := cb_ini("Initiative|RequireSneakOrRange");
+      if (val >= 0) then cfg_init_require_tactical := val;
+      val := cb_ini("Initiative|MinInterceptDist");
+      if (val >= 0) then cfg_init_min_dist := val;
+      val := cb_ini("Initiative|ApPenalty");
+      if (val >= 0 and val <= 6) then cfg_init_ap_penalty := val;
+      val := cb_ini("Initiative|MinEnemyAP");
+      if (val >= 1 and val <= 6) then cfg_init_min_ap := val;
       val := cb_ini("Initiative|ShowMessage");
       if (val >= 0) then cfg_show_msg := val;
       val := cb_ini("Initiative|DebugLog");

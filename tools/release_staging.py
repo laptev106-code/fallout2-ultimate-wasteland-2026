@@ -25,8 +25,7 @@ STAGE = "installer/release_stage"
 PRESET_RATES = {"balance_presets/baseline_verified/ddraw.ini": 14,
                 "balance_presets/rework_2026/ddraw.ini": 28}
 ROOT_FILES = {EXE, "checksums.json", "version.json", "CHANGELOG_2026.txt",
-              "README.md", "CREDITS.md", "MASTER_CHANGELOG.md", "ENGINE_AUDIT_PROTOCOL.md",
-              "FALLOUT_LORE_CANON.md", "PROJECT_MAP.md", "PRODUCT.md"}
+              "README.md", "CREDITS.md"}
 GUIDES = {"Docs/Fallout2_Manual.pdf", "Docs/Restoration_Project_Walkthrough.html",
           "Docs/Fallout_Bible.pdf", "Docs/Nearly_Ultimate_Fallout2_Guide.html",
           "Docs/RP_Walkthrough_(RU).pdf"}
