@@ -933,8 +933,8 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;
-  height: 100vh;
+  width: var(--uwe-width, 100vw);
+  height: var(--uwe-height, 100vh);
   background: rgba(0, 0, 0, 0.85);
   z-index: 100;
   display: none;
@@ -949,7 +949,7 @@
 
 .modal-content {
   width: 880px;
-  max-height: 90vh;
+  max-height: calc(var(--uwe-height, 100vh) * 0.9);
   background: var(--bg-panel);
   border: 2px solid var(--border-active);
   box-shadow: 0 0 40px rgba(0, 255, 102, 0.3);

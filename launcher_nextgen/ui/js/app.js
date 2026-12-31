@@ -3,6 +3,27 @@
  * Application Core Logic: Navigation, Mod Catalog, Settings, Saves, and Feedback/Bug-Reports.
  */
 
+// Match the 1920-wide catalog on a maximized QHD desktop.
+// Use the WebView client area, independent of the game's render resolution.
+function fitQhdLauncher() {
+  const { innerWidth: w, innerHeight: h, screen, devicePixelRatio: dpr } = window;
+  const qhd = Math.abs(screen.width * dpr - 2560) < 12 &&
+              Math.abs(screen.height * dpr - 1440) < 12;
+  const expanded = w >= screen.availWidth * 0.96 && h >= screen.availHeight * 0.90;
+  const style = document.body.style;
+  if (!qhd || !expanded) {
+    for (const key of ['zoom', '--uwe-width', '--uwe-height']) style.removeProperty(key);
+    return;
+  }
+  const scale = w / 1920;
+  style.setProperty('--uwe-width', '1920px');
+  style.setProperty('--uwe-height', (h / scale) + 'px');
+  style.setProperty('zoom', String(scale));
+}
+fitQhdLauncher();
+window.addEventListener('resize', fitQhdLauncher);
+window.addEventListener('focus', fitQhdLauncher);
+
 class LauncherApp {
   constructor() {
     this.currentView = 'launch';
@@ -1437,7 +1458,7 @@ class LauncherApp {
 
     const headerRes = document.getElementById('header-res-pill');
     if (headerRes && this.config.resolution) {
-      headerRes.textContent = `${this.isEnglishUI() ? 'DISPLAY:' : 'ЭКРАН:'} ${this.config.resolution}`;
+      headerRes.textContent = `${this.isEnglishUI() ? 'GAME:' : 'ИГРА:'} ${this.config.resolution}`;
     }
 
     const selFilter = document.getElementById('select-filter');
@@ -1698,7 +1719,7 @@ class LauncherApp {
 
     const headerRes = document.getElementById('header-res-pill');
     if (headerRes && this.config.resolution) {
-      headerRes.textContent = `${this.isEnglishUI() ? 'DISPLAY:' : 'ЭКРАН:'} ${this.config.resolution}`;
+      headerRes.textContent = `${this.isEnglishUI() ? 'GAME:' : 'ИГРА:'} ${this.config.resolution}`;
     }
 
     const btn = document.getElementById('btn-save-settings');
