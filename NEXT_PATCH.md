@@ -2,6 +2,8 @@
 
 Оперативный статус: машинное окно учёта `1.1.3` (`Docs/PATCH_INPUTS.json`, отдельная ротация в `DEC-020`), проверяемая сборка на тесте - **`1.1.5 WorkSync`** после `FIX-219b` (`Fallout2_Gameplay/mods/qa_phase4_input.dat 4a27fcda03df`, `gl_quick_pickup.int 59679acb4555`, `version.json = 1.1.5`), выпуск удерживается (`RELEASE_HOLD: YES`). Актуальный 5-строчный паспорт передачи, решения и карта связей: [Fallout.md §0](Fallout.md), [DECISIONS_AND_QUESTIONS.md](Docs/DECISIONS_AND_QUESTIONS.md), [SYSTEM_MAP_AND_STATE.md](Docs/SYSTEM_MAP_AND_STATE.md).
 
+**Напоминание новому чату на домашнем ПК после `git pull`:** с рабочего ПК передано готовое ТЗ публичного выпуска [Agent_Bridge/UWE_PUBLIC_RELEASE_BRIEF_20261231_RU.md](Agent_Bridge/UWE_PUBLIC_RELEASE_BRIEF_20261231_RU.md) (рабочий ПК не смог собрать релиз без `E:`, `Fallout2_HD`, `ISCC.exe`, `PyInstaller`, ключа подписи и `gdrive`). Сразу после синхронизации спроси владельца: «С рабочего ПК передано ТЗ на публичный выпуск в 4 каналах. Делаем сейчас обновление (подтверди номер `1.1.5` или `1.1.6` и формат полного установщика по §2 п. 6) или сначала другая задача?» Без подтверждения ничего не собирать и не публиковать.
+
 ```ini
 PATCH_STATUS: OPEN
 TARGET_VERSION: 1.1.3
