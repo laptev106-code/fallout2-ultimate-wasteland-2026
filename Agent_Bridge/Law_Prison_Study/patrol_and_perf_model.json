@@ -1,0 +1,535 @@
+{
+  "response_delays": [
+    {
+      "case": "1 hex (рядом)",
+      "tile_dist": 1,
+      "closed_door": false,
+      "elev_diff": 0,
+      "real_sec": 1.7,
+      "game_sec": 1.7,
+      "ap_equiv": 1,
+      "combat_turns": 1,
+      "outcome": "LIVE_GUARD_RESPONDS (используется существующий законник)"
+    },
+    {
+      "case": "6 hexes (комната)",
+      "tile_dist": 6,
+      "closed_door": false,
+      "elev_diff": 0,
+      "real_sec": 2.4,
+      "game_sec": 2.4,
+      "ap_equiv": 6,
+      "combat_turns": 1,
+      "outcome": "LIVE_GUARD_RESPONDS (используется существующий законник)"
+    },
+    {
+      "case": "12 hexes (граница GuardCallRadius)",
+      "tile_dist": 12,
+      "closed_door": false,
+      "elev_diff": 0,
+      "real_sec": 3.3,
+      "game_sec": 3.3,
+      "ap_equiv": 12,
+      "combat_turns": 2,
+      "outcome": "LIVE_GUARD_RESPONDS (используется существующий законник)"
+    },
+    {
+      "case": "13 hexes (за радиусом 12)",
+      "tile_dist": 13,
+      "closed_door": false,
+      "elev_diff": 0,
+      "real_sec": 3.5,
+      "game_sec": 3.5,
+      "ap_equiv": 13,
+      "combat_turns": 2,
+      "outcome": "DEFERRED_OR_HYBRID_PATROL (вне 12 гексов; в пилоте - без телепорта)"
+    },
+    {
+      "case": "25 hexes (другой конец квартала)",
+      "tile_dist": 25,
+      "closed_door": false,
+      "elev_diff": 0,
+      "real_sec": 5.3,
+      "game_sec": 5.3,
+      "ap_equiv": 25,
+      "combat_turns": 4,
+      "outcome": "DEFERRED_OR_HYBRID_PATROL (вне 12 гексов; в пилоте - без телепорта)"
+    },
+    {
+      "case": "6 hexes + закрытая дверь",
+      "tile_dist": 6,
+      "closed_door": true,
+      "elev_diff": 0,
+      "real_sec": 4.9,
+      "game_sec": 4.9,
+      "ap_equiv": 12,
+      "combat_turns": 2,
+      "outcome": "LIVE_GUARD_RESPONDS (используется существующий законник)"
+    },
+    {
+      "case": "6 hexes + другой этаж",
+      "tile_dist": 6,
+      "closed_door": false,
+      "elev_diff": 1,
+      "real_sec": 2.4,
+      "game_sec": 2.4,
+      "ap_equiv": 6,
+      "combat_turns": 1,
+      "outcome": "NO_LIVE_GUARD (разный этаж; отсрочка или локальный свидетель)"
+    },
+    {
+      "case": "12 hexes + уход с карты до прибытия",
+      "tile_dist": 12,
+      "closed_door": false,
+      "elev_diff": 0,
+      "real_sec": 3.3,
+      "game_sec": 3.3,
+      "ap_equiv": 12,
+      "combat_turns": 2,
+      "outcome": "ESCAPED_MAP (нет погони; сохраняется память рецидива + штраф репутации)"
+    }
+  ],
+  "patrol_scaling": [
+    {
+      "town": "Arroyo",
+      "severity": "minor",
+      "hero_lv": 3,
+      "recommended_count": 0,
+      "level_scaled_count": 0,
+      "gear": "Нет патруля (община/владельцы)"
+    },
+    {
+      "town": "Arroyo",
+      "severity": "minor",
+      "hero_lv": 10,
+      "recommended_count": 0,
+      "level_scaled_count": 0,
+      "gear": "Нет патруля (община/владельцы)"
+    },
+    {
+      "town": "Arroyo",
+      "severity": "minor",
+      "hero_lv": 18,
+      "recommended_count": 0,
+      "level_scaled_count": 0,
+      "gear": "Нет патруля (община/владельцы)"
+    },
+    {
+      "town": "Arroyo",
+      "severity": "major_or_recid2",
+      "hero_lv": 3,
+      "recommended_count": 0,
+      "level_scaled_count": 0,
+      "gear": "Нет патруля (община/владельцы)"
+    },
+    {
+      "town": "Arroyo",
+      "severity": "major_or_recid2",
+      "hero_lv": 10,
+      "recommended_count": 0,
+      "level_scaled_count": 0,
+      "gear": "Нет патруля (община/владельцы)"
+    },
+    {
+      "town": "Arroyo",
+      "severity": "major_or_recid2",
+      "hero_lv": 18,
+      "recommended_count": 0,
+      "level_scaled_count": 0,
+      "gear": "Нет патруля (община/владельцы)"
+    },
+    {
+      "town": "Arroyo",
+      "severity": "violent_resist",
+      "hero_lv": 3,
+      "recommended_count": 0,
+      "level_scaled_count": 0,
+      "gear": "Нет патруля (община/владельцы)"
+    },
+    {
+      "town": "Arroyo",
+      "severity": "violent_resist",
+      "hero_lv": 10,
+      "recommended_count": 0,
+      "level_scaled_count": 0,
+      "gear": "Нет патруля (община/владельцы)"
+    },
+    {
+      "town": "Arroyo",
+      "severity": "violent_resist",
+      "hero_lv": 18,
+      "recommended_count": 0,
+      "level_scaled_count": 0,
+      "gear": "Нет патруля (община/владельцы)"
+    },
+    {
+      "town": "Klamath",
+      "severity": "minor",
+      "hero_lv": 3,
+      "recommended_count": 0,
+      "level_scaled_count": 0,
+      "gear": "Нет патруля (община/владельцы)"
+    },
+    {
+      "town": "Klamath",
+      "severity": "minor",
+      "hero_lv": 10,
+      "recommended_count": 0,
+      "level_scaled_count": 0,
+      "gear": "Нет патруля (община/владельцы)"
+    },
+    {
+      "town": "Klamath",
+      "severity": "minor",
+      "hero_lv": 18,
+      "recommended_count": 0,
+      "level_scaled_count": 0,
+      "gear": "Нет патруля (община/владельцы)"
+    },
+    {
+      "town": "Klamath",
+      "severity": "major_or_recid2",
+      "hero_lv": 3,
+      "recommended_count": 0,
+      "level_scaled_count": 0,
+      "gear": "Нет патруля (община/владельцы)"
+    },
+    {
+      "town": "Klamath",
+      "severity": "major_or_recid2",
+      "hero_lv": 10,
+      "recommended_count": 0,
+      "level_scaled_count": 0,
+      "gear": "Нет патруля (община/владельцы)"
+    },
+    {
+      "town": "Klamath",
+      "severity": "major_or_recid2",
+      "hero_lv": 18,
+      "recommended_count": 0,
+      "level_scaled_count": 0,
+      "gear": "Нет патруля (община/владельцы)"
+    },
+    {
+      "town": "Klamath",
+      "severity": "violent_resist",
+      "hero_lv": 3,
+      "recommended_count": 0,
+      "level_scaled_count": 0,
+      "gear": "Нет патруля (община/владельцы)"
+    },
+    {
+      "town": "Klamath",
+      "severity": "violent_resist",
+      "hero_lv": 10,
+      "recommended_count": 0,
+      "level_scaled_count": 0,
+      "gear": "Нет патруля (община/владельцы)"
+    },
+    {
+      "town": "Klamath",
+      "severity": "violent_resist",
+      "hero_lv": 18,
+      "recommended_count": 0,
+      "level_scaled_count": 0,
+      "gear": "Нет патруля (община/владельцы)"
+    },
+    {
+      "town": "Redding",
+      "severity": "minor",
+      "hero_lv": 3,
+      "recommended_count": 1,
+      "level_scaled_count": 1,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "Redding",
+      "severity": "minor",
+      "hero_lv": 10,
+      "recommended_count": 1,
+      "level_scaled_count": 3,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "Redding",
+      "severity": "minor",
+      "hero_lv": 18,
+      "recommended_count": 1,
+      "level_scaled_count": 4,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "Redding",
+      "severity": "major_or_recid2",
+      "hero_lv": 3,
+      "recommended_count": 2,
+      "level_scaled_count": 1,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "Redding",
+      "severity": "major_or_recid2",
+      "hero_lv": 10,
+      "recommended_count": 2,
+      "level_scaled_count": 3,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "Redding",
+      "severity": "major_or_recid2",
+      "hero_lv": 18,
+      "recommended_count": 2,
+      "level_scaled_count": 4,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "Redding",
+      "severity": "violent_resist",
+      "hero_lv": 3,
+      "recommended_count": 2,
+      "level_scaled_count": 1,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "Redding",
+      "severity": "violent_resist",
+      "hero_lv": 10,
+      "recommended_count": 2,
+      "level_scaled_count": 3,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "Redding",
+      "severity": "violent_resist",
+      "hero_lv": 18,
+      "recommended_count": 2,
+      "level_scaled_count": 4,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "Broken Hills",
+      "severity": "minor",
+      "hero_lv": 3,
+      "recommended_count": 1,
+      "level_scaled_count": 1,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "Broken Hills",
+      "severity": "minor",
+      "hero_lv": 10,
+      "recommended_count": 1,
+      "level_scaled_count": 3,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "Broken Hills",
+      "severity": "minor",
+      "hero_lv": 18,
+      "recommended_count": 1,
+      "level_scaled_count": 4,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "Broken Hills",
+      "severity": "major_or_recid2",
+      "hero_lv": 3,
+      "recommended_count": 2,
+      "level_scaled_count": 1,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "Broken Hills",
+      "severity": "major_or_recid2",
+      "hero_lv": 10,
+      "recommended_count": 2,
+      "level_scaled_count": 3,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "Broken Hills",
+      "severity": "major_or_recid2",
+      "hero_lv": 18,
+      "recommended_count": 2,
+      "level_scaled_count": 4,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "Broken Hills",
+      "severity": "violent_resist",
+      "hero_lv": 3,
+      "recommended_count": 2,
+      "level_scaled_count": 1,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "Broken Hills",
+      "severity": "violent_resist",
+      "hero_lv": 10,
+      "recommended_count": 2,
+      "level_scaled_count": 3,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "Broken Hills",
+      "severity": "violent_resist",
+      "hero_lv": 18,
+      "recommended_count": 2,
+      "level_scaled_count": 4,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "NCR",
+      "severity": "minor",
+      "hero_lv": 3,
+      "recommended_count": 1,
+      "level_scaled_count": 1,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "NCR",
+      "severity": "minor",
+      "hero_lv": 10,
+      "recommended_count": 1,
+      "level_scaled_count": 3,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "NCR",
+      "severity": "minor",
+      "hero_lv": 18,
+      "recommended_count": 1,
+      "level_scaled_count": 4,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "NCR",
+      "severity": "major_or_recid2",
+      "hero_lv": 3,
+      "recommended_count": 2,
+      "level_scaled_count": 1,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "NCR",
+      "severity": "major_or_recid2",
+      "hero_lv": 10,
+      "recommended_count": 2,
+      "level_scaled_count": 3,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "NCR",
+      "severity": "major_or_recid2",
+      "hero_lv": 18,
+      "recommended_count": 2,
+      "level_scaled_count": 4,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "NCR",
+      "severity": "violent_resist",
+      "hero_lv": 3,
+      "recommended_count": 3,
+      "level_scaled_count": 1,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "NCR",
+      "severity": "violent_resist",
+      "hero_lv": 10,
+      "recommended_count": 3,
+      "level_scaled_count": 3,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "NCR",
+      "severity": "violent_resist",
+      "hero_lv": 18,
+      "recommended_count": 4,
+      "level_scaled_count": 4,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "Vault City",
+      "severity": "minor",
+      "hero_lv": 3,
+      "recommended_count": 1,
+      "level_scaled_count": 1,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "Vault City",
+      "severity": "minor",
+      "hero_lv": 10,
+      "recommended_count": 1,
+      "level_scaled_count": 3,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "Vault City",
+      "severity": "minor",
+      "hero_lv": 18,
+      "recommended_count": 1,
+      "level_scaled_count": 4,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "Vault City",
+      "severity": "major_or_recid2",
+      "hero_lv": 3,
+      "recommended_count": 2,
+      "level_scaled_count": 1,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "Vault City",
+      "severity": "major_or_recid2",
+      "hero_lv": 10,
+      "recommended_count": 2,
+      "level_scaled_count": 3,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "Vault City",
+      "severity": "major_or_recid2",
+      "hero_lv": 18,
+      "recommended_count": 2,
+      "level_scaled_count": 4,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "Vault City",
+      "severity": "violent_resist",
+      "hero_lv": 3,
+      "recommended_count": 3,
+      "level_scaled_count": 1,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "Vault City",
+      "severity": "violent_resist",
+      "hero_lv": 10,
+      "recommended_count": 3,
+      "level_scaled_count": 3,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    },
+    {
+      "town": "Vault City",
+      "severity": "violent_resist",
+      "hero_lv": 18,
+      "recommended_count": 3,
+      "level_scaled_count": 4,
+      "gear": "Региональный стандарт (кожа/боевая броня, дробовик/10мм/боевой дробовик; БЕЗ элитного фарма)"
+    }
+  ],
+  "perf_budget": {
+    "fps": 120,
+    "crowd_npcs": 40,
+    "naive_per_frame_scans_per_sec": 4800,
+    "uwe_event_driven_idle_scans_per_sec": 0,
+    "uwe_on_examine_or_touch_scans": 40,
+    "uwe_pending_arrest_poll_hz": 10,
+    "verdict": "PASS_J17 (zero per-frame NPC scanning; O(N) only on discrete theft/examine event)"
+  }
+}

@@ -1,0 +1,203 @@
+﻿packet_num,name,line,direct_pro_count,direct_pro_pids,kill_type_counts,role_tag_not_runtime,distance,min_to_hit,max_dist,min_hp,run_away_mode,area_attack_mode,chem_use,called_freq,secondary_freq,best_weapon,attack_who,disposition,hurt_too_much,aggression,chance
+0,[Player AI],6614,0,,,RANGED_PREFERENCE,stay_close,1,15,3,,always,sometimes,10,5,ranged,whomever,,"crippled, blind",10,0
+1,[Arroyo Warrior],242,62,0x01000001;0x01000002;0x01000003;0x01000004;0x0100000f;0x01000063;0x01000073;0x0100007a;0x0100007b;0x0100007c;0x0100007d;0x0100007e;0x0100007f;0x01000080;0x01000081;0x01000082;0x01000083;0x01000084;0x01000085;0x010000b1;0x010000b4;0x010000ca;0x010000cb;0x010000cc;0x010000cd;0x010000e8;0x010000e9;0x01000112;0x010001e1;0x010001e3;0x010001e4;0x010001e5;0x010001e6;0x010001e7;0x010001e8;0x010001e9;0x010001ee;0x010001ef;0x010001f0;0x010001f1;0x010001f2;0x010001fb;0x0100020b;0x0100020c;0x0100020d;0x0100020e;0x0100020f;0x01000210;0x01000211;0x01000212;0x01000213;0x01000214;0x01000215;0x01000216;0x01000217;0x01000218;0x01000219;0x0100021a;0x0100021b;0x0100021c;0x0100021d;0x0100021e,0:50;1:12,UNKNOWN,on_your_own,30,20,5,,,,30,3,,strongest,,blind,90,25
+2,[Arroyo Villager],202,0,,,CIVILIAN_CANDIDATE,,40,12,15,,,,3,20,,,,"crippled, blind",10,20
+3,[Arroyo Elder],122,1,0x0100000d,1:1,UNKNOWN,,35,15,15,,,,100,15,,,,"crippled, blind",40,80
+4,[Arroyo Shaman],162,1,0x0100000e,0:1,UNKNOWN,,50,15,14,,,,20,4,,,,"crippled, blind",20,75
+5,[Spore Plant],7602,7,0x01000010;0x01000121;0x010001dd;0x010001f5;0x0100021f;0x01000221;0x01000225,0:1;13:1;14:4;16:1,SPECIES_CANDIDATE,,0,1,0,,,,10,10,unarmed_over_thrown,,,,100,0
+6,[Brahmin],497,4,0x0100000a;0x01000072;0x010000db;0x01000194,5:4,SPECIES_CANDIDATE,,0,15,0,,,,25,1000000,,,,"crippled, blind",10,0
+7,[Rat],6831,8,0x0100000b;0x0100006e;0x0100006f;0x01000070;0x01000071;0x01000135;0x0100017e;0x0100017f,7:6;17:2,SPECIES_CANDIDATE,,0,15,0,,,,1000000,40,,,,blind,45,0
+8,[Scorpion],7257,5,0x01000005;0x01000006;0x01000163;0x01000164;0x01000165,6:5,SPECIES_CANDIDATE,,0,15,0,,,,10000,10,,,,blind,60,0
+9,[Mantis],2058,2,0x0100000c;0x010000d8,12:2,SPECIES_CANDIDATE,,0,17,0,,,,1000000,30,,,,"crippled, blind",40,0
+10,[Deathclaw],995,13,0x01000007;0x01000008;0x010000c3;0x010000f2;0x010000f3;0x010000f4;0x010000f5;0x010000f6;0x010000f7;0x010000f8;0x010000f9;0x0100010a;0x010001fa,0:1;7:1;8:2;9:2;13:5;16:2,SPECIES_CANDIDATE,,10,20,0,,,,20,15,never,closest,,"crippled, blind",70,0
+11,[Drug Addict],1115,0,,,UNKNOWN,,20,10,30,,,,10000,4,,,,crippled,20,35
+12,[Generic Guards],1640,21,0x0100002a;0x0100002b;0x0100002c;0x0100002d;0x0100002e;0x0100002f;0x01000045;0x01000046;0x01000047;0x01000048;0x01000122;0x01000128;0x0100012e;0x0100016e;0x01000171;0x01000172;0x01000190;0x01000191;0x0100019a;0x0100019b;0x01000224,0:15;1:6,RANGED_PREFERENCE,,20,20,4,tourniquet,be_careful,stims_when_hurt_lots,5,5,ranged_over_melee,closest,,"crippled, blind",80,30
+13,[Thugs],7811,37,0x0100001e;0x0100001f;0x01000020;0x01000021;0x01000022;0x01000023;0x01000024;0x01000025;0x01000026;0x01000027;0x0100005f;0x01000060;0x010000d4;0x010000d5;0x010000ea;0x010000eb;0x010000ee;0x010000ef;0x010000fc;0x010000fd;0x01000107;0x01000108;0x01000111;0x0100016a;0x0100016b;0x0100016c;0x01000192;0x01000193;0x01000197;0x01000198;0x01000199;0x010001a5;0x010001a6;0x010001a7;0x010001b3;0x010001b4;0x010001ea,0:24;1:13,UNKNOWN,,40,10,10,not_feeling_good,,,1000,2,,weakest,,"crippled, blind",80,15
+14,[Peasants],6530,77,0x01000013;0x01000014;0x01000015;0x01000016;0x01000019;0x0100001a;0x0100001b;0x0100001c;0x0100001d;0x01000041;0x01000042;0x01000043;0x01000044;0x0100005b;0x0100005c;0x0100005d;0x0100005e;0x01000062;0x01000064;0x01000090;0x01000091;0x01000092;0x01000094;0x010000ad;0x010000c4;0x010000c7;0x010000c8;0x010000ce;0x010000cf;0x010000d0;0x010000d1;0x010000d2;0x010000d3;0x010000dc;0x010000dd;0x010000e6;0x010000e7;0x010000ec;0x010000ed;0x0100010b;0x0100010c;0x01000116;0x01000117;0x0100012f;0x01000130;0x01000131;0x01000132;0x01000133;0x0100016d;0x0100016f;0x01000173;0x0100018d;0x0100018e;0x0100018f;0x01000195;0x01000196;0x0100019c;0x0100019d;0x0100019e;0x0100019f;0x010001a0;0x010001a1;0x010001a2;0x010001a3;0x010001a4;0x010001a8;0x010001a9;0x010001aa;0x010001b2;0x010001b5;0x010001b8;0x010001bd;0x010001be;0x010001c1;0x010001c6;0x010001c7;0x010001c8,0:48;1:28;4:1,CIVILIAN_CANDIDATE,,34,10,12,bleeding,,,10000,5,,closest,,"crippled, blind",30,10
+15,[Child],745,7,0x01000032;0x01000033;0x01000034;0x01000035;0x010000c5;0x0100012a;0x0100012b,2:7,CIVILIAN_CANDIDATE,,10,8,20,,,,10000,30,,,,"crippled, blind",0,35
+16,[Slaver],7556,6,0x0100008c;0x0100008d;0x010000d9;0x010000da;0x010000e0;0x010000e1,0:4;1:2,RANGED_PREFERENCE,on_your_own,25,10,10,not_feeling_good,be_careful,sometimes,10,8,ranged_over_melee,weakest,,"crippled, blind",65,23
+17,[Store Owner],7641,17,0x01000038;0x01000039;0x0100003a;0x0100003b;0x0100003c;0x0100003d;0x0100008e;0x0100008f;0x01000095;0x01000096;0x010000c6;0x0100012c;0x01000134;0x010001c4;0x010001c9;0x010001ca;0x010001d5,0:11;1:6,UNKNOWN,,30,8,8,tourniquet,be_careful,,5000,20,,closest,,"crippled, blind",33,25
+18,[Vault Guard],8161,9,0x010001cb;0x010001cc;0x010001cd;0x010001ce;0x010001cf;0x010001d0;0x010001d1;0x010001d2;0x010001d3,0:5;1:4,UNKNOWN,,25,15,1,,,,10,2,,,,blind,90,16
+19,[Doctor],1037,9,0x01000058;0x01000127;0x01000129;0x0100012d;0x010001c2;0x010001c3;0x010001d4;0x010001df;0x010001f4,0:8;1:1,CIVILIAN_CANDIDATE,,28,10,10,,,,3,1500,,,,"crippled, blind",20,30
+20,[Slag],7468,0,,,UNKNOWN,,24,12,8,not_feeling_good,,,80,5,,closest,,"crippled, blind",70,20
+21,[Generic Dog],1600,5,0x01000009;0x01000052;0x01000180;0x010001dc;0x01000222,11:5,SPECIES_CANDIDATE,,0,18,0,,,,600,200,,,,blind,80,0
+22,[Tough Guard],7984,28,0x01000028;0x01000029;0x01000030;0x01000031;0x01000086;0x01000087;0x01000089;0x0100008a;0x0100008b;0x010000a6;0x010000a7;0x010000a8;0x010000a9;0x010000aa;0x010000ab;0x010000af;0x010000de;0x010000df;0x010000fa;0x010000fb;0x01000103;0x01000104;0x01000105;0x01000106;0x010001b6;0x010001b7;0x010001eb;0x010001ec,0:20;1:8,RANGED_PREFERENCE,on_your_own,15,19,1,tourniquet,be_careful,,10,3,ranged_over_melee,closest,,,95,25
+23,[Kamakazi],1890,1,0x010001f9,0:1,UNKNOWN,,0,25,0,,,,10000,3,,,,,100,18
+24,[Tough Citizen],7941,15,0x01000017;0x01000018;0x01000057;0x0100005a;0x010000b0;0x010000c0;0x010000c1;0x010000c2;0x010000fe;0x010000ff;0x01000109;0x0100010d;0x01000110;0x01000170;0x01000174,0:11;1:4,CIVILIAN_CANDIDATE,,30,12,10,tourniquet,,stims_when_hurt_lots,40,3,,closest,,"crippled, blind",60,25
+25,[Wimpy Peasant],8243,12,0x01000011;0x01000012;0x01000036;0x01000037;0x0100003f;0x01000040;0x01000093;0x010000c9;0x010000d6;0x010000d7;0x010001c5;0x010001e2,0:8;1:4,CIVILIAN_CANDIDATE,charge,0,7,0,never,,stims_when_hurt_lots,5,100,no_pref,closest,none,"crippled, blind",95,20
+26,[Gecko],1558,6,0x01000050;0x01000051;0x01000053;0x01000056;0x010000f0;0x010000f1,15:6,SPECIES_CANDIDATE,,0,10,0,,,always,20,20,,,,"crippled, blind",50,0
+27,[Fighting Mantis],1440,0,,,SPECIES_CANDIDATE,,0,10,0,,,,20,20,,,,"crippled, blind",95,0
+28,[Brain Mole Rat],578,1,0x0100006a,7:1,SPECIES_CANDIDATE,charge,10,10,0,never,,,20,20,,closest,,"crippled, blind",50,10
+29,[Vault Deathclaws],8118,5,0x01000054;0x01000055;0x01000097;0x010000ae;0x01000113,13:5,SPECIES_CANDIDATE,charge,30,10,5,never,,,20,20,,closest,,"crippled, blind",60,0
+30,[Repair Bot],7042,3,0x01000049;0x0100004a;0x010000ac,10:3,ROBOT_CANDIDATE,,30,10,10,,,,20,5,,weakest,,blind,50,15
+31,[Security Bot],7297,5,0x0100004b;0x0100004c;0x010001d6;0x010001e0;0x010001f3,10:5,ROBOT_CANDIDATE,,0,13,0,,,,20,5,,closest,,blind,100,20
+32,[Tough Bot],7895,3,0x0100004d;0x0100004e;0x01000223,10:3,ROBOT_CANDIDATE,on_your_own,0,10,0,never,sometimes,clean,10,2,no_pref,closest,,blind,90,25
+33,[Coward],825,0,,,CIVILIAN_CANDIDATE,,30,10,30,,,,20,20,,,,blind,20,25
+34,[Torr],7853,0,,,UNKNOWN,,20,10,10,never,,,20,20,,closest,,"crippled, blind",40,0
+35,[Ghoul Peasant],1769,12,0x01000065;0x01000066;0x01000068;0x01000069;0x0100006d;0x0100009f;0x010000b2;0x010000b3;0x010000e2;0x010000e3;0x010000e4;0x010000e5,4:12,CIVILIAN_CANDIDATE,,20,10,10,,,,20,10,,,,"crippled, blind",50,20
+36,[Ghoul Guard],1685,2,0x01000067;0x01000102,4:2,RANGED_PREFERENCE,stay,20,10,10,,always,,10,4,ranged_over_melee,closest,,"crippled, blind",80,25
+37,[Ghoul Merchant],1729,1,0x0100006c,4:1,CIVILIAN_CANDIDATE,,20,10,10,,,,20,4,,,,"crippled, blind",40,10
+38,[Berserker],324,0,,,CHARGE_PREFERENCE,charge,10,15,8,never,always,always,20,2,random,closest,,"crippled, blind",80,15
+39,[Wimpy Gecko],8201,0,,,SPECIES_CANDIDATE,,25,10,0,,,always,20,2,,,,"crippled, blind",20,0
+40,[Boxer],416,7,0x010001ab;0x010001ac;0x010001ad;0x010001ae;0x010001af;0x010001b0;0x010001b1,0:7,UNKNOWN,,10,10,3,never,,,2,200000,,,,,80,10
+41,[Patron],6403,2,0x01000125;0x01000126,0:2,UNKNOWN,,10,8,20,,,,20,10,,closest,,"crippled, blind",20,20
+42,[Drug Dealer],1155,4,0x010001b9;0x010001ba;0x010001bb;0x010001bc,0:4,UNKNOWN,,10,5,30,,,,20,2,,,,"crippled, blind",2,18
+43,[Boxing Fan],457,0,,,UNKNOWN,,10,5,15,,,,20,20000,,,,"crippled, blind",35,15
+44,[Pimp],6572,0,,,UNKNOWN,,40,10,15,not_feeling_good,,,20,2,,weakest,,"crippled, blind",35,15
+45,[Prostitute],6745,2,0x010001bf;0x010001c0,1:2,UNKNOWN,,40,7,15,not_feeling_good,,sometimes,20,5,,,,"crippled, blind",35,15
+46,[Slave],7510,0,,,UNKNOWN,on_your_own,40,3,15,bleeding,sometimes,sometimes,20,5,random,weakest,,"crippled, blind",0,15
+47,[Super Mutant],7684,5,0x01000077;0x01000078;0x01000079;0x01000100;0x01000101,3:5,UNKNOWN,,20,15,1,,,,20,2,,closest,none,"crippled, blind",95,15
+48,[Mutated Rat],2314,9,0x01000074;0x01000075;0x01000076;0x01000099;0x0100009a;0x0100009b;0x0100009c;0x0100009d;0x0100009e,7:9,SPECIES_CANDIDATE,,0,10,0,,,,20,15,,,,"crippled, blind",87,0
+49,[Loner Citizen],1978,0,,,CIVILIAN_CANDIDATE,,10,5,15,,,,20,20000,,,,"crippled, blind",35,15
+50,[Cyberdog],949,0,,,SPECIES_CANDIDATE,stay_close,10,12,0,,be_careful,anytime,20,200,unarmed,whomever,,"crippled, blind",75,0
+51,[Reactor Ghoul],6913,0,,,UNKNOWN,,10,15,7,,,,20,1,,closest,,"crippled, blind",95,15
+52,[Redding Addict],6954,0,,,UNKNOWN,stay_close,10,12,10,,be_careful,anytime,20,200,unarmed,whomever,,"crippled, blind",45,0
+53,[PARTY VIC BERSERK],6211,0,,,PARTY_PREFERENCE,stay_close,10,12,10,never,be_careful,anytime,10,5,unarmed,whomever,berserk,"crippled, blind",45,25
+54,[PARTY VIC AGGRESSIVE],6163,0,,,PARTY_PREFERENCE,snipe,10,12,10,not_feeling_good,be_careful,stims_when_hurt_lots,10,5,ranged_over_melee,weakest,aggressive,"crippled, blind",45,25
+55,[PARTY VIC DEFENSIVE],6355,0,,,PARTY_PREFERENCE,snipe,10,12,10,not_feeling_good,be_sure,stims_when_hurt_lots,10,5,ranged_over_melee,whomever_attacking_me,defensive,"crippled, blind",45,25
+56,[PARTY VIC COWARD],6259,0,,,PARTY_PREFERENCE,snipe,10,12,10,finger_hurts,sometimes,stims_when_hurt_little,10,5,no_pref,closest,coward,"crippled, blind",45,25
+57,[PARTY VIC CUSTOM],6307,7,0x0100003e;0x01000175;0x01000176;0x01000177;0x01000178;0x01000179;0x0100017a,0:7,PARTY_PREFERENCE,stay_close,10,12,10,not_feeling_good,be_careful,stims_when_hurt_lots,10,5,ranged_over_melee,closest,custom,"crippled, blind",1,25
+58,[PARTY MYRON BERSERK],5291,0,,,PARTY_PREFERENCE,on_your_own,10,12,10,finger_hurts,be_careful,sometimes,10,5,no_pref,closest,berserk,"crippled, blind",45,25
+59,[PARTY MYRON AGGRESSIVE],5243,0,,,PARTY_PREFERENCE,on_your_own,10,12,10,finger_hurts,be_careful,stims_when_hurt_lots,10,10,no_pref,whomever,aggressive,"crippled, blind",45,25
+60,[PARTY MYRON DEFENSIVE],5435,0,,,PARTY_PREFERENCE,snipe,10,12,10,finger_hurts,be_careful,stims_when_hurt_lots,10,10,no_pref,whomever_attacking_me,defensive,"crippled, blind",45,25
+61,[PARTY MYRON COWARD],5339,0,,,PARTY_PREFERENCE,snipe,10,12,10,coward,sometimes,stims_when_hurt_lots,20,200,no_pref,closest,coward,"crippled, blind",45,25
+62,[PARTY MYRON CUSTOM],5387,5,0x010000a0;0x01000145;0x01000146;0x01000147;0x01000148,0:5,PARTY_PREFERENCE,snipe,10,12,10,finger_hurts,be_careful,sometimes,10,10,ranged_over_melee,closest,custom,"crippled, blind",45,25
+63,[PARTY MARCUS BERSERK],4811,0,,,PARTY_PREFERENCE,on_your_own,10,12,10,never,sometimes,sometimes,10,5,no_pref,closest,berserk,"crippled, blind",45,15
+64,[PARTY MARCUS AGGRESSIVE],4763,0,,,PARTY_PREFERENCE,on_your_own,10,12,10,tourniquet,sometimes,stims_when_hurt_lots,10,10,no_pref,closest,aggressive,"crippled, blind",45,15
+65,[PARTY MARCUS DEFENSIVE],4955,0,,,PARTY_PREFERENCE,stay_close,10,12,10,not_feeling_good,be_sure,stims_when_hurt_lots,20,200,no_pref,whomever_attacking_me,defensive,"crippled, blind",45,15
+66,[PARTY MARCUS COWARD],4859,0,,,PARTY_PREFERENCE,snipe,10,12,10,bleeding,sometimes,stims_when_hurt_little,20,200,no_pref,closest,coward,"crippled, blind",45,15
+67,[PARTY MARCUS CUSTOM],4907,6,0x010000a1;0x01000149;0x0100014a;0x0100014b;0x0100014c;0x0100014d,3:6,PARTY_PREFERENCE,on_your_own,10,12,10,tourniquet,be_careful,stims_when_hurt_lots,5,10,no_pref,whomever_attacking_me,custom,crippled_arms,30,20
+68,[PARTY MACRAE BERSERK],4571,0,,,PARTY_PREFERENCE,on_your_own,10,12,10,never,sometimes,stims_when_hurt_lots,10,5,ranged_over_melee,whomever,berserk,"crippled, blind",45,15
+69,[PARTY MACRAE AGGRESSIVE],4523,0,,,PARTY_PREFERENCE,on_your_own,10,12,10,tourniquet,be_careful,stims_when_hurt_lots,10,10,ranged_over_melee,whomever,aggressive,"crippled, blind",45,15
+70,[PARTY MACRAE DEFENSIVE],4715,0,,,PARTY_PREFERENCE,stay_close,10,12,10,not_feeling_good,be_careful,stims_when_hurt_lots,10,10,ranged_over_melee,whomever_attacking_me,defensive,"crippled, blind",45,15
+71,[PARTY MACRAE COWARD],4619,0,,,PARTY_PREFERENCE,snipe,10,12,10,not_feeling_good,sometimes,stims_when_hurt_little,10,10,ranged_over_melee,closest,coward,"crippled, blind",45,15
+72,[PARTY MACRAE CUSTOM],4667,5,0x01000059;0x01000152;0x01000153;0x01000154;0x01000155,0:5,PARTY_PREFERENCE,on_your_own,10,12,10,tourniquet,be_careful,stims_when_hurt_lots,10,10,ranged_over_melee,whomever,custom,"crippled, blind",45,15
+73,[PARTY SULIK BERSERK],5971,0,,,PARTY_PREFERENCE,charge,10,12,10,never,always,anytime,10,5,melee_over_ranged,closest,berserk,"crippled, blind",45,35
+74,[PARTY SULIK AGGRESSIVE],5923,0,,,PARTY_PREFERENCE,on_your_own,10,12,10,tourniquet,be_careful,stims_when_hurt_lots,10,5,no_pref,closest,aggressive,"crippled, blind",45,35
+75,[PARTY SULIK DEFENSIVE],6115,0,,,PARTY_PREFERENCE,stay_close,10,12,10,tourniquet,be_careful,stims_when_hurt_lots,10,5,ranged_over_melee,whomever_attacking_me,defensive,"crippled, blind",45,35
+76,[PARTY SULIK COWARD],6019,0,,,PARTY_PREFERENCE,snipe,10,12,10,tourniquet,sometimes,stims_when_hurt_little,10,10,no_pref,closest,coward,"crippled, blind",45,35
+77,[PARTY SULIK CUSTOM],6067,7,0x01000061;0x01000136;0x01000137;0x01000138;0x01000139;0x0100013a;0x0100013b,0:7,PARTY_PREFERENCE,stay_close,10,12,10,tourniquet,be_careful,stims_when_hurt_lots,10,5,ranged_over_melee,strongest,custom,"crippled, blind",75,35
+78,[PARTY LENNY BERSERK],4331,0,,,PARTY_PREFERENCE,stay_close,10,12,10,never,be_careful,anytime,20,200,unarmed,whomever,berserk,"crippled, blind",45,25
+79,[PARTY LENNY AGGRESSIVE],4283,0,,,PARTY_PREFERENCE,on_your_own,10,12,10,not_feeling_good,be_careful,stims_when_hurt_lots,20,200,no_pref,whomever,aggressive,"crippled, blind",45,25
+80,[PARTY LENNY DEFENSIVE],4475,0,,,PARTY_PREFERENCE,stay_close,10,12,10,bleeding,sometimes,stims_when_hurt_little,10,2,ranged_over_melee,whomever_attacking_me,defensive,"crippled, blind",45,25
+81,[PARTY LENNY COWARD],4379,0,,,PARTY_PREFERENCE,stay_close,10,12,10,finger_hurts,sometimes,stims_when_hurt_little,10,2,ranged_over_melee,weakest,coward,"crippled, blind",45,25
+82,[PARTY LENNY CUSTOM],4427,4,0x0100006b;0x0100013c;0x0100013d;0x0100013e,4:4,PARTY_PREFERENCE,stay_close,10,12,10,not_feeling_good,sometimes,stims_when_hurt_little,10,2,ranged_over_melee,weakest,custom,"crippled, blind",50,25
+83,[PARTY CYBERDOG BERSERK],2901,0,,,PARTY_PREFERENCE,charge,10,12,10,never,no_pref,clean,20,200,unarmed,closest,berserk,"crippled, blind",45,10
+84,[PARTY CYBERDOG AGGRESSIVE],2853,0,,,PARTY_PREFERENCE,charge,10,12,10,tourniquet,no_pref,clean,20,200,unarmed,closest,aggressive,"crippled, blind",45,10
+85,[PARTY CYBERDOG DEFENSIVE],3045,0,,,PARTY_PREFERENCE,stay_close,10,12,10,tourniquet,no_pref,clean,20,200,unarmed,whomever_attacking_me,defensive,"crippled, blind",45,10
+86,[PARTY CYBERDOG COWARD],2949,0,,,PARTY_PREFERENCE,on_your_own,10,12,10,bleeding,no_pref,clean,20,200,unarmed,weakest,coward,"crippled, blind",45,10
+87,[PARTY CYBERDOG CUSTOM],2997,10,0x01000088;0x0100014e;0x0100014f;0x01000150;0x01000151;0x010001d7;0x010001d8;0x010001d9;0x010001da;0x010001db,11:10,PARTY_PREFERENCE,stay_close,10,12,0,tourniquet,no_pref,clean,20,200,unarmed,whomever_attacking_me,custom,,80,10
+88,[PARTY DOC BERSERK],3379,0,,,PARTY_PREFERENCE,stay_close,10,12,10,tourniquet,be_careful,anytime,20,200,unarmed,whomever,berserk,"crippled, blind",45,0
+89,[PARTY DOC AGGRESSIVE],3333,0,,,PARTY_PREFERENCE,on_your_own,10,12,10,not_feeling_good,be_careful,stims_when_hurt_lots,20,200,no_pref,whomever,aggressive,"crippled, blind",45,0
+90,[PARTY DOC DEFENSIVE],3517,0,,,PARTY_PREFERENCE,stay_close,10,12,10,bleeding,be_sure,stims_when_hurt_lots,20,200,no_pref,whomever_attacking_me,defensive,"crippled, blind",45,0
+91,[PARTY DOC COWARD],3425,0,,,PARTY_PREFERENCE,snipe,10,12,10,finger_hurts,sometimes,stims_when_hurt_little,20,200,no_pref,closest,coward,"crippled, blind",45,0
+92,[PARTY DOC CUSTOM],3471,1,0x010000a2,0:1,PARTY_PREFERENCE,stay_close,10,12,10,bleeding,be_careful,anytime,20,200,unarmed,whomever,custom,"crippled, blind",45,0
+93,[PARTY GORIS BERSERK],3851,0,,,PARTY_PREFERENCE,charge,10,12,10,never,no_pref,stims_when_hurt_lots,20,200,unarmed,closest,berserk,"crippled, blind",45,25
+94,[PARTY GORIS AGGRESSIVE],3803,0,,,PARTY_PREFERENCE,charge,10,12,10,tourniquet,no_pref,stims_when_hurt_lots,20,200,unarmed,closest,aggressive,"crippled, blind",45,25
+95,[PARTY GORIS DEFENSIVE],3995,0,,,PARTY_PREFERENCE,stay_close,10,12,10,not_feeling_good,be_sure,stims_when_hurt_lots,20,200,no_pref,whomever_attacking_me,defensive,"crippled, blind",45,25
+96,[PARTY GORIS COWARD],3899,0,,,PARTY_PREFERENCE,charge,10,12,10,tourniquet,no_pref,stims_when_hurt_little,20,200,unarmed,closest,coward,"crippled, blind",45,25
+97,[PARTY GORIS CUSTOM],3947,7,0x01000098;0x0100013f;0x01000140;0x01000141;0x01000142;0x01000143;0x01000144,13:7,PARTY_PREFERENCE,charge,10,12,10,tourniquet,no_pref,stims_when_hurt_lots,20,200,unarmed,closest,custom,"crippled, blind",45,25
+98,[PARTY DAVIN BERSERK],3141,0,,,PARTY_PREFERENCE,stay_close,10,12,10,never,be_careful,anytime,20,200,unarmed,whomever,berserk,"crippled, blind",45,20
+99,[PARTY DAVIN AGGRESSIVE],3093,0,,,PARTY_PREFERENCE,on_your_own,10,12,10,tourniquet,be_careful,stims_when_hurt_lots,20,200,no_pref,whomever,aggressive,"crippled, blind",45,20
+100,[PARTY DAVIN DEFENSIVE],3285,0,,,PARTY_PREFERENCE,stay_close,10,12,10,not_feeling_good,be_sure,stims_when_hurt_lots,20,200,no_pref,whomever_attacking_me,defensive,"crippled, blind",45,20
+101,[PARTY DAVIN COWARD],3189,0,,,PARTY_PREFERENCE,snipe,10,12,10,finger_hurts,sometimes,stims_when_hurt_little,20,200,no_pref,closest,coward,"crippled, blind",45,20
+102,[PARTY DAVIN CUSTOM],3237,1,0x010000a3,0:1,PARTY_PREFERENCE,on_your_own,10,12,25,not_feeling_good,be_absolutely_sure,stims_when_hurt_little,20,200,ranged,weakest,custom,"crippled, blind",45,20
+103,[PARTY MARIA BERSERK],5051,0,,,PARTY_PREFERENCE,stay_close,10,12,10,never,be_careful,anytime,15,200,unarmed,whomever,berserk,"crippled, blind",45,30
+104,[PARTY MARIA AGGRESSIVE],5003,0,,,PARTY_PREFERENCE,on_your_own,10,12,10,tourniquet,be_careful,stims_when_hurt_lots,15,200,no_pref,whomever,aggressive,"crippled, blind",45,30
+105,[PARTY MARIA DEFENSIVE],5195,0,,,PARTY_PREFERENCE,stay_close,10,12,10,not_feeling_good,be_sure,stims_when_hurt_lots,15,200,no_pref,whomever_attacking_me,defensive,"crippled, blind",45,30
+106,[PARTY MARIA COWARD],5099,0,,,PARTY_PREFERENCE,snipe,10,12,10,bleeding,sometimes,stims_when_hurt_little,15,200,no_pref,closest,coward,"crippled, blind",45,30
+107,[PARTY MARIA CUSTOM],5147,5,0x010000a4;0x01000226;0x01000227;0x01000228;0x01000229,1:5,PARTY_PREFERENCE,snipe,10,12,10,finger_hurts,be_careful,stims_when_hurt_little,15,200,ranged_over_melee,closest,custom,"crippled, blind",45,30
+108,[PARTY LADDIE BERSERK],4091,0,,,PARTY_PREFERENCE,stay_close,10,12,10,never,be_careful,anytime,20,200,unarmed,whomever,berserk,"crippled, blind",45,0
+109,[PARTY LADDIE AGGRESSIVE],4043,0,,,PARTY_PREFERENCE,on_your_own,10,12,10,tourniquet,be_careful,stims_when_hurt_lots,20,200,no_pref,whomever,aggressive,"crippled, blind",45,0
+110,[PARTY LADDIE DEFENSIVE],4235,0,,,PARTY_PREFERENCE,stay_close,10,12,10,not_feeling_good,be_sure,stims_when_hurt_lots,20,200,no_pref,whomever_attacking_me,defensive,"crippled, blind",45,0
+111,[PARTY LADDIE COWARD],4139,0,,,PARTY_PREFERENCE,snipe,10,12,10,finger_hurts,sometimes,stims_when_hurt_little,20,200,no_pref,closest,coward,"crippled, blind",45,0
+112,[PARTY LADDIE CUSTOM],4187,1,0x010000a5,11:1,PARTY_PREFERENCE,charge,10,12,10,not_feeling_good,be_careful,clean,20,200,unarmed,strongest,custom,,45,0
+113,[PARTY ROBOBRAIN BERSERK],5731,0,,,PARTY_PREFERENCE,on_your_own,10,12,10,never,always,clean,10,10,no_pref,whomever,berserk,"crippled, blind",45,15
+114,[PARTY ROBOBRAIN AGGRESSIVE],5683,0,,,PARTY_PREFERENCE,on_your_own,10,12,10,tourniquet,sometimes,clean,10,10,no_pref,whomever,aggressive,"crippled, blind",45,15
+115,[PARTY ROBOBRAIN DEFENSIVE],5875,0,,,PARTY_PREFERENCE,stay_close,10,12,10,tourniquet,be_sure,clean,10,5,ranged_over_melee,whomever_attacking_me,defensive,"crippled, blind",45,15
+116,[PARTY ROBOBRAIN COWARD],5779,0,,,PARTY_PREFERENCE,stay,10,12,10,coward,always,clean,10,10,unarmed,weakest,coward,"crippled, blind",45,15
+117,[PARTY ROBOBRAIN CUSTOM],5827,9,0x0100004f;0x0100015d;0x0100015e;0x0100015f;0x01000160;0x01000161;0x0100017b;0x0100017c;0x0100017d,10:9,PARTY_PREFERENCE,stay,10,12,10,none,always,clean,10,10,unarmed,closest,custom,,50,15
+118,[PARTY BESS BERSERK],2661,0,,,PARTY_PREFERENCE,stay_close,10,12,10,tourniquet,be_careful,anytime,20,200,unarmed,whomever,berserk,"crippled, blind",45,0
+119,[PARTY BESS AGGRESSIVE],2613,0,,,PARTY_PREFERENCE,on_your_own,10,12,10,not_feeling_good,be_careful,stims_when_hurt_lots,20,200,no_pref,whomever,aggressive,"crippled, blind",45,0
+120,[PARTY BESS DEFENSIVE],2805,0,,,PARTY_PREFERENCE,stay_close,10,12,10,bleeding,be_sure,stims_when_hurt_lots,20,200,no_pref,whomever_attacking_me,defensive,"crippled, blind",45,0
+121,[PARTY BESS COWARD],2709,0,,,PARTY_PREFERENCE,snipe,10,12,10,finger_hurts,sometimes,stims_when_hurt_little,20,200,no_pref,closest,coward,"crippled, blind",45,0
+122,[PARTY BESS CUSTOM],2757,1,0x010000bf,5:1,PARTY_PREFERENCE,stay_close,10,12,10,bleeding,be_careful,clean,20,200,unarmed,whomever,custom,"crippled, blind",45,0
+123,[SCARED BRAHMIN],7210,0,,,SPECIES_CANDIDATE,stay_close,80,3,15,coward,be_careful,anytime,20,200,unarmed,weakest,,"crippled, blind",1,0
+124,[Bounty Hunter],370,10,0x010000b5;0x010000b6;0x010000b7;0x010000b8;0x010000b9;0x010000ba;0x010000bb;0x010000bc;0x010000bd;0x010000be,0:6;1:4,RANGED_PREFERENCE,on_your_own,10,12,3,,be_careful,sometimes,5,4,ranged_over_melee,whomever,,"crippled, blind",100,35
+125,[Mysterious Stranger],2354,10,0x0100010e;0x0100010f;0x01000118;0x01000119;0x0100011a;0x0100011b;0x0100011c;0x0100011d;0x0100011e;0x0100011f,0:5;1:5,UNKNOWN,stay_close,0,12,1,,be_careful,anytime,2,20,unarmed,whomever,,,100,0
+126,[Dunton],1235,0,,,UNKNOWN,,10,20,1,,,,3000,30000,,,,,90,25
+127,[NCR Rangers],2447,0,,,RANGED_PREFERENCE,on_your_own,10,20,1,tourniquet,be_careful,stims_when_hurt_lots,5,4,ranged_over_melee,closest,,,90,25
+128,[Mobsters],2271,0,,,UNKNOWN,random,10,20,1,,be_careful,,3000,5,,closest,,,90,30
+129,[Masters Army],2098,0,,,RANGED_PREFERENCE,on_your_own,10,20,1,,be_careful,,3000,5,ranged_over_melee,closest,,,90,25
+130,[Alien],82,2,0x01000162;0x01000220,16:2,SPECIES_CANDIDATE,,10,20,1,,,,300,300,,,,,100,0
+131,[Mean Deathclaw],2142,0,,,SPECIES_CANDIDATE,,10,20,1,,,,3000,30000,,weakest,,,90,0
+132,[Floater],1518,0,,,SPECIES_CANDIDATE,,10,20,1,,,,3000,30000,,,,,90,0
+133,[Centaur],701,0,,,SPECIES_CANDIDATE,charge,10,20,1,never,,,5,30000,unarmed,closest,,,90,0
+134,[Enclave Patrol],1355,3,0x01000123;0x01000124;0x010001ed,0:2;1:1,UNKNOWN,,10,10,1,,be_sure,,10,25,,,,,90,25
+135,[Merc Captain],2183,1,0x01000166,0:1,DISTANCE_PREFERENCE,snipe,10,20,1,,be_careful,,3,3,ranged_over_melee,closest,,,90,25
+136,[Merc Raider],2227,2,0x01000167;0x01000168,0:2,RANGED_PREFERENCE,on_your_own,10,20,1,,be_careful,,3,3,ranged_over_melee,whomever,,,90,25
+137,[Shadow_Who_Walks],7338,1,0x01000169,0:1,UNKNOWN,,10,20,1,,,,3,3,,weakest,,,90,0
+138,[The Dragon],7768,2,0x01000114;0x0100018b,0:2,CHARGE_PREFERENCE,charge,10,10,10,never,,,10,5000,,closest,none,,10,30
+139,[LoPan],2018,2,0x01000115;0x0100018c,0:2,UNKNOWN,,10,10,10,,,,10,5000,,,berserk,,10,30
+140,[Redding Miner],7000,0,,,UNKNOWN,,10,10,10,bleeding,,,10,5000,,closest,none,,10,15
+141,[Kaga],1850,0,,,SCRIPT_EXCEPTION_CANDIDATE,,10,30,10,,,,10,5000,,,none,,10,50
+142,[End_Boss],1396,1,0x01000120,18:1,SCRIPT_EXCEPTION_CANDIDATE,on_your_own,0,10,0,never,be_careful,,5,5,,closest,none,,10,15
+143,[Dumar],1195,0,,,UNKNOWN,,10,10,10,,,,10,5000,,,none,,10,15
+144,[Fire_Geckos],1478,0,,,SPECIES_CANDIDATE,,10,10,10,,,,10,5000,,,none,,10,15
+145,[Crazed Robot],865,0,,,ROBOT_CANDIDATE,,0,10,0,never,,,10,5000,,whomever,none,blind,10,30
+146,[Rat God],6871,0,,,SPECIES_CANDIDATE,,0,10,0,never,,,4,5000,,closest,none,,10,30
+147,[Tough Merchant],8075,0,,,CIVILIAN_CANDIDATE,,10,10,10,tourniquet,always,,10,5000,,closest,none,,10,15
+148,[Crazy Addict],909,0,,,UNKNOWN,,10,10,10,,,,10,5000,,,none,,10,15
+149,[Algernon],42,0,,,UNKNOWN,,10,10,10,,,,10,5000,,,none,,10,15
+150,[Oz7],2533,0,,,UNKNOWN,,10,10,10,,,,10,5000,,,none,,10,15
+151,[Oz9],2573,0,,,UNKNOWN,,10,10,10,,,,10,5000,,,none,,10,15
+152,[Badger],284,0,,,UNKNOWN,,10,10,10,,,,10,5000,,,none,,10,15
+153,[Shi],7379,1,0x010001de,0:1,UNKNOWN,,10,10,35,tourniquet,,,10,5000,,closest,none,,10,15
+154,[Chip],785,0,,,UNKNOWN,,10,10,10,,,,10,5000,,,none,,10,15
+155,[Ryan],7167,0,,,UNKNOWN,,10,10,10,tourniquet,,,10,2,,weakest,none,"blind, crippled_arms",10,15
+156,[Shi Guard],7421,10,0x01000181;0x01000182;0x01000183;0x01000184;0x01000185;0x01000186;0x01000187;0x01000188;0x01000189;0x0100018a,0:10,DISTANCE_PREFERENCE,snipe,0,12,10,tourniquet,be_careful,stims_when_hurt_lots,10,2,ranged_over_melee,closest,none,blind,10,25
+157,[Elron],1275,0,,,UNKNOWN,,10,10,10,,,,10,5000,,,none,,10,15
+158,[Elron Guard],1315,0,,,UNKNOWN,,10,10,10,,,,10,5000,,,none,,10,15
+159,[Ron Cruz],7127,0,,,UNKNOWN,,10,10,10,,,,10,5000,,,none,,10,15
+160,[Nikki Goldman],2493,0,,,UNKNOWN,,10,10,10,,,,10,5000,,,none,,10,15
+161,[Punk],6787,0,,,UNKNOWN,,10,10,10,tourniquet,be_sure,,5,10,no_pref,weakest,none,,10,15
+162,[Khan],1930,0,,,RANGED_PREFERENCE,charge,10,10,10,never,always,anytime,20,6,ranged_over_melee,closest,none,blind,10,15
+163,[Tough Khan],8029,0,,,UNKNOWN,random,50,50,1,never,always,stims_when_hurt_little,10,5000,no_pref,closest,none,,100,30
+164,[PARTY DOGMEAT AGRESSIVE],3563,0,,,PARTY_PREFERENCE,charge,10,10,10,never,no_pref,clean,10,5000,unarmed,whomever_attacking_me,aggressive,"crippled, blind",10,15
+165,[PARTY DOGMEAT BERSERK],3611,0,,,PARTY_PREFERENCE,charge,10,10,10,never,no_pref,clean,10,5000,unarmed,closest,berserk,"crippled, blind",10,15
+166,[PARTY DOGMEAT COWARD],3659,0,,,PARTY_PREFERENCE,stay_close,10,10,10,not_feeling_good,no_pref,clean,10,5000,unarmed,closest,coward,"crippled, blind",10,15
+167,[PARTY DOGMEAT CUSTOM],3707,7,0x01000156;0x01000157;0x01000158;0x01000159;0x0100015a;0x0100015b;0x0100015c,11:7,PARTY_PREFERENCE,charge,10,10,10,tourniquet,no_pref,clean,10,5000,unarmed,whomever_attacking_me,custom,"crippled, blind",10,15
+168,[PARTY DOGMEAT DEFENSIVE],3755,0,,,PARTY_PREFERENCE,stay_close,10,10,10,tourniquet,no_pref,clean,10,5000,unarmed,whomever_attacking_me,defensive,"crippled, blind",10,15
+169,[PARTY PARIADOG AGRESSIVE],5483,0,,,PARTY_PREFERENCE,,10,10,10,,,,10,5000,,,none,,10,0
+170,[PARTY PARIADOG BERSERK],5523,0,,,PARTY_PREFERENCE,,10,10,10,,,,10,5000,,,none,,10,0
+171,[PARTY PARIADOG COWARD],5563,0,,,PARTY_PREFERENCE,,10,10,10,,,,10,5000,,,none,,10,0
+172,[PARTY PARIADOG CUSTOM],5603,0,,,PARTY_PREFERENCE,,10,10,10,,,,10,5000,,,none,,10,0
+173,[PARTY PARIADOG DEFENSIVE],5643,0,,,PARTY_PREFERENCE,,10,10,10,,,,10,5000,,,none,,10,0
+174,[Robot Turret],7083,0,,,ROBOT_CANDIDATE,stay,0,15,0,never,,,1,5000,,closest,none,"blind, crippled_arms",100,25
+175,[Navarro Guard],2400,0,,,RANGED_PREFERENCE,on_your_own,10,10,10,tourniquet,sometimes,stims_when_hurt_lots,2,3,ranged_over_melee,closest,none,,10,25
+176,[Gun Turret],1809,0,,,ROBOT_CANDIDATE,,10,10,10,,,,20,5000,,closest,-1,,10,0
+177,[The Brain],7726,0,,,UNKNOWN,,0,15,0,never,,,10,5000,,weakest,none,,100,25
+178,[Brahmin - Wimpy],537,0,,,SPECIES_CANDIDATE,,80,10,10,coward,,,10,5000,,,none,,10,15
+179,[Addict - Wimpy],1,0,,,UNKNOWN,,90,10,100,coward,,,10,5000,,,coward,,10,15
+180,[Peasant - No Move],6488,0,,,CIVILIAN_CANDIDATE,stay,10,10,10,never,,,10,5000,,,none,,10,15
+181,[Caravan Guard],661,0,,,UNKNOWN,,10,10,10,,,,10,5000,,,-1,,10,15
+182,[Caravan Driver],621,0,,,UNKNOWN,,10,10,10,,,,10,5000,,,-1,,10,15
+183,[Peasant - Kamakazi],6444,0,,,CIVILIAN_CANDIDATE,on_your_own,0,20,0,never,always,,10,2,,closest,none,,100,25
+184,[Primitive - Coward],6657,0,,,CIVILIAN_CANDIDATE,,10,10,10,coward,,,10,5000,,,coward,,10,15
+185,[Primitive - Kamakazi],6698,0,,,UNKNOWN,on_your_own,0,20,0,never,always,anytime,10,2,no_pref,whomever,none,blind,100,25
+186,[Dog - Tough],1077,0,,,SPECIES_CANDIDATE,,10,10,10,,,,10,5000,,,-1,,10,0
+187,[PARTY KITSUNE BERSERK],8337,0,,,PARTY_PREFERENCE,charge,10,12,10,never,always,anytime,10,5,melee_over_ranged,closest,berserk,"crippled, blind",45,35
+188,[PARTY KITSUNE AGGRESSIVE],8289,0,,,PARTY_PREFERENCE,on_your_own,10,12,10,tourniquet,sometimes,stims_when_hurt_lots,10,5,no_pref,closest,aggressive,"crippled, blind",45,35
+189,[PARTY KITSUNE DEFENSIVE],8481,0,,,PARTY_PREFERENCE,stay_close,10,12,10,tourniquet,be_careful,stims_when_hurt_lots,10,5,ranged_over_melee,whomever_attacking_me,defensive,"crippled, blind",45,35
+190,[PARTY KITSUNE COWARD],8385,0,,,PARTY_PREFERENCE,snipe,10,12,10,tourniquet,sometimes,stims_when_hurt_little,10,10,no_pref,closest,coward,"crippled, blind",45,35
+191,[PARTY KITSUNE CUSTOM],8433,6,0x010001f6;0x010001fc;0x010001fd;0x010001fe;0x010001ff;0x01000200,1:6,PARTY_PREFERENCE,charge,10,12,10,tourniquet,be_careful,stims_when_hurt_lots,10,5,unarmed,strongest,custom,"crippled, blind",75,35
+192,[PARTY CATJULES BERSERK],8577,0,,,PARTY_PREFERENCE,charge,10,12,10,never,always,anytime,10,5,melee_over_ranged,closest,berserk,"crippled, blind",45,35
+193,[PARTY CATJULES AGGRESSIVE],8529,0,,,PARTY_PREFERENCE,on_your_own,10,12,10,tourniquet,sometimes,stims_when_hurt_lots,10,5,no_pref,closest,aggressive,"crippled, blind",45,35
+194,[PARTY CATJULES DEFENSIVE],8721,0,,,PARTY_PREFERENCE,stay_close,10,12,10,tourniquet,be_careful,stims_when_hurt_lots,10,5,ranged_over_melee,whomever_attacking_me,defensive,"crippled, blind",45,35
+195,[PARTY CATJULES COWARD],8625,0,,,PARTY_PREFERENCE,snipe,10,12,10,tourniquet,sometimes,stims_when_hurt_little,10,10,no_pref,closest,coward,"crippled, blind",45,35
+196,[PARTY CATJULES CUSTOM],8673,6,0x010001f8;0x01000206;0x01000207;0x01000208;0x01000209;0x0100020a,0:6,PARTY_PREFERENCE,stay_close,10,12,10,tourniquet,be_careful,stims_when_hurt_lots,10,5,ranged_over_melee,strongest,custom,"crippled, blind",75,35
+197,[PARTY DEX BERSERK],8817,0,,,PARTY_PREFERENCE,charge,10,12,10,never,always,anytime,10,5,melee_over_ranged,closest,berserk,"crippled, blind",45,35
+198,[PARTY DEX AGGRESSIVE],8769,0,,,PARTY_PREFERENCE,on_your_own,10,12,10,tourniquet,sometimes,stims_when_hurt_lots,10,5,no_pref,closest,aggressive,"crippled, blind",45,35
+199,[PARTY DEX DEFENSIVE],8961,0,,,PARTY_PREFERENCE,stay_close,10,12,10,tourniquet,be_careful,stims_when_hurt_lots,10,5,ranged_over_melee,whomever_attacking_me,defensive,"crippled, blind",45,35
+200,[PARTY DEX COWARD],8865,0,,,PARTY_PREFERENCE,snipe,10,12,10,tourniquet,sometimes,stims_when_hurt_little,10,10,no_pref,closest,coward,"crippled, blind",45,35
+201,[PARTY DEX CUSTOM],8913,6,0x010001f7;0x01000201;0x01000202;0x01000203;0x01000204;0x01000205,0:6,PARTY_PREFERENCE,stay_close,10,12,10,tourniquet,be_careful,stims_when_hurt_lots,10,5,ranged_over_melee,strongest,custom,"crippled, blind",75,35
