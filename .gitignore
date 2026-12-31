@@ -37,6 +37,8 @@ build_launcher/
 dist/
 dist_*/
 *.spec
+!Fallout2_NextGen_Launcher.spec
+!launcher_nextgen/Fallout2_NextGen_Launcher.spec
 launcher_config.json
 
 !launcher_nextgen/presets/
