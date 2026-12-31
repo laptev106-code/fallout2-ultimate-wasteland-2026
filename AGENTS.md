@@ -72,12 +72,13 @@ After finishing any task, fix, audit, build, or stopping mid-way, **prepend** a 
 5. Дальше | <concrete next step and success criterion> | <held or handed-off write paths / locks>
 ```
 
-## 5. Closing Checklist After Any Task
-1. Prepend the 5-line passport to `Fallout.md §0` (never append at the bottom of `Fallout.md`).
-2. If game/mod code changed: update [PATCHES_REGISTRY.md](PATCHES_REGISTRY.md), [MASTER_CHANGELOG.md](MASTER_CHANGELOG.md), your row in [NEXT_PATCH.md](NEXT_PATCH.md), and (when applicable) [Docs/SYSTEM_MAP_AND_STATE.md](Docs/SYSTEM_MAP_AND_STATE.md) and reviewed [Docs/PATCH_INPUTS.json](Docs/PATCH_INPUTS.json).
-3. Record new ideas/variants in [IDEAS_BACKLOG.md](IDEAS_BACKLOG.md) and decisions/revisions/open questions in [Docs/DECISIONS_AND_QUESTIONS.md](Docs/DECISIONS_AND_QUESTIONS.md).
-4. **Archive, never delete:** check incoming links, scripts, open `TESTING` tasks, and packaging first; move via `git mv` into `Docs/_archive_unused/YYYY-MM/<category>/` and log in [ARCHIVE_INDEX.md](Docs/_archive_unused/ARCHIVE_INDEX.md).
-5. Run `tools/check_patch_board.py` and `tools/check_docs_health.py` (`--stage` for staging; `--release` + independent release tests before release).
+## 5. Mandatory Completion Gate (Hard Rule Before Reporting Done)
+No task, fix, audit handoff, or work-stop is complete until ALL steps below are done (the owner does not need to remind the agent):
+1. **5-Line Handoff Passport (mandatory):** Prepend the 5-line passport (Section 4) to the very top of `Fallout.md §0` (never append at the bottom of `Fallout.md`). *(Skip only for pure quick Q&A that changes no files and creates no handoff state.)*
+2. **Automated Health Gate (mandatory):** Run `tools/check_docs_health.py --strict` (and `tools/check_patch_board.py`; `--stage` for staging; `--release` + independent release tests before release) and confirm `0 ERRORS` before writing your final reply.
+3. If game/mod code changed: update [PATCHES_REGISTRY.md](PATCHES_REGISTRY.md), [MASTER_CHANGELOG.md](MASTER_CHANGELOG.md), your row in [NEXT_PATCH.md](NEXT_PATCH.md), and (when applicable) [Docs/SYSTEM_MAP_AND_STATE.md](Docs/SYSTEM_MAP_AND_STATE.md) and reviewed [Docs/PATCH_INPUTS.json](Docs/PATCH_INPUTS.json).
+4. Record new ideas/variants in [IDEAS_BACKLOG.md](IDEAS_BACKLOG.md) and decisions/revisions/open questions in [Docs/DECISIONS_AND_QUESTIONS.md](Docs/DECISIONS_AND_QUESTIONS.md).
+5. **Archive, never delete:** check incoming links, scripts, open `TESTING` tasks, and packaging first; move via `git mv` into `Docs/_archive_unused/YYYY-MM/<category>/` and log in [ARCHIVE_INDEX.md](Docs/_archive_unused/ARCHIVE_INDEX.md).
 6. Never include `patch098.dat`, `patch099.dat`, `UWE_Analytics/`, keys, saves, or backups in Git, patches, or installers. Push only explicit scoped paths when authorized, then verify remote SHA.
 
 ## 6. Live Playtest Intake Protocol (Alt-Tab Queue)
