@@ -1,7 +1,7 @@
 # ⚡ NEXTGEN LAUNCHER: ЭТАЛОННАЯ АРХИТЕКТУРНАЯ КАРТА & ДИЗАЙН-КОДЕКС (2026)
 # FALLOUT 2: ULTIMATE WASTELAND EDITION // PIP-BOY 2000 PLUS
 
-> **Статус документа:** Генеральный архитектурный стандарт, дизайн-система и неизменяемые инварианты лаунчера  
+> **Статус документа:** Архитектурный стандарт, дизайн-система и базовые инварианты лаунчера (обновлён `2026-12-31`: актуальный движок `sFall 5.1.5.1`, WebP-ассеты из `FIX-205/206`, инварианты `LimitFPS=0` / `ProcessorIdle=1` / `SCALE_2X=0` по `DEC-003`; актуальное состояние и связи см. в [SYSTEM_MAP_AND_STATE.md](SYSTEM_MAP_AND_STATE.md))  
 > **Роль:** Главный разработчик (Lead / CTO) и UI/UX Архитектор  
 > **Исполняемый файл:** `Fallout2_NextGen_Launcher.exe` (Standalone PyInstaller PE-бинарник, x64)  
 > **Движок интерфейса:** Microsoft Edge WebView2 (Chromium Embedded) + Native Win32 API  
@@ -70,7 +70,7 @@ flowchart TD
     end
 
     subgraph Game_Engines ["Fallout 2 Game Profiles"]
-        Bridge --> Profile1["Fallout2_Gameplay\n(sfall v4.4.8 DX9 + 36 Mods + EcCo)"]
+        Bridge --> Profile1["Fallout2_Gameplay\n(sfall v5.1.5.1 DX9 + EcCo + UWE)"]
         Bridge --> Profile2["Fallout2_HD\n(SDL2 CE + Dustlight Dynamic Rays)"]
     end
 ```
@@ -154,7 +154,7 @@ flowchart TD
 > **КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО** затирать или игнорировать каноничные инженерные параметры сборки. Метод save_config() ОБЯЗАН принудительно фиксировать:
 > 1. o2tweaks.ini -> highlighting=0 (СТРОГО 0! Подсветка передана монопольно в gl_highlighting.int и gl_highlighting.ini для исключения двойного цикла и мерцания).
 > 2. 2_res.ini -> EXTRA_WIN_MSG_CHECKS=1 (прокачка оконных сообщений), CPU_USAGE_FIX=0 (защита от двойного засыпания потока с sfall).
-> 3. ddraw.ini -> LimitFPS=1 (или выбор FPS Lock), OverrideArtCacheSize=1 (261 МБ арт-кэш в RAM), AnimationsAtOnceLimit=64, TimeLimit=-3, AllowUnsafeScripting=2, EnableMusicInDialogue=1, ExpandInventory=1.
+> 3. `ddraw.ini` -> `LimitFPS=0` (пересмотрено по `DEC-002 -> DEC-003`, без программного троттлинга `LimitFPS=1`), `ProcessorIdle=1`, `OverrideArtCacheSize=1` (261 МБ арт-кэш в RAM), `AnimationsAtOnceLimit=64`, `TimeLimit=-3`, `AllowUnsafeScripting=2`, `EnableMusicInDialogue=1`, `ExpandInventory=1`. В `f2_res.ini`: `SCALE_2X=0`, `SCR_WIDTH >= 1280`, `SCR_HEIGHT >= 720` (`DEC-003`/`DEC-004`).
 > **ПРАВИЛО РАЗРАБОТКИ:** Любая новая системная настройка INI ОБЯЗАНА сразу прописываться в словарях save_config() в launcher_nextgen/main.py с последующей пересборкой бинарника лаунчера через PyInstaller.
 
 ## 5. ПРОЦЕДУРА ВНЕСЕНИЯ ИЗМЕНЕНИЙ И ВЕРИФИКАЦИИ (CHECKLIST)
@@ -188,4 +188,4 @@ flowchart TD
 
 ### Дополнение FIX-152–157
 
-Протокол и восстановление: [LAUNCHER_UPDATE_PROTOCOL.md](Docs/LAUNCHER_UPDATE_PROTOCOL.md). Матрица настроек: [LAUNCHER_SETTINGS_MATRIX.md](Docs/LAUNCHER_SETTINGS_MATRIX.md). Каталог считает данные из базы и удерживает фокус в модальном окне; архивы сейвов разделены по профилям.
+Протокол и восстановление: [LAUNCHER_UPDATE_PROTOCOL.md](LAUNCHER_UPDATE_PROTOCOL.md). Матрица настроек: [LAUNCHER_SETTINGS_MATRIX.md](LAUNCHER_SETTINGS_MATRIX.md). Каталог считает данные из базы и удерживает фокус в модальном окне; архивы сейвов разделены по профилям.

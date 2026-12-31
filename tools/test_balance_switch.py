@@ -19,13 +19,14 @@ sys.path.insert(0, str(ROOT / "tools"))
 import update_scope as scope
 import updater
 import main as launcher_main
+from _uwe_paths import resolve_game_root
 from engine_full_audit import build_profile_vfs, extract_dat2_file, read_dat2_directory
 from deep_balance_audit import _procedures
 
 CANON_ORDER = ROOT / "installer/release_defaults/Fallout2_Gameplay/mods/mods_order.txt"
 CANON_INI = ROOT / "installer/release_defaults/Fallout2_Gameplay/mods/rpg_balance_2026.ini"
 CHECKSUMS_PATH = ROOT / "launcher_nextgen/checksums.json"
-LIVE_ROOT = Path(r"E:\Games\Fallout2_Ultimate")
+LIVE_ROOT = resolve_game_root()
 LIVE_GP = LIVE_ROOT / "Fallout2_Gameplay"
 
 

@@ -1,4 +1,4 @@
-# Status HUD, Bleeding, Weapon Glow & Gifted Cadence (Standalone)
+# [ТЕСТИРУЕТСЯ] Status HUD, Bleeding, Weapon Glow & Gifted Cadence (Standalone)
 
 Состав папки (автономный мод для Fallout 2 RPU/UWE Gameplay на `sFall 5.1.5.1`, без EXE лаунчера и без чужих игровых данных):
 

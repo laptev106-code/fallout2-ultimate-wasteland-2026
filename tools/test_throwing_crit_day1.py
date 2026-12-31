@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """Deterministic boundary tests for FIX-219 Day-1 critical cap in gl_throwing_bonus."""
 
+import argparse
 import hashlib
 import sys
 import zlib
 from pathlib import Path
 
-sys.path.insert(0, r"E:\FALLOUT Ult pjt\tools")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _uwe_paths import REPO_ROOT, resolve_gameplay_dir
 from engine_full_audit import read_dat2_directory
 
-ROOT = Path(r"E:\FALLOUT Ult pjt")
-LIVE = Path(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay")
+ROOT = REPO_ROOT
+LIVE = resolve_gameplay_dir()
 SSL = ROOT / "tools/_pbs_fork/gl_throwing_bonus.ssl"
 INT = ROOT / "tools/_pbs_fork/gl_throwing_bonus.int"
 DAT = LIVE / "mods/ecco_top_compat.dat"
@@ -61,6 +63,13 @@ def sim_roll_chain(
 
 
 def main() -> None:
+    global LIVE, DAT
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--gameplay", default=None, help="Explicit Fallout2_Gameplay directory")
+    args = parser.parse_args()
+    if args.gameplay:
+        LIVE = resolve_gameplay_dir(args.gameplay)
+        DAT = LIVE / "mods/ecco_top_compat.dat"
     # 1. Source & compiled INT match winning entry in ecco_top_compat.dat
     assert SSL.is_file() and INT.is_file(), "Missing gl_throwing_bonus source or .int"
     src = SSL.read_text("utf-8")

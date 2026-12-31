@@ -391,7 +391,7 @@ def test_ai_guards() -> None:
     print("PASS: AI throwing guards (HOOK_CANUSEWEAPON semantics)")
 
 
-def test_source_invariants() -> None:
+def test_source_invariants(gameplay_dir=None) -> None:
     root = pathlib.Path(__file__).resolve().parent.parent
     cb_ssl = (root / "standalone_mods/combat_ballistics/scripts/gl_combat_ballistics.ssl").read_text(encoding="utf-8", errors="replace")
     ai_ssl = (root / "standalone_mods/combat_ballistics/scripts/gl_pbs_ai.ssl").read_text(encoding="utf-8", errors="replace")
@@ -421,13 +421,13 @@ def test_source_invariants() -> None:
     # P2-03: Verify compiled INT artifacts inside live combat_ballistics.dat + dist mirror + VFS order awareness.
     sys.path.insert(0, str(root / "tools"))
     import engine_full_audit as efa
+    from _uwe_paths import resolve_gameplay_dir
     import hashlib
-    gp_mods = pathlib.Path(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods")
+    gp_mods = resolve_gameplay_dir(gameplay_dir) / "mods"
     live_dat = gp_mods / "combat_ballistics.dat"
     dist_dat = root / "standalone_mods/combat_ballistics/dist/combat_ballistics.dat"
-    assert live_dat.is_file() and dist_dat.is_file()
+    assert live_dat.is_file(), f"Missing live DAT: {live_dat}"
     live_bytes = live_dat.read_bytes()
-    assert live_bytes == dist_dat.read_bytes(), "Live and dist combat_ballistics.dat differ!"
     d = efa.read_dat2_directory(str(live_dat))
     assert len(d) == 22, f"Expected 22 entries in combat_ballistics.dat, got {len(d)}"
     for rel_int in (
@@ -448,15 +448,24 @@ def test_source_invariants() -> None:
     mods_order = (gp_mods / "mods_order.txt").read_text(encoding="utf-8", errors="replace").splitlines()
     active = [ln.strip().lower() for ln in mods_order if ln.strip() and not ln.strip().startswith(";")]
     vfs_state = "ACTIVE" if "combat_ballistics.dat" in active else "COMMENTED_OUT_IN_MODS_ORDER"
+    assert dist_dat.is_file(), (
+        f"Live DAT OK ({hashlib.sha256(live_bytes).hexdigest()[:12]}, 22 entries, VFS={vfs_state}), "
+        f"but dist mirror is missing: {dist_dat} (do not fake PASS when dist mirror is absent)"
+    )
+    assert live_bytes == dist_dat.read_bytes(), "Live and dist combat_ballistics.dat differ!"
     print(f"PASS: compiled INTs, DAT mirror ({hashlib.sha256(live_bytes).hexdigest()[:12]}), 22 entries, VFS={vfs_state}")
 
 
 def main() -> int:
+    import argparse
+    parser = argparse.ArgumentParser(description="Verify UWE throwing ballistics and DAT artifacts")
+    parser.add_argument("--gameplay", default=None, help="Explicit Fallout2_Gameplay directory")
+    args = parser.parse_args()
     test_spear_3010_pairs()
     test_exact_scenarios()
     test_fix210_gecko()
     test_ai_guards()
-    test_source_invariants()
+    test_source_invariants(args.gameplay)
     print("ALL THROWING BALLISTICS TESTS PASSED")
     return 0
 

@@ -4,7 +4,8 @@
 > **Статус:** единая рабочая карта этапов (код игры и настройки в рамках составления карты не менялись).
 > **Эталон:** `E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\` (`version.json = 1.1.5`, `checksums.json = 0de84268cb38`, `138/138 OK`, `RELEASE_HOLD: YES`).
 > **Базовый принцип владельца:** сначала добиваем найденные баги и технические хвосты, потом делаем новые надстройки.
-> **Связанные документы:** [NEXT_PATCH.md](../NEXT_PATCH.md), [IDEAS_BACKLOG.md](../IDEAS_BACKLOG.md), [DOCS_INDEX.md](../DOCS_INDEX.md), [PLAYTEST_FIX_QUEUE_20261230_RU.md](PLAYTEST_FIX_QUEUE_20261230_RU.md).
+> **Связанные документы:** [NEXT_PATCH.md](../NEXT_PATCH.md), [DECISIONS_AND_QUESTIONS.md](DECISIONS_AND_QUESTIONS.md), [SYSTEM_MAP_AND_STATE.md](SYSTEM_MAP_AND_STATE.md), [IDEAS_BACKLOG.md](../IDEAS_BACKLOG.md), [DOCS_INDEX.md](../DOCS_INDEX.md), [PLAYTEST_FIX_QUEUE_20261230_RU.md](PLAYTEST_FIX_QUEUE_20261230_RU.md).
+> **Роль файла:** единый источник очерёдности этапов, зависимостей и критериев перехода (`AGENTS.md §2`). Принятые/пересмотренные решения живут в [DECISIONS_AND_QUESTIONS.md](DECISIONS_AND_QUESTIONS.md), текущий статус задач окна в [NEXT_PATCH.md](../NEXT_PATCH.md).
 
 ---
 
@@ -175,6 +176,6 @@
 
 ## Правило сопровождения карты
 
-- **Проверенный нюанс на будущее (найден при сборке справочника `UWE vs RPU`):** клавиша `G` указана одновременно в приказах отряду (обыск трупов) и в быстром подборе предметов с земли (`QuickPickup`). При следующем касании `gl_quick_pickup.ssl` / `party_orders` проверить, не конфликтует ли нажатие `G` вне боя.
-- Новые идеи и решения фиксируются в [IDEAS_BACKLOG.md](../IDEAS_BACKLOG.md), факты выполнения в `Fallout.md §0`, `NEXT_PATCH.md`, `PATCHES_REGISTRY.md` и `MASTER_CHANGELOG.md`.
+- **Закрытый нюанс по клавише `G` (`DEC-006`):** в `FIX-217`/`FIX-219` `QuickPickup` переведён на `Hotkey=0` (кнопка HUD, клавиша `G` оставлена `party_orders.ini`); осталось синхронизировать текст пользовательского гайда [UWE_VS_RPU_GUIDE_RU.md](UWE_VS_RPU_GUIDE_RU.md) (`DEC-022`).
+- Новые идеи и варианты фиксируются в [IDEAS_BACKLOG.md](../IDEAS_BACKLOG.md), решения и открытые вопросы в [DECISIONS_AND_QUESTIONS.md](DECISIONS_AND_QUESTIONS.md), факты выполнения в `Fallout.md §0` (5-строчный паспорт), `NEXT_PATCH.md`, `PATCHES_REGISTRY.md` и `MASTER_CHANGELOG.md`.
 - Не включать в публичную поставку `patch098.dat`, `patch099.dat`, `UWE_Analytics/`, сейвы, ключи и личные настройки.

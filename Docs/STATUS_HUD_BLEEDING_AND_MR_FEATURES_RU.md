@@ -56,7 +56,7 @@
   - `ecco_config\combat.ini` (`4 845` Б, `fa7e96639fad2849562853c45018cdc1f5b77bd4887ff74170c64902842f4550`): возвращены `melee_gore_dmg_normal=15` и `melee_gore_dmg_maximum=40` в `[DEATHANIM]`.
 - Без изменений с `r2`/`r1`: `combat_ballistics.dat` (`30428d6bb01a`), `ecco_top_compat.dat` (`56db372eb768`), `qa_ecCo_apcost_fix.dat` (`c82c90cffdd5`), `qa_medicine_nagor_revive.dat` (`ccd7f64af18c`), `mods\status_hud_bleeding.ini` (`bac9ec670f0d`).
 - Проверка `patch098.dat` (`Fallout2_Gameplay\patch098.dat`, `300a1bf73a04`) и `patch099.dat` (`Fallout2_Gameplay\patch099.dat`, `18ff859a100b`): коллизий имён с нашими 5 архивами нет; в релиз, состав `1.1.4` и лаунчер не включаются.
-- Доставка `1.1.3 -> 1.1.4` (автообновление через `ini_defaults`/`config_defaults`/`order_defaults`, ручной PS1, автономный модпак `standalone_mods/status_hud_bleeding/README_RU.md`, чистый установщик) сведена в [Docs/PATCH_INPUTS_1_1_4_DRAFT.json](PATCH_INPUTS_1_1_4_DRAFT.json).
+- Доставка `1.1.3 -> 1.1.4` (автообновление через `ini_defaults`/`config_defaults`/`order_defaults`, ручной PS1, автономный модпак `standalone_mods/status_hud_bleeding/README_RU.md`, чистый установщик) сведена в [PATCH_INPUTS_1_1_4_DRAFT.json](_archive_unused/2026-12/release_manifests/PATCH_INPUTS_1_1_4_DRAFT.json).
 
 ## 4. Откат
 

@@ -27,7 +27,7 @@
 | Локальный кандидат `RC2` (только на домашнем ПК) | `E:\Projects\Fallout2_Dist\Candidates\v1.1.4_RC2\` | Закрывает `25/25` замечаний аудита `Dot`, но **держит `RELEASE_HOLD: YES`** из-за живых багов №1 и №2 ниже |
 | Живая игра на домашнем ПК | `E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\` (`RC1`, EXE `0eca492fd070...`, `combat_ballistics.dat 30428d6bb01a...`) | Плюс локальная телеметрия `patch099.dat` (`UWE_Analytics/`) и `patch098.dat` (`gl_zzvicguard`) |
 
-Подробный отчёт по `RC2`: [Docs/REPORT_1_1_4_RC2_RU.md](REPORT_1_1_4_RC2_RU.md). Ведомость изменений `RC2`: [Docs/PATCH_INPUTS_1_1_4_RC2.json](PATCH_INPUTS_1_1_4_RC2.json).
+Подробный отчёт по `RC2`: [Docs/REPORT_1_1_4_RC2_RU.md](REPORT_1_1_4_RC2_RU.md). Ведомость изменений `RC2`: [PATCH_INPUTS_1_1_4_RC2.json](_archive_unused/2026-12/release_manifests/PATCH_INPUTS_1_1_4_RC2.json).
 
 ---
 

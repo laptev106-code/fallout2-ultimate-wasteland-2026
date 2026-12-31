@@ -3,7 +3,8 @@
 > **Purpose:** Single living ledger so **zero ideas, owner decisions, or deferred fixes are ever lost** across chats, branches, or agents (`Antigravity` / `Astra` / `Codex` / `Dot`).
 > **Rule:** Whenever a new idea, rejection, or follow-up arises in chat or audit, append one line here immediately with `ID | Date | Status | Source/Doc | Summary`.
 > **Status tags:** `PRIORITY-1` | `PRIORITY-2` | `BLOCKER-1.1.4` | `TESTING` | `PLANNED` | `EXTERNAL-IMPORT` | `DONE` | `CANCELLED (reason)`
-> **Navigation:** [DOCS_INDEX.md](DOCS_INDEX.md) | [NEXT_PATCH.md](NEXT_PATCH.md) | [GEMINI.md](GEMINI.md) | [Fallout.md](Fallout.md)
+> **Role (`AGENTS.md §2`):** Ideas & variants bank (`A/B/C`) BEFORE promotion to work, plus links to resulting decisions/tasks. Active decisions/revisions/rejections live in [Docs/DECISIONS_AND_QUESTIONS.md](Docs/DECISIONS_AND_QUESTIONS.md); stage order lives in [Docs/MASTER_ROADMAP_IMPLEMENTATION_MAP_RU.md](Docs/MASTER_ROADMAP_IMPLEMENTATION_MAP_RU.md); live task status lives on [NEXT_PATCH.md](NEXT_PATCH.md).
+> **Navigation:** [DOCS_INDEX.md](DOCS_INDEX.md) | [NEXT_PATCH.md](NEXT_PATCH.md) | [Docs/DECISIONS_AND_QUESTIONS.md](Docs/DECISIONS_AND_QUESTIONS.md) | [Docs/SYSTEM_MAP_AND_STATE.md](Docs/SYSTEM_MAP_AND_STATE.md) | [GEMINI.md](GEMINI.md) | [Fallout.md](Fallout.md)
 
 ---
 
@@ -36,7 +37,7 @@
 
 | ID | Status | Source / Spec | Summary |
 | --- | --- | --- | --- |
-| `Q-1.1.4-REPAIRS` | `BLOCKER-1.1.4` | [UWE_114_REPAIRS_RU.md](Docs/UWE_114_REPAIRS_RU.md) | `R01` Merk Barter check (`scmerk.int` stat 15 -> skill 15), `R02` Dr. Troy bit 512 split (`vcdrtroy.int`), `R03` bag nested barter pricing repro, `R04` zero-charge item pricing repro. Verify before `1.1.4` release. |
+| `Q-1.1.4-REPAIRS` | `TESTING` (`DEC-018`) | [UWE_114_REPAIRS_RU.md](Docs/UWE_114_REPAIRS_RU.md) | `R01` Merk (`scmerk.int c7d28ad0e6b0` `80AA`), `R02` Dr. Troy (`bit 1024`), `R03/R04` bag/zero-charge barter (`ECO-BAG`/`ECO-Q0`) patched in `RC2`/`1.1.5`; live dialogue & barter check still pending (`DEC-018`). |
 | `Q-OWNER-1-MAP` | `DONE` | [Карта «Закон Пустоши»](Docs/WASTELAND_LAW_IMPLEMENTATION_MAP_RU.md) | 2026-12-30 02:03 UTC · Astra. Готова только карта. Реализация Q-OWNER-1 ожидает решения. |
 | `Q-OWNER-1` | `PRIORITY-1` | [MR_THEFT_STEALTH_LAW_AND_NONLETHAL_MASTER_AUDIT_RU.md](Docs/MR_THEFT_STEALTH_LAW_AND_NONLETHAL_MASTER_AUDIT_RU.md), [IMPLEMENTATION_MAP_DYNAMIC_THEFT_V1_3.md](Docs/IMPLEMENTATION_MAP_DYNAMIC_THEFT_V1_3.md), `S12`/`Q09` | Build implementation map FIRST for existing `dynamic_theft`: reliability & bug fixes, owners, witnesses, guard authority, civilian surrender without guards, fines, jail time & exit, Redding test, repeat offenses, old saves, city regressions. Keep future non-lethal brawls separate. |
 | `Q-OWNER-2` | `PRIORITY-2` | [MR_NONCOMBAT_SKILLS_AND_ECONOMY_AUDIT_RU.md](Docs/MR_NONCOMBAT_SKILLS_AND_ECONOMY_AUDIT_RU.md), [UWE_115_SYSTEMS_RU.md](Docs/UWE_115_SYSTEMS_RU.md), [UWE_115_QUESTS_RU.md](Docs/UWE_115_QUESTS_RU.md) | Build implementation map SECOND for non-combat skills & perks in 2 categories: (a) global game mechanics (`14` items, `S22-24` proposals), (b) quest/scene uses (`16` scenes + `10` rules). Include dependencies, delivery scope, acceptance criteria; do not duplicate theft work. |

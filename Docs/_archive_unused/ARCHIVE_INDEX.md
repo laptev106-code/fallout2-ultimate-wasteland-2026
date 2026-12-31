@@ -3,7 +3,7 @@
 > **Policy:** Nothing is deleted. Superseded audits, completed one-shot prompts, implemented design drafts, legacy Open Beta promo kits, and older `Fallout.md §0` entries are moved here intact (tracked files via `git mv` to preserve history).
 > **Back to active index:** [DOCS_INDEX.md](../../DOCS_INDEX.md) | [IDEAS_BACKLOG.md](../../IDEAS_BACKLOG.md) | [Fallout.md](../../Fallout.md)
 
-Total archived in `Docs/_archive_unused/2026-12/`: **44 files**, **2077.1 KB** (read only when checking historical rationale).
+Total archived in `Docs/_archive_unused/2026-12/`: **45 files**, **2159.5 KB** (read only when checking historical rationale).
 
 ## Archived Documents (`Docs/_archive_unused/2026-12/`)
 
@@ -53,6 +53,7 @@ Total archived in `Docs/_archive_unused/2026-12/`: **44 files**, **2077.1 KB** (
 | `release_manifests` | [PATCH_INPUTS_1_1_4_RC2.json](2026-12/release_manifests/PATCH_INPUTS_1_1_4_RC2.json) | `Docs/PATCH_INPUTS_1_1_4_RC2.json` | 5,692 B | Superseded 1.1.4 RC2 delta manifest (folded into 1.1.5) | `Docs/PATCH_INPUTS_1_1_5.json` |
 | `release_manifests` | [PATCH_INPUTS_1_1_5_AI.json](2026-12/release_manifests/PATCH_INPUTS_1_1_5_AI.json) | `Docs/PATCH_INPUTS_1_1_5_AI.json` | 2,124 B | Historical Astra AI-115 delta (folded into UNIFIED/WAVE2/WAVE3) | `Docs/PATCH_INPUTS_1_1_5.json` |
 | `sync_logs` | [FALLOUT_SYNC_LOG_2026_12_13_TO_26.md](2026-12/sync_logs/FALLOUT_SYNC_LOG_2026_12_13_TO_26.md) | `Fallout.md §0 (L113-L1015)` | 317,692 B | Verbatim rotation of older §0 sync log entries (2026-12-13..2026-12-26) | `Fallout.md` |
+| `sync_logs` | [FALLOUT_SYNC_LOG_2026_12_27_TO_29.md](2026-12/sync_logs/FALLOUT_SYNC_LOG_2026_12_27_TO_29.md) | `Fallout.md §0 (L63-L164)` | ~82 KB | Verbatim rotation of §0 sync log entries (2026-12-27..2026-12-30 02:56 UTC) | `Fallout.md` |
 
 ## Root Config Backups Moved to Gitignored `_old_files/root_backups_20261229/`
 

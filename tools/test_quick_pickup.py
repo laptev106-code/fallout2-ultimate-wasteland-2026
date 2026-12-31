@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
 """Static verification suite for FIX-213 Quick Pickup & Auto-Collect."""
 
+import argparse
 import configparser
 import hashlib
 import re
 import sys
 from pathlib import Path
 
-ROOT = Path(r"E:\FALLOUT Ult pjt")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _uwe_paths import REPO_ROOT, resolve_game_root, resolve_gameplay_dir
+
+ROOT = REPO_ROOT
+GAME_ROOT = resolve_game_root()
+GAMEPLAY_DIR = resolve_gameplay_dir()
 MOD = ROOT / "standalone_mods" / "quick_pickup"
 SSL = MOD / "scripts" / "gl_quick_pickup.ssl"
 INT = MOD / "scripts" / "gl_quick_pickup.int"
@@ -15,12 +21,17 @@ MSG_RU = MOD / "text" / "russian" / "game" / "quick_pickup.msg"
 MSG_EN = MOD / "text" / "english" / "game" / "quick_pickup.msg"
 README = MOD / "README_RU.md"
 
-INIS = [
-    ROOT / "balance_presets" / "rework_2026" / "mods" / "gl_qol_interface.ini",
-    ROOT / "installer" / "release_defaults" / "Fallout2_Gameplay" / "mods" / "gl_qol_interface.ini",
-    Path(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\gl_qol_interface.ini"),
-    Path(r"E:\Games\Fallout2_Ultimate\balance_presets\rework_2026\mods\gl_qol_interface.ini"),
-]
+
+def _build_ini_list(game_root: Path, gameplay_dir: Path) -> list[Path]:
+    return [
+        ROOT / "balance_presets" / "rework_2026" / "mods" / "gl_qol_interface.ini",
+        ROOT / "installer" / "release_defaults" / "Fallout2_Gameplay" / "mods" / "gl_qol_interface.ini",
+        gameplay_dir / "mods" / "gl_qol_interface.ini",
+        game_root / "balance_presets" / "rework_2026" / "mods" / "gl_qol_interface.ini",
+    ]
+
+
+INIS = _build_ini_list(GAME_ROOT, GAMEPLAY_DIR)
 
 REQUIRED_INI_KEYS = {
     "Enabled": "1",
@@ -209,7 +220,7 @@ def check_dat_and_vfs() -> None:
     sys.path.insert(0, str(ROOT / "tools"))
     from engine_full_audit import read_dat2_directory
 
-    dat = Path(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\qa_phase4_input.dat")
+    dat = GAMEPLAY_DIR / "mods" / "qa_phase4_input.dat"
     if not dat.is_file():
         fail(f"Missing winning DAT: {dat}")
     ents = read_dat2_directory(dat)
@@ -337,6 +348,14 @@ def check_behavioral_scenarios() -> None:
 
 
 def main() -> None:
+    global GAME_ROOT, GAMEPLAY_DIR, INIS
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--gameplay", default=None, help="Explicit Fallout2_Gameplay directory")
+    args = parser.parse_args()
+    if args.gameplay:
+        GAMEPLAY_DIR = resolve_gameplay_dir(args.gameplay)
+        GAME_ROOT = resolve_game_root(args.gameplay)
+        INIS = _build_ini_list(GAME_ROOT, GAMEPLAY_DIR)
     check_msgs()
     check_ssl()
     check_inis()

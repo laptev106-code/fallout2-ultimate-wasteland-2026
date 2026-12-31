@@ -1,13 +1,19 @@
 """Static verification for FIX-216 Round-1 Initiative probabilistic curve."""
+import argparse
 import pathlib
 import re
+import sys
 
-ROOT = pathlib.Path(r"E:\FALLOUT Ult pjt")
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from _uwe_paths import REPO_ROOT, resolve_gameplay_dir
+
+ROOT = REPO_ROOT
+GAMEPLAY = resolve_gameplay_dir()
 SSL = ROOT / "standalone_mods/combat_ballistics/scripts/gl_combat_ballistics.ssl"
 INIS = [
     ROOT / "standalone_mods/combat_ballistics/combat_ballistics.ini",
     ROOT / "installer/release_defaults/Fallout2_Gameplay/mods/combat_ballistics.ini",
-    pathlib.Path(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\combat_ballistics.ini"),
+    GAMEPLAY / "mods/combat_ballistics.ini",
 ]
 
 
@@ -68,6 +74,16 @@ def test_source_and_inis():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--gameplay", default=None, help="Explicit Fallout2_Gameplay directory")
+    args = parser.parse_args()
+    if args.gameplay:
+        GAMEPLAY = resolve_gameplay_dir(args.gameplay)
+        INIS = [
+            ROOT / "standalone_mods/combat_ballistics/combat_ballistics.ini",
+            ROOT / "installer/release_defaults/Fallout2_Gameplay/mods/combat_ballistics.ini",
+            GAMEPLAY / "mods/combat_ballistics.ini",
+        ]
     test_curve()
     test_source_and_inis()
     print("ALL INITIATIVE CURVE TESTS PASSED")

@@ -13,11 +13,11 @@ import sys
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _uwe_paths import REPO_ROOT, resolve_gameplay_dir
 from engine_full_audit import read_dat2_directory, build_profile_vfs, read_vfs_text
 
-PROFILE = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay"
-SSL_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                        "standalone_mods", "npc_variety", "scripts", "gl_npc_variety.ssl")
+PROFILE = str(resolve_gameplay_dir())
+SSL_PATH = str(REPO_ROOT / "standalone_mods" / "npc_variety" / "scripts" / "gl_npc_variety.ssl")
 
 def main():
     parser = argparse.ArgumentParser()
