@@ -19,6 +19,7 @@
 #define INI_FILE        "mods\\npc_variety.ini"
 #define SAVED_MAPS_KEY  "NV_MAPS6"
 #define LEGACY_MAPS_KEY "NV_MAPS5"
+#define DEFECT_MAPS_KEY "NV_FIX8"
 
 // Social / Role classes
 #define CLS_NONE        (0)
@@ -348,8 +349,13 @@ procedure is_hard_protected_fid(variable fidx, variable cls) begin
    return false;
 end
 
+procedure is_defective_fid(variable fidx) begin
+   return (fidx == NVFID_HMCMBL or fidx == NVFID_HMCMBR or fidx == NVFID_HMWAR2 or fidx == NVFID_NFCHL2 or fidx == NVFID_NMRAID or fidx == NVFID_NMBRSR or fidx == NVFID_NFD2GL or fidx == NVFID_NFDGLW);
+end
+
 // Legacy leaks from Vault 13/8, human sprites forced on Gecko ghouls, or nfmaxx on Vault City peasants
 procedure is_legacy_leak(variable fidx, variable m, variable ktype) begin
+   if (is_defective_fid(fidx)) then return true;
    if (ktype == KILL_TYPE_ghoul_kills) then begin
       if (fidx == NVFID_NFD2GL or fidx == NVFID_NFDGLW or fidx == NVFID_NMDGLW or fidx == NVFID_NMGHLW) then return true;
       return false;
@@ -726,7 +732,7 @@ procedure build_pool(variable m, variable cls, variable sidx, variable gender, v
 end
 
 procedure apply_variety_on_map begin
-   variable m, maps_done, legacy_maps, sanitize_only, is_rnd, elig_list, cr, pid, ktype, head_fid, orig_idx, sidx, cls;
+   variable m, maps_done, legacy_maps, defect_maps, sanitize_only, defect_only, deferred, is_rnd, elig_list, cr, pid, ktype, head_fid, orig_idx, sidx, cls;
    variable elig_cnt, cap_map, i, gender, is_cbt, is_met, is_lth, is_leak, stock_fid, pool, eff_cap, eff_keep;
    variable valid, min_used, best, j, cand_idx, ucnt, chosen, changed;
 
@@ -737,6 +743,8 @@ procedure apply_variety_on_map begin
    if (is_excluded_map(m)) then return;
 
    sanitize_only := 0;
+   defect_only := 0;
+   deferred := 0;
    is_rnd := is_random_encounter_map(m);
    if (is_rnd) then begin
       if (is_loading_game) then return;
@@ -746,9 +754,17 @@ procedure apply_variety_on_map begin
          maps_done := create_array(-1, 0);
          save_array(SAVED_MAPS_KEY, maps_done);
       end
-      if (get_array(maps_done, m) == 1) then return;
-
-      if (is_loading_game) then begin
+      defect_maps := load_array(DEFECT_MAPS_KEY);
+      if (defect_maps == 0) then begin
+         defect_maps := create_array(-1, 0);
+         save_array(DEFECT_MAPS_KEY, defect_maps);
+      end
+      if (get_array(maps_done, m) == 1) then begin
+         // One-time repair strictly for the 8 incomplete FIDs on previously visited maps.
+         if (get_array(defect_maps, m) == 1 or combat_is_initialized) then return;
+         defect_only := 1;
+         sanitize_only := 1;
+      end else if (is_loading_game) then begin
          // Only sanitize broken legacy leaks (human sprites on Gecko ghouls, Vault leaks, nfmaxx on VC peasants) on existing save load;
          // never randomly re-roll crowds during F5->F9 reload.
          legacy_maps := load_array(LEGACY_MAPS_KEY);
@@ -785,7 +801,8 @@ procedure apply_variety_on_map begin
 
    elig_cnt := len_array(elig_list);
    if (elig_cnt <= 0) then begin
-      if (not is_rnd and not is_loading_game) then set_array(maps_done, m, 1);
+      if (not is_rnd and not is_loading_game and not defect_only) then set_array(maps_done, m, 1);
+      if (not is_rnd) then set_array(defect_maps, m, 1);
       return;
    end
 
@@ -800,7 +817,15 @@ procedure apply_variety_on_map begin
       ktype := critter_kill_type(cr);
       orig_idx := obj_art_fid(cr) bwand 0xFFF;
       stock_fid := get_proto_data(pid, PROTO_FID) bwand 0xFFF;
-      is_leak := is_legacy_leak(orig_idx, m, ktype);
+      if (defect_only) then begin
+         is_leak := is_defective_fid(orig_idx);
+         if (is_leak and anim_busy(cr)) then begin
+            deferred := 1;
+            is_leak := false;
+         end
+      end else begin
+         is_leak := is_legacy_leak(orig_idx, m, ktype);
+      end
 
       // Keep unique 1-of-a-kind NPCs or small KeepClassicPct share, unless it is a broken legacy leak or excess clone
       if (is_leak or ((not sanitize_only) and (orig_idx == stock_fid) and (get_array(cap_map, orig_idx) >= 2) and (random(0, 99) >= eff_keep))) then begin
@@ -866,15 +891,16 @@ procedure apply_variety_on_map begin
                   set_array(cap_map, orig_idx, get_array(cap_map, orig_idx) - 1);
                   set_array(cap_map, chosen, get_array(cap_map, chosen) + 1);
                   changed += 1;
-               end
-            end
-         end
+               end else if (defect_only) then deferred := 1;
+            end else if (defect_only) then deferred := 1;
+         end else if (defect_only) then deferred := 1;
       end
       i += 1;
    end
 
    if (not is_rnd) then begin
-      set_array(maps_done, m, 1);
+      if (not defect_only) then set_array(maps_done, m, 1);
+      if (not deferred) then set_array(defect_maps, m, 1);
    end
    if (changed > 0) then tile_refresh_display;
 

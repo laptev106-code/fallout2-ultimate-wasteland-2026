@@ -1,0 +1,63 @@
+--- live
++++ candidate
+@@ -121,6 +121,7 @@
+ procedure is_critter_downed(variable c) begin
+    if (not c or not downed_turns or obj_type(c) != OBJ_TYPE_CRITTER) then return 0;
+    if (v3_on and v3_bind_pid[key_of(c)] and v3_bind_pid[key_of(c)] != obj_pid(c)) then return 0;
++   if (v3_on and v3_bind_pid[key_of(c)] == obj_pid(c) and get_critter_stat(c,STAT_current_hp) > 1) then return 0;
+    return downed_turns[key_of(c)] != 0;
+ end
+ 
+@@ -152,6 +153,32 @@
+    end
+ end
+ 
++// An existing rescue token is only valid at 1 HP. Recover healed actors
++// without rerolling medical effects, awarding XP or consuming items.
++procedure reconcile_rescue(variable c) begin
++   variable id, flags, pose;
++   if (not v3_on or not downed_turns or not is_party_companion(c) or has_died(c)) then return;
++   id := key_of(c);
++   if (not downed_turns[id] or v3_bind_pid[id] != obj_pid(c) or not depths[id]) then return;
++   if (get_critter_stat(c,STAT_current_hp) <= 1 or pending[id] or attack_nesting > 0) then return;
++   if (is_loading_game or (get_game_mode bwand (LOADGAME bwor SAVEGAME)) or anim_busy(c)) then return;
++   flags := get_object_data(c,OBJ_DATA_DAMAGE_FLAGS);
++   pose := (obj_art_fid(c) / 65536) bwand 255;
++   call clear_ko(id);
++   // Only the joint KO/KD signature imposed by this module is ours.
++   if ((flags bwand KO_BITS) != KO_BITS) then return;
++   set_object_data(c,OBJ_DATA_DAMAGE_FLAGS,flags bwand bwnot(KO_BITS));
++   if (pose == ANIM_fall_front_sf or pose == ANIM_fall_front or pose == ANIM_fall_front_blood_sf) then begin
++      reg_anim_func(1,1);
++      reg_anim_animate(c,ANIM_prone_to_standing,0);
++      reg_anim_func(3,0);
++   end else if (pose == ANIM_fall_back_sf or pose == ANIM_fall_back or pose == ANIM_fall_back_blood_sf) then begin
++      reg_anim_func(1,1);
++      reg_anim_animate(c,ANIM_back_to_standing,0);
++      reg_anim_func(3,0);
++   end
++end
++
+ procedure expire_down(variable c) begin
+    call clear_ko(key_of(c));
+    if (not has_died(c)) then begin
+@@ -230,6 +257,11 @@
+    if (is_loading_game or mode != LOCALMAP) then begin
+       clock_synced := 0;
+       return;
++   end
++   if (v3_on) then begin
++      foreach (c in party_member_list(false)) begin
++         if (downed_turns[key_of(c)]) then call reconcile_rescue(c);
++      end
+    end
+    // Keep downed companions flat on the ground during combat too (blocks native EVENT_TYPE_KNOCKOUT auto-standup)
+    if (combat_is_initialized) then begin
+@@ -770,6 +802,7 @@
+       actor := get_sfall_arg,
+       reload := get_sfall_arg;
+    variable c, id, notify := 0;
++   if ((event == 1 or event == 2) and actor > 0 and not reload) then call reconcile_rescue(actor);
+    if ((event == 1 or event == 2) and is_critter_downed(actor) and
+        not has_died(actor)) then begin
+       call hold_pose(actor);

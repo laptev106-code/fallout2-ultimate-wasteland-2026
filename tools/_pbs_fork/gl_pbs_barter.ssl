@@ -286,7 +286,7 @@ procedure barterprice_handler begin
 		stats += "; sell mults: " + float_list_to_string(item_type_price_mult_list_cur);
 		set_sfall_return(round(offeredPriceGoods) + offeredCaps);
 	end else begin
-		set_sfall_return(0);
+		set_sfall_return(offeredPrice);
 	end
 
 	if stats != "" then debug_log_fmt("%s, skill: %d/%d, barter_mod: %d", stats, dudeBarter, merchantBarter, dialogBarterMod);

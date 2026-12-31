@@ -1,0 +1,212 @@
+kind,path,detail
+PRO_WEAPON_NOTABLE,items\00000004.pro,pid=8 dmg=5-12 dtype=0 rng=25/0 m=6/0 proj=4294967295
+PRO_WEAPON_NOTABLE,items\00000006.pro,pid=12 dmg=7-11 dtype=0 rng=35/0 m=7/0 proj=4294967295
+PRO_WEAPON_NOTABLE,items\00000010.pro,pid=11 dmg=30-60 dtype=2 rng=5/0 m=8/0 proj=4294967295
+PRO_WEAPON_NOTABLE,items\00000018.pro,pid=18 dmg=10-16 dtype=0 rng=25/0 m=6/0 proj=4294967295
+PRO_WEAPON_NOTABLE,items\00000023.pro,pid=23 dmg=8-16 dtype=0 rng=45/38 m=6/7 proj=4294967295
+PRO_WEAPON_NOTABLE,items\00000026.pro,pid=26 dmg=60-100 dtype=3 rng=15/0 m=5/0 proj=83886105
+PRO_ITEM_SCRIPT,items\00000058.pro,pid=58 type=5 sid=1727 flags=0xa0000008 ext=0x0000a800
+PRO_WEAPON_NOTABLE,items\00000094.pro,pid=94 dmg=12-22 dtype=0 rng=12/0 m=6/0 proj=4294967295
+PRO_ITEM_SCRIPT,items\00000100.pro,pid=100 type=5 sid=1769 flags=0xa0000008 ext=0x0000a800
+PRO_WEAPON_NOTABLE,items\00000143.pro,pid=143 dmg=16-30 dtype=0 rng=50/0 m=6/0 proj=4294967295
+PRO_ITEM_SCRIPT,items\00000190.pro,pid=190 type=5 sid=1727 flags=0xa0000008 ext=0x0000a800
+PRO_ITEM_SCRIPT,items\00000193.pro,pid=193 type=5 sid=1727 flags=0xa0000008 ext=0x0000a800
+PRO_WEAPON_NOTABLE,items\00000233.pro,pid=233 dmg=35-70 dtype=3 rng=35/0 m=6/0 proj=83886082
+PRO_WEAPON_NOTABLE,items\00000242.pro,pid=242 dmg=15-25 dtype=0 rng=22/18 m=6/7 proj=4294967295
+PRO_ITEM_SCRIPT,items\00000264.pro,pid=264 type=5 sid=1767 flags=0xa0000008 ext=0x0000a800
+PRO_WEAPON_NOTABLE,items\00000268.pro,pid=268 dmg=17-26 dtype=0 rng=30/20 m=6/7 proj=4294967295
+PRO_WEAPON_NOTABLE,items\00000283.pro,pid=283 dmg=10-20 dtype=0 rng=32/16 m=6/7 proj=4294967295
+PRO_WEAPON_NOTABLE,items\00000299.pro,pid=299 dmg=6-13 dtype=0 rng=20/0 m=6/0 proj=4294967295
+PRO_WEAPON_NOTABLE,items\00000300.pro,pid=300 dmg=5-12 dtype=0 rng=15/0 m=6/0 proj=4294967295
+PRO_ITEM_SCRIPT,items\00000302.pro,pid=302 type=5 sid=1727 flags=0xa0000008 ext=0x0000a800
+PRO_ITEM_SCRIPT,items\00000303.pro,pid=303 type=5 sid=1727 flags=0xa0000008 ext=0x0000a800
+PRO_WEAPON_NOTABLE,items\00000313.pro,pid=313 dmg=12-18 dtype=0 rng=15/0 m=6/0 proj=4294967295
+PRO_WEAPON_NOTABLE,items\00000350.pro,pid=350 dmg=30-40 dtype=0 rng=60/0 m=6/0 proj=4294967295
+PRO_WEAPON_NOTABLE,items\00000351.pro,pid=351 dmg=9-18 dtype=0 rng=35/30 m=6/7 proj=4294967295
+PRO_WEAPON_NOTABLE,items\00000352.pro,pid=352 dmg=10-20 dtype=0 rng=35/30 m=6/7 proj=4294967295
+PRO_WEAPON_NOTABLE,items\00000355.pro,pid=355 dmg=10-16 dtype=0 rng=40/40 m=6/7 proj=4294967295
+PRO_ITEM_SCRIPT,items\00000374.pro,pid=374 type=1 sid=68 flags=0xa0009018 ext=0x00002800
+PRO_WEAPON_NOTABLE,items\00000385.pro,pid=385 dmg=15-25 dtype=0 rng=7/7 m=6/8 proj=4294967295
+PRO_WEAPON_NOTABLE,items\00000387.pro,pid=387 dmg=12-18 dtype=0 rng=35/0 m=7/0 proj=4294967295
+PRO_WEAPON_NOTABLE,items\00000389.pro,pid=389 dmg=10-14 dtype=0 rng=40/0 m=7/0 proj=4294967295
+PRO_WEAPON_NOTABLE,items\00000390.pro,pid=390 dmg=30-50 dtype=1 rng=20/0 m=6/0 proj=83886089
+PRO_WEAPON_NOTABLE,items\00000396.pro,pid=396 dmg=28-38 dtype=4 rng=15/0 m=6/0 proj=83886093
+PRO_WEAPON_NOTABLE,items\00000398.pro,pid=398 dmg=12-18 dtype=0 rng=20/0 m=6/0 proj=4294967295
+PRO_WEAPON_NOTABLE,items\00000400.pro,pid=400 dmg=40-80 dtype=2 rng=7/0 m=8/0 proj=4294967295
+PRO_WEAPON_NOTABLE,items\00000402.pro,pid=402 dmg=10-22 dtype=4 rng=35/0 m=6/0 proj=83886093
+PRO_WEAPON_NOTABLE,items\00000404.pro,pid=404 dmg=10-16 dtype=0 rng=25/0 m=6/0 proj=4294967295
+PRO_WEAPON_NOTABLE,items\00000405.pro,pid=405 dmg=8-16 dtype=0 rng=45/38 m=6/7 proj=4294967295
+PRO_ITEM_SCRIPT,items\00000458.pro,pid=458 type=5 sid=1727 flags=0xa0000008 ext=0x0000a800
+PRO_ITEM_SCRIPT,items\00000459.pro,pid=459 type=5 sid=1727 flags=0xa0000008 ext=0x0000a800
+PRO_ITEM_SCRIPT,items\00000460.pro,pid=460 type=5 sid=1727 flags=0xa0000008 ext=0x0000a800
+PRO_WEAPON_NOTABLE,items\00000522.pro,pid=522 dmg=8-12 dtype=2 rng=12/0 m=6/0 proj=83886089
+PRO_ITEM_SCRIPT,items\00000562.pro,pid=562 type=5 sid=2121 flags=0xa0000008 ext=0x0000a800
+PRO_ITEM_SCRIPT,items\00000563.pro,pid=563 type=5 sid=1771 flags=0xa0000008 ext=0x0000a800
+PRO_WEAPON_NOTABLE,items\00000571.pro,pid=571 dmg=15-20 dtype=0 rng=15/0 m=6/0 proj=4294967295
+PRO_ITEM_SCRIPT,items\00000582.pro,pid=582 type=5 sid=1886 flags=0xa0000008 ext=0x0000a800
+PRO_ITEM_SCRIPT,items\00000591.pro,pid=591 type=3 sid=2223 flags=0xa0000008 ext=0x0000a054
+PRO_WEAPON_NOTABLE,items\00000592.pro,pid=592 dmg=10-20 dtype=0 rng=24/12 m=6/7 proj=4294967295
+PRO_WEAPON_NOTABLE,items\00000596.pro,pid=596 dmg=50-75 dtype=6 rng=15/0 m=5/0 proj=83886105
+PRO_WEAPON_NOTABLE,items\00000597.pro,pid=597 dmg=25-35 dtype=0 rng=100/0 m=7/0 proj=4294967295
+PRO_WEAPON_NOTABLE,items\00000599.pro,pid=599 dmg=50-50 dtype=0 rng=35/0 m=6/0 proj=4294967295
+PRO_ITEM_SCRIPT,items\00000606.pro,pid=606 type=5 sid=1653 flags=0xa0000008 ext=0x0000a000
+PRO_ITEM_SCRIPT,items\00000634.pro,pid=634 type=5 sid=1688 flags=0xa0000008 ext=0x0000a800
+PRO_ITEM_SCRIPT,items\00000641.pro,pid=641 type=5 sid=1688 flags=0xa0000008 ext=0x0000a800
+PRO_ITEM_SCRIPT,items\00000646.pro,pid=646 type=5 sid=1542 flags=0xa0000008 ext=0x0000a800
+PRO_WEAPON_NOTABLE,items\00000655.pro,pid=655 dmg=8-14 dtype=0 rng=25/0 m=6/0 proj=4294967295
+PRO_ITEM_SCRIPT,items\00000657.pro,pid=657 type=5 sid=1980 flags=0xa0000008 ext=0x0000a800
+PRO_ITEM_SCRIPT,items\00000671.pro,pid=671 type=5 sid=1793 flags=0xa0000008 ext=0x0000a800
+PRO_WEAPON_NOTABLE,items\00000674.pro,pid=674 dmg=25-35 dtype=0 rng=30/0 m=6/0 proj=4294967295
+PRO_ITEM_SCRIPT,items\00000676.pro,pid=676 type=5 sid=1502 flags=0xa0000008 ext=0x0000a800
+PRO_WEAPON_NOTABLE,items\00000677.pro,pid=677 dmg=10-18 dtype=0 rng=30/30 m=6/7 proj=4294967295
+PRO_WEAPON_NOTABLE,items\00000680.pro,pid=680 dmg=12-22 dtype=0 rng=16/0 m=6/0 proj=4294967295
+PRO_WEAPON_NOTABLE,items\00000705.pro,pid=705 dmg=13-19 dtype=0 rng=24/0 m=6/0 proj=4294967295
+PRO_WEAPON_NOTABLE,items\00000723.pro,pid=723 dmg=5-9 dtype=3 rng=7/0 m=6/0 proj=83886090
+PRO_WEAPON_NOTABLE,items\00000760.pro,pid=760 dmg=19-34 dtype=0 rng=40/0 m=6/0 proj=4294967295
+PRO_WEAPON_NOTABLE,items\00000767.pro,pid=767 dmg=35-50 dtype=6 rng=30/0 m=6/0 proj=83886105
+PRO_WEAPON_NOTABLE,items\00000768.pro,pid=768 dmg=35-50 dtype=6 rng=30/0 m=6/0 proj=83886105
+PRO_WEAPON_NOTABLE,items\00000776.pro,pid=776 dmg=10-15 dtype=0 rng=35/0 m=6/0 proj=4294967295
+PRO_WEAPON_NOTABLE,items\00000780.pro,pid=780 dmg=55-75 dtype=2 rng=20/18 m=6/7 proj=83886083
+PRO_WEAPON_NOTABLE,items\00000782.pro,pid=782 dmg=9-15 dtype=1 rng=25/0 m=6/0 proj=83886089
+PRO_ITEM_SCRIPT,items\00000784.pro,pid=784 type=5 sid=1950 flags=0xa0000008 ext=0x0000a800
+PRO_WEAPON_NOTABLE,items\00000807.pro,pid=807 dmg=35-60 dtype=1 rng=45/0 m=6/0 proj=83886089
+PRO_WEAPON_NOTABLE,items\00000808.pro,pid=808 dmg=35-60 dtype=1 rng=45/0 m=6/0 proj=83886089
+PRO_WEAPON_NOTABLE,items\00000810.pro,pid=810 dmg=17-25 dtype=0 rng=20/0 m=6/0 proj=83886087
+PRO_WEAPON_NOTABLE,items\00000816.pro,pid=816 dmg=15-25 dtype=1 rng=30/0 m=6/0 proj=83886089
+PRO_ITEM_SCRIPT,items\00000824.pro,pid=824 type=5 sid=1926 flags=0xa0000008 ext=0x0000a800
+PRO_WEAPON_NOTABLE,items\00000832.pro,pid=832 dmg=11-15 dtype=0 rng=25/0 m=6/0 proj=4294967295
+PRO_ITEM_SCRIPT,items\00000836.pro,pid=836 type=5 sid=1982 flags=0xa0000008 ext=0x0000a800
+PRO_ITEM_SCRIPT,items\00000849.pro,pid=849 type=5 sid=1642 flags=0xa0000008 ext=0x0000a800
+PRO_ITEM_SCRIPT,items\00000930.pro,pid=930 type=5 sid=1093 flags=0xa0000008 ext=0x0000a800
+PRO_WEAPON_NOTABLE,items\00000932.pro,pid=932 dmg=13-23 dtype=0 rng=40/35 m=6/7 proj=4294967295
+PRO_ITEM_SCRIPT,items\00000934.pro,pid=934 type=5 sid=1727 flags=0xa0000008 ext=0x0000a800
+PRO_ITEM_SCRIPT,items\00000935.pro,pid=935 type=5 sid=1727 flags=0xa0000008 ext=0x0000a800
+PRO_WEAPON_NOTABLE,items\00000963.pro,pid=963 dmg=10-30 dtype=3 rng=25/0 m=6/0 proj=83886130
+PRO_SCENERY_SCRIPT_THRU,scenery\00000183.pro,pid=182 sid=511 flags=0x80008000
+PRO_SCENERY_SCRIPT_THRU,scenery\00000184.pro,pid=183 sid=511 flags=0x80008000
+PRO_SCENERY_SCRIPT_THRU,scenery\00000554.pro,pid=553 sid=511 flags=0x20000000
+PRO_SCENERY_SCRIPT_THRU,scenery\00000555.pro,pid=554 sid=511 flags=0x20000000
+PRO_SCENERY_SCRIPT_THRU,scenery\00001201.pro,pid=1200 sid=511 flags=0xa0008000
+PRO_SCENERY_SCRIPT_THRU,scenery\00001501.pro,pid=1500 sid=511 flags=0xa0000010
+PRO_SCENERY_SCRIPT_THRU,scenery\00001502.pro,pid=1501 sid=511 flags=0xa0000010
+PRO_SCENERY_SCRIPT_THRU,scenery\00001821.pro,pid=1820 sid=2082 flags=0x20008000
+PRO_SCENERY_SCRIPT_THRU,scenery\00001822.pro,pid=1821 sid=2082 flags=0x20008000
+PRO_SCENERY_SCRIPT_THRU,scenery\00001900.pro,pid=1899 sid=511 flags=0x20000000
+PRO_SCENERY_SCRIPT_THRU,scenery\00002351.pro,pid=2350 sid=511 flags=0xa0000010
+PRO_SCENERY_SCRIPT_THRU,scenery\00002473.pro,pid=2472 sid=376 flags=0xa0008000
+PRO_SCENERY_SCRIPT_THRU,scenery\00002474.pro,pid=2473 sid=376 flags=0xa0008000
+PRO_SCENERY_SCRIPT_THRU,scenery\00002475.pro,pid=2474 sid=376 flags=0xa0008000
+PRO_SCENERY_SCRIPT_THRU,scenery\00002476.pro,pid=2475 sid=376 flags=0xa0008000
+PRO_SCENERY_SCRIPT_THRU,scenery\00002477.pro,pid=2476 sid=376 flags=0xa0008000
+PRO_SCENERY_SCRIPT_THRU,scenery\00002492.pro,pid=2491 sid=511 flags=0xa0004010
+PRO_SCENERY_SCRIPT_THRU,scenery\00002581.pro,pid=2580 sid=511 flags=0x20000000
+PRO_SCENERY_SCRIPT_THRU,scenery\00002621.pro,pid=2620 sid=511 flags=0xa0008000
+PRO_SCENERY_SCRIPT_THRU,scenery\00002708.pro,pid=2707 sid=511 flags=0xa0040010
+PRO_SCENERY_SCRIPT_THRU,scenery\00002754.pro,pid=2753 sid=511 flags=0xa0008010
+PRO_SCENERY_SCRIPT_THRU,scenery\00002869.pro,pid=2868 sid=511 flags=0xa0008000
+PRO_SCENERY_SCRIPT_THRU,scenery\00002880.pro,pid=2879 sid=511 flags=0xa0008010
+PRO_SCENERY_SCRIPT_THRU,scenery\00002881.pro,pid=2880 sid=511 flags=0xa0008010
+PRO_SCENERY_SCRIPT_THRU,scenery\00002882.pro,pid=2881 sid=511 flags=0xa0008010
+PRO_SCENERY_SCRIPT_THRU,scenery\00002938.pro,pid=2937 sid=511 flags=0xa0008000
+PRO_SCENERY_SCRIPT_THRU,scenery\00002967.pro,pid=2966 sid=511 flags=0xa0008000
+PRO_SCENERY_SCRIPT_THRU,scenery\00003053.pro,pid=3052 sid=511 flags=0xa0040010
+PRO_SCENERY_SCRIPT_THRU,scenery\00003054.pro,pid=3053 sid=511 flags=0xa0040010
+PRO_SCENERY_SCRIPT_THRU,scenery\00003116.pro,pid=3115 sid=511 flags=0xa0008000
+PRO_SCENERY_SCRIPT_THRU,scenery\00003139.pro,pid=3138 sid=511 flags=0x20080000
+PRO_SCENERY_SCRIPT_THRU,scenery\00003140.pro,pid=3139 sid=511 flags=0x20004000
+PRO_SCENERY_SCRIPT_THRU,scenery\00003141.pro,pid=3140 sid=511 flags=0x20080000
+PRO_SCENERY_SCRIPT_THRU,scenery\00003142.pro,pid=3141 sid=511 flags=0x20004000
+PRO_SCENERY_SCRIPT_THRU,scenery\00003143.pro,pid=3142 sid=511 flags=0xa0008008
+PRO_SCENERY_SCRIPT_THRU,scenery\00003147.pro,pid=3146 sid=511 flags=0xa0008000
+PRO_SCENERY_SCRIPT_THRU,scenery\00003217.pro,pid=3216 sid=2082 flags=0x20000000
+MAP_DENSE,CEDbase.map,size=939236 map_id=1 map_sid=1842 mvars=0 elev_flags=0x0
+MAP_DENSE,CEDcaves.map,size=308176 map_id=1 map_sid=1853 mvars=0 elev_flags=0x0
+MAP_DENSE,CEDentra.map,size=571672 map_id=1 map_sid=1841 mvars=0 elev_flags=0x8
+MAP_DENSE,CEDmines.map,size=711724 map_id=1 map_sid=2094 mvars=0 elev_flags=0x0
+MAP_DENSE,CEDslums.map,size=593116 map_id=1 map_sid=1843 mvars=0 elev_flags=0x8
+MAP_DENSE,DAYdotso.map,size=291396 map_id=1 map_sid=1397 mvars=0 elev_flags=0xc
+MAP_DENSE,DAYtown.map,size=735572 map_id=1 map_sid=1372 mvars=0 elev_flags=0x0
+MAP_DENSE,ELKarroy.map,size=420760 map_id=1 map_sid=1536 mvars=0 elev_flags=0x8
+MAP_DENSE,ELKdestr.map,size=593296 map_id=1 map_sid=1345 mvars=0 elev_flags=0x4
+MAP_DENSE,ELKmain.map,size=653716 map_id=1 map_sid=1305 mvars=0 elev_flags=0x0
+MAP_DENSE,ELKplate.map,size=592848 map_id=1 map_sid=1735 mvars=0 elev_flags=0x8
+MAP_DENSE,ELKshuff.map,size=610332 map_id=1 map_sid=1369 mvars=0 elev_flags=0x0
+MAP_DENSE,ELKvault.map,size=252972 map_id=1 map_sid=1342 mvars=0 elev_flags=0x0
+MAP_DENSE,ENCcav06.map,size=327248 map_id=1 map_sid=663 mvars=0 elev_flags=0x0
+MAP_DENSE,ENCcst010.MAP,size=291256 map_id=1 map_sid=314 mvars=0 elev_flags=0xc
+MAP_DENSE,ENCcst02.MAP,size=270344 map_id=1 map_sid=314 mvars=0 elev_flags=0x8
+MAP_DENSE,ENCcst05.MAP,size=328168 map_id=1 map_sid=314 mvars=1 elev_flags=0x8
+MAP_DENSE,ENCcst06.MAP,size=271080 map_id=1 map_sid=314 mvars=0 elev_flags=0xc
+MAP_DENSE,ENCcst07.MAP,size=291544 map_id=1 map_sid=314 mvars=0 elev_flags=0x8
+MAP_DENSE,ENCcst09.MAP,size=255792 map_id=1 map_sid=314 mvars=0 elev_flags=0xc
+MAP_DENSE,ENCdes01.MAP,size=265096 map_id=1 map_sid=313 mvars=0 elev_flags=0xc
+MAP_DENSE,ENCdes05.MAP,size=306968 map_id=1 map_sid=313 mvars=0 elev_flags=0x8
+MAP_DENSE,ENCdes06.MAP,size=300340 map_id=1 map_sid=313 mvars=0 elev_flags=0x8
+MAP_DENSE,ENCdes07.MAP,size=302744 map_id=1 map_sid=313 mvars=0 elev_flags=0xc
+MAP_DENSE,ENCdes08.MAP,size=406400 map_id=1 map_sid=313 mvars=0 elev_flags=0xc
+MAP_DENSE,ENCdes09.MAP,size=385328 map_id=1 map_sid=313 mvars=0 elev_flags=0xc
+MAP_DENSE,ENCdes10.MAP,size=408232 map_id=1 map_sid=313 mvars=0 elev_flags=0xc
+MAP_DENSE,ENCdes11.MAP,size=444564 map_id=1 map_sid=313 mvars=0 elev_flags=0xc
+MAP_DENSE,ENCdes12.MAP,size=332392 map_id=1 map_sid=313 mvars=0 elev_flags=0xc
+MAP_DENSE,GROarea.map,size=643660 map_id=1 map_sid=2047 mvars=0 elev_flags=0x0
+MAP_DENSE,GROcaves.map,size=327600 map_id=1 map_sid=0 mvars=0 elev_flags=0x0
+MAP_DENSE,GROeast.map,size=418784 map_id=1 map_sid=2040 mvars=0 elev_flags=0xc
+MAP_DENSE,GROkrist.map,size=277756 map_id=1 map_sid=2044 mvars=0 elev_flags=0xc
+MAP_DENSE,GROtrapp.map,size=257836 map_id=1 map_sid=2046 mvars=0 elev_flags=0xc
+MAP_DENSE,GROwest.map,size=505128 map_id=1 map_sid=2043 mvars=0 elev_flags=0x8
+MAP_DENSE,GSTCAV2.MAP,size=373928 map_id=1 map_sid=313 mvars=0 elev_flags=0xc
+MAP_DENSE,HOMEshel.MAP,size=292388 map_id=1 map_sid=314 mvars=0 elev_flags=0x8
+MAP_DENSE,KHAbaker.map,size=256024 map_id=1 map_sid=1577 mvars=0 elev_flags=0xc
+MAP_DENSE,KHAbase.map,size=337248 map_id=1 map_sid=1547 mvars=0 elev_flags=0x8
+MAP_DENSE,KHAfake.map,size=285516 map_id=1 map_sid=1574 mvars=0 elev_flags=0xc
+MAP_DENSE,NCRbattl.map,size=326788 map_id=1 map_sid=1379 mvars=0 elev_flags=0xc
+MAP_DENSE,NCRdiaz.map,size=326008 map_id=1 map_sid=1539 mvars=0 elev_flags=0xc
+MAP_DENSE,NCRdownt.map,size=581848 map_id=1 map_sid=1537 mvars=0 elev_flags=0x8
+MAP_DENSE,NCRold.map,size=253932 map_id=1 map_sid=1538 mvars=0 elev_flags=0xc
+MAP_DENSE,NCRroper.map,size=385228 map_id=1 map_sid=1798 mvars=0 elev_flags=0xc
+MAP_DENSE,NCRvault.MAP,size=382396 map_id=1 map_sid=1550 mvars=0 elev_flags=0x0
+MAP_DENSE,RADbase.map,size=374500 map_id=1 map_sid=1741 mvars=0 elev_flags=0x8
+MAP_DENSE,RADcity.map,size=1236364 map_id=1 map_sid=1739 mvars=0 elev_flags=0x0
+MAP_DENSE,RADgraf.map,size=923864 map_id=1 map_sid=2229 mvars=0 elev_flags=0x0
+MAP_DENSE,RADtrain.map,size=730064 map_id=1 map_sid=1740 mvars=0 elev_flags=0x0
+MAP_DENSE,SANlv0_2.map,size=639432 map_id=1 map_sid=1508 mvars=0 elev_flags=0x0
+MAP_DENSE,SPECpit.map,size=664624 map_id=1 map_sid=2258 mvars=0 elev_flags=0x8
+MAP_DENSE,V22lv1_3.map,size=528292 map_id=1 map_sid=1557 mvars=0 elev_flags=0x0
+MAP_DENSE,VAULT15.map,size=380860 map_id=1 map_sid=1550 mvars=0 elev_flags=0x0
+MAP_DENSE,VEGcasin.map,size=1127032 map_id=1 map_sid=1619 mvars=0 elev_flags=0x0
+MAP_DENSE,VEGexpl.map,size=344864 map_id=1 map_sid=1644 mvars=0 elev_flags=0xc
+MAP_DENSE,VEGindus.map,size=1381488 map_id=1 map_sid=1620 mvars=0 elev_flags=0x0
+MAP_DENSE,VEGjunkj.map,size=905748 map_id=1 map_sid=2010 mvars=0 elev_flags=0x0
+MAP_DENSE,VEGruins.map,size=1213408 map_id=1 map_sid=1635 mvars=0 elev_flags=0x0
+MAP_DENSE,VEGsign.map,size=718780 map_id=1 map_sid=1597 mvars=0 elev_flags=0x8
+MAP_DENSE,VEGstrip.map,size=1028304 map_id=1 map_sid=1615 mvars=0 elev_flags=0x0
+MAP_DENSE,WENairfi.map,size=1075640 map_id=1 map_sid=1858 mvars=0 elev_flags=0x0
+MAP_DENSE,WENdownt.map,size=539964 map_id=1 map_sid=1489 mvars=0 elev_flags=0x8
+MAP_DENSE,WENslave.map,size=465480 map_id=1 map_sid=1406 mvars=0 elev_flags=0xc
+MAP_DENSE,WENvault.map,size=331704 map_id=1 map_sid=1925 mvars=0 elev_flags=0x0
+CRITTER_MISSING_ANIMS,critters.lst[100]:madeth,missing=bd
+CRITTER_MISSING_ANIMS,critters.lst[101]:magunn,"missing=ab,bb,bd,bp,ch"
+CRITTER_MISSING_ANIMS,critters.lst[102]:mabos2,"missing=ab,bb,bd,bo,bp,ch,cj"
+CRITTER_MISSING_ANIMS,critters.lst[103]:march1,"missing=bo,bp"
+CRITTER_MISSING_ANIMS,critters.lst[104]:magun3,"missing=ab,bb,bd,bp,ch"
+CRITTER_MISSING_ANIMS,critters.lst[105]:molech,missing=bd
+CRITTER_MISSING_ANIMS,critters.lst[106]:maatl2,"missing=ab,bb,bd,bo,bp,ch"
+CRITTER_MISSING_ANIMS,critters.lst[107]:baltur,"missing=ab,bd"
+CRITTER_MISSING_ANIMS,critters.lst[108]:maatls,"missing=ab,bb,bd,bo,bp,ch"
+CRITTER_MISSING_ANIMS,critters.lst[109]:sbot2,"missing=ab,bd"
+CRITTER_MISSING_ANIMS,critters.lst[110]:maspid,"missing=bo,bp"
+CRITTER_MISSING_ANIMS,critters.lst[111]:maworm,"missing=bb,bd,bp"
+CRITTER_MISSING_ANIMS,critters.lst[112]:magun4,"missing=ab,bb,bp,ch"
+CRITTER_MISSING_ANIMS,critters.lst[114]:nfthrs,missing=ab
+CRITTER_MISSING_ANIMS,critters.lst[115]:nfthrw,missing=ab
+CRITTER_MISSING_ANIMS,critters.lst[119]:bbscrp,"missing=bb,bd,bp,ch"
+CRITTER_MISSING_ANIMS,critters.lst[121]:nmgzmo,"missing=ab,bb,bd,bo,bp,ch"
+CRITTER_MISSING_ANIMS,critters.lst[122]:malieu,missing=bd
+CRITTER_MISSING_ANIMS,critters.lst[128]:hmwar2,missing=bd
+CRITTER_MISSING_ANIMS,critters.lst[131]:mabrsm,missing=bd
+CRITTER_MISSING_ANIMS,critters.lst[132]:mapdog,missing=bd
+CRITTER_MISSING_ANIMS,critters.lst[134]:hmcmbl,missing=bb
+CRITTER_MISSING_ANIMS,critters.lst[135]:hmcmbr,"missing=bb,bp"
+CRITTER_MISSING_ANIMS,critters.lst[144]:nmraid,"missing=bo,bp"
+CRITTER_MISSING_ANIMS,critters.lst[151]:maant2,missing=bd
+CRITTER_MISSING_ANIMS,critters.lst[152]:maant3,missing=bd

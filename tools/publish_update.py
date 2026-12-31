@@ -909,7 +909,13 @@ if ($hasGP -and (Test-Path $orderDefaults)) {{
                 Backup-Target "Fallout2_Gameplay\\mods\\mods_order.txt"
                 $outTxt = [string]::Join($oNl, $oLines) + $(if ($trailNl) {{ $oNl }} else {{ "" }})
                 $outB = $(if ($hasBom) {{ [byte[]](0xEF,0xBB,0xBF) }} else {{ [byte[]]@() }}) + $utf8.GetBytes($outTxt)
-                [IO.File]::WriteAllBytes($liveOrder, $outB)
+                $ordTmp = $liveOrder + ".uwe_tmp"
+                [IO.File]::WriteAllBytes($ordTmp, $outB)
+                if (Test-Path -LiteralPath $liveOrder -PathType Leaf) {{
+                    [IO.File]::Replace($ordTmp, $liveOrder, [NullString]::Value)
+                }} else {{
+                    Move-Item -LiteralPath $ordTmp -Destination $liveOrder -Force
+                }}
                 Write-Host "  [OK] Подключены новые архивы в mods_order.txt: $($addedOrder -join ', ')" -ForegroundColor Green
             }}
         }}

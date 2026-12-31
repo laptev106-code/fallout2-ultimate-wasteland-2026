@@ -1,0 +1,28 @@
+{
+  "release_hold": true,
+  "version": "1.1.5",
+  "base": "E:\\Projects\\Fallout2_Dist\\Candidates\\v1.1.4_RC2",
+  "candidate": "E:\\Projects\\Fallout2_Dist\\Candidates\\v1.1.5_AI_RC2",
+  "source_sha256": {
+    "tools/build_115_range.py": "602110ec6d365ba1d0a4dff0f733bdedb726afdfc3dbd3433411533908fd9416",
+    "tools/test_115_range.py": "2847a011b2457dfba626e1e5789fd242b3f654c5f1a4959e863b2aafc5b250c9",
+    "tools/ai115/revive.diff": "b5d7c8512f50a28dcf453810ac8244fa1150c0c328eb833ed54965c34cca48ff",
+    "tools/_e_live_patch_20261225/build/gl_companion_revive.ssl": "fbb72f26536ce3d35fb3e4b6ac30faba0cbb0d6cbc73e325fda889e144206d0a",
+    "standalone_mods/combat_ballistics/scripts/gl_combat_ballistics.ssl": "0c85af864bd4fbb98dbe2355f0dd6b2a98e4eba368b66e5c195b00364ef58605",
+    "standalone_mods/combat_ballistics/scripts/gl_uwe_range.ssl": "71087396b909c27548f7f72d41fc8483e5958ac53eae5715d5d6ff228c1cbc8e"
+  },
+  "files": {
+    "auto_update/asset_0000_v1.1.5.zip": "d975fddfc516603cf252010cacbab35808fab29d7658fee396d2521af7e48ba6",
+    "auto_update/Fallout2_NextGen_Launcher.exe": "210f7cde64839af9fe483a1dcff4567b6e1443dc7d5de9340ec2a2811da052da",
+    "auto_update/manifest.unsigned.json": "fe49b7b606ad7c912fbdc693c9bf7720cb7d43220a737be27ebcc5824443f1a2",
+    "auto_update/patch_core_v1.1.5.zip": "c3bff6573e69bdcab35bda0d10deef6d5a763a3d1574f0d0fdbe1725a2f92ccd",
+    "auto_update/patch_core_v1.1.5_2.zip": "7aaf605110cf84d80a9381e3f93a69a6768cce66abd54710d49e44f928950541",
+    "auto_update/patch_core_v1.1.5_3.zip": "3da150c3b7adf50c7d3e0591812aad1e4a3c4ac8902cdc28a568d0280d37cbcb",
+    "manual_patch/Patch_UWE_v1.1.5_Manual.zip": "892863ebab7e0cb474599d464789aa9f165d06d5d64ea76a646e7928e1844635"
+  },
+  "modules": {
+    "payload/Fallout2_Gameplay/mods/combat_ballistics.dat": "8111d9473c561532f53c279abf1cf707f346c8a1e6dd1b73fce171b095f10830",
+    "payload/Fallout2_Gameplay/mods/npc_variety.dat": "8742f760bf38c0a97f61c8f2daf70db3c7c661d9215a2400a5314d8ae396fa82",
+    "payload/Fallout2_Gameplay/mods/qa_medicine_nagor_revive.dat": "56cde6d1dbc02e978327fd9a3118d1145313e83cce7d9e11fc6ef197089a8387"
+  }
+}

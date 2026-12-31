@@ -60,6 +60,8 @@ def runtime(rel):
     sub = "/".join(parts[1:])
     if (set(parts) & _SKIP_DIRS or any(s.startswith("backup_") for s in parts)
             or base in _SKIP_NAMES or base.endswith(_SKIP_ENDS)
+            or base in {"patch098.dat", "patch099.dat", "uwe_voice_1c_override.dat"}
+            or "uwe_analytics" in parts or "agent_bridge" in parts
             or ".bak" in base or base.startswith(("~", "rpu-install."))
             or re.search(r"\.(?:tmp|old|sav|log|part)\.", base)):
         return True

@@ -30,4 +30,10 @@ def build(guard=False):
         print('INT',len(b),sha256(b).hexdigest(),'DAT',len(data),sha256(data).hexdigest())
         return data
 if __name__=='__main__':
-    for flag in (False,True): (HERE/('patch098.dat' if flag else 'patch099.dat')).write_bytes(build(flag))
+    import argparse
+    p = argparse.ArgumentParser(description='Build local UWE analytics DAT (patch099.dat only by default).')
+    p.add_argument('--guard', action='store_true', help='Also build experimental patch098.dat (gl_zzvicguard).')
+    args = p.parse_args()
+    (HERE/'patch099.dat').write_bytes(build(False))
+    if args.guard:
+        (HERE/'patch098.dat').write_bytes(build(True))

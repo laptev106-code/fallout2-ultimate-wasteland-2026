@@ -981,6 +981,122 @@ def _atomic_write_bytes(path: Path, data: bytes):
         tmp.unlink(missing_ok=True)
 
 
+BALANCE_LOCK_REL = ".balance_switch.lock"
+BALANCE_PENDING_REL = "Backups/balance_switch_pending.json"
+RETIRED_MANAGED_MODS = ()  # Prior managed canonical entries retired in upgrades; custom user rows are never listed here.
+
+
+def balance_lock(root):
+    """Context manager acquiring the shared non-blocking .balance_switch.lock."""
+    import contextlib
+    import msvcrt
+
+    @contextlib.contextmanager
+    def _cm():
+        lock_path = Path(root) / BALANCE_LOCK_REL
+        lock_fd = open(lock_path, "a+b")
+        try:
+            lock_fd.seek(0)
+            msvcrt.locking(lock_fd.fileno(), msvcrt.LK_NBLCK, 1)
+        except OSError:
+            lock_fd.close()
+            raise BlockingIOError("balance_switch_locked")
+        try:
+            yield lock_path
+        finally:
+            try:
+                lock_fd.seek(0)
+                msvcrt.locking(lock_fd.fileno(), msvcrt.LK_UNLCK, 1)
+            except OSError:
+                pass
+            lock_fd.close()
+
+    return _cm()
+
+
+def read_balance_pending(root):
+    p = target(root, BALANCE_PENDING_REL)
+    if not p.exists():
+        return None
+    try:
+        data = read_json(p)
+        return data if isinstance(data, dict) else {"reason": "corrupt_pending"}
+    except Exception as exc:
+        return {"reason": f"unreadable_pending:{exc}"}
+
+
+def write_balance_pending(root, payload):
+    p = target(root, BALANCE_PENDING_REL)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    _atomic_write_bytes(p, (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
+
+
+def clear_balance_pending(root):
+    try:
+        target(root, BALANCE_PENDING_REL).unlink(missing_ok=True)
+    except OSError:
+        pass
+
+
+def reconcile_balance_pending(root):
+    """P1-27: reconcile interrupted balance switch journal on startup.
+
+    Returns dict(status='none'|'reconciled'|'blocked', reason=...).
+    """
+    pend = read_balance_pending(root)
+    if pend is None:
+        return {"status": "none", "reason": ""}
+    if pend.get("reason"):
+        return {"status": "blocked", "reason": str(pend["reason"])}
+    files = pend.get("files")
+    if not isinstance(files, list) or not files:
+        return {"status": "blocked", "reason": "invalid_balance_pending_journal"}
+    # Determine whether live files match old/new snapshots cleanly.
+    all_new = True
+    all_old = True
+    mismatched = []
+    for rec in files:
+        rel = rec.get("rel")
+        old_sha = rec.get("old_sha")
+        new_sha = rec.get("new_sha")
+        if not rel:
+            return {"status": "blocked", "reason": "missing_rel_in_balance_pending"}
+        fp = target(root, rel)
+        cur_sha = hashlib.sha256(fp.read_bytes()).hexdigest() if fp.is_file() else None
+        if cur_sha != new_sha:
+            all_new = False
+        if cur_sha != old_sha:
+            all_old = False
+        if cur_sha not in (old_sha, new_sha):
+            mismatched.append(rel)
+    if all_new or all_old:
+        clear_balance_pending(root)
+        return {"status": "reconciled", "reason": "complete" if all_new else "unapplied"}
+    if mismatched:
+        return {"status": "blocked", "reason": "ambiguous_balance_pending:" + ",".join(mismatched)}
+    # Partial commit (e.g. power lost between order and prefs): restore old snapshots from balance_switch_last if available.
+    bak_dir = Path(root) / "Backups" / "balance_switch_last"
+    for rec in files:
+        rel = rec.get("rel")
+        old_sha = rec.get("old_sha")
+        bak_p = bak_dir / Path(rel).name
+        dst = target(root, rel)
+        cur_sha = hashlib.sha256(dst.read_bytes()).hexdigest() if dst.is_file() else None
+        if cur_sha == old_sha:
+            continue
+        if old_sha is None:
+            dst.unlink(missing_ok=True)
+            continue
+        if not bak_p.is_file():
+            return {"status": "blocked", "reason": f"missing_backup_for_pending:{rel}"}
+        bak_b = bak_p.read_bytes()
+        if hashlib.sha256(bak_b).hexdigest() != old_sha:
+            return {"status": "blocked", "reason": f"corrupt_backup_for_pending:{rel}"}
+        _atomic_write_bytes(dst, bak_b)
+    clear_balance_pending(root)
+    return {"status": "reconciled", "reason": "rolled_back_partial"}
+
+
 def read_balance_recovery_marker(root):
     marker = target(root, BALANCE_RECOVERY_REL)
     if not marker.exists():
@@ -1020,12 +1136,23 @@ def migrate_gameplay_order(root, old_canonical=None):
     """
     if "Fallout2_Gameplay" not in installed_profiles(root):
         return {"status": "skipped", "reason": "hd_only"}
+    try:
+        with balance_lock(root):
+            return _migrate_gameplay_order_locked(root, old_canonical=old_canonical)
+    except BlockingIOError:
+        return {"status": "blocked", "reason": "balance_switch_locked"}
+
+
+def _migrate_gameplay_order_locked(root, old_canonical=None):
     if read_balance_recovery_marker(root) is not None:
         return {
             "status": "blocked",
             "reason": "unresolved_balance_recovery_marker",
             "recovery_marker": BALANCE_RECOVERY_REL,
         }
+    rec = reconcile_balance_pending(root)
+    if rec["status"] == "blocked":
+        return {"status": "blocked", "reason": rec["reason"]}
     mods_dir = target(root, "Fallout2_Gameplay/mods")
     order_path = mods_dir / "mods_order.txt"
     if not order_path.is_file():
@@ -1040,6 +1167,14 @@ def migrate_gameplay_order(root, old_canonical=None):
 
     live_raw = order_path.read_bytes()
     canon_raw = canon_path.read_bytes()
+    # P1-26: fall back to bundled previous canonical snapshot when caller does not supply old_canonical.
+    if old_canonical is None:
+        prev_path = (base / "order_defaults/mods_order_prev.txt" if getattr(sys, "frozen", False) else
+                     base.parent / "installer/release_defaults/Fallout2_Gameplay/mods/mods_order_prev.txt")
+        if prev_path.is_file():
+            old_canonical = prev_path.read_bytes()
+        elif RETIRED_MANAGED_MODS:
+            old_canonical = ("\n".join(RETIRED_MANAGED_MODS) + "\n").encode("utf-8")
     avail = {p.name for p in mods_dir.iterdir()} if mods_dir.is_dir() else set()
     try:
         merged, info = scope.merge_mods_order(old_canonical, live_raw, canon_raw, available_files=avail)

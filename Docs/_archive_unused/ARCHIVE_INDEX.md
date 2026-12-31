@@ -3,7 +3,7 @@
 > **Policy:** Nothing is deleted. Superseded audits, completed one-shot prompts, implemented design drafts, legacy Open Beta promo kits, and older `Fallout.md §0` entries are moved here intact (tracked files via `git mv` to preserve history).
 > **Back to active index:** [DOCS_INDEX.md](../../DOCS_INDEX.md) | [IDEAS_BACKLOG.md](../../IDEAS_BACKLOG.md) | [Fallout.md](../../Fallout.md)
 
-Total archived in `Docs/_archive_unused/2026-12/`: **40 files**, **1877.9 KB** (read only when checking historical rationale).
+Total archived in `Docs/_archive_unused/2026-12/`: **44 files**, **2077.1 KB** (read only when checking historical rationale).
 
 ## Archived Documents (`Docs/_archive_unused/2026-12/`)
 
@@ -48,6 +48,10 @@ Total archived in `Docs/_archive_unused/2026-12/`: **40 files**, **1877.9 KB** (
 | `release_legacy` | [RELEASE_PROMOTION_AND_INSTALLER_MAP.md](2026-12/release_legacy/RELEASE_PROMOTION_AND_INSTALLER_MAP.md) | `Docs/RELEASE_PROMOTION_AND_INSTALLER_MAP.md` | 13,618 B | Dec 16 QA->main migration map (completed) | `NEXT_PATCH.md` |
 | `release_legacy` | [RELEASE_PUBLICATION_KIT.md](2026-12/release_legacy/RELEASE_PUBLICATION_KIT.md) | `Docs/RELEASE_PUBLICATION_KIT.md` | 6,992 B | Dec 5 Open Beta v1.0 publication kit | `Docs/BOOSTY_PUBLISH_GUIDE.md` |
 | `release_legacy` | [PROMO_AND_POSTS_PACK.md](2026-12/release_legacy/PROMO_AND_POSTS_PACK.md) | `Docs/PROMO_AND_POSTS_PACK.md` | 13,697 B | Dec 15 Open Beta v1.0 promo templates | `Docs/BOOSTY_PUBLISH_GUIDE.md` |
+| `release_manifests` | [PATCH_INPUTS_1_1_4.json](2026-12/release_manifests/PATCH_INPUTS_1_1_4.json) | `Docs/PATCH_INPUTS_1_1_4.json` | 166,061 B | Superseded 1.1.4 RC manifest (folded into 1.1.5) | `Docs/PATCH_INPUTS_1_1_5.json` |
+| `release_manifests` | [PATCH_INPUTS_1_1_4_DRAFT.json](2026-12/release_manifests/PATCH_INPUTS_1_1_4_DRAFT.json) | `Docs/PATCH_INPUTS_1_1_4_DRAFT.json` | 25,384 B | Early 21-path 1.1.4 draft from FIX-207 r3 | `Docs/PATCH_INPUTS_1_1_5.json` |
+| `release_manifests` | [PATCH_INPUTS_1_1_4_RC2.json](2026-12/release_manifests/PATCH_INPUTS_1_1_4_RC2.json) | `Docs/PATCH_INPUTS_1_1_4_RC2.json` | 5,692 B | Superseded 1.1.4 RC2 delta manifest (folded into 1.1.5) | `Docs/PATCH_INPUTS_1_1_5.json` |
+| `release_manifests` | [PATCH_INPUTS_1_1_5_AI.json](2026-12/release_manifests/PATCH_INPUTS_1_1_5_AI.json) | `Docs/PATCH_INPUTS_1_1_5_AI.json` | 2,124 B | Historical Astra AI-115 delta (folded into UNIFIED/WAVE2/WAVE3) | `Docs/PATCH_INPUTS_1_1_5.json` |
 | `sync_logs` | [FALLOUT_SYNC_LOG_2026_12_13_TO_26.md](2026-12/sync_logs/FALLOUT_SYNC_LOG_2026_12_13_TO_26.md) | `Fallout.md §0 (L113-L1015)` | 317,692 B | Verbatim rotation of older §0 sync log entries (2026-12-13..2026-12-26) | `Fallout.md` |
 
 ## Root Config Backups Moved to Gitignored `_old_files/root_backups_20261229/`

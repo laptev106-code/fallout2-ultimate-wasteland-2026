@@ -1599,6 +1599,18 @@ class LauncherApp {
     const selRes = document.getElementById('select-res');
     const selMode = document.getElementById('select-mode');
     const selScale = document.getElementById('select-scale');
+    if (selRes && selScale && !silent) {
+      const [rw, rh] = selRes.value.split('x').map(Number);
+      const ratio = { '1x': 1, '2x': 2, '4x': 4 }[selScale.value] || 1;
+      const lw = Math.floor(rw / ratio);
+      const lh = Math.floor(rh / ratio);
+      if (lw < 1280 || lh < 720) {
+        const msg = this.isEnglishUI()
+          ? `Logical resolution ${lw}×${lh} is below 1280×720. The widescreen world map may look small or fall back to 640×480. Save anyway?`
+          : `Логическое разрешение ${lw}×${lh} меньше 1280×720. Широкоэкранная карта мира может стать мелкой или откатиться к 640×480. Сохранить всё равно?`;
+        if (!confirm(msg)) return false;
+      }
+    }
     const selFilter = document.getElementById('select-filter');
     const selReShade = document.getElementById('select-reshade');
     const sMusic = document.getElementById('slider-music');

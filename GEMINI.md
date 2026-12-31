@@ -38,6 +38,7 @@ Every change must pass the **LLB filter** (`PRODUCT.md §2` + `FALLOUT_LORE_CANO
 
 ## 4. Multi-Agent Patch, `[ТЕСТИРУЕТСЯ]` & QA Protocol
 1. Follow `NEXT_PATCH.md §§1–3` for ownership, Git sync, review, and release. Check `git status --short --branch` and target `mtime` before editing. Update only your own row and reviewed `Docs/PATCH_INPUTS.json` entries; never overwrite another chat's work. Run `py -B tools/check_patch_board.py` after coordination edits (`--stage` for staging; `--release` + independent release tests before release). Building does NOT authorize signing, publishing, launching the game/launcher, or running `verify_engine_launch.py`. Archive delivered channels in `Docs/PATCH_ARCHIVE.md` before rotating a `RELEASED` board.
+   - **No Unprompted Release/Rebuild Nudges:** Never propose or remind the owner to rebuild patches, installers, modpacks, or distributions after individual fixes. Only raise packaging/release steps when the owner explicitly asks to build or ship.
 2. **Tag Major Author Gameplay Mods `[ТЕСТИРУЕТСЯ]`:** Required in module `README.md`, `.ini` header (`; [ТЕСТИРУЕТСЯ] ...`), `PATCHES_REGISTRY.md`, `MASTER_CHANGELOG.md`, `Fallout.md`, and launcher (`mods_data.js`, `main.py`, `i18n.js`, `index.html` + 16:9 Black Isle poster in `launcher_nextgen/ui/assets/posters/`).
 3. **Closed-Loop QA & Atomic Sync:**
    - Run `py "E:\FALLOUT Ult pjt\tools\engine_full_audit.py"` + `deep_balance_audit.py` (for balance/loot/NPC edits) + (only with explicit launch permission) `verify_engine_launch.py` + check `sfall-log.txt`/`debug.log`.

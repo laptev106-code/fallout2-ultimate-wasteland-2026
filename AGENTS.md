@@ -25,5 +25,11 @@ Before proposing or porting any mechanic:
 5. Run `py -B tools/check_patch_board.py` after coordination edits (`--stage` for staging; `--release` + independent release tests before release). Verify no broken links in edited `.md` files. Archive delivered channels in [Docs/PATCH_ARCHIVE.md](Docs/PATCH_ARCHIVE.md) before rotating a `RELEASED` board.
 6. Never include `patch098.dat`, `patch099.dat`, `UWE_Analytics/`, keys, saves, or backups in Git, patches, or installers. Push only explicit scoped paths when authorized, then verify remote SHA.
 
+## 2.5. Live Playtest Intake Protocol (Alt-Tab Queue)
+When the owner is actively playtesting the game with local analytics (`UWE_Analytics\p*.ini`):
+1. **Do NOT edit game files or live scripts mid-session.** Let the analyzer collect telemetry cleanly.
+2. When the owner alt-tabs and reports a bug, annoyance, or idea: verify against `UWE_Analytics\p*.ini`, `sfall-log.txt`, and source code/protos, analyze the root cause and fix design, and append/update one structured entry in the single active queue file (`Docs/PLAYTEST_FIX_QUEUE_20261230_RU.md`, or current dated queue).
+3. **Mandatory counter:** At the end of **every** reply where a new playtest item is logged, explicitly state the current total number of queued fixes/items collected so far.
+
 ## 3. Russian Writing Style
 - For all Russian replies, posts, articles, and player-facing text, strictly follow `plain-russian-antislop/SKILL.md`: plain natural Russian, zero AI filler connectors («в итоге», «таким образом», «чтобы было понятно», «на самом деле», «просто»), zero hype, zero long/en dashes (`—`/`–`) in outgoing texts.

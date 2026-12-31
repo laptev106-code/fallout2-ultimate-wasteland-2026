@@ -1,0 +1,833 @@
+{
+  "int_count": 1229,
+  "map_count": 114,
+  "proto_counts": {
+    "critters": 602,
+    "items": 565,
+    "misc": 2,
+    "scenery": 1469,
+    "tiles": 998,
+    "walls": 1595
+  },
+  "critters_lst_lines": 158,
+  "hooks_and_mem_rows": 10,
+  "anomalies_rows": 211,
+  "dat_scripts": {
+    "sfall.dat": [
+      "scripts\\gl_highlighting.int",
+      "scripts\\gl_partycontrol.int"
+    ],
+    "ce.dat": [
+      "scripts\\gl_highlighting.int"
+    ],
+    "f2_res.dat": []
+  },
+  "top_interesting_opcodes": [
+    [
+      "metarule",
+      3182
+    ],
+    [
+      "sfall_func2",
+      3068
+    ],
+    [
+      "add_timer_event",
+      2761
+    ],
+    [
+      "set_light_level",
+      1242
+    ],
+    [
+      "gfade_out",
+      662
+    ],
+    [
+      "gfade_in",
+      657
+    ],
+    [
+      "save_array",
+      265
+    ],
+    [
+      "reg_anim_animate",
+      260
+    ],
+    [
+      "load_array",
+      244
+    ],
+    [
+      "rm_timer_event",
+      177
+    ],
+    [
+      "reg_anim_animate_forever",
+      122
+    ],
+    [
+      "metarule3",
+      112
+    ],
+    [
+      "obj_set_light_level",
+      39
+    ],
+    [
+      "addbutton",
+      24
+    ],
+    [
+      "addbuttonproc",
+      24
+    ],
+    [
+      "reg_anim_obj_move_to_tile",
+      20
+    ],
+    [
+      "set_global_script_type",
+      18
+    ],
+    [
+      "sfall_func1",
+      18
+    ],
+    [
+      "fix_array",
+      18
+    ],
+    [
+      "set_proto_data",
+      16
+    ],
+    [
+      "get_sfall_arg",
+      16
+    ],
+    [
+      "fillwin",
+      16
+    ],
+    [
+      "showwin",
+      16
+    ],
+    [
+      "set_sfall_return",
+      14
+    ],
+    [
+      "play_gmovie",
+      11
+    ],
+    [
+      "set_critter_base_stat",
+      11
+    ],
+    [
+      "set_pc_base_stat",
+      8
+    ],
+    [
+      "sfall_func3",
+      6
+    ],
+    [
+      "register_hook",
+      6
+    ],
+    [
+      "set_global_script_repeat",
+      5
+    ],
+    [
+      "create_array",
+      5
+    ],
+    [
+      "register_hook_proc",
+      4
+    ],
+    [
+      "force_encounter",
+      4
+    ],
+    [
+      "has_fake_perk",
+      4
+    ],
+    [
+      "set_selectable_perk",
+      4
+    ],
+    [
+      "sfall_func4",
+      3
+    ],
+    [
+      "set_pc_extra_stat",
+      3
+    ],
+    [
+      "deletewin",
+      3
+    ],
+    [
+      "show_iface_tag",
+      3
+    ],
+    [
+      "hide_iface_tag",
+      3
+    ]
+  ],
+  "top_sfall_funcs": [
+    [
+      "critter_inven_obj2",
+      3061
+    ],
+    [
+      "get_sfall_arg_at",
+      14
+    ],
+    [
+      "objects_in_radius",
+      3
+    ],
+    [
+      "set_iface_tag_text",
+      3
+    ],
+    [
+      "set_can_rest_on_map",
+      3
+    ],
+    [
+      "set_rest_mode",
+      3
+    ],
+    [
+      " AC = ",
+      2
+    ],
+    [
+      "-------- clear_inv 1",
+      1
+    ],
+    [
+      "Before right: ",
+      1
+    ],
+    [
+      "-------- clear_inv 2",
+      1
+    ],
+    [
+      "After right: ",
+      1
+    ],
+    [
+      "get_cursor_mode",
+      1
+    ],
+    [
+      "add_extra_msg_file",
+      1
+    ],
+    [
+      "art\\intrface\\worldmaps\\WRLDMP03b.FRM",
+      1
+    ],
+    [
+      "<str@518>",
+      1
+    ]
+  ],
+  "gl_hs_summary": [
+    {
+      "file": "gl_ammopa.int",
+      "size": 960,
+      "procs": [
+        "start",
+        "ammo_use_hook",
+        "set_ammo_use"
+      ],
+      "hooks": [
+        [
+          "start",
+          "0x140",
+          "register_hook_proc",
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      ],
+      "mem_ops": [],
+      "repeat": [],
+      "type": [
+        [
+          "start",
+          0
+        ]
+      ],
+      "sfall_funcs": {
+        "get_sfall_arg_at": 1,
+        "critter_inven_obj2": 2
+      },
+      "ini_keys": [],
+      "sfall_globals": [],
+      "saved_arrays": []
+    },
+    {
+      "file": "gl_encounter.int",
+      "size": 1942,
+      "procs": [
+        "start",
+        "baxter_encounter",
+        "vegas_battle_encounter",
+        "cafe_dreams_encounter"
+      ],
+      "hooks": [],
+      "mem_ops": [],
+      "repeat": [
+        [
+          "start",
+          25
+        ]
+      ],
+      "type": [
+        [
+          "start",
+          2
+        ]
+      ],
+      "sfall_funcs": {},
+      "ini_keys": [],
+      "sfall_globals": [],
+      "saved_arrays": []
+    },
+    {
+      "file": "gl_fo_farm.int",
+      "size": 4328,
+      "procs": [
+        "start",
+        "map_update_p_proc",
+        "click_handler",
+        "farm_shovel",
+        "farm_fruit",
+        "fruit_grow",
+        "fruit_float"
+      ],
+      "hooks": [
+        [
+          "start",
+          "0x2b0",
+          "register_hook_proc",
+          [
+            0,
+            20,
+            3
+          ]
+        ]
+      ],
+      "mem_ops": [],
+      "repeat": [],
+      "type": [
+        [
+          "start",
+          0
+        ]
+      ],
+      "sfall_funcs": {
+        "get_cursor_mode": 1,
+        "critter_inven_obj2": 1,
+        "objects_in_radius": 2
+      },
+      "ini_keys": [],
+      "sfall_globals": [],
+      "saved_arrays": [
+        "qfarming"
+      ]
+    },
+    {
+      "file": "gl_mentats.int",
+      "size": 504,
+      "procs": [
+        "start",
+        "mentats_hook"
+      ],
+      "hooks": [
+        [
+          "start",
+          "0xf6",
+          "register_hook_proc",
+          [
+            0,
+            8,
+            2
+          ]
+        ]
+      ],
+      "mem_ops": [],
+      "repeat": [],
+      "type": [
+        [
+          "start",
+          0
+        ]
+      ],
+      "sfall_funcs": {
+        "get_sfall_arg_at": 3
+      },
+      "ini_keys": [],
+      "sfall_globals": [],
+      "saved_arrays": []
+    },
+    {
+      "file": "gl_morrowbomb.int",
+      "size": 1488,
+      "procs": [
+        "start",
+        "map_enter_p_proc",
+        "map_exit_p_proc",
+        "map_update_p_proc",
+        "check_radiocity_bomb",
+        "show_radiocity_destruct_time",
+        "show_evacuation_notice"
+      ],
+      "hooks": [],
+      "mem_ops": [],
+      "repeat": [],
+      "type": [
+        [
+          "start",
+          0
+        ]
+      ],
+      "sfall_funcs": {},
+      "ini_keys": [],
+      "sfall_globals": [],
+      "saved_arrays": []
+    },
+    {
+      "file": "gl_mutantsrising.int",
+      "size": 1074,
+      "procs": [
+        "start",
+        "map_enter_p_proc",
+        "map_exit_p_proc",
+        "map_update_p_proc",
+        "check_worldmap_swap"
+      ],
+      "hooks": [],
+      "mem_ops": [],
+      "repeat": [],
+      "type": [
+        [
+          "start",
+          0
+        ]
+      ],
+      "sfall_funcs": {
+        "add_extra_msg_file": 1,
+        "set_iface_tag_text": 3,
+        "art\\intrface\\worldmaps\\WRLDMP03b.FRM": 1
+      },
+      "ini_keys": [],
+      "sfall_globals": [],
+      "saved_arrays": []
+    },
+    {
+      "file": "gl_opendoors.int",
+      "size": 1062,
+      "procs": [
+        "start",
+        "map_enter_p_proc",
+        "set_door_walkthrough"
+      ],
+      "hooks": [],
+      "mem_ops": [],
+      "repeat": [
+        [
+          "start",
+          25
+        ]
+      ],
+      "type": [
+        [
+          "start",
+          0
+        ]
+      ],
+      "sfall_funcs": {},
+      "ini_keys": [],
+      "sfall_globals": [],
+      "saved_arrays": []
+    },
+    {
+      "file": "gl_Tesla_Lance_Glow.int",
+      "size": 756,
+      "procs": [
+        "start",
+        "item_wield",
+        "item_unwield"
+      ],
+      "hooks": [
+        [
+          "start",
+          "0x128",
+          "register_hook",
+          [
+            0,
+            25
+          ]
+        ]
+      ],
+      "mem_ops": [],
+      "repeat": [],
+      "type": [
+        [
+          "start",
+          0
+        ]
+      ],
+      "sfall_funcs": {
+        "get_sfall_arg_at": 3
+      },
+      "ini_keys": [],
+      "sfall_globals": [],
+      "saved_arrays": []
+    },
+    {
+      "file": "gl_toothache.int",
+      "size": 854,
+      "procs": [
+        "start"
+      ],
+      "hooks": [
+        [
+          "start",
+          "0x194",
+          "register_hook",
+          [
+            0,
+            40
+          ]
+        ]
+      ],
+      "mem_ops": [],
+      "repeat": [],
+      "type": [
+        [
+          "start",
+          0
+        ]
+      ],
+      "sfall_funcs": {
+        "get_sfall_arg_at": 2
+      },
+      "ini_keys": [],
+      "sfall_globals": [],
+      "saved_arrays": []
+    },
+    {
+      "file": "gl_weapon_reload.int",
+      "size": 936,
+      "procs": [
+        "start",
+        "reload_ap_cost_hook"
+      ],
+      "hooks": [
+        [
+          "start",
+          "0xfc",
+          "register_hook_proc",
+          [
+            0,
+            2,
+            2
+          ]
+        ]
+      ],
+      "mem_ops": [],
+      "repeat": [],
+      "type": [
+        [
+          "start",
+          0
+        ]
+      ],
+      "sfall_funcs": {
+        "get_sfall_arg_at": 2
+      },
+      "ini_keys": [],
+      "sfall_globals": [],
+      "saved_arrays": []
+    },
+    {
+      "file": "glaimwep.int",
+      "size": 210,
+      "procs": [
+        "start"
+      ],
+      "hooks": [],
+      "mem_ops": [],
+      "repeat": [],
+      "type": [
+        [
+          "start",
+          0
+        ]
+      ],
+      "sfall_funcs": {},
+      "ini_keys": [],
+      "sfall_globals": [],
+      "saved_arrays": []
+    },
+    {
+      "file": "glhealit.int",
+      "size": 4326,
+      "procs": [
+        "start",
+        "fa_success",
+        "fa_fail",
+        "fa_supplies_subtract",
+        "treat_other",
+        "apply_first_aid_healer_bonus"
+      ],
+      "hooks": [
+        [
+          "start",
+          "0x1d8",
+          "register_hook",
+          [
+            0,
+            8
+          ]
+        ]
+      ],
+      "mem_ops": [],
+      "repeat": [],
+      "type": [
+        [
+          "start",
+          0
+        ]
+      ],
+      "sfall_funcs": {
+        "get_sfall_arg_at": 3
+      },
+      "ini_keys": [],
+      "sfall_globals": [],
+      "saved_arrays": []
+    },
+    {
+      "file": "glhmcrit.int",
+      "size": 392,
+      "procs": [
+        "start"
+      ],
+      "hooks": [
+        [
+          "start",
+          "0xc8",
+          "register_hook",
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "mem_ops": [],
+      "repeat": [],
+      "type": [
+        [
+          "start",
+          0
+        ]
+      ],
+      "sfall_funcs": {},
+      "ini_keys": [],
+      "sfall_globals": [],
+      "saved_arrays": []
+    },
+    {
+      "file": "glhmdmg.int",
+      "size": 720,
+      "procs": [
+        "start"
+      ],
+      "hooks": [
+        [
+          "start",
+          "0xc8",
+          "register_hook",
+          [
+            0,
+            5
+          ]
+        ]
+      ],
+      "mem_ops": [],
+      "repeat": [],
+      "type": [
+        [
+          "start",
+          0
+        ]
+      ],
+      "sfall_funcs": {},
+      "ini_keys": [],
+      "sfall_globals": [],
+      "saved_arrays": []
+    },
+    {
+      "file": "glkeys.int",
+      "size": 402,
+      "procs": [
+        "start"
+      ],
+      "hooks": [],
+      "mem_ops": [],
+      "repeat": [
+        [
+          "start",
+          30
+        ]
+      ],
+      "type": [
+        [
+          "start",
+          1
+        ]
+      ],
+      "sfall_funcs": {},
+      "ini_keys": [],
+      "sfall_globals": [
+        "letterwin"
+      ],
+      "saved_arrays": []
+    },
+    {
+      "file": "glmovies.int",
+      "size": 546,
+      "procs": [
+        "start"
+      ],
+      "hooks": [],
+      "mem_ops": [],
+      "repeat": [
+        [
+          "start",
+          1
+        ]
+      ],
+      "type": [
+        [
+          "start",
+          2
+        ]
+      ],
+      "sfall_funcs": {},
+      "ini_keys": [],
+      "sfall_globals": [],
+      "saved_arrays": []
+    },
+    {
+      "file": "glperks.int",
+      "size": 1222,
+      "procs": [
+        "start",
+        "setup_perks",
+        "apply_perks"
+      ],
+      "hooks": [],
+      "mem_ops": [],
+      "repeat": [
+        [
+          "start",
+          300
+        ]
+      ],
+      "type": [
+        [
+          "start",
+          0
+        ]
+      ],
+      "sfall_funcs": {},
+      "ini_keys": [],
+      "sfall_globals": [],
+      "saved_arrays": []
+    },
+    {
+      "file": "glvrax.int",
+      "size": 592,
+      "procs": [
+        "start"
+      ],
+      "hooks": [
+        [
+          "start",
+          "0xda",
+          "register_hook",
+          [
+            0,
+            5
+          ]
+        ]
+      ],
+      "mem_ops": [],
+      "repeat": [],
+      "type": [
+        [
+          "start",
+          0
+        ]
+      ],
+      "sfall_funcs": {},
+      "ini_keys": [],
+      "sfall_globals": [],
+      "saved_arrays": []
+    },
+    {
+      "file": "OBJ_DUDE.int",
+      "size": 31792,
+      "procs": [
+        "start",
+        "timed_event_p_proc",
+        "map_exit_p_proc",
+        "description_p_proc",
+        "damage_p_proc",
+        "critter_p_proc",
+        "map_enter_p_proc",
+        "combat_p_proc",
+        "map_update_p_proc",
+        "is_dropping_p_proc",
+        "use_obj_on_p_proc",
+        "use_skill_on_p_proc",
+        "vd",
+        "first_aid_test",
+        "doctor_test"
+      ],
+      "hooks": [],
+      "mem_ops": [],
+      "repeat": [],
+      "type": [],
+      "sfall_funcs": {
+        "critter_inven_obj2": 41,
+        "<str@518>": 1,
+        "set_can_rest_on_map": 3,
+        "set_rest_mode": 3
+      },
+      "ini_keys": [],
+      "sfall_globals": [],
+      "saved_arrays": []
+    }
+  ]
+}

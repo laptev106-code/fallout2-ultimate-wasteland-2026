@@ -1,4 +1,4 @@
-// UWE LOCAL instrumentation v5. Observer-only: no hook returns, RNG, saved/heap arrays or object writes.
+// UWE LOCAL instrumentation v5.1 (I,51). Observer-only: no hook returns, RNG, saved/heap arrays or object writes.
 #pragma sce
 #define SCRIPT_REALNAME "gl_zzuwestat"
 #include "define.h"
@@ -20,24 +20,28 @@
 
 variable heartbeat := 0;
 variable active_log := 0, page_no := 0, row_no := 0, seg := 0, prefix := "";
-variable flush_buf := "", flush_cnt := 0, last_flush_ms := 0;
+variable flush_buf := "", flush_cnt := 0, last_flush_ms := 0, dropped_long := 0;
+variable d_overflow := 0, d_overflow_total := 0, zd_last_drop := 0, zd_last_ovf := 0, zd_last_pg_warn := 0;
 variable fight := 0, in_fight := 0, turn_no := 0, seq := 0, last_map := -1, last_level := -1;
-variable opened := 0, owner_id := 0, accuracy := -1, rolled := 0, primary_id := 0;
+variable opened := 0, owner_id := 0, accuracy := -1, rolled := 0, primary_id := 0, primary_pid := 0, primary_map := -1, primary_elev := -1;
 variable primary_obj := 0, primary_hp0 := 0, primary_flags0 := 0, atk_start_ms := 0;
-variable th_ready := 0, th_cap := -1, th_raw := -1, th_ret := -1, th_zone := -1, th_rflag := -1, th_type := -1, th_src := -1;
+variable th_ready := 0, th_cap := -1, th_raw := -1, th_ret := 0, th_rcnt := 0, th_zone := -1, th_rflag := -1, th_type := -1, th_src := -1;
 variable d_n := 0;
-variable d_o0 := 0, d_u0 := 0, d_h0 := 0, d_f0 := 0;
-variable d_o1 := 0, d_u1 := 0, d_h1 := 0, d_f1 := 0;
-variable d_o2 := 0, d_u2 := 0, d_h2 := 0, d_f2 := 0;
-variable d_o3 := 0, d_u3 := 0, d_h3 := 0, d_f3 := 0;
-variable d_o4 := 0, d_u4 := 0, d_h4 := 0, d_f4 := 0;
-variable d_o5 := 0, d_u5 := 0, d_h5 := 0, d_f5 := 0;
+variable d_o0 := 0, d_u0 := 0, d_h0 := 0, d_f0 := 0, d_p0 := 0, d_m0 := -1, d_e0 := -1;
+variable d_o1 := 0, d_u1 := 0, d_h1 := 0, d_f1 := 0, d_p1 := 0, d_m1 := -1, d_e1 := -1;
+variable d_o2 := 0, d_u2 := 0, d_h2 := 0, d_f2 := 0, d_p2 := 0, d_m2 := -1, d_e2 := -1;
+variable d_o3 := 0, d_u3 := 0, d_h3 := 0, d_f3 := 0, d_p3 := 0, d_m3 := -1, d_e3 := -1;
+variable d_o4 := 0, d_u4 := 0, d_h4 := 0, d_f4 := 0, d_p4 := 0, d_m4 := -1, d_e4 := -1;
+variable d_o5 := 0, d_u5 := 0, d_h5 := 0, d_f5 := 0, d_p5 := 0, d_m5 := -1, d_e5 := -1;
 variable last_turn_ms := -1, cur_turn_ms := -1, last_ev_ms := -1;
 variable dude_turn_active := 0, rd_ap := -1, rd_rh := 0, rd_rm := -1, rd_lh := 0, rd_lm := -1;
-variable pend_kind := 0, pend_ref := 0, pend_hp := 0, pend_wnd := 0, pend_psn := 0, pend_prior := -1, pend_extra := 0, pend_ms := 0, pend_time := 0, pend_map := -1;
+variable pend_kind := 0, pend_ref := 0, pend_hp := 0, pend_wnd := 0, pend_psn := 0, pend_prior := 0, pend_rcnt := 0, pend_extra := 0, pend_ms := 0, pend_time := 0, pend_map := -1;
 variable snapshot_due := 1, last_clock := -1, last_status := -1;
 variable prev_wounds := -1, prev_poison := -1, prev_hp := -1, prev_hp_time := -1;
-variable observer := 0, samples := 0;
+variable observer := 0, observer_uid := 0, shotgun_uid := 0, samples := 0;
+variable q_calls := 0, q_written := 0, q_filtered := 0, q_trunc := 0;
+variable w_calls := 0, w_written := 0;
+variable last_zt_ap := -1, last_zt_tile := -1, last_zt_wpn := -1, last_zt_ammo := -1, last_zt_flags := -1;
 
 procedure ms_delta(variable now, variable earlier) begin
    if (earlier < 0 or now < earlier) then return -1;
@@ -48,8 +52,25 @@ procedure clear_attack_state begin
    opened := 0;
    th_ready := 0;
    primary_obj := 0;
+   primary_pid := 0;
+   primary_map := -1;
+   primary_elev := -1;
    d_n := 0;
+   d_overflow := 0;
    d_o0 := 0; d_o1 := 0; d_o2 := 0; d_o3 := 0; d_o4 := 0; d_o5 := 0;
+   d_p0 := 0; d_p1 := 0; d_p2 := 0; d_p3 := 0; d_p4 := 0; d_p5 := 0;
+   d_m0 := -1; d_m1 := -1; d_m2 := -1; d_m3 := -1; d_m4 := -1; d_m5 := -1;
+   d_e0 := -1; d_e1 := -1; d_e2 := -1; d_e3 := -1; d_e4 := -1; d_e5 := -1;
+end
+
+procedure reset_turn_observer begin
+   observer := 0;
+   observer_uid := 0;
+   shotgun_uid := 0;
+   samples := 0;
+   q_calls := 0; q_written := 0; q_filtered := 0; q_trunc := 0;
+   w_calls := 0; w_written := 0;
+   last_zt_ap := -1; last_zt_tile := -1; last_zt_wpn := -1; last_zt_ammo := -1; last_zt_flags := -1;
 end
 
 procedure next_page begin
@@ -58,7 +79,6 @@ procedure next_page begin
    if (slot < page_no or slot >= 4096) then return;
    page_no := slot + 1;
    prefix := "UWE_Analytics\\p" + page_no + ".ini|Events|";
-   // Recover a stale counter after a config restore. Never reuse an occupied page.
    while (get_ini_string(prefix + "1") != "") do begin
       if (page_no >= 4096 or page_no - slot >= 64) then return;
       page_no += 1;
@@ -102,6 +122,11 @@ procedure emit(variable msg) begin
    if (not active_log) then return;
    entry := "1," + seg + "," + fight + "," + turn_no + "," + seq + "," + cur_map_index + "," + game_time + "," + msg + ",Z";
    elen := strlen(entry);
+   // Never write a single entry exceeding the hard line limit (even when buffer is empty).
+   if (elen > FLUSH_HARD_LEN) then begin
+      dropped_long += 1;
+      return;
+   end
    if (flush_cnt > 0 and (strlen(flush_buf) + elen + 1) > FLUSH_HARD_LEN) then call flush_log;
    if (not active_log) then return;
    if (flush_cnt == 0) then flush_buf := entry;
@@ -113,6 +138,24 @@ end
 procedure emit_now(variable msg) begin
    call emit(msg);
    call flush_log;
+end
+
+procedure emit_health_diag begin
+   variable pg_warn := 0;
+   if (not active_log) then return;
+   if (page_no >= 4096) then pg_warn := 1;
+   if (dropped_long > zd_last_drop or d_overflow_total > zd_last_ovf or (pg_warn and not zd_last_pg_warn)) then begin
+      zd_last_drop := dropped_long;
+      zd_last_ovf := d_overflow_total;
+      if (pg_warn) then zd_last_pg_warn := 1;
+      call emit("ZD," + dropped_long + "," + d_overflow_total + "," + page_no);
+   end
+end
+
+procedure emit_interrupt(variable reason) begin
+   if (opened) then begin
+      call emit("ZI," + owner_id + "," + reason + "," + seq + "," + ms_delta(get_uptime, atk_start_ms));
+   end
 end
 
 procedure side(variable who) begin
@@ -178,7 +221,8 @@ procedure check_pending_action(variable force) begin
    hp_now := HP(dude_obj);
    wnd_now := get_sfall_global_int("BL_WND");
    psn_now := get_poison(dude_obj);
-   call emit("C," + pend_kind + "," + pend_ref + "," + pend_hp + "," + hp_now + "," + pend_wnd + "," + wnd_now + "," + pend_psn + "," + psn_now + "," + pend_prior + "," + pend_extra);
+   // C subtypes 1..4 append ret_count in v5.1 (11 payload fields).
+   call emit("C," + pend_kind + "," + pend_ref + "," + pend_hp + "," + hp_now + "," + pend_wnd + "," + wnd_now + "," + pend_psn + "," + psn_now + "," + pend_prior + "," + pend_extra + "," + pend_rcnt);
    pend_kind := 0;
    prev_hp := hp_now;
    prev_wounds := wnd_now;
@@ -186,13 +230,14 @@ procedure check_pending_action(variable force) begin
    prev_hp_time := game_time;
 end
 
-procedure set_pending_action(variable ctype, variable ref, variable prior, variable extra) begin
+procedure set_pending_action(variable ctype, variable ref, variable ret0, variable rcnt, variable extra) begin
    if (not VALID(dude_obj)) then return;
    if (pend_kind != 0) then begin
       if (pend_ref == ref and pend_time == game_time and pend_map == cur_map_index) then begin
          if ((pend_kind == 4 and ctype == 2) or (pend_kind == 3 and ctype == 1)) then begin
             pend_kind := ctype;
-            pend_prior := prior;
+            pend_prior := ret0;
+            pend_rcnt := rcnt;
             if (extra != 0) then pend_extra := extra;
             return;
          end
@@ -204,7 +249,8 @@ procedure set_pending_action(variable ctype, variable ref, variable prior, varia
    pend_hp := HP(dude_obj);
    pend_wnd := get_sfall_global_int("BL_WND");
    pend_psn := get_poison(dude_obj);
-   pend_prior := prior;
+   pend_prior := ret0;
+   pend_rcnt := rcnt;
    pend_extra := extra;
    pend_ms := get_uptime;
    pend_time := game_time;
@@ -259,7 +305,7 @@ procedure ensure_fight begin
    end
 end
 
-procedure inspect_gear(variable who, variable ev) begin
+procedure inspect_gear_tag(variable who, variable ev, variable tag) begin
    variable w := critter_inven_obj(who,1), mag := -1, ammo := 0, cal := 0, reserve := 0, i := 0, it, n, pid, pack, tail, cost := -1;
    if (w > 0 and obj_item_subtype(w) == item_type_weapon) then begin
       mag := get_weapon_ammo_count(w);
@@ -281,79 +327,145 @@ procedure inspect_gear(variable who, variable ev) begin
          end
       end
    end
-   call emit("G," + ev + "," + UID(who) + "," + obj_pid(who) + "," + get_ai(who) + "," + get_object_ai_data(who,3) + "," + get_object_ai_data(who,6) + "," + get_object_ai_data(who,2) + "," + get_object_ai_data(who,9) + "," + held(who,1) + "," + mag + "," + ammo + "," + reserve + "," + cost + "," + tile_distance_objs(who,dude_obj) + "," + get_object_data(who,OBJ_DATA_COMBAT_STATE));
+   call emit(tag + "," + ev + "," + UID(who) + "," + obj_pid(who) + "," + get_ai(who) + "," + get_object_ai_data(who,3) + "," + get_object_ai_data(who,6) + "," + get_object_ai_data(who,2) + "," + get_object_ai_data(who,9) + "," + held(who,1) + "," + mag + "," + ammo + "," + reserve + "," + cost + "," + tile_distance_objs(who,dude_obj) + "," + get_object_data(who,OBJ_DATA_COMBAT_STATE));
 end
 
 procedure watch_selection begin
+   variable rcnt := sfall_func0("get_sfall_return");
    variable i, t, count := 0, dist := -1, clear := 0, w, reach := 0;
-   if (observer <= 0 or ARG(0) != observer or samples >= 12) then return;
+   if (observer <= 0 or ARG(0) != observer) then return;
+   q_calls += 1;
+   if (samples >= 12) then begin
+      q_trunc += 1;
+      return;
+   end
    samples += 1;
    w := critter_inven_obj(observer,1);
    if (w > 0 and obj_item_subtype(w) == item_type_weapon) then reach := get_proto_data(obj_pid(w),PROTO_WP_RANGE_1);
    for (i := 1; i <= 4; i++) begin
       t := ARG(i);
-      if (t <= 0 or obj_type(t) != OBJ_TYPE_CRITTER or elevation(t) != elevation(observer)) then continue;
+      if (t <= 0 or obj_type(t) != OBJ_TYPE_CRITTER or elevation(t) != elevation(observer)) then begin
+         q_filtered += 1;
+         continue;
+      end
       count += 1;
       if (dist < 0 or tile_distance_objs(observer,t) < dist) then dist := tile_distance_objs(observer,t);
       if (tile_distance_objs(observer,t) <= reach and obj_blocking_line(observer,tile_num(t),BLOCKING_TYPE_SHOOT) == t) then clear += 1;
    end
-   call emit("Q," + UID(observer) + "," + count + "," + dist + "," + clear + "," + AP(observer) + "," + sfall_func0("get_sfall_return"));
+   q_written += 1;
+   call emit("Q," + UID(observer) + "," + count + "," + dist + "," + clear + "," + AP(observer) + "," + rcnt);
 end
 
 procedure watch_choice begin
+   variable rcnt := sfall_func0("get_sfall_return");
    variable choice := ARG(1), other := ARG(4), pid := 0, dist := -1;
-   if (observer <= 0 or ARG(0) != observer or samples >= 12) then return;
+   if (observer <= 0 or ARG(0) != observer) then return;
+   w_calls += 1;
+   if (samples >= 12) then begin
+      q_trunc += 1;
+      return;
+   end
    samples += 1;
    if (choice > 0) then pid := obj_pid(choice);
    if (other > 0 and obj_type(other) == OBJ_TYPE_CRITTER) then dist := tile_distance_objs(observer,other);
-   call emit("W," + UID(observer) + "," + held(observer,1) + "," + pid + "," + dist + "," + AP(observer) + "," + sfall_func0("get_sfall_return"));
+   w_written += 1;
+   call emit("W," + UID(observer) + "," + held(observer,1) + "," + pid + "," + dist + "," + AP(observer) + "," + rcnt);
+end
+
+procedure target_matches(variable tgt, variable uid, variable pid, variable mp, variable el) begin
+   if (not VALID(tgt) or obj_type(tgt) != OBJ_TYPE_CRITTER) then return 0;
+   if (UID(tgt) != uid) then return 0;
+   if (pid > 0 and obj_pid(tgt) != pid) then return 0;
+   if (mp >= 0 and cur_map_index != mp) then return 0;
+   if (el >= 0 and elevation(tgt) != el) then return 0;
+   return 1;
 end
 
 procedure record_d_target(variable tgt, variable uid, variable hp0, variable fl0) begin
+   variable pid, mp, el;
    if (d_n > 0 and d_u0 == uid) then return;
    if (d_n > 1 and d_u1 == uid) then return;
    if (d_n > 2 and d_u2 == uid) then return;
    if (d_n > 3 and d_u3 == uid) then return;
    if (d_n > 4 and d_u4 == uid) then return;
    if (d_n > 5 and d_u5 == uid) then return;
-   if (d_n == 0) then begin d_o0 := tgt; d_u0 := uid; d_h0 := hp0; d_f0 := fl0; d_n := 1; end
-   else if (d_n == 1) then begin d_o1 := tgt; d_u1 := uid; d_h1 := hp0; d_f1 := fl0; d_n := 2; end
-   else if (d_n == 2) then begin d_o2 := tgt; d_u2 := uid; d_h2 := hp0; d_f2 := fl0; d_n := 3; end
-   else if (d_n == 3) then begin d_o3 := tgt; d_u3 := uid; d_h3 := hp0; d_f3 := fl0; d_n := 4; end
-   else if (d_n == 4) then begin d_o4 := tgt; d_u4 := uid; d_h4 := hp0; d_f4 := fl0; d_n := 5; end
-   else if (d_n == 5) then begin d_o5 := tgt; d_u5 := uid; d_h5 := hp0; d_f5 := fl0; d_n := 6; end
+   pid := obj_pid(tgt);
+   mp := cur_map_index;
+   el := elevation(tgt);
+   if (d_n == 0) then begin d_o0 := tgt; d_u0 := uid; d_h0 := hp0; d_f0 := fl0; d_p0 := pid; d_m0 := mp; d_e0 := el; d_n := 1; end
+   else if (d_n == 1) then begin d_o1 := tgt; d_u1 := uid; d_h1 := hp0; d_f1 := fl0; d_p1 := pid; d_m1 := mp; d_e1 := el; d_n := 2; end
+   else if (d_n == 2) then begin d_o2 := tgt; d_u2 := uid; d_h2 := hp0; d_f2 := fl0; d_p2 := pid; d_m2 := mp; d_e2 := el; d_n := 3; end
+   else if (d_n == 3) then begin d_o3 := tgt; d_u3 := uid; d_h3 := hp0; d_f3 := fl0; d_p3 := pid; d_m3 := mp; d_e3 := el; d_n := 4; end
+   else if (d_n == 4) then begin d_o4 := tgt; d_u4 := uid; d_h4 := hp0; d_f4 := fl0; d_p4 := pid; d_m4 := mp; d_e4 := el; d_n := 5; end
+   else if (d_n == 5) then begin d_o5 := tgt; d_u5 := uid; d_h5 := hp0; d_f5 := fl0; d_p5 := pid; d_m5 := mp; d_e5 := el; d_n := 6; end
+   else begin
+      d_overflow += 1;
+      d_overflow_total += 1;
+   end
 end
 
-procedure emit_one_post_hp(variable tgt, variable uid, variable hp0, variable fl0, variable is_prim, variable dt) begin
-   if (not VALID(tgt) or obj_type(tgt) != OBJ_TYPE_CRITTER) then return;
-   call emit("C,7," + uid + "," + hp0 + "," + HP(tgt) + "," + fl0 + "," + FLAGS(tgt) + "," + critter_state(tgt) + "," + is_prim + "," + dt);
+procedure emit_one_post_hp(variable tgt, variable uid, variable pid, variable mp, variable el, variable hp0, variable fl0, variable is_prim, variable dt) begin
+   if (not target_matches(tgt, uid, pid, mp, el)) then return;
+   // Canonical 10-field C,7 payload: inserted reserved prior=0 before dt_ms.
+   call emit("C,7," + uid + "," + hp0 + "," + HP(tgt) + "," + fl0 + "," + FLAGS(tgt) + "," + critter_state(tgt) + "," + is_prim + ",0," + dt);
 end
 
 procedure flush_d_targets(variable p_arg, variable dt) begin
-   variable ptgt := p_arg, p_emitted := 0;
-   if (not VALID(ptgt) or obj_type(ptgt) != OBJ_TYPE_CRITTER) then ptgt := primary_obj;
-   if (VALID(ptgt) and obj_type(ptgt) == OBJ_TYPE_CRITTER) then begin
+   variable ptgt := p_arg, p_emitted := 0, ptgt_ok := 0;
+   // P1-05: Never stamp primary_id/primary_hp0 onto a redirected target.
+   if (target_matches(ptgt, primary_id, primary_pid, primary_map, primary_elev)) then begin
+      ptgt_ok := 1;
+   end else if (target_matches(primary_obj, primary_id, primary_pid, primary_map, primary_elev)) then begin
+      ptgt := primary_obj;
+      ptgt_ok := 1;
+   end
+   if (ptgt_ok) then begin
       if (d_n > 0 or HP(ptgt) != primary_hp0 or FLAGS(ptgt) != primary_flags0) then begin
-         call emit_one_post_hp(ptgt,primary_id,primary_hp0,primary_flags0,1,dt);
+         call emit_one_post_hp(ptgt,primary_id,primary_pid,primary_map,primary_elev,primary_hp0,primary_flags0,1,dt);
          p_emitted := 1;
       end
    end
-   if (d_n > 0 and (not p_emitted or d_u0 != primary_id)) then call emit_one_post_hp(d_o0,d_u0,d_h0,d_f0,0,dt);
-   if (d_n > 1 and (not p_emitted or d_u1 != primary_id)) then call emit_one_post_hp(d_o1,d_u1,d_h1,d_f1,0,dt);
-   if (d_n > 2 and (not p_emitted or d_u2 != primary_id)) then call emit_one_post_hp(d_o2,d_u2,d_h2,d_f2,0,dt);
-   if (d_n > 3 and (not p_emitted or d_u3 != primary_id)) then call emit_one_post_hp(d_o3,d_u3,d_h3,d_f3,0,dt);
-   if (d_n > 4 and (not p_emitted or d_u4 != primary_id)) then call emit_one_post_hp(d_o4,d_u4,d_h4,d_f4,0,dt);
-   if (d_n > 5 and (not p_emitted or d_u5 != primary_id)) then call emit_one_post_hp(d_o5,d_u5,d_h5,d_f5,0,dt);
+   if (d_n > 0 and (not p_emitted or d_u0 != primary_id)) then call emit_one_post_hp(d_o0,d_u0,d_p0,d_m0,d_e0,d_h0,d_f0,0,dt);
+   if (d_n > 1 and (not p_emitted or d_u1 != primary_id)) then call emit_one_post_hp(d_o1,d_u1,d_p1,d_m1,d_e1,d_h1,d_f1,0,dt);
+   if (d_n > 2 and (not p_emitted or d_u2 != primary_id)) then call emit_one_post_hp(d_o2,d_u2,d_p2,d_m2,d_e2,d_h2,d_f2,0,dt);
+   if (d_n > 3 and (not p_emitted or d_u3 != primary_id)) then call emit_one_post_hp(d_o3,d_u3,d_p3,d_m3,d_e3,d_h3,d_f3,0,dt);
+   if (d_n > 4 and (not p_emitted or d_u4 != primary_id)) then call emit_one_post_hp(d_o4,d_u4,d_p4,d_m4,d_e4,d_h4,d_f4,0,dt);
+   if (d_n > 5 and (not p_emitted or d_u5 != primary_id)) then call emit_one_post_hp(d_o5,d_u5,d_p5,d_m5,d_e5,d_h5,d_f5,0,dt);
+   if (d_overflow > 0) then call emit_health_diag;
 end
 
 procedure watch_turn begin
-   variable ev := ARG(0), who := ARG(1), prior := sfall_func0("get_sfall_return"), now := get_uptime, dt := -1;
+   variable rcnt := sfall_func0("get_sfall_return");
+   variable ret0 := 0;
+   variable ev := ARG(0), who := ARG(1), now := get_uptime, dt := -1, gun, uid, wpn, ammo_cnt, fl;
+   if (rcnt > 0) then ret0 := sfall_func1("get_sfall_return", 0);
    if (not active_log) then return;
-   call clear_attack_state;
-   observer := 0;
+   if (ev == 2) then begin
+      // TeamX phase 2: preserve observer and active attack state across 1 -> 2.
+      if (VALID(who) and obj_type(who) == OBJ_TYPE_CRITTER) then begin
+         uid := UID(who);
+         if ((observer > 0 and uid == observer_uid) or (shotgun_uid > 0 and uid == shotgun_uid)) then begin
+            wpn := held(who, 1);
+            gun := critter_inven_obj(who, 1);
+            ammo_cnt := get_weapon_ammo_count(gun) if (VALID(gun) and obj_item_subtype(gun) == item_type_weapon) else -1;
+            fl := FLAGS(who);
+            if (AP(who) != last_zt_ap or tile_num(who) != last_zt_tile or wpn != last_zt_wpn or ammo_cnt != last_zt_ammo or fl != last_zt_flags) then begin
+               last_zt_ap := AP(who); last_zt_tile := tile_num(who); last_zt_wpn := wpn; last_zt_ammo := ammo_cnt; last_zt_flags := fl;
+               call emit("ZT," + uid + ",2," + ARG(2) + "," + ARG(3) + ",-1," + last_zt_ap + "," + last_zt_tile + "," + wpn + "," + ammo_cnt + "," + fl);
+            end
+         end
+      end
+      return;
+   end
+   if (opened) then begin
+      call emit_interrupt(2);
+      call clear_attack_state;
+   end
    call check_pending_action(1);
    if (ev == -2 or ev == -1) then begin
+      call reset_turn_observer;
       dude_turn_active := 0;
+      call emit_health_diag;
       if (in_fight) then call emit_now("E," + ev);
       in_fight := 0;
       snapshot_due := 3;
@@ -361,7 +473,9 @@ procedure watch_turn begin
    end
    if ((ev != 0 and ev != 1) or not VALID(who) or obj_type(who) != OBJ_TYPE_CRITTER) then return;
    call ensure_fight;
+   uid := UID(who);
    if (ev == 1) then begin
+      call reset_turn_observer;
       turn_no += 1;
       dt := ms_delta(now,last_turn_ms);
       cur_turn_ms := now;
@@ -380,12 +494,28 @@ procedure watch_turn begin
       call health_sample(ev);
    end
    if (side(who) == 1 and VALID(dude_obj)) then begin
-      if (ev == 1) then begin observer := who; samples := 0; end
-      call inspect_gear(who,ev);
+      if (ev == 1) then begin observer := who; observer_uid := uid; end
+      call inspect_gear_tag(who,ev,"G");
+   end else if (side(who) == 2 and VALID(dude_obj)) then begin
+      if (ev == 1) then begin
+         gun := critter_inven_obj(who,1);
+         if (VALID(gun) and obj_item_subtype(gun) == item_type_weapon and get_proto_data(obj_pid(gun),PROTO_WP_CALIBER) == 11) then begin
+            shotgun_uid := uid;
+            call inspect_gear_tag(who,ev,"ZG");
+         end
+      end else if (ev == 0 and shotgun_uid > 0 and uid == shotgun_uid) then begin
+         call inspect_gear_tag(who,ev,"ZG");
+      end
    end
-   call emit("T," + ev + "," + side(who) + "," + obj_pid(who) + "," + UID(who) + "," + AP(who) + "," + get_critter_stat(who,8) + "," + tile_num(who) + "," + HP(who) + "," + FLAGS(who) + "," + ARG(2) + "," + held(who,1) + "," + held(who,2));
-   call emit("Y," + ev + "," + side(who) + "," + UID(who) + "," + prior + "," + dt + "," + AP(who) + "," + HP(who) + "," + get_sfall_global_int("BL_WND") + "," + get_poison(who));
-   if (ev == 0) then call flush_log;
+   call emit("T," + ev + "," + side(who) + "," + obj_pid(who) + "," + uid + "," + AP(who) + "," + get_critter_stat(who,8) + "," + tile_num(who) + "," + HP(who) + "," + FLAGS(who) + "," + ARG(2) + "," + held(who,1) + "," + held(who,2));
+   // v5.1 Y appends ret_count (ret0 stored in prior).
+   call emit("Y," + ev + "," + side(who) + "," + uid + "," + ret0 + "," + dt + "," + AP(who) + "," + HP(who) + "," + get_sfall_global_int("BL_WND") + "," + get_poison(who) + "," + rcnt);
+   if (ev == 0) then begin
+      if (observer > 0 and uid == observer_uid) then
+         call emit("ZQ," + uid + "," + q_calls + "," + w_calls + "," + q_written + "," + w_written + "," + q_filtered + "," + q_trunc);
+      call reset_turn_observer;
+      call flush_log;
+   end
 end
 
 procedure watch_attack begin
@@ -408,7 +538,10 @@ procedure watch_attack begin
       return;
    end
    if (phase != 0) then return;
-   call clear_attack_state;
+   if (opened) then begin
+      call emit_interrupt(1);
+      call clear_attack_state;
+   end
    if (not VALID(tgt) or obj_type(tgt) != OBJ_TYPE_CRITTER) then return;
    call ensure_fight;
    seq += 1;
@@ -416,6 +549,9 @@ procedure watch_attack begin
    rolled := 0;
    owner_id := UID(who);
    primary_id := UID(tgt);
+   primary_pid := obj_pid(tgt);
+   primary_map := cur_map_index;
+   primary_elev := elevation(tgt);
    primary_obj := tgt;
    primary_hp0 := HP(tgt);
    primary_flags0 := FLAGS(tgt);
@@ -428,9 +564,13 @@ procedure watch_attack begin
       if (light < get_light_level) then light := get_light_level;
    end
    call emit("A," + side(who) + "," + obj_pid(who) + "," + owner_id + "," + side(tgt) + "," + obj_pid(tgt) + "," + primary_id + "," + wp + "," + ammo + "," + rounds + "," + ARG(4) + "," + ARG(5) + "," + tile_distance_objs(who,tgt) + "," + light + "," + primary_flags0 + "," + primary_hp0 + "," + AP(who) + "," + get_critter_stat(who,0) + "," + get_critter_stat(who,1) + "," + get_critter_stat(tgt,9) + "," + tile_num(who) + "," + t + "," + FLAGS(who) + "," + has_skill(who,0) + "," + has_skill(who,1) + "," + has_skill(who,2) + "," + has_skill(who,3) + "," + has_skill(who,4) + "," + has_skill(who,5));
+   call emit("ZA," + owner_id + "," + primary_id + "," + obj_art_fid(tgt) + "," + rotation_to_tile(tile_num(who), t) + "," + wp + "," + ammo + "," + tile_num(who) + "," + t);
 end
 
 procedure watch_tohit begin
+   variable rcnt := sfall_func0("get_sfall_return");
+   variable ret0 := 0;
+   if (rcnt > 0) then ret0 := sfall_func1("get_sfall_return", 0);
    if (not opened or rolled) then return;
    if (not VALID(ARG(1)) or not VALID(ARG(2))) then return;
    if (UID(ARG(1)) != owner_id or UID(ARG(2)) != primary_id) then return;
@@ -441,7 +581,8 @@ procedure watch_tohit begin
    th_type := ARG(5);
    th_rflag := ARG(6);
    th_raw := ARG(7);
-   th_ret := sfall_func0("get_sfall_return");
+   th_ret := ret0;
+   th_rcnt := rcnt;
 end
 
 procedure watch_chance begin
@@ -449,15 +590,16 @@ procedure watch_chance begin
 end
 
 procedure watch_roll begin
+   variable rcnt := sfall_func0("get_sfall_return");
    variable who := ARG(0), tgt := ARG(1);
    if (not opened or not VALID(who) or UID(who) != owner_id) then return;
    if (not VALID(tgt) or obj_type(tgt) != OBJ_TYPE_CRITTER) then return;
    rolled += 1;
    if (th_ready) then begin
-      call emit("O," + th_cap + "," + th_raw + "," + th_ret + "," + th_zone + "," + th_rflag + "," + th_type + "," + th_src + "," + ms_delta(get_uptime,atk_start_ms));
+      call emit("O," + th_cap + "," + th_raw + "," + th_ret + "," + th_zone + "," + th_rflag + "," + th_type + "," + th_src + "," + ms_delta(get_uptime,atk_start_ms) + "," + th_rcnt);
       th_ready := 0;
    end
-   call emit("R," + ARG(3) + "," + ARG(6) + "," + accuracy + "," + UID(tgt) + "," + sfall_func0("get_sfall_return"));
+   call emit("R," + ARG(3) + "," + ARG(6) + "," + accuracy + "," + UID(tgt) + "," + rcnt);
 end
 
 procedure watch_damage begin
@@ -473,45 +615,60 @@ procedure watch_death begin
 end
 
 procedure watch_explosive begin
-   variable ticks := ARG(0), item := ARG(1), res := ARG(2), prior := sfall_func0("get_sfall_return");
+   variable rcnt := sfall_func0("get_sfall_return");
+   variable ret0 := 0;
+   variable ticks := ARG(0), item := ARG(1), res := ARG(2);
    variable pid := 0, tile_h := -1, elev_h := -1, now := get_uptime;
+   if (rcnt > 0) then ret0 := sfall_func1("get_sfall_return", 0);
    if (not active_log) then return;
    if (VALID(item) and obj_type(item) == OBJ_TYPE_ITEM) then begin
       pid := obj_pid(item);
       tile_h := tile_num(item);
       if (tile_h >= 0) then elev_h := elevation(item);
    end
-   call emit_now("N," + ticks + "," + pid + "," + tile_h + "," + elev_h + "," + res + "," + prior + "," + ms_delta(now,last_ev_ms));
+   call emit_now("N," + ticks + "," + pid + "," + tile_h + "," + elev_h + "," + res + "," + ret0 + "," + ms_delta(now,last_ev_ms) + "," + rcnt);
    last_ev_ms := now;
 end
 
 procedure watch_skill begin
+   variable rcnt := sfall_func0("get_sfall_return");
+   variable ret0 := 0;
+   if (rcnt > 0) then ret0 := sfall_func1("get_sfall_return", 0);
    if (ARG(0) == dude_obj) then begin
-      call set_pending_action(1,ARG(2),sfall_func0("get_sfall_return"),0);
+      call set_pending_action(1,ARG(2),ret0,rcnt,0);
       call emit("K," + ARG(2));
       snapshot_due := 4;
    end
 end
 
 procedure watch_skill_raw begin
+   variable rcnt := sfall_func0("get_sfall_return");
+   variable ret0 := 0;
+   if (rcnt > 0) then ret0 := sfall_func1("get_sfall_return", 0);
    if (ARG(0) == dude_obj) then begin
-      call set_pending_action(3,ARG(2),sfall_func0("get_sfall_return"),ARG(3));
+      call set_pending_action(3,ARG(2),ret0,rcnt,ARG(3));
    end
 end
 
 procedure watch_use begin
+   variable rcnt := sfall_func0("get_sfall_return");
+   variable ret0 := 0;
    variable itemobj := ARG(2);
+   if (rcnt > 0) then ret0 := sfall_func1("get_sfall_return", 0);
    if (ARG(1) == dude_obj and VALID(itemobj) and obj_type(itemobj) == OBJ_TYPE_ITEM) then begin
-      call set_pending_action(2,obj_pid(itemobj),sfall_func0("get_sfall_return"),0);
+      call set_pending_action(2,obj_pid(itemobj),ret0,rcnt,0);
       call emit("U," + obj_pid(itemobj));
       snapshot_due := 5;
    end
 end
 
 procedure watch_use_self begin
+   variable rcnt := sfall_func0("get_sfall_return");
+   variable ret0 := 0;
    variable itemobj := ARG(1);
+   if (rcnt > 0) then ret0 := sfall_func1("get_sfall_return", 0);
    if (ARG(0) == dude_obj and VALID(itemobj) and obj_type(itemobj) == OBJ_TYPE_ITEM) then begin
-      call set_pending_action(4,obj_pid(itemobj),sfall_func0("get_sfall_return"),0);
+      call set_pending_action(4,obj_pid(itemobj),ret0,rcnt,0);
       snapshot_due := 5;
    end
 end
@@ -525,20 +682,31 @@ end
 
 procedure map_exit_p_proc begin
    call check_pending_action(1);
-   call clear_attack_state;
+   if (opened) then begin
+      call emit_interrupt(3);
+      call clear_attack_state;
+   end
+   call reset_turn_observer;
    dude_turn_active := 0;
+   call emit_health_diag;
    call flush_log;
 end
 
 procedure start begin
    variable now;
    if (game_loaded) then begin
-      observer := 0;
+      call reset_turn_observer;
       heartbeat := 0;
       active_log := 0;
       flush_buf := "";
       flush_cnt := 0;
       last_flush_ms := 0;
+      dropped_long := 0;
+      d_overflow := 0;
+      d_overflow_total := 0;
+      zd_last_drop := 0;
+      zd_last_ovf := 0;
+      zd_last_pg_warn := 0;
       last_turn_ms := -1;
       cur_turn_ms := -1;
       last_ev_ms := -1;
@@ -581,7 +749,7 @@ procedure start begin
       set_global_script_type(0);
       set_global_script_repeat(30);
       call emit("C,8," + get_ini_setting("ecco_config\\combat.ini|RELOAD_COST|Enabled") + "," + get_ini_setting("ecco_config\\combat.ini|RELOAD_COST|Default") + "," + get_ini_setting("mods\\combat_ballistics.ini|Initiative|ApPenalty") + "," + get_ini_setting("mods\\combat_ballistics.ini|Initiative|IgnoreCreatures") + "," + get_ini_setting("mods\\combat_ballistics.ini|Initiative|RequireSneakOrRange") + "," + get_ini_setting("mods\\combat_ballistics.ini|Initiative|MinInterceptDist") + "," + get_ini_setting("mods\\combat_ballistics.ini|Cover|Enabled") + ",0," + get_ini_setting("mods\\combat_ballistics.ini|PlaytestMove|Enabled"));
-      call emit_now("I,5");
+      call emit_now("I,51");
    end
    if (not active_log or is_loading_game or not VALID(dude_obj)) then return;
    if (not heartbeat) then begin
@@ -596,10 +764,15 @@ procedure start begin
       return;
    end
    if (in_fight) then begin
+      if (opened) then begin
+         call emit_interrupt(4);
+         call clear_attack_state;
+      end
+      call reset_turn_observer;
+      call emit_health_diag;
       call emit_now("E,-3");
       in_fight := 0;
       dude_turn_active := 0;
-      call clear_attack_state;
       snapshot_due := 3;
    end
    if (snapshot_due) then call sample_stock(snapshot_due);

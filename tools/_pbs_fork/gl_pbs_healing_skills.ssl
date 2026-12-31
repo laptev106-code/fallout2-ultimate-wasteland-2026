@@ -23,6 +23,7 @@
 #include "../_pbs_headers/ecco_ini.h"
 #include "../_pbs_headers/ecco_log.h"
 #include "../_pbs_headers/ecco_msg.h"
+#include "../med_ownership.h"
 
 #define COMBAT_STATE_FLEEING     (4)
 
@@ -64,6 +65,7 @@ variable begin
    combat_fa_target;
    qa_desert_kit_done;
    combat_fa_ap := QA_COMBAT_FA_AP;
+   med_v3_on := 0;
 end
 
 procedure get_surv_msg(variable num) begin
@@ -147,7 +149,9 @@ end
 procedure qa_owned(variable target) begin
    variable states := load_array("med4.down.v1");
    if (not states or not target) then return 0;
-   return states[get_object_data(target, OBJ_DATA_ID)] != 0;
+   if (not med_owns_down_record(target, med_v3_on, states, load_array("med4.pid.v3"), load_array("med4.dep.v2"), load_array("med4.ms.v2"), load_array("med4.turn.v1"))) then return 0;
+   if (get_critter_stat(target, STAT_current_hp) > 1) then return 0;
+   return 1;
 end
 
 // Usage is separate from the sliding XP history; read the sleep marker once per doctor.
@@ -269,7 +273,7 @@ procedure use_healing_skill(variable user, variable target, variable skill, vari
    variable isDoctor := skill == SKILL_DOCTOR;
    variable isRepair := skill == SKILL_REPAIR;
    variable curHp, maxHp, capPct, hpLimit, eff, hpChance, critChance, critFailMult;
-   variable injuries, canFix, limbMask, i, need, ap, doHP, docLeft, roll, amount, beforeHp, gained;
+   variable injuries, canFix, limbMask, i, need, ap, doHP, docLeft, roll, amount, raw_heal, rolled_dmg, beforeHp, gained;
    variable tries := 0, spent := 0, healSucceeded := 0;
    variable hasBleed := 0, bleedMsgId := -1, bleedStopped := 0;
 
@@ -396,7 +400,8 @@ procedure use_healing_skill(variable user, variable target, variable skill, vari
       roll := roll_check_ext(hpChance, critChance, ini_crit_success_chance_mult, critFailMult);
       if (is_success(roll)) then begin
          beforeHp := critter_cur_hp(target);
-         amount := math_min(math_max(0,hpLimit - beforeHp),calc_hp_to_heal(user,skill,eff,is_critical(roll),inCombat));
+         raw_heal := calc_hp_to_heal(user, skill, eff, is_critical(roll), inCombat);
+         amount := math_min(math_max(0, hpLimit - beforeHp), raw_heal);
          if (amount > 0) then critter_heal(target,amount);
          gained := math_max(0,critter_cur_hp(target)-beforeHp);
          if (gained > 0) then begin
@@ -414,7 +419,8 @@ procedure use_healing_skill(variable user, variable target, variable skill, vari
          if (user == dude_obj) then display_msg(mstr_skill(503));
          if (is_critical(roll)) then begin
             if (isFirstAid and not item) then begin
-               amount := math_min(random(1,3),math_max(0,critter_cur_hp(target)-1));
+               rolled_dmg := random(1, 3);
+               amount := math_min(rolled_dmg, math_max(0, critter_cur_hp(target) - 1));
                if (amount > 0 and not critter_is_dead(target)) then begin
                   beforeHp := critter_cur_hp(target);
                   critter_heal(target,0-amount);
@@ -1038,6 +1044,7 @@ procedure start begin
        qa_desert_kit_done := 0;
        combat_fa_ap := get_ini_setting("mods\\companion_revive.ini|Combat|CombatFirstAidAp");
        if (combat_fa_ap != QA_COMBAT_FA_AP) then combat_fa_ap := QA_COMBAT_FA_AP;
+       med_v3_on := med_v3_enabled;
 
       load_num_from_ini(kit_remove_freq, 10, 1, 10000);
       load_num_from_ini(skill_uses_per_day, 3, 1, 10);

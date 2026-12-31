@@ -1,0 +1,11 @@
+kind,file,proc,offset,op,resolved_values,context
+HOOK,gl_ammopa.int,start,0x140,register_hook_proc,0;1;2,"repeat=[] type=[('start', 0)]"
+HOOK,gl_fo_farm.int,start,0x2b0,register_hook_proc,0;20;3,"repeat=[] type=[('start', 0)]"
+HOOK,gl_mentats.int,start,0xf6,register_hook_proc,0;8;2,"repeat=[] type=[('start', 0)]"
+HOOK,gl_Tesla_Lance_Glow.int,start,0x128,register_hook,0;25,"repeat=[] type=[('start', 0)]"
+HOOK,gl_toothache.int,start,0x194,register_hook,0;40,"repeat=[] type=[('start', 0)]"
+HOOK,gl_weapon_reload.int,start,0xfc,register_hook_proc,0;2;2,"repeat=[] type=[('start', 0)]"
+HOOK,glhealit.int,start,0x1d8,register_hook,0;8,"repeat=[] type=[('start', 0)]"
+HOOK,glhmcrit.int,start,0xc8,register_hook,0;1,"repeat=[] type=[('start', 0)]"
+HOOK,glhmdmg.int,start,0xc8,register_hook,0;5,"repeat=[] type=[('start', 0)]"
+HOOK,glvrax.int,start,0xda,register_hook,0;5,"repeat=[] type=[('start', 0)]"

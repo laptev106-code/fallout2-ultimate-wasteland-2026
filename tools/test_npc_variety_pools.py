@@ -126,18 +126,65 @@ def main():
             errors.append(f"{name} ({pref}) missing base aa.frm")
 
     # Verify every active pool model has complete fall/death animations (ba, bb, bd, bo, bp)
-    # as either .frm or complete .fr0..fr5, plus ch/cj for nfmiri (FIX-208 regression guard).
+    # and knockdown standup animations (ch, cj) as either .frm or complete .fr0..fr5
+    # (P1-23 regression guard across all 74 FIDs, not only nfmiri).
+    # Also parse FRM binary headers (ver=4, nf>0, exact W*H bounds across all 6 directions).
+    def check_frm_header(pref, anim):
+        k_frm = f"art\\critters\\{pref}{anim}.frm"
+        if k_frm in vfs:
+            b = data(k_frm)
+            if len(b) < 62:
+                return f"truncated FRM ({len(b)} B)"
+            ver, _fps, _act, nf = struct.unpack_from(">IHHH", b, 0)
+            if ver != 4 or nf <= 0:
+                return f"bad FRM header ver={ver} nf={nf}"
+            offs = struct.unpack_from(">6I", b, 34)
+            total_data = struct.unpack_from(">I", b, 58)[0]
+            if 62 + total_data != len(b):
+                return f"FRM size mismatch {62 + total_data} != {len(b)}"
+            for d_idx in range(6):
+                cur = 62 + offs[d_idx]
+                for _ in range(nf):
+                    if cur + 12 > len(b):
+                        return f"FRM dir={d_idx} frame hdr OOB"
+                    w, h, n = struct.unpack_from(">HHI", b, cur)
+                    if w * h != n or n <= 0 or cur + 12 + n > len(b):
+                        return f"FRM dir={d_idx} bad frame {w}x{h}!={n}"
+                    cur += 12 + n
+            return None
+        for d_idx in range(6):
+            k_fr = f"art\\critters\\{pref}{anim}.fr{d_idx}"
+            if k_fr not in vfs:
+                return f"missing {k_fr}"
+            b = data(k_fr)
+            if len(b) < 62:
+                return f"truncated {k_fr}"
+            ver, _fps, _act, nf = struct.unpack_from(">IHHH", b, 0)
+            if ver != 4 or nf <= 0:
+                return f"bad {k_fr} ver={ver} nf={nf}"
+        return None
+
     req_death = ("ba", "bb", "bd", "bo", "bp")
+    req_stand = ("ch", "cj")
     for name in used_fids:
         pref = cr_lines[int(fid_defs[name])]
         anims = frm_anims.get(pref, set())
         miss_death = [a for a in req_death if a not in anims]
         if miss_death:
             errors.append(f"{name} ({pref}) missing fall/death animations: {miss_death}")
-        if pref == "nfmiri":
-            miss_stand = [a for a in ("ch", "cj") if a not in anims]
-            if miss_stand:
-                errors.append(f"{name} ({pref}) missing standup animations: {miss_stand}")
+        else:
+            for a in req_death:
+                err = check_frm_header(pref, a)
+                if err:
+                    errors.append(f"{name} ({pref}{a}): {err}")
+        miss_stand = [a for a in req_stand if a not in anims]
+        if miss_stand:
+            errors.append(f"{name} ({pref}) missing standup animations: {miss_stand}")
+        else:
+            for a in req_stand:
+                err = check_frm_header(pref, a)
+                if err:
+                    errors.append(f"{name} ({pref}{a}): {err}")
 
     # Verify leather / guard / raider pools have at least pistol or melee animations
     for name in used_fids:

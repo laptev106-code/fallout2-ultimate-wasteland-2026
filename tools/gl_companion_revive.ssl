@@ -8,6 +8,7 @@
 #include "define.h"
 #include "sfall.h"
 #include "define_extra.h"
+#include "med_ownership.h"
 
 #define STIM_REGULAR (40)
 #define STIM_SUPER (144)
@@ -109,21 +110,18 @@ procedure ini_range(variable key, variable def, variable lo, variable hi) begin
 end
 
 procedure is_party_companion(variable c) begin
-   variable idx;
-   if (not c or c == dude_obj) then return 0;
-   if (obj_type(c) != OBJ_TYPE_CRITTER) then return 0;
-   idx := get_object_data(c, OBJ_DATA_SCRIPT_INDEX) + 1;
-   if (idx == SCRIPT_ACNAGOR or idx == SCRIPT_ACDOG) then return 0;
-   if (not sfall_func1("is_party_member", c)) then return 0;
-   return is_in_array(c, party_member_list(false));
+   return med_is_party_companion(c);
+end
+
+procedure owns_down_record(variable c) begin
+   return med_owns_down_record(c, v3_on, downed_turns, v3_bind_pid, depths, window_ms, eligible);
 end
 
 procedure is_critter_downed(variable c) begin
-   if (not c or not downed_turns or obj_type(c) != OBJ_TYPE_CRITTER) then return 0;
-   if (v3_on and v3_bind_pid[key_of(c)] and v3_bind_pid[key_of(c)] != obj_pid(c)) then return 0;
+   if (not owns_down_record(c)) then return 0;
    // FIX-208: Never treat a companion healed above 1 HP (e.g. by a doctor or script) as downed.
    if (get_critter_stat(c, STAT_current_hp) > 1) then return 0;
-   return downed_turns[key_of(c)] != 0;
+   return 1;
 end
 
 procedure has_died(variable c) begin
@@ -133,8 +131,7 @@ procedure has_died(variable c) begin
 end
 
 procedure is_robot(variable c) begin
-   return critter_kill_type(c) == KILL_TYPE_robot_kills or
-      get_proto_data(obj_pid(c), PROTO_CR_BODY_TYPE) == CR_BODY_ROBOTIC;
+   return med_is_robot(c);
 end
 
 procedure clear_ko(variable id) begin
@@ -146,34 +143,43 @@ procedure clear_ko(variable id) begin
    warned[id] := 0;
    window_map[id] := 0;
    pending[id] := 0;
+   if (v3_bind_pid) then v3_bind_pid[id] := 0;
    if (v3_on) then begin
-      v3_bind_pid[id] := 0;
       v3_turncap[id] := 0;
       v3_postcap[id] := 0;
       v3_cwarn[id] := 0;
    end
 end
 
+// Returns: 0 = not owned / still at <=1 HP, -1 = wait (busy/attack/load), 1 = woke & cleared.
 procedure wake_if_externally_healed(variable c) begin
-   variable flags, pose;
-   if (not c or has_died(c) or get_critter_stat(c, STAT_current_hp) <= 1) then return 0;
-   call clear_ko(key_of(c));
+   variable id, flags, pose;
+   if (not owns_down_record(c) or has_died(c)) then return 0;
+   if (get_critter_stat(c, STAT_current_hp) <= 1) then return 0;
+   id := key_of(c);
+   if (pending[id] or attack_nesting > 0) then return -1;
+   if (is_loading_game or (get_game_mode bwand (LOADGAME bwor SAVEGAME))) then return -1;
+   if (anim_busy(c)) then return -1;
    flags := get_object_data(c, OBJ_DATA_DAMAGE_FLAGS);
+   pose := (obj_art_fid(c) / 65536) bwand 255;
+   call clear_ko(id);
    if (flags bwand KO_BITS) then
       set_object_data(c, OBJ_DATA_DAMAGE_FLAGS, flags bwand bwnot(KO_BITS));
-   pose := (obj_art_fid(c) / 65536) bwand 255;
-   if (not anim_busy(c)) then begin
+   if (pose == ANIM_fall_front_sf or pose == ANIM_fall_front or pose == ANIM_fall_front_blood_sf) then begin
       reg_anim_func(1, 1);
-      if (pose == ANIM_fall_front_sf or pose == ANIM_fall_front or pose == ANIM_fall_front_blood_sf) then
-         reg_anim_animate(c, ANIM_prone_to_standing, 0);
-      else if (pose == ANIM_fall_back_sf or pose == ANIM_fall_back or pose == ANIM_fall_back_blood_sf) then
-         reg_anim_animate(c, ANIM_back_to_standing, 0);
+      reg_anim_animate(c, ANIM_prone_to_standing, 0);
+      reg_anim_func(3, 0);
+   end else if (pose == ANIM_fall_back_sf or pose == ANIM_fall_back or pose == ANIM_fall_back_blood_sf) then begin
+      reg_anim_func(1, 1);
+      reg_anim_animate(c, ANIM_back_to_standing, 0);
       reg_anim_func(3, 0);
    end
    return 1;
 end
 
 procedure expire_down(variable c) begin
+   if (not owns_down_record(c) or has_died(c)) then return;
+   if (get_critter_stat(c, STAT_current_hp) != 1) then return;
    call clear_ko(key_of(c));
    if (not has_died(c)) then begin
       display_msg(string_format1(get_msg(124), obj_name(c)));
@@ -198,10 +204,11 @@ end
 
 procedure migrate_ko(variable c) begin
    variable id := key_of(c);
-   // The V1 state proved that this casualty was recoverable. Its exact
-   // depth/real-time balance never existed, so preserve a recoverable light KO.
+   if (not owns_down_record(c)) then return;
+   // Only migrate proven legacy records; owns_down_record blocks unbound healthy/reused IDs.
    if (not depths[id]) then depths[id] := 1;
    if (v3_supported(c) and not v3_bind_pid[id]) then call v3_install(c);
+   if (not v3_bind_pid[id] and not v3_supported(c)) then v3_bind_pid[id] := obj_pid(c);
    if (downed_turns[id] == -1 and not window_ms[id]) then call initialize_window(c);
 end
 
@@ -215,6 +222,7 @@ end
 
 procedure hold_pose(variable c) begin
    variable pose, flags;
+   if (not owns_down_record(c)) then return;
    if (get_critter_stat(c, STAT_current_hp) > 1 and not has_died(c)) then begin
       call wake_if_externally_healed(c);
       return;
@@ -241,7 +249,8 @@ procedure hold_all_downed_poses begin
    if (not downed_turns or not len_array(downed_turns)) then return;
    foreach (c in party_member_list(false)) begin
       if (not is_party_companion(c) or has_died(c)) then continue;
-      if (downed_turns[key_of(c)] != 0 and get_critter_stat(c, STAT_current_hp) > 1) then
+      if (not owns_down_record(c)) then continue;
+      if (get_critter_stat(c, STAT_current_hp) > 1) then
          call wake_if_externally_healed(c);
       else if (is_critter_downed(c)) then
          call hold_pose(c);
@@ -271,7 +280,8 @@ procedure tick_window begin
    foreach (c in party_member_list(false)) begin
       if (not is_party_companion(c)) then continue;
       id := key_of(c);
-      if (downed_turns[id] != 0 and not has_died(c) and get_critter_stat(c, STAT_current_hp) > 1) then begin
+      if (not owns_down_record(c)) then continue;
+      if (not has_died(c) and get_critter_stat(c, STAT_current_hp) > 1) then begin
          call wake_if_externally_healed(c);
          continue;
       end
@@ -315,10 +325,7 @@ end
 
 
 procedure v3_supported(variable c) begin
-   if (not v3_on or not c or is_robot(c)) then return 0;
-   // Preserve the existing nonhuman/robot profiles. Marcus is kill type mutant.
-   if (critter_kill_type(c) == KILL_TYPE_super_mutant_kills) then return 0;
-   return 1;
+   return med_v3_supported(c, v3_on);
 end
 
 // Scale the combat-only cap uniformly. No change to stored IDs, rescue, or post-combat seconds.
@@ -589,7 +596,7 @@ procedure f191_commit(variable c,variable id) begin
 end
 
 procedure attack_phase begin
-   variable event := get_sfall_arg, c, id;
+   variable event := get_sfall_arg, c, id, new_depth;
    if (event == 0) then begin
       if (not attack_nesting) then begin
          clear_array(pending);
@@ -614,11 +621,16 @@ procedure attack_phase begin
       if (f191_apply and v3_follow[id]) then call f191_commit(c,id);
       if (v3_shadow and v3_follow[id] and has_died(c)) then
          debug_msg("FIX-191 followup: committed death, id=" + id + " projected depth=" + (v3_follow[id] - 1));
-      if (pending[id] and not downed_turns[id] and not has_died(c) and
+      if (pending[id] and not owns_down_record(c) and not has_died(c) and
           get_critter_stat(c, STAT_current_hp) == 1 and
           (get_object_data(c, OBJ_DATA_DAMAGE_FLAGS) bwand DAM_KNOCKED_OUT)) then begin
+         new_depth := pending[id];
+         // P1-19: quarantine stale/reused/unowned array slot before registering a verified new down.
+         if (downed_turns[id]) then call clear_ko(id);
          downed_turns[id] := max_of(1, cfg_base_turns + get_critter_stat(c, STAT_en) / cfg_en_divisor);
-         depths[id] := pending[id];
+         depths[id] := new_depth;
+         // Bind PID for ALL newly downed companions, including Marcus and robots.
+         if (v3_bind_pid) then v3_bind_pid[id] := obj_pid(c);
          if (v3_supported(c)) then begin
             call v3_install(c);
             downed_turns[id] := v3_turncap[id];
@@ -817,7 +829,8 @@ procedure combatturn_hook begin
    foreach (c in party_member_list(false)) begin
       if (not is_party_companion(c)) then continue;
       id := key_of(c);
-      if (downed_turns[id] != 0 and not has_died(c) and get_critter_stat(c, STAT_current_hp) > 1) then begin
+      if (not owns_down_record(c)) then continue;
+      if (not has_died(c) and get_critter_stat(c, STAT_current_hp) > 1) then begin
          call wake_if_externally_healed(c);
          continue;
       end
@@ -1037,6 +1050,7 @@ procedure start begin
       downed_turns := saved_map("med4.down.v1");
       eligible := saved_map("med4.turn.v1");
       depths := saved_map("med4.dep.v2");
+      v3_bind_pid := saved_map("med4.pid.v3");
       window_ms := saved_map("med4.ms.v2");
       window_total := saved_map("med4.cap.v2");
       warned := saved_map("med4.warn.v2");

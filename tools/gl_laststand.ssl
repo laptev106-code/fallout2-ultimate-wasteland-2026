@@ -243,7 +243,7 @@ procedure is_fanatic_or_boss(variable cr) begin
    ai := has_trait(TRAIT_OBJECT, cr, OBJECT_AI_PACKET);
    pid := obj_pid(cr);
    if (ai == AI_ENCLAVE_PATROL or ai == AI_END_BOSS or ai == AI_NAV_GUARD or ai == AI_KAGA) then return true;
-   if (pid >= 489 and pid <= 493) then return true;
+   if (pid >= 16777705 and pid <= 16777709) then return true;
    return false;
 end
 

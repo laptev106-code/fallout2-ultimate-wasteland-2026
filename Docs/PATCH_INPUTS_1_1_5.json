@@ -1,47 +1,305 @@
 {
-  "version": "1.1.5",
-  "base": "1.1.4",
-  "fix_ids": ["FIX-208", "FIX-209"],
-  "date_utc": "2026-12-30T17:10:00Z",
-  "status": "TESTING",
+  "schema": "uwe_patch_inputs_1_1_5_rc2_v2",
+  "status": "CANDIDATE_RELEASE_HOLD_YES",
   "release_hold": true,
-  "origin": "Work PC (Antigravity)",
-  "notes": "FIX-208 (P0 npc_variety donor anims + pool guards, P1 gl_companion_revive cur_hp>1 + TROY_CLEAR_KO, weapon-role AI HOOK_COMBATTURN/FINDTARGET/BESTWEAPON, publish_update.py DriveNotFoundException guard, 5 internal .md removed from release_allowlist.json) + FIX-209 (fair R1 Initiative: IgnoreCreatures=1, RequireSneakOrRange=1, MinInterceptDist=6, ApPenalty=2 floor MinEnemyAP=2 instead of full-turn skip, no AG*2 double-count, msg #102 RU/EN). Needs home PC 4-channel rebuild, Heap Warning ARTEMPLE/ARCAVES root cause check, full unittest with cryptography/webview/PyInstaller, live playtest, Astra review, and Ed25519 signing.",
-  "local_artifacts_sha256": {
-    "Fallout2_Gameplay/mods/npc_variety.dat": "17cd569ba3ad6e037a87ce90215a515ca5186b554b91d99ae38d39d45673f1cc",
-    "Fallout2_Gameplay/mods/qa_medicine_nagor_revive.dat": "87879d2a5105c6b37281bb8a298760f427cde6e879b77436bacdfdcc1654f228",
-    "Fallout2_Gameplay/mods/ecco_top_compat.dat": "f05da54c7df6ba15466e4d0a1b1b4468b388c770444c76f4fc7cd94c1e9b199d",
-    "Fallout2_Gameplay/mods/combat_ballistics.dat": "9f80ae31e97cf02222829e8e58b39956dd05abd8c7bdef39f71ff1d734418189"
+  "base_release_baseline": "1.1.0",
+  "compared_against_v114": "E:\\Projects\\Fallout2_Dist\\Candidates\\v1.1.4\\stage\\manifest.json",
+  "candidate_dir": "E:\\Projects\\Fallout2_Dist\\Candidates\\v1.1.5_RC2",
+  "version": "1.1.5",
+  "generated_at": "2026-12-31 05:11:40",
+  "total_stage_files": 2914,
+  "cumulative_delta_files_vs_110": 160,
+  "counts_vs_v114": {
+    "new": 0,
+    "replaced": 29,
+    "migrated_preserve_settings": 4,
+    "deleted_since_110": 1
   },
-  "excluded_local_only": [
-    "Fallout2_Gameplay/patch099.dat (692ee8b22de81bca8f25319dff369482878296600e2efcc67b6c66b4b3cd24d9)",
-    "Fallout2_Gameplay/UWE_Analytics/"
+  "key_artifacts": {
+    "combat_ballistics.dat": "628c346196cfe2425dc4e90bf257de5a164bea38364c4ede08aecd6d4a40c6a0",
+    "qa_medicine_nagor_revive.dat": "2b9befe9100df2a88c2ca0996eeadf9f628ea2e60d243a18ed3750700cc49060",
+    "npc_variety.dat": "e09478cde7313166258aeaf8bf7fb5d02f66691c2629d11cc266c79136eae511",
+    "ecco_top_compat.dat": "96de1d7eb8252f270f42d1031adb86c1a5c84039a6e221f19e68e1da57ebda56",
+    "turn07_gameplay_fixes.dat": "1e5f88f966597473daad9ed7f9c3f9531d93098aa3a6b7b64a8194c2067b73a6",
+    "status_hud_bleeding.dat": "8b5439598b0c74bdc071c688d533855690db7b7e9669dd766a6dc38ac3e6bc79",
+    "qa_phase4_input.dat": "eb6d13dc4ec34285e4a55f124d08347033b2108a02eb4630f25f932f29041df1",
+    "turn07_hd_common_fixes.dat": "55f28be88933428a4f3266b009acdf399978a0152c3bb819305fdcd5b0b0f4a0",
+    "launcher_exe": "921944acbbcb7401c2359d7c2cdd3c645585e0a9349af54f330f9b12e7964c2c",
+    "checksums.json": "74615f0b49b4cfd107159879fba466e199943b044913f2211c585395a7016a63"
+  },
+  "new_vs_v114": [],
+  "replaced_vs_v114": [
+    {
+      "rel_path": "CHANGELOG_2026.txt",
+      "source": "E:\\FALLOUT Ult pjt\\CHANGELOG_2026.txt",
+      "profile": "launcher",
+      "size": 45613,
+      "old_114_sha256": "0db7e8bcaabc09ff3729b85b84c7204cf901d048249e05762fd2d418941d007e",
+      "new_sha256": "f2754d71eaf6007e4463c390a79685323f5252f4ebad6b7399828374b39e23d7"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/CHANGELOG_2026.txt",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\CHANGELOG_2026.txt",
+      "profile": "gameplay",
+      "size": 45613,
+      "old_114_sha256": "0db7e8bcaabc09ff3729b85b84c7204cf901d048249e05762fd2d418941d007e",
+      "new_sha256": "f2754d71eaf6007e4463c390a79685323f5252f4ebad6b7399828374b39e23d7"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/combat_ballistics.dat",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\combat_ballistics.dat",
+      "profile": "gameplay",
+      "size": 53180,
+      "old_114_sha256": "30428d6bb01a614b4b26f505f9c10c6fe4e383b703a7429c34bfe0cc013c6743",
+      "new_sha256": "628c346196cfe2425dc4e90bf257de5a164bea38364c4ede08aecd6d4a40c6a0"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/ecco_top_compat.dat",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\ecco_top_compat.dat",
+      "profile": "gameplay",
+      "size": 272932,
+      "old_114_sha256": "56db372eb7682d9b957c23901f18718040ef544d974641ad442b89c71d10292e",
+      "new_sha256": "96de1d7eb8252f270f42d1031adb86c1a5c84039a6e221f19e68e1da57ebda56"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/npc_variety.dat",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\npc_variety.dat",
+      "profile": "gameplay",
+      "size": 71859355,
+      "old_114_sha256": "f146ecd709b46b7dd8b1a6b6c535274bcfaf61ccfa43c919c3b9c5e9a57cffdd",
+      "new_sha256": "e09478cde7313166258aeaf8bf7fb5d02f66691c2629d11cc266c79136eae511"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/qa_ecCo_apcost_fix.dat",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\qa_ecCo_apcost_fix.dat",
+      "profile": "gameplay",
+      "size": 3876,
+      "old_114_sha256": "c82c90cffdd5f8e5f23c35efafea5da1438f9a33b75ac0dff84565bba67e080a",
+      "new_sha256": "d2aff429a4339fb95ba6ade083eb66815ef1226f29b024d2792db583f66075e1"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/qa_medicine_nagor_revive.dat",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\qa_medicine_nagor_revive.dat",
+      "profile": "gameplay",
+      "size": 57641,
+      "old_114_sha256": "ccd7f64af18cc75c1b86cc3dc60505076f2135f854e8653eba21c0af6d068372",
+      "new_sha256": "2b9befe9100df2a88c2ca0996eeadf9f628ea2e60d243a18ed3750700cc49060"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/qa_phase4_input.dat",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\qa_phase4_input.dat",
+      "profile": "gameplay",
+      "size": 10781,
+      "old_114_sha256": "f7645709d72beea7904700bb8a57c70a72fe090832273777fb31bbbb56b7a060",
+      "new_sha256": "eb6d13dc4ec34285e4a55f124d08347033b2108a02eb4630f25f932f29041df1"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/resurrection_interface.dat",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\resurrection_interface.dat",
+      "profile": "gameplay",
+      "size": 731512,
+      "old_114_sha256": "b93618f6c698bfaaf3f3cae9d5e220c624fa9b7679495d3882527a9ff9302454",
+      "new_sha256": "f3c0882acc7bf89b14cb33c899c24df3e7d0beaa6139d2a557a423e015adfdee"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/scripts/gl_laststand.int",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\scripts\\gl_laststand.int",
+      "profile": "gameplay",
+      "size": 14264,
+      "old_114_sha256": "59d4ad61fa29dfa9bdb44a1ce55a02775e0dc156a5c1c01fabda1fec47a92f71",
+      "new_sha256": "92f7830003eb9d720e48595cfaf1f118c1ee5b7e5977edf402e1f69e7c5e770d"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/fclaocho.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\fclaocho.msg",
+      "profile": "gameplay",
+      "size": 11510,
+      "old_114_sha256": "bbb288dab15e1eb043ee3d3be51f33bbd065902e584581f34edc14e851b4a160",
+      "new_sha256": "73fe43509255c5cb3ed608ba29e5afb764f902d8b140d4af3f05c62094e3de9c"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/text/russian/game/combatai.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\rpu_russian_uncensored.dat\\text\\russian\\game\\combatai.msg",
+      "profile": "gameplay",
+      "size": 161835,
+      "old_114_sha256": "7036e5af84d9ee3cdd1ec61d6c213186a59f6cdbb0e9b09ff3f696d1bb3d4d9b",
+      "new_sha256": "cd31f36119ec3b07bc52721f2aa14344080f0df48fb593267fdaa18cad609c0d"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/status_hud_bleeding.dat",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\status_hud_bleeding.dat",
+      "profile": "gameplay",
+      "size": 14670,
+      "old_114_sha256": "6800d87bfb6c296f6cb3c1dca0ac1f7319ae07ec0b6bc2435bd4f5ac1ac9dc01",
+      "new_sha256": "8b5439598b0c74bdc071c688d533855690db7b7e9669dd766a6dc38ac3e6bc79"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/talking_heads_that_rpu_map_update_patch.dat",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\talking_heads_that_rpu_map_update_patch.dat",
+      "profile": "gameplay",
+      "size": 841340,
+      "old_114_sha256": "19173dad3f5ff214d07ad3be310f0f6ba9bf9ec4316f658e42db7d93ea09b219",
+      "new_sha256": "0070f0383949c89c6ef31a58cb6cd006de6290cbeb5f0bc79857e127ef860ce7"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/turn07_gameplay_fixes.dat",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_Gameplay\\mods\\turn07_gameplay_fixes.dat",
+      "profile": "gameplay",
+      "size": 340925,
+      "old_114_sha256": "c27f73f0fe02f7079210b4a2b986981b66023fd22ca8db720a9124ff57286283",
+      "new_sha256": "1e5f88f966597473daad9ed7f9c3f9531d93098aa3a6b7b64a8194c2067b73a6"
+    },
+    {
+      "rel_path": "Fallout2_HD/CHANGELOG_2026.txt",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\CHANGELOG_2026.txt",
+      "profile": "hd",
+      "size": 45613,
+      "old_114_sha256": "0db7e8bcaabc09ff3729b85b84c7204cf901d048249e05762fd2d418941d007e",
+      "new_sha256": "f2754d71eaf6007e4463c390a79685323f5252f4ebad6b7399828374b39e23d7"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/resurrection_interface.dat",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\resurrection_interface.dat",
+      "profile": "hd",
+      "size": 731512,
+      "old_114_sha256": "b93618f6c698bfaaf3f3cae9d5e220c624fa9b7679495d3882527a9ff9302454",
+      "new_sha256": "f3c0882acc7bf89b14cb33c899c24df3e7d0beaa6139d2a557a423e015adfdee"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/dialog_female/fclaocho.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\dialog_female\\fclaocho.msg",
+      "profile": "hd",
+      "size": 11534,
+      "old_114_sha256": "bbb288dab15e1eb043ee3d3be51f33bbd065902e584581f34edc14e851b4a160",
+      "new_sha256": "f7f0b977c836df2736285297968e545fad05109b5fcc24ba6b71bfa66964004a"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/rpu_russian_uncensored.dat/text/russian/game/combatai.msg",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\rpu_russian_uncensored.dat\\text\\russian\\game\\combatai.msg",
+      "profile": "hd",
+      "size": 161783,
+      "old_114_sha256": "d750466fa9771ace3aaf9334aec38811389d56dad823652f818a26f2536f111c",
+      "new_sha256": "9624d3cb0e19a0982fad0a40b4106936ec25a9865c1ea35b5262f03afb8d7015"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/talking_heads_that_rpu_map_update_patch.dat",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\talking_heads_that_rpu_map_update_patch.dat",
+      "profile": "hd",
+      "size": 841340,
+      "old_114_sha256": "19173dad3f5ff214d07ad3be310f0f6ba9bf9ec4316f658e42db7d93ea09b219",
+      "new_sha256": "0070f0383949c89c6ef31a58cb6cd006de6290cbeb5f0bc79857e127ef860ce7"
+    },
+    {
+      "rel_path": "Fallout2_HD/mods/turn07_hd_common_fixes.dat",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_HD\\mods\\turn07_hd_common_fixes.dat",
+      "profile": "hd",
+      "size": 247295,
+      "old_114_sha256": "bc76cafba398229e6a43cbe5f200d0f61423b327a38c77e3a3f074a6f5f4b86a",
+      "new_sha256": "55f28be88933428a4f3266b009acdf399978a0152c3bb819305fdcd5b0b0f4a0"
+    },
+    {
+      "rel_path": "Fallout2_NextGen_Launcher.exe",
+      "source": "E:\\Games\\Fallout2_Ultimate\\Fallout2_NextGen_Launcher.exe",
+      "profile": "launcher",
+      "size": 24873074,
+      "old_114_sha256": "0eca492fd070918984e8fc8b86f8a1428fcc22008d47a78acedfc6dfb67880fb",
+      "new_sha256": "921944acbbcb7401c2359d7c2cdd3c645585e0a9349af54f330f9b12e7964c2c"
+    },
+    {
+      "rel_path": "balance_presets/rework_2026/ecco_config/combat.ini",
+      "source": "E:\\FALLOUT Ult pjt\\balance_presets\\rework_2026\\ecco_config\\combat.ini",
+      "profile": "launcher",
+      "size": 5125,
+      "old_114_sha256": "fa7e96639fad2849562853c45018cdc1f5b77bd4887ff74170c64902842f4550",
+      "new_sha256": "bf5c5ad6a4ae7c6497c5ccc2ccd30b3ef69688a90208ddb7d8964f60302f89cd"
+    },
+    {
+      "rel_path": "balance_presets/rework_2026/mods/gl_qol_interface.ini",
+      "source": "E:\\FALLOUT Ult pjt\\balance_presets\\rework_2026\\mods\\gl_qol_interface.ini",
+      "profile": "launcher",
+      "size": 2511,
+      "old_114_sha256": "07e83d4ad29842943a1f03b5331b71388829fe4c5f63b7543b3eaa0dbe0af218",
+      "new_sha256": "b00f9a7df50aa74d642227939efbc6413485263f4b61f685ea631a06d5320196"
+    },
+    {
+      "rel_path": "checksums.json",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\checksums.json",
+      "profile": "launcher",
+      "size": 23754,
+      "old_114_sha256": "783fe84e3f119ba2ee2ba4553421c555162369c26c24204ac902f4c216b41361",
+      "new_sha256": "74615f0b49b4cfd107159879fba466e199943b044913f2211c585395a7016a63"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/index.html",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\index.html",
+      "profile": "launcher",
+      "size": 73581,
+      "old_114_sha256": "087a90844e2540d9cbc85df4fd858d6f896ab4628c491c943c3ad75e48dea72a",
+      "new_sha256": "82993a16d9add7a07f1c3d19a68b0a470c64aed83b0b7e3d90d82b0cd0619f09"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/js/app.js",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\js\\app.js",
+      "profile": "launcher",
+      "size": 115372,
+      "old_114_sha256": "25bce03b750d932d36c344be1a32caa28b7bc41f3ed1290ed59b1c68658bd7db",
+      "new_sha256": "2cbecaefa3613b3f859baa5fc956ac52ce4e5f31a99c6e51c05ef3c9c6a16b5c"
+    },
+    {
+      "rel_path": "launcher_nextgen/ui/js/mods_data.js",
+      "source": "E:\\FALLOUT Ult pjt\\launcher_nextgen\\ui\\js\\mods_data.js",
+      "profile": "launcher",
+      "size": 134327,
+      "old_114_sha256": "3b13bb9cefe0b4614100e6f4f03ed19e576e66d9bd49140f79315b38f53844b7",
+      "new_sha256": "64a83be9f82c20e947899fe2c6b829dc8fe654a18decb14552bd6f8c8d077875"
+    },
+    {
+      "rel_path": "version.json",
+      "source": "E:\\Games\\Fallout2_Ultimate\\version.json",
+      "profile": "launcher",
+      "size": 100,
+      "old_114_sha256": "d3b86ffba50a81f2052a99579ea89d4afb761146c601ecb7971e34202dd320b5",
+      "new_sha256": "c8e98cd8b5dd478a51e3763e20aa565bda2fe626f85cf0693340196cd004cb32"
+    }
   ],
-  "removed_from_release_allowlist": [
-    "ENGINE_AUDIT_PROTOCOL.md",
-    "PROJECT_MAP.md",
-    "PRODUCT.md",
-    "FALLOUT_LORE_CANON.md",
-    "MASTER_CHANGELOG.md"
+  "migrated_vs_v114": [
+    {
+      "rel_path": "Fallout2_Gameplay/ecco_config/combat.ini",
+      "source": "E:\\FALLOUT Ult pjt\\installer\\release_defaults\\Fallout2_Gameplay\\ecco_config\\combat.ini",
+      "profile": "gameplay",
+      "size": 5125,
+      "old_114_sha256": "fa7e96639fad2849562853c45018cdc1f5b77bd4887ff74170c64902842f4550",
+      "new_sha256": "bf5c5ad6a4ae7c6497c5ccc2ccd30b3ef69688a90208ddb7d8964f60302f89cd"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/combat_ballistics.ini",
+      "source": "E:\\FALLOUT Ult pjt\\installer\\release_defaults\\Fallout2_Gameplay\\mods\\combat_ballistics.ini",
+      "profile": "gameplay",
+      "size": 5932,
+      "old_114_sha256": "9c5aeaeb8617ea16eee3564d8ba6170a23dae5e7fdee9626ce001b44e631d631",
+      "new_sha256": "6572d4b401984af4abbdfe5815e770efe7be433370bf573ba2024acc31884bb4"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/companion_revive.ini",
+      "source": "E:\\FALLOUT Ult pjt\\installer\\release_defaults\\Fallout2_Gameplay\\mods\\companion_revive.ini",
+      "profile": "gameplay",
+      "size": 1147,
+      "old_114_sha256": "3ce3684a53932eade878d4fac08f5890fcbb4477c4dae41806f676119187fd41",
+      "new_sha256": "53983bdc97be45caf1eabafb025d83f430265779c3ee0439341fbe49a12081b1"
+    },
+    {
+      "rel_path": "Fallout2_Gameplay/mods/gl_qol_interface.ini",
+      "source": "E:\\FALLOUT Ult pjt\\installer\\release_defaults\\Fallout2_Gameplay\\mods\\gl_qol_interface.ini",
+      "profile": "gameplay",
+      "size": 2511,
+      "old_114_sha256": "07e83d4ad29842943a1f03b5331b71388829fe4c5f63b7543b3eaa0dbe0af218",
+      "new_sha256": "b00f9a7df50aa74d642227939efbc6413485263f4b61f685ea631a06d5320196"
+    }
   ],
-  "source_changes": [
-    "standalone_mods/npc_variety/scripts/gl_npc_variety.ssl",
-    "standalone_mods/npc_variety/scripts/gl_npc_variety.int",
-    "tools/test_npc_variety_pools.py",
-    "tools/gl_companion_revive.ssl",
-    "tools/ecco_top_vcdrtroy.ssl",
-    "standalone_mods/combat_ballistics/scripts/gl_pbs_ai.ssl",
-    "standalone_mods/combat_ballistics/scripts/gl_pbs_ai.int",
-    "standalone_mods/combat_ballistics/scripts/gl_combat_ballistics.ssl",
-    "standalone_mods/combat_ballistics/scripts/gl_combat_ballistics.int",
-    "standalone_mods/combat_ballistics/text/english/game/combat_ballistics.msg",
-    "standalone_mods/combat_ballistics/text/russian/game/combat_ballistics.msg",
-    "standalone_mods/combat_ballistics/combat_ballistics.ini",
-    "installer/release_defaults/Fallout2_Gameplay/mods/combat_ballistics.ini",
-    "installer/release_defaults/Fallout2_Gameplay/ecco_config/combat.ini",
-    "balance_presets/rework_2026/ecco_config/combat.ini",
-    "tools/publish_update.py",
-    "tools/release_staging.py",
-    "installer/release_allowlist.json"
+  "deleted_since_110": [
+    {
+      "rel_path": "Fallout2_Gameplay/mods/qa_dyn_blk.dat",
+      "old_110_sha256": "0c92afad73429018f086ed7d0bd44eb8634e60d1cae24d01b1f8ea31a3b5821c"
+    }
   ]
 }

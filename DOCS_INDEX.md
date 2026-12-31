@@ -1,7 +1,7 @@
 # DOCS_INDEX.md — Master Navigation Hub (Fallout 2 UWE 2026)
 
 > **Purpose:** Single concise English entry point so every agent (Antigravity, Astra/Codex, Dot) finds the right file fast, avoids stale snapshots, never loses an idea, and preserves context across chats and branches.
-> **Last audited:** 2026-12-29 | **Workspace:** `E:\FALLOUT Ult pjt\` | **Live game:** `E:\Games\Fallout2_Ultimate\`
+> **Last audited:** 2026-12-31 | **Workspace:** `E:\FALLOUT Ult pjt\` | **Live game:** `E:\Games\Fallout2_Ultimate\`
 
 ---
 
@@ -57,9 +57,16 @@ All 11 files below are SHA-locked in [release_baseline.json](release_baseline.js
 | --- | --- | --- |
 | [Docs/PATCH_ARCHIVE.md](Docs/PATCH_ARCHIVE.md) | Active | Closed patch summaries (currently `v1.1.2`; archive `v1.1.3` when rotating board) |
 | [Docs/PATCH_INPUTS.json](Docs/PATCH_INPUTS.json) | Active (1.1.3 board) | Pinned inputs for `check_patch_board.py` (current `1.1.3` window) |
-| [Docs/PATCH_INPUTS_1_1_4.json](Docs/PATCH_INPUTS_1_1_4.json) | Active (1.1.4 RC) | Full cumulative `1.1.4` RC input manifest generated 2026-12-29 |
-| [Docs/PATCH_INPUTS_1_1_4_DRAFT.json](Docs/PATCH_INPUTS_1_1_4_DRAFT.json) | Draft (1.1.4) | Earlier 21-path draft from `FIX-207 r3` (superseded by `PATCH_INPUTS_1_1_4.json`) |
-| [Docs/PATCH_INPUTS_1_1_4_RC2.json](Docs/PATCH_INPUTS_1_1_4_RC2.json) | Active (`1.1.4 RC2`) | `RC2` delta input manifest (18 changes vs `RC1`, `RELEASE_HOLD: YES`) |
+| [Docs/PATCH_INPUTS_1_1_5.json](Docs/PATCH_INPUTS_1_1_5.json) | Stale (`v1.1.5` pre-Wave2) | Unified `1.1.5` manifest from `UWE-1.1.5-UNIFIED` (refresh when rotating board to `1.1.5`; old `1.1.4*` and `1.1.5_AI` archived in `Docs/_archive_unused/2026-12/release_manifests/`) |
+| [Docs/UWE_VS_RPU_GUIDE_RU.md](Docs/UWE_VS_RPU_GUIDE_RU.md) | Active player guide | Single source for auto-generated PDF [Fallout2_UWE_vs_RPU_Guide_RU.pdf](Docs/Fallout2_UWE_vs_RPU_Guide_RU.pdf) via `tools/build_uwe_vs_rpu_pdf.py` |
+| [Docs/UWE_115_REPAIRS_AND_THROWING_RU.md](Docs/UWE_115_REPAIRS_AND_THROWING_RU.md) | Implemented (`E:`) | `1.1.5` repairs & spear curve spec (§А + §Б implemented on `E:`, `Candidates/v1.1.5/` pending) |
+| [Docs/UWE_115_BUGFIX_PACKAGE_MAP_RU.md](Docs/UWE_115_BUGFIX_PACKAGE_MAP_RU.md) | Implemented (`E:`) | `UWE-1.1.5-BUGFIX-PACK` (`zimtldor.int`, `ncprosti.int`, audit of items 3–7, `IDEA-014`) |
+| [Docs/UWE_115_GAMEPLAY_AND_LOCAL_STATS_51_IMPLEMENTATION_RU.md](Docs/UWE_115_GAMEPLAY_AND_LOCAL_STATS_51_IMPLEMENTATION_RU.md) | Implemented (`E:`) | `UWE-1.1.5-WAVE2` + `LOCAL-STATS 5.1` blueprint (implemented on `E:`) |
+| [Docs/ANTIGRAVITY_115_WAVE3_FINAL_FOUR_RU.md](Docs/ANTIGRAVITY_115_WAVE3_FINAL_FOUR_RU.md) | Implemented (`E:`) | `UWE-1.1.5-WAVE3` final 4 items (implemented on `E:`) |
+| [Docs/PLAYTEST_FIX_QUEUE_20261230_RU.md](Docs/PLAYTEST_FIX_QUEUE_20261230_RU.md) | Active queue | Live playtest intake queue (`FIX-210..215` synced 2026-12-31; `WAKIZASHI` disproved) |
+| [Docs/AUDIT_3DAYS_20261228_31_RU.md](Docs/AUDIT_3DAYS_20261228_31_RU.md) | Completed static audit | Independent 6-agent Astra audit (`5 P0 + 29 P1 + 4 P2`, SHA `776a3d87b681`) |
+| [Docs/AUDIT_3DAYS_FIX_MAP_RU.md](Docs/AUDIT_3DAYS_FIX_MAP_RU.md) | Planned (ready to run) | Senior single-pass 8-batch fix map covering every finding post-`FIX-216` (`df51d9bdbf8b`) |
+| [Docs/MASTER_ROADMAP_IMPLEMENTATION_MAP_RU.md](Docs/MASTER_ROADMAP_IMPLEMENTATION_MAP_RU.md) | Active master map | Consolidated 5-stage implementation map (cleanup, archive + PDF guide, Wasteland Law + karma, skills/economy/MR/5 timers, deferred) |
 | [Docs/REPORT_1_1_4_RC2_RU.md](Docs/REPORT_1_1_4_RC2_RU.md) | Active (`1.1.4 RC2`) | Full `RC2` report (25/25 Dot IDs, 4 channels, `SHA-256`) |
 | [Docs/WORK_HANDOFF_20261230_RU.md](Docs/WORK_HANDOFF_20261230_RU.md) | Active handoff | Work-PC/chat handoff: GitHub vs local inventory, 2026-12-30 P0 playtest bugs, next queue |
 | [Docs/STATUS_HUD_BLEEDING_AND_MR_FEATURES_RU.md](Docs/STATUS_HUD_BLEEDING_AND_MR_FEATURES_RU.md) | Active (`FIX-207 r3`) | Bleeding, HUD (`КРОВЬ`/`ЯД`/`БОМБА`), reload `2/3/4`, weapon glow, MR perks/traits |
@@ -75,6 +82,7 @@ All 11 files below are SHA-locked in [release_baseline.json](release_baseline.js
 | [Docs/MR_UWE_ASTRA_DECISIONS_20261229.md](Docs/MR_UWE_ASTRA_DECISIONS_20261229.md) | Reference | Astra decisions on bleeding, reload, character progression |
 | [Docs/MR_UWE_NONBLEEDING_REVIEW_20261229.md](Docs/MR_UWE_NONBLEEDING_REVIEW_20261229.md) | Reference | Astra review of non-bleeding MR mechanics |
 | [Docs/MR_ADAPTATION_AND_BLEEDING_FOR_ASTRA_20261229.md](Docs/MR_ADAPTATION_AND_BLEEDING_FOR_ASTRA_20261229.md) | Reference | Antigravity byte-level MR audit pack for Astra |
+| [Docs/MR_TECH_STUDY_PART1_CORE_RU.md](Docs/MR_TECH_STUDY_PART1_CORE_RU.md) | Active ref (Part 1 done) | Full MR v1.0.1 bytecode index (`1,229` `.int`, `646` numeric opcodes, `0` raw mem writes, `10` hooks, `18` `gl*.int`, `23` `OBJ_DUDE` procs, `VAULT13.GAM` + INI diffs). Tables/indexer: [Agent_Bridge/MR_Deep_Tech_Study/](Agent_Bridge/MR_Deep_Tech_Study/). Part 2 targets logged in `IDEA-013`. |
 | [Docs/MUTANTS_RISING_FINDINGS_AND_PLAN.md](Docs/MUTANTS_RISING_FINDINGS_AND_PLAN.md) | Active ref | Owner decisions & candidate ideas extracted from `Mutants Rising v1.0.1` |
 | [Docs/BALANCE_SWITCH_DESIGN_RU.md](Docs/BALANCE_SWITCH_DESIGN_RU.md) | Implemented (`FIX-201`) | Option `A+` combat balance switch architecture (`UWE` <-> `Classic EcCo`) |
 | [Docs/BALANCE_SWITCH_IMPL_MAP_RU.md](Docs/BALANCE_SWITCH_IMPL_MAP_RU.md) | Implemented (`FIX-201`) | 7-phase implementation map for `A+` balance switch |

@@ -1,0 +1,1060 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"/><title>Fallout 2 UWE vs RPU v28</title><style>
+@page {
+  size: A4;
+  margin: 15mm 14mm 15mm 14mm;
+  background: #f5f0e5;
+  @top-left {
+    content: "FALLOUT 2 · ULTIMATE WASTELAND EDITION";
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 7pt;
+    letter-spacing: 0.08em;
+    color: #6b685e;
+    border-bottom: 0.5pt solid #cfc6b2;
+    padding-bottom: 4pt;
+    margin-bottom: 6pt;
+    white-space: nowrap;
+    vertical-align: bottom;
+  }
+  @top-center {
+    content: "";
+    border-bottom: 0.5pt solid #cfc6b2;
+    padding-bottom: 4pt;
+    margin-bottom: 6pt;
+  }
+  @top-right {
+    content: "ПУТЕВОДИТЕЛЬ VS RPU v28";
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 7pt;
+    letter-spacing: 0.08em;
+    color: #6b685e;
+    border-bottom: 0.5pt solid #cfc6b2;
+    padding-bottom: 4pt;
+    margin-bottom: 6pt;
+    white-space: nowrap;
+    vertical-align: bottom;
+  }
+  @bottom-left {
+    content: "РАБОЧАЯ СБОРКА v1.1.5 · КАНОН 1998";
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 7pt;
+    letter-spacing: 0.06em;
+    color: #6b685e;
+    border-top: 0.5pt solid #cfc6b2;
+    padding-top: 4pt;
+    white-space: nowrap;
+    vertical-align: top;
+  }
+  @bottom-center {
+    content: "";
+    border-top: 0.5pt solid #cfc6b2;
+    padding-top: 4pt;
+  }
+  @bottom-right {
+    content: "СТР. " counter(page) " / " counter(pages);
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 7pt;
+    letter-spacing: 0.06em;
+    color: #3f443d;
+    border-top: 0.5pt solid #cfc6b2;
+    padding-top: 4pt;
+    white-space: nowrap;
+    vertical-align: top;
+  }
+}
+
+@page :first {
+  margin: 0;
+  background: #1a201b;
+  @top-left { content: none; border: none; }
+  @top-center { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left { content: none; border: none; }
+  @bottom-center { content: none; border: none; }
+  @bottom-right { content: none; border: none; }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #f5f0e5;
+  color: #222520;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 9pt;
+  line-height: 1.46;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ==================== COVER PAGE ==================== */
+.cover-page {
+  width: 210mm;
+  height: 297mm;
+  background: #1a201b;
+  color: #eee6d3;
+  padding: 13mm 14mm 12mm 14mm;
+  display: flex;
+  flex-direction: column;
+  page-break-after: always;
+}
+
+.cover-frame {
+  flex: 1;
+  border: 0.75pt solid rgba(201, 143, 50, 0.48);
+  padding: 9mm 10mm 8mm 10mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cover-top-bar {
+  display: flex;
+  justify-content: space-between;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 8pt;
+  letter-spacing: 0.14em;
+  color: #c98f32;
+  padding-bottom: 5mm;
+  border-bottom: 0.5pt solid rgba(201, 143, 50, 0.35);
+}
+
+.cover-hero {
+  margin: 6mm 0 7mm 0;
+  border: 0.75pt solid rgba(201, 143, 50, 0.55);
+  overflow: hidden;
+  background: #111612;
+}
+
+.cover-hero img {
+  display: block;
+  width: 100%;
+  height: 92mm;
+  object-fit: cover;
+}
+
+.cover-title-block {
+  margin-bottom: 6mm;
+}
+
+.cover-edition {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 8pt;
+  letter-spacing: 0.14em;
+  color: #c98f32;
+  margin-bottom: 3mm;
+}
+
+.cover-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 27pt;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: #f3ecdc;
+  margin: 0 0 3.5mm 0;
+}
+
+.cover-sub {
+  font-size: 12pt;
+  font-weight: 400;
+  color: #d6cbb3;
+  margin-bottom: 4.5mm;
+}
+
+.cover-lead {
+  font-size: 9.4pt;
+  line-height: 1.54;
+  color: #c4bba6;
+  margin: 0;
+  max-width: 158mm;
+  padding-top: 3.5mm;
+  border-top: 0.5pt solid rgba(238, 230, 211, 0.2);
+}
+
+.cover-stats {
+  display: table;
+  width: 100%;
+  border-top: 0.5pt solid rgba(201, 143, 50, 0.35);
+  border-bottom: 0.5pt solid rgba(201, 143, 50, 0.35);
+  padding: 4.5mm 0;
+  margin-bottom: 5mm;
+}
+
+.stat-cell {
+  display: table-cell;
+  width: 25%;
+  text-align: center;
+  border-right: 0.5pt solid rgba(238, 230, 211, 0.16);
+}
+
+.stat-cell:last-child { border-right: none; }
+
+.stat-num {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19pt;
+  font-weight: 700;
+  color: #e6b25b;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.stat-lbl {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 7.2pt;
+  letter-spacing: 0.06em;
+  color: #bfb59e;
+  margin-top: 1.5mm;
+  text-transform: uppercase;
+}
+
+.cover-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 3mm;
+}
+
+.cover-legend {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2mm;
+  font-size: 7.8pt;
+  color: #c8bfaa;
+}
+
+.cover-meta {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 7.2pt;
+  letter-spacing: 0.12em;
+  color: #8f8a7d;
+  text-align: center;
+  padding-top: 2.5mm;
+  border-top: 0.5pt solid rgba(238, 230, 211, 0.14);
+}
+
+/* ==================== TOC PAGE ==================== */
+.toc-page {
+  page-break-after: always;
+}
+
+.toc-banner {
+  border: 0.75pt solid #b8ae96;
+  overflow: hidden;
+  margin-bottom: 7mm;
+}
+
+.toc-banner img {
+  display: block;
+  width: 100%;
+  height: 62mm;
+  object-fit: cover;
+}
+
+.toc-heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1.5pt solid #262e27;
+  padding-bottom: 2.5mm;
+  margin-bottom: 5mm;
+}
+
+.toc-heading-row h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18pt;
+  color: #1b221c;
+  margin: 0;
+}
+
+.toc-tag {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 7.8pt;
+  letter-spacing: 0.1em;
+  color: #8f6218;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4mm 7mm;
+  margin-bottom: 8mm;
+}
+
+.toc-item {
+  display: flex;
+  gap: 3.5mm;
+  padding: 2.8mm 0;
+  border-bottom: 0.5pt solid #d2c9b5;
+  align-items: flex-start;
+}
+
+.toc-num {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12pt;
+  font-weight: 700;
+  color: #8f6218;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  min-width: 8mm;
+}
+
+.toc-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10pt;
+  font-weight: 700;
+  color: #1c231d;
+  margin-bottom: 0.8mm;
+}
+
+.toc-desc {
+  font-size: 8.1pt;
+  line-height: 1.38;
+  color: #525148;
+}
+
+.legend-panel {
+  background: #ede6d6;
+  border: 0.6pt solid #c9bfa7;
+  padding: 4.5mm 5.5mm;
+  margin-bottom: 5mm;
+}
+
+.legend-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  color: #1f2620;
+  margin-bottom: 3mm;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5mm 5mm;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 2.5mm;
+  font-size: 8.4pt;
+  color: #343731;
+}
+
+.note-strip {
+  font-size: 8.3pt;
+  line-height: 1.45;
+  color: #4f4e45;
+  padding: 3.5mm 4.5mm;
+  border: 0.5pt dashed #b8ae96;
+  background: #faf6ed;
+}
+
+/* ==================== CHAPTERS ==================== */
+.chapter-break {
+  page-break-before: always;
+}
+
+.chapter-flow {
+  margin-top: 6mm;
+}
+
+.chapter-hero {
+  position: relative;
+  width: 100%;
+  height: 36mm;
+  border: 0.75pt solid #b2a78e;
+  overflow: hidden;
+  margin-bottom: 4.5mm;
+  page-break-inside: avoid;
+  page-break-after: avoid;
+  background: #1b211c;
+}
+
+.chapter-hero img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.chapter-hero-compact {
+  height: 29mm;
+  margin-bottom: 3mm;
+}
+
+.chapter-hero-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(16, 21, 17, 0.72) 0%, rgba(16, 21, 17, 0.25) 45%, rgba(16, 21, 17, 0.88) 100%),
+    linear-gradient(90deg, rgba(16, 21, 17, 0.94) 0%, rgba(16, 21, 17, 0.74) 60%, rgba(16, 21, 17, 0.28) 100%);
+}
+
+.chapter-hero-text {
+  position: absolute;
+  left: 5.5mm;
+  right: 12mm;
+  bottom: 4.2mm;
+  color: #f4ecdb;
+}
+
+.chapter-kicker {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 7.2pt;
+  letter-spacing: 0.13em;
+  color: #e2ae56;
+  margin-bottom: 1.2mm;
+}
+
+.chapter-hero-text h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15.5pt;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #f8f2e4;
+  margin: 0 0 1.2mm 0;
+  border: none;
+  padding: 0;
+}
+
+.chapter-caption {
+  font-size: 8.1pt;
+  color: #ddd4bf;
+  line-height: 1.3;
+}
+
+.chapter-body h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10.2pt;
+  font-weight: 700;
+  color: #1f2720;
+  margin: 4mm 0 1.6mm 0;
+  padding-bottom: 1mm;
+  border-bottom: 0.6pt solid #cfc6b2;
+  page-break-after: avoid;
+}
+
+.chapter-body p {
+  margin: 0 0 2mm 0;
+  text-wrap: pretty;
+}
+
+.clean-list {
+  margin: 0 0 2.5mm 0;
+  padding-left: 4.8mm;
+}
+
+.clean-list li {
+  margin: 0 0 1.45mm 0;
+  padding-left: 0.4mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.clean-list li::marker {
+  color: #8f6218;
+}
+
+.chapter-body-tight {
+  font-size: 8.3pt;
+  line-height: 1.38;
+}
+
+.chapter-body-tight h3 {
+  margin: 2.8mm 0 1.2mm 0;
+  font-size: 9.6pt;
+}
+
+.chapter-body-tight .clean-list li {
+  margin: 0 0 1.0mm 0;
+}
+
+.chapter-body-cols {
+  column-count: 2;
+  column-gap: 6mm;
+  font-size: 8.5pt;
+  line-height: 1.42;
+}
+
+.callout {
+  background: #ece5d5;
+  border: 0.6pt solid #c4b99f;
+  padding: 2.5mm 3.5mm;
+  margin: 2.2mm 0 3mm 0;
+  font-size: 8.4pt;
+  color: #353831;
+  page-break-inside: avoid;
+}
+
+code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 8pt;
+  background: #e9e2d2;
+  color: #202520;
+  padding: 0.3pt 2.4pt;
+  border-radius: 1.5pt;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== TABLES ==================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2.5mm 0 4mm 0;
+  font-size: 8.4pt;
+  page-break-inside: avoid;
+}
+
+th, td {
+  border: 0.5pt solid #c9bfa7;
+  padding: 1.9mm 2.8mm;
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  background: #252e26;
+  color: #f3ecdc;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-weight: 600;
+  font-size: 8pt;
+  letter-spacing: 0.02em;
+}
+
+tbody tr:nth-child(even) td {
+  background: #eee8da;
+}
+
+tbody tr:nth-child(odd) td {
+  background: #faf6ed;
+}
+
+/* ==================== STATUS BADGES ==================== */
+.badge {
+  display: inline-block;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 6.7pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.6pt 3pt;
+  border-radius: 1.5pt;
+  white-space: nowrap;
+  vertical-align: middle;
+  line-height: 1.35;
+}
+
+.badge-ok {
+  background: #dde5da;
+  color: #2b422d;
+  border: 0.5pt solid #9db09a;
+}
+
+.badge-test {
+  background: #f0e3c7;
+  color: #704b10;
+  border: 0.5pt solid #cfa863;
+}
+
+.badge-exp {
+  background: #dce3e6;
+  color: #31444e;
+  border: 0.5pt solid #9ab0ba;
+}
+
+.badge-plan {
+  background: #e7e3da;
+  color: #514e47;
+  border: 0.5pt solid #bdb7a8;
+}
+
+.colophon {
+  margin-top: 7mm;
+  padding-top: 3mm;
+  border-top: 0.75pt solid #c9bfa7;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 7.4pt;
+  color: #6b685e;
+  display: flex;
+  justify-content: space-between;
+  page-break-inside: avoid;
+}
+</style></head><body>
+<section class="cover-page">
+  <div class="cover-frame">
+    <div class="cover-top-bar">
+      <span>ULTIMATE WASTELAND EDITION</span>
+      <span>СПРАВОЧНИК ИГРОКА · 2026</span>
+    </div>
+
+    <div class="cover-hero">
+      <img src="file:///E:/FALLOUT%20Ult%20pjt/Docs/guide_assets/cover_wasteland.jpg" alt="Пустоши Северной Калифорнии" />
+    </div>
+
+    <div class="cover-title-block">
+      <div class="cover-edition">ПОЛНЫЙ ПУТЕВОДИТЕЛЬ ПО СБОРКЕ · v1.1.5</div>
+      <h1 class="cover-title">Fallout 2:<br/>Ultimate Wasteland Edition</h1>
+      <div class="cover-sub">Все отличия от базового Restoration Project Updated (RPU v28)</div>
+      <p class="cover-lead">Перед тобой обновлённая версия Fallout 2 на базе Restoration Project Updated (RPU v28), собранная с уважением к канону Black Isle 1998 года. Здесь сохранены дух, сюжет и мир оригинальной игры, но доведены до ума боёвка, медицина, поведение спутников и врагов, графика, интерфейс, 3D-головы, звук и взрослый перевод 18+.</p>
+    </div>
+
+    <div class="cover-stats">
+      <div class="stat-cell">
+        <div class="stat-num">2</div>
+        <div class="stat-lbl">режима игры</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">57</div>
+        <div class="stat-lbl">карточек модулей</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">248</div>
+        <div class="stat-lbl">слотов 3D-голов</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">517</div>
+        <div class="stat-lbl">реплик 18+</div>
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      <div class="cover-legend">
+        <span><span class="badge badge-ok">Работает</span> стабильная часть</span>
+        <span><span class="badge badge-test">Тестируется</span> на обкатке</span>
+        <span><span class="badge badge-exp">Эксперимент</span> по желанию</span>
+        <span><span class="badge badge-plan">В планах</span> на будущее</span>
+      </div>
+      <div class="cover-meta">КАНОН BLACK ISLE 1998 · АВТООБНОВЛЯЕМОЕ ИЗДАНИЕ</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="toc-page">
+  <div class="toc-banner">
+    <img src="file:///E:/FALLOUT%20Ult%20pjt/Docs/guide_assets/banner_equipment.jpg" alt="Снаряжение путника" />
+  </div>
+
+  <div class="toc-heading-row">
+    <h2>Содержание</h2>
+    <span class="toc-tag">РЕДАКЦИЯ v1.1.5</span>
+  </div>
+
+  <div class="toc-grid">
+    
+            <div class="toc-item">
+              <div class="toc-num">01</div>
+              <div class="toc-body">
+                <div class="toc-name">Два профиля игры и программа запуска</div>
+                <div class="toc-desc">Расширенный режим, классический канон и переключатель боевого баланса</div>
+              </div>
+            </div>
+            
+            <div class="toc-item">
+              <div class="toc-num">02</div>
+              <div class="toc-body">
+                <div class="toc-name">Боевая система, ИИ и напарники</div>
+                <div class="toc-desc">Баллистика V3.2, укрытия, ночная точность, поведение врагов и спутников</div>
+              </div>
+            </div>
+            
+            <div class="toc-item">
+              <div class="toc-num">03</div>
+              <div class="toc-body">
+                <div class="toc-name">Метание, подбор предметов и перезарядка</div>
+                <div class="toc-desc">Дальность бросков, обычные ножи, быстрый подбор и цена перезарядки</div>
+              </div>
+            </div>
+            
+            <div class="toc-item">
+              <div class="toc-num">04</div>
+              <div class="toc-body">
+                <div class="toc-name">Здоровье, медицина, выживание и индикаторы экрана</div>
+                <div class="toc-desc">Кровотечение, яд, бомба, полевой отдых, врачи и торговля</div>
+              </div>
+            </div>
+            
+            <div class="toc-item">
+              <div class="toc-num">05</div>
+              <div class="toc-body">
+                <div class="toc-name">Перки, черты, навыки и экономика</div>
+                <div class="toc-desc">Характеристики в бою, книги навыков, новые и усиленные перки</div>
+              </div>
+            </div>
+            
+            <div class="toc-item">
+              <div class="toc-num">06</div>
+              <div class="toc-body">
+                <div class="toc-name">Живой мир, квесты, встречи и воровство</div>
+                <div class="toc-desc">Сюжетные выходы, разнообразие жителей, встречи и правила воровства</div>
+              </div>
+            </div>
+            
+            <div class="toc-item">
+              <div class="toc-num">07</div>
+              <div class="toc-body">
+                <div class="toc-name">Графика, интерфейс, перевод 18+, 3D-головы, озвучка и музыка</div>
+                <div class="toc-desc">Движок, интерфейс, перевод 18+, 3D-головы, озвучка и музыка 44.1 кГц</div>
+              </div>
+            </div>
+            
+            <div class="toc-item">
+              <div class="toc-num">08</div>
+              <div class="toc-body">
+                <div class="toc-name">Что сейчас в работе и в планах (пока не в игре)</div>
+                <div class="toc-desc">Ближайшие обновления, крупные механики в работе и дальний ящик</div>
+              </div>
+            </div>
+            
+  </div>
+
+  <div class="legend-panel">
+    <div class="legend-title">Как читать статусы в этом справочнике</div>
+    <div class="status-grid">
+      <div class="status-row"><span class="badge badge-ok">Работает</span><span>стабильная часть сборки.</span></div><div class="status-row"><span class="badge badge-test">Тестируется</span><span>уже работает в игре, но проходит обкатку и может точечно правиться.</span></div><div class="status-row"><span class="badge badge-exp">Эксперимент</span><span>дополнительный режим по желанию игрока.</span></div><div class="status-row"><span class="badge badge-plan">В планах</span><span>ещё не добавлено в игру, показано для ориентира.</span></div>
+    </div>
+  </div>
+
+  <div class="note-strip">
+    Этот справочник собирается из единого исходника и обновляется после крупных правок.
+    Здесь нет служебных кодов, имён файлов и лишних терминов: только то, что реально меняется в игре.
+  </div>
+</section>
+
+
+<section class="chapter chapter-break">
+  
+        <div class="chapter-hero">
+          <img src="file:///E:/FALLOUT%20Ult%20pjt/Docs/guide_assets/sec_balance_switch.jpg" alt="Два профиля игры и программа запуска" />
+          <div class="chapter-hero-shade"></div>
+          <div class="chapter-hero-text">
+            <div class="chapter-kicker">ГЛАВА 01 · ПРОФИЛИ И ЗАПУСК</div>
+            <h2>Два профиля игры и программа запуска</h2>
+            <div class="chapter-caption">Расширенный режим, классический канон и переключатель боевого баланса</div>
+          </div>
+        </div>
+        
+  <div class="chapter-body">
+    <p>В сборке сразу два независимых варианта игры. Выбирать их удобно в одной программе запуска:</p>
+<table><thead><tr><th>Параметр</th><th>Расширенный режим (Gameplay)</th><th>Классический режим (HD / Канон)</th></tr></thead><tbody>
+<tr><td>База RPU v28, исправления квестов</td><td>Да</td><td>Да</td></tr>
+<tr><td>3D-головы, перевод 18+, музыка 44.1 кГц</td><td>Да</td><td>Да</td></tr>
+<tr><td>Улучшения интерфейса и удобства</td><td>Да</td><td>Да</td></tr>
+<tr><td>Ребаланс EcCo 0.9.9 (броня, крафт, лут, экономика)</td><td>Да</td><td><strong>Нет</strong></td></tr>
+<tr><td>Новая боёвка, медицина, враги, воровство</td><td>Да (часть в тесте)</td><td><strong>Нет</strong></td></tr>
+<tr><td>Скорость игры 100-200% и ReShade</td><td>Да</td><td>Нет (100%, без ReShade)</td></tr>
+<tr><td>Сохранение инвентаря при гибели</td><td>Нет (правила лута EcCo)</td><td>Да</td></tr>
+<tr><td>Движок по умолчанию</td><td>Классический sFall 5.1.5.1</td><td>Dustlight CE (эксперимент) или sFall</td></tr>
+</tbody></table>
+<h3>Переключатель боевого баланса в Расширенном режиме <span class="badge badge-test">Тестируется</span></h3>
+<p>Внутри Расширенного режима можно переключаться между <strong>«Баланс UWE»</strong> и <strong>«Классический EcCo»</strong>:</p>
+<ul class="clean-list">
+<li>При выборе классики отключается только новый боевой слой: баллистика, укрытия, ночные штрафы, стойка и манёвр, кровотечение героя, раздельная цена перезарядки и боевые бонусы Харизмы и Выносливости.</li>
+<li>Квесты, медицина, экономика, крафт, книги, разнообразие жителей и напарники остаются на месте.</li>
+<li>Переключать режим нужно при закрытой игре и после сохранения вне боя.</li>
+</ul>
+<h3>Удобства программы запуска</h3>
+<ul class="clean-list">
+<li>Удержание безопасного разрешения экрана (не ниже <code>1280x720</code> для масштабов под 1080p), чтобы широкая карта мира не сжималась в старую рамку <code>640x480</code>.</li>
+<li>Индикатор версии и проверка обновлений.</li>
+<li>Памятка клавиш по <strong>K</strong> на основном экране (не перекрывает диалоги и меню) и отключаемые подсказки в Храме Испытаний.</li>
+<li>В каталоге программы запуска <strong>57 карточек</strong>: 29 стабильных, 16 тестовых, 1 экспериментальная и 11 плановых.</li>
+</ul>
+  </div>
+</section>
+
+
+<section class="chapter chapter-break">
+  
+        <div class="chapter-hero">
+          <img src="file:///E:/FALLOUT%20Ult%20pjt/Docs/guide_assets/sec_combat_ballistics.jpg" alt="Боевая система, ИИ и напарники" />
+          <div class="chapter-hero-shade"></div>
+          <div class="chapter-hero-text">
+            <div class="chapter-kicker">ГЛАВА 02 · БОЕВАЯ СИСТЕМА И ИИ</div>
+            <h2>Боевая система, ИИ и напарники</h2>
+            <div class="chapter-caption">Баллистика V3.2, укрытия, ночная точность, поведение врагов и спутников</div>
+          </div>
+        </div>
+        
+  <div class="chapter-body chapter-body-tight">
+    <p><em>Примечание: баллистика V3.2, укрытия, ночные штрафы, стойка и манёвр действуют только в режиме «Баланс UWE».</em></p>
+<h3>Баллистика и прицельная стрельба V3.2 <span class="badge badge-test">Тестируется</span></h3>
+<ul class="clean-list">
+<li><strong>10 профилей точности по классам оружия:</strong> ближний бой и пистолеты хороши в упор, винтовки и G11/G11E раскрываются на средней дистанции, оптика растёт плавно без резкого обрыва на 8 гексах, тяжёлое оружие и Бозар штрафуются вплотную за отдачу.</li>
+<li><strong>Раздельные потолки для зон тела:</strong> пистолеты, ПП и картечь быстрее теряют шанс в глаза (к 18-21 гексу), тяжёлое оружие держит дальше (до 32-40), винтовки с оптикой уверенно работают дальше 16 гексов.</li>
+<li><strong>Минимальный шанс в глаза (1-2%)</strong> остаётся только для законного видимого выстрела без стены и с патронами.</li>
+<li><strong>Бонус за голову и глаза:</strong> обычные попадания дают до <code>+30%</code> / <code>+45%</code> урона (потолок <code>+12</code> / <code>+15</code> ОЗ).</li>
+<li><strong>Сбитые и вырубленные цели:</strong> исправлен бонус точности по лежачим негуманоидам (гекконам, крысам, скорпионам, мутантам, гулям и другим существам).</li>
+<li><strong>Дробовики 12 калибра:</strong> увеличена дальность и добавлен плавный спад урона с дистанцией. Картечь теряет урон поэтапно от 4 гексов (100/75/45/20/10%, на средних 9-18 гексах спад смягчён), жекан держит дольше (от 10 гексов), «Дыхание Дракона» рассчитано на ближнюю дистанцию (от 5 гексов).</li>
+<li><strong>Криты и переломы:</strong> попадания в голову чаще дают контроль (падение, потерю хода, редкий нокаут вместо вечного сна); руки ломают хват двуручного, выбивают ствол и ограничивают точность 75%; ноги сбивают и замедляют; множители по конечностям выровнены (<code>x1.5-x2.5</code>). При тяжёлом входящем крите по герою или напарнику есть 8% шанс получить перелом руки или ноги (не более 1 за бой на отряд, голова 0%).</li>
+</ul>
+<h3>Броня и патроны EcCo <em>(оба режима Gameplay, нет в HD)</em></h3>
+<ul class="clean-list">
+<li>Бронебойные патроны (AP) лучше работают по металлу и Силовой броне, экспансивные (JHP) и картечь по целям без защиты.</li>
+<li>Колющие удары и броски получают <code>-20%</code> к сопротивлению цели.</li>
+<li>В очередях сохраняется первый крит.</li>
+<li>Силовая броня получила уязвимость к ЭМИ.</li>
+</ul>
+<h3>Укрытия V2 <span class="badge badge-test">Тестируется, только UWE</span></h3>
+<ul class="clean-list">
+<li>Простреливаемые преграды рядом с целью на одиночных прямых выстрелах от 3 гексов снижают точность попадания (по торсу меньше, по прицельным зонам сильнее). Преграда рядом со стрелком собственному выстрелу не мешает.</li>
+</ul>
+<h3>Ночная точность, стойка и манёвр <span class="badge badge-test">Тестируется, только UWE</span></h3>
+<ul class="clean-list">
+<li><strong>Темнота</strong> (пороги света 40/25/10) симметрично снижает меткость героя, напарников и врагов, кроме роботов, части подземных жителей и животных.</li>
+<li>На дистанции 1 гекс и ближе убран двойной штраф света и дистанции для конкретных гранатомётов и ракетниц с ракетами.</li>
+<li><strong>Стойка:</strong> одиночный выстрел человека с места при остатке 0 ОД даёт <code>-1 ОД</code> на первый выстрел следующего хода (от 4 ОД, до первого шага), но открывает <code>+4%</code> уязвимости в чистом поле при трате этой скидки.</li>
+<li><strong>Манёвр:</strong> отход на 2 и более гекса снижает точность врагов (<code>-5%</code> в открытом поле, <code>-2%</code> за укрытием).</li>
+<li><strong>Перенос ОД:</strong> до 2 неиспользованных очков действия переносятся на следующий ход.</li>
+</ul>
+<h3>Инициатива первого раунда <span class="badge badge-test">1.1.5, Тестируется</span></h3>
+<ul class="clean-list">
+<li>Не срабатывает против животных и насекомых.</li>
+<li>Требует скрытности или дистанции от 6 гексов и опирается на Реакцию без двойного учёта Ловкости.</li>
+<li>Использует плавную вероятностную кривую шанса от 5% до 95% (база 40%, с учётом бонуса внезапности врага).</li>
+<li>Вместо пропуска всего хода врага даёт штраф <code>-2 ОД</code> (но не ниже 2 ОД).</li>
+</ul>
+<h3>Умный ИИ врагов <span class="badge badge-test">Тестируется, оба режима Gameplay</span></h3>
+<ul class="clean-list">
+<li>Стрелки с дробовиками, пистолетами и компактными ПП могут сделать безопасный платный шаг ближе к видимой цели; после отхода на 12+ гексов снимается флаг паники.</li>
+<li>Супермутанты, роботы, Когти смерти и чужие не убегают. Тяжелораненые люди иногда идут в последний рывок.</li>
+<li>В случайных встречах вооружённый бегущий враг с шансом 25% сдаётся, а при побеге к краю карты герой получает 50% опыта за повреждённого врага. Города и сюжетные боссы (включая Кагу) защищены от сдачи и побега.</li>
+<li>Убраны зацикленные атаки и спам фраз у вырубленных и бегущих врагов во встречах.</li>
+</ul>
+<h3>Спутники и управление отрядом</h3>
+<ul class="clean-list">
+<li><strong>Ручная экипировка [E] вне боя</strong> <span class="badge badge-test">Тестируется, оба режима Gameplay</span>: можно выбрать конкретное оружие и броню (с проверкой анимаций) и закрепить ствол или голые руки, пока есть патроны.</li>
+<li><strong>Поведение:</strong> Сулик, Кэт Джулс и Декс в профиле по умолчанию держатся ближе к герою; стрелки-напарники не несутся через всю карту; союзники стараются уйти с линии огня (1 клетка за 1 ОД) и предупреждают, если стоят на прицеле.</li>
+<li><strong>Быстрые приказы отряду (оба профиля):</strong> <code>Ctrl+T</code> собрать лут с земли, <code>F</code> / <code>G</code> лечиться и обыскивать трупы, <code>Ctrl+B</code> сменить тип патронов (AP/JHP), <code>H</code> убрать оружие.</li>
+<li><strong>Улучшенная Мирия:</strong> 4 ступени роста, визуальная смена брони (включая броню из огненного гекко), команда ожидания, 139 боевых реплик, развод у отца Тулли. Внешняя броня также работает у Сулика, Вика, Кэссиди и женских спутников; добавлена броня для Маркуса и кевлар для Псины.</li>
+<li><strong>Спасение спутников V3</strong> <span class="badge badge-test">Тестируется, Gameplay</span>: вместо мгновенной гибели действует 4-ступенчатая шкала кровопотери (лёгкая 17-20 ходов, тяжёлая 10-13, критическая 6-7, мгновенная смерть сдвинута к 90-120 урона сверх ОЗ). Переход между картами безопасен. В систему включены Маркус и роботы. Доктор Трой снимает нокаут у всех 17 спутников при полном лечении. Осмотр лежачего даёт точный таймер при Докторе 80+, диапазон при Докторе 40-79 или Первой помощи 65+ и образное описание ниже 40.</li>
+<li><strong>Таинственный незнакомец</strong> (оба профиля): 10 ступеней развития, растёт вместе с героем.</li>
+<li><strong>Нагор</strong> (Расширенный режим): при высокой Харизме можно взять в отряд.</li>
+</ul>
+  </div>
+</section>
+
+
+<section class="chapter chapter-flow">
+  
+        <div class="chapter-hero chapter-hero-compact">
+          <img src="file:///E:/FALLOUT%20Ult%20pjt/Docs/guide_assets/sec_weapons.jpg" alt="Метание, подбор предметов и перезарядка" />
+          <div class="chapter-hero-shade"></div>
+          <div class="chapter-hero-text">
+            <div class="chapter-kicker">ГЛАВА 03 · МЕТАНИЕ И СНАРЯЖЕНИЕ</div>
+            <h2>Метание, подбор предметов и перезарядка</h2>
+            <div class="chapter-caption">Дальность бросков, обычные ножи, быстрый подбор и цена перезарядки</div>
+          </div>
+        </div>
+        
+  <div class="chapter-body chapter-body-tight">
+    <h3>Метание <span class="badge badge-test">1.1.5, Тестируется, режим UWE</span></h3>
+<ul class="clean-list">
+<li><strong>Дальность без искусственного потолка 8 гексов:</strong> кол летит до 14 гексов, копьё и заточенное копьё до 16 гексов. За пределами комфортной дистанции точность и урон плавно падают в зависимости от Силы и навыка. Гранаты, коктейль Молотова, сигнальные шашки и шипы растений не менялись.</li>
+<li><strong>Обычные ножи теперь можно метать:</strong> нож и боевой нож до 10 гексов (5 ОД), выкидной нож и шило до 8 гексов (4 ОД). Ближняя атака полностью сохранена. Повышенный бонус критов метания на обычные ножи не действует.</li>
+<li><strong>Умный ИИ с метательным:</strong> враги не выкидывают свой последний нож или последнее пригодное оружие и предпочитают цели в комфортной дистанции броска.</li>
+<li><strong>Метательный нож (режим UWE):</strong> урон 8-12, <code>+15%</code> крита (<code>+2%</code> за Удачу) на обычных бросках, <code>-20%</code> к сопротивлению брони, 70% бонуса ближнего боя к макс. урону. Бумеранг может вернуться в руку. Перк «Сильный бросок» усиливает дальность и даёт точность в прицельном метании по всем живым целям (кроме глаз).</li>
+</ul>
+<h3>Быстрый подбор предметов <span class="badge badge-test">1.1.5, Тестируется</span></h3>
+<ul class="clean-list">
+<li><strong>Автосбор своих бросков после боя</strong> в радиусе 6 гексов с учётом свободного веса.</li>
+<li><strong>Кнопка быстрого подбора</strong> над панелью интерфейса вне боя (или клавиша <strong>G</strong>): собирает безопасные предметы с земли в радиусе 5 гексов, не трогая стены, закрытые двери, контейнеры, квестовые вещи и заведённую взрывчатку. <em>(Важный нюанс: клавиша G также используется в приказах отряду для обыска трупов, совмещение стоит учитывать.)</em></li>
+</ul>
+<h3>Перезарядка <span class="badge badge-test">Тестируется, только UWE</span></h3>
+<ul class="clean-list">
+<li>Стоимость разделена на <strong>2 / 3 / 4 ОД</strong> по весу и типу оружия (<strong>1 / 1 / 2 ОД</strong> для оружия со скоростной перезарядкой: Pipe Rifle, Zip Gun, .44 Magnum Speed Load; обычный .44 Magnum стоит 3 ОД). В «Классическом EcCo» возвращаются базовые 3 ОД.</li>
+<li>После боя работает отключаемая автоперезарядка (оба профиля).</li>
+</ul>
+  </div>
+</section>
+
+
+<section class="chapter chapter-break">
+  
+        <div class="chapter-hero">
+          <img src="file:///E:/FALLOUT%20Ult%20pjt/Docs/guide_assets/sec_survival_medicine_revive.jpg" alt="Здоровье, медицина, выживание и индикаторы экрана" />
+          <div class="chapter-hero-shade"></div>
+          <div class="chapter-hero-text">
+            <div class="chapter-kicker">ГЛАВА 04 · ВЫЖИВАНИЕ И МЕДИЦИНА</div>
+            <h2>Здоровье, медицина, выживание и индикаторы экрана</h2>
+            <div class="chapter-caption">Кровотечение, яд, бомба, полевой отдых, врачи и торговля</div>
+          </div>
+        </div>
+        
+  <div class="chapter-body">
+    <h3>Индикаторы состояния на нижней панели <span class="badge badge-test">Тестируется, Gameplay</span></h3>
+<p>Не мешают кликам по экрану и показывают данные прямо на карте и в бою:</p>
+<ul class="clean-list">
+<li><strong>КРОВЬ</strong>: только для героя: число ран и обратный отсчёт (в классическом режиме заморожено без долга).</li>
+<li><strong>ЯД</strong>: текущий уровень отравления; интервал и урон считаются после второго реального тика.</li>
+<li><strong>БОМБА</strong>: обратный отсчёт в секундах и ходах (включая сбой детонатора).</li>
+</ul>
+<h3>Кровотечение героя <span class="badge badge-test">Тестируется, только UWE</span></h3>
+<ul class="clean-list">
+<li>Подтверждённые криты от 5 урона (пули, клинки, когти, осколочные гранаты) открывают кровотечение с нижним порогом 25% макс. ОЗ.</li>
+<li>Снимается Первой помощью (в том числе при полном здоровье), у доктора Троя и семи врачей в городах.</li>
+</ul>
+<h3>Подсветка заряженного оружия <span class="badge badge-test">Тестируется, Gameplay</span></h3>
+<ul class="clean-list">
+<li>Умеренное свечение в руках у заряженных Турбоплазменной винтовки, Импульсной винтовки YK42B и обоих огнемётов.</li>
+</ul>
+<h3>Отдых, еда, врачи и химия <span class="badge badge-test">Тестируется, оба режима Gameplay</span></h3>
+<ul class="clean-list">
+<li>Ожидание на месте даёт <strong>0 ОЗ</strong>.</li>
+<li>Переход по карте мира лечит <strong>+2 ОЗ каждые 6 часов</strong> до 50% макс. ОЗ.</li>
+<li>Полевой привал от 6 часов восстанавливает до <strong>25%</strong>.</li>
+<li>Еда и готовка лечат до <strong>70%</strong>.</li>
+<li>Полные <strong>100%</strong> дают только платные гостиницы (включая Кламат и Реддинг).</li>
+<li><strong>Первая помощь:</strong> 6-32 ОЗ по навыку, в бою стоит 2 ОД; критпромахи могут вызвать кровотечение.</li>
+<li><strong>Доктор:</strong> 3-16 ОЗ, в среднем 3 удачных лечения в сутки (сброс сном от 6 ч или гостиницей), заряд аптечек не тратится впустую.</li>
+<li><strong>Стимпаки:</strong> базовая цена увеличена (300 / 550 до влияния Бартера и города). Повторные обычные стимпаки в одном ходе дорожают по ОД (<code>+2</code> за каждый предыдущий; суперстимпак всегда 0 ОД). Исправлено лечение браминов.</li>
+<li><strong>Торговля:</strong> прикрыт обход цен через вложенные сумки и нулевые заряды предметов (1.1.5).</li>
+<li><strong>Охота и крафт:</strong> 44 рецепта EcCo (броня из шкур гекко, похлёбка, противоядие, самопалы, Молотов, шипованная ловушка, патроны, взрывчатка, разборка).</li>
+<li><strong>Хайвеймен:</strong> исправлены диалоги Смитти и Т-Рэя (оба профиля); в Gameplay скорректированы скорость (<code>0.75</code>) и расход батарей (регулятор <code>-30%</code>, наддув <code>25%</code>).</li>
+</ul>
+  </div>
+</section>
+
+
+<section class="chapter chapter-break">
+  
+        <div class="chapter-hero">
+          <img src="file:///E:/FALLOUT%20Ult%20pjt/Docs/guide_assets/sec_perks_special_revival.jpg" alt="Перки, черты, навыки и экономика" />
+          <div class="chapter-hero-shade"></div>
+          <div class="chapter-hero-text">
+            <div class="chapter-kicker">ГЛАВА 05 · РОЛЕВАЯ СИСТЕМА</div>
+            <h2>Перки, черты, навыки и экономика</h2>
+            <div class="chapter-caption">Характеристики в бою, книги навыков, новые и усиленные перки</div>
+          </div>
+        </div>
+        
+  <div class="chapter-body">
+    <ul class="clean-list">
+<li><strong>SPECIAL в бою</strong> <span class="badge badge-test">Тестируется, боевые бонусы CH/EN только в UWE</span>: Харизма 6-10 даёт отряду <code>+2..+10%</code> к меткости в радиусе 12 гексов (CH 1-2 даёт штраф <code>-3..-6%</code>); Выносливость 6-10 даёт 6-30% шанса устоять при подходящем сбивании с ног.</li>
+<li><strong>Книги навыков</strong> <em>(Gameplay)</em>: лимит 5 книг на навык (7 с «Пониманием»), блокировка чтения при навыке от 85%, добавлены 3 новые книги.</li>
+<li><strong>Новые и изменённые перки и черты</strong> <span class="badge badge-test">Тестируется, Gameplay</span>:</li>
+<li><strong>Низкое давление</strong> (ур. 12, Вын 6+) и <strong>Росомаха</strong> (ур. 18, Сила 6+, Вын 8+: постоянные <code>+5</code> к заживлению и защита от нового кровотечения).</li>
+<li><strong>Одарённый</strong> (для новых героев из Храма): перк раз в 4 уровня вместо 3.</li>
+<li><strong>Хулиган:</strong> <code>+2</code> Силы, <code>-1 ОД</code> и <code>+20</code> фунтов веса.</li>
+<li><strong>Змееед</strong> и <strong>Бонус движения</strong> доступны с 3 уровня; <strong>Бонус скорострельности</strong> закрыт.</li>
+<li><strong>Быстрый доступ:</strong> ограничен 1 рангом; открытие инвентаря в бою 0 ОД, действие 2 ОД (1 ОД с перком).</li>
+</ul>
+<h3>Усиление слабых перков</h3>
+<table><thead><tr><th>Перк</th><th>Прибавка / условие</th><th>Перк</th><th>Прибавка / условие</th></tr></thead><tbody>
+<tr><td>Мастер воровства</td><td><code>+25%</code></td><td>Торгаш</td><td><code>+30%</code></td></tr>
+<tr><td>Призрак</td><td><code>+40%</code></td><td>Безобидный</td><td><code>+30%</code></td></tr>
+<tr><td>Выживальщик</td><td><code>+30%</code></td><td>Мастер на все руки</td><td><code>+15%</code></td></tr>
+<tr><td>Рейнджер</td><td><code>+20%</code></td><td>Медик</td><td><code>+15%</code></td></tr>
+<tr><td>Сапёр</td><td><code>+20%</code></td><td>Пироман</td><td><code>+10%</code>, Метание <code>75%</code></td></tr>
+<tr><td>Переговорщик</td><td><code>+15%</code></td><td>Осторожный</td><td><code>+5%</code></td></tr>
+</tbody></table>
+<ul class="clean-list">
+<li><strong>Убийца:</strong> теперь открывается через Холодное <code>80%</code> или Рукопашную <code>80%</code>.</li>
+<li><strong>Лут и торговля</strong> <em>(Gameplay)</em>: враги не уничтожают своё оружие и оставшиеся патроны (30% выпадение на землю); лишние лекарства у врагов урезаны на 65%; в 10 городах потолок продажи (60%) держится ниже минимума покупки (65%), жетоны Реддинга дороже в 1.5 раза.</li>
+</ul>
+  </div>
+</section>
+
+
+<section class="chapter chapter-break">
+  
+        <div class="chapter-hero">
+          <img src="file:///E:/FALLOUT%20Ult%20pjt/Docs/guide_assets/sec_dynamic_theft.jpg" alt="Живой мир, квесты, встречи и воровство" />
+          <div class="chapter-hero-shade"></div>
+          <div class="chapter-hero-text">
+            <div class="chapter-kicker">ГЛАВА 06 · МИР, КВЕСТЫ И ЗАКОН</div>
+            <h2>Живой мир, квесты, встречи и воровство</h2>
+            <div class="chapter-caption">Сюжетные выходы, разнообразие жителей, встречи и правила воровства</div>
+          </div>
+        </div>
+        
+  <div class="chapter-body">
+    <h3>Сюжетные и ролевые исправления <em>(оба профиля)</em></h3>
+<ul class="clean-list">
+<li><strong>Арройо и Храм:</strong> 4 честных способа открыть дверь (Взлом 25%+, монтировка или копьё при Силе 6+, плечо при Силе 8+, взрывчатка); убраны зависания Клинтона и Кэмерона и раздвоение Нагора; сны Хакуина разнесены по времени.</li>
+<li><strong>Кламат:</strong> мирный обход Жёлтой собаки без мяса; реплики для низкого Интеллекта (<code>&lt;4</code>) у Торра и Дантонов, мирный разгон Дантонов.</li>
+<li><strong>Дыра:</strong> возврат медальона Анны через Красноречие 55%+ или Интеллект 7+; самостоятельная сборка Хайвеймена (Ремонт или Наука 60%+).</li>
+<li><strong>Модок и Ферма Призраков:</strong> сняты тупики у Джо, Вегейра, Бальтаза, Джонни, Корнелиуса, Фаррела.</li>
+<li><strong>Нью-Рино и Город Убежища:</strong> взлом сейфов Бишопов без фарма опыта; форсировка двигателя у Ти-Рэя (70%+ и инструменты); вакцина от Винта у доктора Троя (Доктор 75%+); очки не ломают родной стат 10. Убраны ошибки видимости у девушек в Нью-Рино и 110 ошибок дверей при загрузке карт (1.1.5).</li>
+<li><strong>НКР:</strong> исправлена проверка Бартера <code>&gt;60</code> у Мерка (1.1.5).</li>
+<li><strong>Анклав и АЗОС:</strong> дополнительные проверки у сержанта Гранита и Мартина Фробишера, стабильные лифты АЗОС.</li>
+</ul>
+<h3>Разнообразие жителей V2.0 <span class="badge badge-test">Тестируется, оба режима Gameplay</span></h3>
+<ul class="clean-list">
+<li>27 новых моделей из Mutants Rising и вариативные облики из Sonora и Nevada в <strong>92 скриптах</strong> мирных жителей и банд (именные NPC, полиция НКР, спутники и супермутанты исключены).</li>
+<li>Равномерный подбор без толп клонов, исправлены человеческие модели у гулей Гекко.</li>
+<li>В 1.1.5 добавлены полные 6-ракурсные анимации падения, смерти и подъёма для 15 моделей; 8 моделей с пропусками временно выключены.</li>
+</ul>
+<h3>Живые голоса Пустоши <span class="badge badge-test">Тестируется, Gameplay</span></h3>
+<ul class="clean-list">
+<li><strong>692 текстовые реплики</strong> (не озвучка) в 23 группах поселений: реакции на Силовую броню, тяжёлое оружие, спутников-мутантов, низкий Интеллект (<code>&lt;4</code>), фразы в дороге и боевые выкрики.</li>
+</ul>
+<h3>Случайные встречи <span class="badge badge-test">Тестируется, Gameplay</span></h3>
+<ul class="clean-list">
+<li>Исправлен таймер карты мира на современных процессорах (оба профиля).</li>
+<li>При успехе Скитальца или Скрытности (потолок 80%, Призрак работает ночью) отряд высаживается дальше (14-18 гексов), а не в окружении. Переработаны встречи с Кагой.</li>
+</ul>
+<h3>Воровство и охрана <span class="badge badge-test">Тестируется, оба режима Gameplay</span></h3>
+<ul class="clean-list">
+<li>Четырёхступенчатая тревога (Подозрение, Окрик, Арест, Бой) и спас-бросок Удачи (<code>&gt;=6</code>).</li>
+<li>Учитываются свидетели в радиусе 7 гексов (до <code>-45%</code>), свет, угол обзора, шум брони (металл <code>-15%</code>, силовая <code>-30%</code>), Стелс-бой (<code>+40%</code>), отмычки (<code>+15%</code>) и 13 перков. Закрыта слепая зона сбоку без Стелса.</li>
+<li>Варианты при аресте: уговор, взятка, отсидка 6 часов (НКР, Брокен-Хиллс, Реддинг), штраф и выдворение (Город Убежища) или подворотня.</li>
+<li>У лежачих гуманоидов вне боя можно снять оружие (<code>+20%</code> бонус); разрядка ствола у стоячей охраны идёт со штрафом <code>-10%</code>.</li>
+</ul>
+  </div>
+</section>
+
+
+<section class="chapter chapter-break">
+  
+        <div class="chapter-hero">
+          <img src="file:///E:/FALLOUT%20Ult%20pjt/Docs/guide_assets/sec_talking_heads.jpg" alt="Графика, интерфейс, перевод 18+, 3D-головы, озвучка и музыка" />
+          <div class="chapter-hero-shade"></div>
+          <div class="chapter-hero-text">
+            <div class="chapter-kicker">ГЛАВА 07 · ГРАФИКА, ЗВУК И ПЕРЕВОД</div>
+            <h2>Графика, интерфейс, перевод 18+, 3D-головы, озвучка и музыка</h2>
+            <div class="chapter-caption">Движок, интерфейс, перевод 18+, 3D-головы, озвучка и музыка 44.1 кГц</div>
+          </div>
+        </div>
+        
+  <div class="chapter-body chapter-body-cols">
+    <ul class="clean-list">
+<li><strong>Графика и производительность:</strong> Direct3D 9 (FullHD, 2K, 4K, 32-бит, окно без рамки), до 4 ГБ памяти, плавная скорость боя, увеличенный запас поиска пути, снят 13-летний лимит игры, сон процессора, широкоформатная карта мира (от 720p). Фильтрация Point по умолчанию (можно Bilinear), опциональное размытие фона за меню выключено по умолчанию.</li>
+<li><strong>Интерфейс:</strong> двухколоночный инвентарь и лут (16 ячеек), вдвое более широкое окно сообщений, колёсико мыши, фильтр инвентаря, Ctrl+клик и Shift+клик, автодвери вне боя, таймеры 3 срочных квестов в Пип-Бое, быстрый выход кликом мимо окна и автозакрытие пустого лута <span class="badge badge-test">Тестируется</span>, Пробел для старта боя на карте, плавная стрелка <span class="badge badge-test">Тестируется, Gameplay</span>, 7 курсоров навыков с Волт-Боем.</li>
+<li><strong>Подсветка</strong> <span class="badge badge-test">Тестируется</span>: по умолчанию включены предметы, ящики, трупы с лутом, проверка видимости и линия огня (<code>Shift</code> удержание / <code>Caps Lock</code> переключатель). Запертые двери, терминалы, лестницы, пустые трупы и живые цели до боя по умолчанию выключены.</li>
+<li><strong>Взрослый перевод 18+ (оба профиля):</strong> гибрид точности 1С и выразительности Фаргуса. В 66 файлах восстановлены 517 резких реплик строго по английскому оригиналу (включая женские диалоги, Нью-Рино, Дыру, Наварро, Майрона и боевые выкрики), исправлен род глаголов и названия конечностей. Английская версия также вычищена.</li>
+<li><strong>Говорящие 3D-головы (оба профиля):</strong> 248 записей в списке (205 уникальных обликов с реальной графикой включая броню, 27 резервных слотов). Возвращены головы Гранита, Каги, Лары, Ардин Бакнер, Элизы, Мирии, Дантонов, Коннара и капюшон Гориса. У Кэссиди 89 спрайтов (16 базовых + 73 в броне). Озвучка и липсинк присутствуют выборочно (у Сулика 241 из 242 пар; не все новые головы озвучены).</li>
+<li><strong>Озвучка спутников в броне:</strong> 2 743 пары аудио и анимации губ (5 486 файлов).</li>
+<li><strong>Звуки оружия:</strong> 64 скрытых правила вариаций атак и попаданий (только Gameplay).</li>
+<li><strong>Музыка Марка Моргана:</strong> стерео 44.1 кГц (31 трек, включая музыку в диалогах).</li>
+<li><strong>Анимации:</strong> новые кадры винтовок, вакидзаси и удлинённого огнемёта, 11 новых спрайтов взрывов, 409 анимаций смерти супермутантов и электромотор.</li>
+</ul>
+  </div>
+</section>
+
+
+<section class="chapter chapter-flow">
+  
+        <div class="chapter-hero">
+          <img src="file:///E:/FALLOUT%20Ult%20pjt/Docs/guide_assets/sec_worldmap.jpg" alt="Что сейчас в работе и в планах (пока не в игре)" />
+          <div class="chapter-hero-shade"></div>
+          <div class="chapter-hero-text">
+            <div class="chapter-kicker">ГЛАВА 08 · ДОРОЖНАЯ КАРТА</div>
+            <h2>Что сейчас в работе и в планах (пока не в игре)</h2>
+            <div class="chapter-caption">Ближайшие обновления, крупные механики в работе и дальний ящик</div>
+          </div>
+        </div>
+        
+  <div class="chapter-body">
+    <ul class="clean-list">
+<li><strong>Ближайшие доработки:</strong> «Закон Пустоши» (починка реакции Старейшины в Арройо за мелкую кражу, пилот полиции и камеры в Реддинге, затем другие города), влияние кармы и репутации на цены и реплики жителей.</li>
+<li><strong>Дальше:</strong> расширение небоевых навыков и перков (ступени 150-300%, полевые мины и капканы, 19 иконок из Nevada, разбор хлама, терминалы), экономика патронов, отбор оружия и механик из Mutants Rising (позже Sonora и Nevada), оптимизация пяти фоновых таймеров, массовый лут трупов, хоткей быстрого стимпака, просмотр характеристик спутников и найм Лары/Сери/Ангелины, нелетальные драки.</li>
+<li><strong>В дальнем ящике:</strong> снятие брони с трупов (после правки экономики), полноценное развитие режима на новом движке, опциональная нейроозвучка всех 248 голов.</li>
+</ul>
+  </div>
+</section>
+
+<div class="colophon"><span>Fallout 2: Ultimate Wasteland Edition (2026) · База: RPU v28</span><span>Справочник обновляется автоматически при крупных версиях</span></div></body></html>

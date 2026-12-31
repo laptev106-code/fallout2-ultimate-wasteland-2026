@@ -537,14 +537,27 @@ class TestLiveArtifactsAndUISanity(unittest.TestCase):
                 self.assertEqual(b_uwe, b_cls, f"VFS parity mismatch for {key}")
 
             cb_idx = read_dat2_directory(str(LIVE_GP / "mods/combat_ballistics.dat"))
-            self.assertEqual(len(cb_idx), 14)
+            self.assertEqual(len(cb_idx), 22)
+            self.assertIn(r"scripts\gl_uwe_range.int", cb_idx)
+            for pro_key in (
+                r"proto\items\00000012.pro",
+                r"proto\items\00000013.pro",
+                r"proto\items\00000236.pro",
+                r"proto\items\00000280.pro",
+                r"proto\items\00000319.pro",
+                r"proto\items\00000320.pro",
+                r"proto\items\00000383.pro",
+            ):
+                self.assertIn(pro_key, cb_idx)
             for removed in (r"text\english\game\pro_item.msg", r"text\russian\game\pro_item.msg", r"text\russian\game\combat.msg"):
                 self.assertNotIn(removed, cb_idx)
 
     def test_gl_rpg26_int_matches_source_and_contains_switch(self):
         compiled = (ROOT / "tools/gl_rpg26.int").read_bytes()
         ecco_idx = read_dat2_directory(str(LIVE_GP / "mods/ecco_top_compat.dat"))
-        self.assertEqual(len(ecco_idx), 43)
+        self.assertEqual(len(ecco_idx), 45)
+        self.assertIn(r"scripts\zimtldor.int", ecco_idx)
+        self.assertIn(r"scripts\gl_throwing_bonus.int", ecco_idx)
         packed = extract_dat2_file(ecco_idx[r"scripts\gl_rpg26.int"])
         self.assertEqual(packed, compiled)
         procs = _procedures(packed)

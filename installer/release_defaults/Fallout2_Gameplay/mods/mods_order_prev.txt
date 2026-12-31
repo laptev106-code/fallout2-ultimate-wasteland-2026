@@ -1,0 +1,81 @@
+; Fallout 2: Ultimate Wasteland 2026 - Master Priority Order
+; Base RPU Core
+rpu.dat
+; Additional Animations & Effects
+rpu_alternative_explosions.dat
+rpu_enhanced_worldmap.dat
+rpu_extended_flamer.dat
+rpu_improved_mysterious_stranger.dat
+rpu_rifle_animations.dat
+rpu_wakizashi_animations.dat
+; Upscaled UI & Pip-Boy Notes
+fo2_interface_upscaled.dat
+fo2_pip_timers.dat
+; resurrection_interface.dat
+DB_MapBlurFX.dat
+; Talking Heads Models & Audio
+cassidy_head.dat
+cassidy_voice_joey_bracken_hq.dat
+talking_heads.dat
+armored_talking_heads_speech.dat
+; en_Cassidy_Voice.dat
+npc_armor.dat
+DB_Enchanced_Miria.dat
+; Tactical & Quality of Life
+party_orders.dat
+fo2tweaks.dat
+InventoryFilter.dat
+; Overhaul & Mechanics
+rpu_y_ecco.dat
+; Translations (Base Russian Text)
+rpu_russian.dat
+upu_russian_sound.dat
+; en_Voice.dat
+; Talking Heads Compatibility & Russian Lip-Sync (Top Priority)
+talking_heads_that_rpu_map_update_patch.dat
+; Authentic Uncensored Translation & Dialogue Rework (Final Override)
+foxx_rebuild_tribute.dat
+rpu_russian_uncensored.dat
+; EcCo + RPU RifleAnim + Talking Heads Top Compatibility Layer
+ecco_top_compat.dat
+KeysHelp.dat
+wasteland_voices.dat
+dynamic_theft.dat
+npc_variety.dat
+smooth_arrow.dat
+tactical_encounters.dat
+english_female_dialog_fix.dat
+english_intro_captions_fix.dat
+
+; Isolated QA only: one corrected EcCo script
+qa_ecCo_apcost_fix.dat
+
+; [TEST] Isolated QA only: confirmed balance script fixes
+qa_balance_phase3.dat
+
+; [TEST] QA runtime technical recheck
+tray_head_fix.dat
+
+; [TEST] phase4 input contract
+qa_phase4_input.dat
+
+; [TEST] phase4 fidgets
+qa_phase4_fidgets.dat
+
+; [ТЕСТИРУЕТСЯ] Medicine, Rest, Food, Nagor/Smoke & Companion Revive
+qa_medicine_nagor_revive.dat
+
+; turn07: source-audited corrected resources
+turn07_gameplay_fixes.dat
+
+
+
+; [ТЕСТИРУЕТСЯ] Party Manual Equipment & Weapon Lock
+
+party_equip.dat
+
+; [ТЕСТИРУЕТСЯ] Shotgun Distance Falloff & Round-1 Initiative
+combat_ballistics.dat
+
+; [ТЕСТИРУЕТСЯ] Status HUD (Bleeding, Poison, Bomb), Weapon Glow & Gifted Cadence
+status_hud_bleeding.dat

@@ -162,8 +162,10 @@ class LauncherBridge:
 
     @staticmethod
     def _recommended_scale(width, height):
+        # FIX-215: keep logical resolution >= 1280x720 so worldmap.frm (890x720)
+        # and worldmap_wide.frm (1280x720) fit without falling back to 640x480.
         for ratio in (4, 2):
-            if width >= 960 * ratio and height >= 540 * ratio and width % ratio == height % ratio == 0:
+            if width >= 1280 * ratio and height >= 720 * ratio and width % ratio == height % ratio == 0:
                 return f"{ratio}x"
         return "1x"
 
@@ -549,6 +551,16 @@ class LauncherBridge:
         # Only report persisted default "uwe" cleanly when key is absent on canonical order.
         if persisted_raw not in update_scope.BALANCE_MODES:
             persisted = effective
+        elif persisted != effective:
+            return {
+                "available": True,
+                "mode": "custom",
+                "persistedMode": persisted,
+                "effectiveMode": effective,
+                "iniMode": ini_mode,
+                "voice": st["voice"],
+                "reason": "Сохранённый выбор лаунчера расходится с активным режимом модов. Выберите режим повторно для синхронизации.",
+            }
         return {
             "available": True,
             "mode": effective,
@@ -568,9 +580,6 @@ class LauncherBridge:
         return self._when_idle(self._set_gameplay_balance_locked, mode)
 
     def _set_gameplay_balance_locked(self, mode: str) -> dict:
-        import hashlib
-        import msvcrt
-        import tempfile
         import update_scope
 
         target_mode = str(mode or "").strip().lower()
@@ -581,17 +590,15 @@ class LauncherBridge:
         if "Gameplay" not in labels:
             return {"status": "error", "message": "Профиль Gameplay не установлен."}
 
-        lock_path = Path(self.root_dir) / ".balance_switch.lock"
-        lock_fd = None
         try:
-            lock_fd = open(lock_path, "a+b")
-            lock_fd.seek(0)
-            msvcrt.locking(lock_fd.fileno(), msvcrt.LK_NBLCK, 1)
-        except OSError:
-            if lock_fd is not None:
-                lock_fd.close()
+            with updater.balance_lock(self.root_dir):
+                return self._set_gameplay_balance_under_lock(target_mode)
+        except BlockingIOError:
             return {"status": "error", "message": "Переключение уже выполняется в другом окне лаунчера."}
 
+    def _set_gameplay_balance_under_lock(self, target_mode: str) -> dict:
+        import hashlib
+        import update_scope
         try:
             cur = self._gameplay_balance_state()
             if not cur.get("available"):
@@ -635,12 +642,29 @@ class LauncherBridge:
             def _atomic_write(dst: Path, payload: bytes):
                 updater._atomic_write_bytes(dst, payload)
 
-            # Backup pre-state in Backups/balance_switch_last/
+            # Backup pre-state in Backups/balance_switch_last/ and write pending journal (P1-27).
             bak_dir = Path(self.backups_dir) / "balance_switch_last"
             bak_dir.mkdir(parents=True, exist_ok=True)
             for p, old_b, _ in plan:
                 if old_b is not None:
                     _atomic_write(bak_dir / p.name, old_b)
+            root_p = Path(self.root_dir).resolve()
+            journal_files = []
+            for p, old_b, new_b in plan:
+                try:
+                    rel_s = p.resolve().relative_to(root_p).as_posix()
+                except ValueError:
+                    rel_s = p.name
+                journal_files.append({
+                    "rel": rel_s,
+                    "old_sha": hashlib.sha256(old_b).hexdigest() if old_b is not None else None,
+                    "new_sha": hashlib.sha256(new_b).hexdigest(),
+                })
+            updater.write_balance_pending(self.root_dir, {
+                "target_mode": target_mode,
+                "files": journal_files,
+                "timestamp": datetime.now().isoformat(),
+            })
 
             written = []
             try:
@@ -656,8 +680,10 @@ class LauncherBridge:
                     not final_state.get("available")
                     or final_state.get("effectiveMode") != target_mode
                     or final_state.get("mode") != target_mode
+                    or final_state.get("persistedMode") != target_mode
                 ):
                     raise RuntimeError(final_state.get("reason") or "Не удалось подтвердить режим после записи.")
+                updater.clear_balance_pending(self.root_dir)
             except Exception as write_err:
                 rollback_failed = []
                 for p, old_b, new_b in reversed(written):
@@ -714,13 +740,6 @@ class LauncherBridge:
             return {"status": "success", "message": f"Включён режим: {label}", **final_state}
         except Exception as exc:
             return {"status": "error", "message": f"Ошибка переключения режима: {exc}", "state": self._gameplay_balance_state()}
-        finally:
-            try:
-                lock_fd.seek(0)
-                msvcrt.locking(lock_fd.fileno(), msvcrt.LK_UNLCK, 1)
-            except OSError:
-                pass
-            lock_fd.close()
 
     def _normalize_ddraw_sections(self, ddraw_path: str):
         """Приводит ddraw.ini к схеме sFall 5.1.5.1: переносит [System]-ключи и убирает устаревшие."""
@@ -2551,6 +2570,10 @@ class LauncherBridge:
         source = next((p for p in candidates if p.is_file()), None)
         if not source:
             raise ValueError("Файл контрольных сумм (checksums.json) не найден.")
+        if source != candidates[0]:
+            self._checksums_fallback_warning = f"Используется резервный checksums.json из бандла ({source.name}), корневой файл отсутствует."
+        else:
+            self._checksums_fallback_warning = ""
         manifest = json.loads(source.read_text("utf-8-sig"))
         selected = {}
         installed = {"fallout2_" + label.casefold() for label, _ in self._installed_components()}

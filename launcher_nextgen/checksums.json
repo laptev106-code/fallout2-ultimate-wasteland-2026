@@ -1,7 +1,7 @@
 {
   "Fallout2_Gameplay/CHANGELOG_2026.txt": {
-    "size": 37647,
-    "sha256": "0db7e8bcaabc09ff3729b85b84c7204cf901d048249e05762fd2d418941d007e"
+    "size": 45613,
+    "sha256": "f2754d71eaf6007e4463c390a79685323f5252f4ebad6b7399828374b39e23d7"
   },
   "Fallout2_Gameplay/critter.dat": {
     "sha256": "da83d615967c0bac41fbc50e6b86b3088401ff69ed9d8b2e5be1d6ac0c125bcd",
@@ -16,8 +16,8 @@
     "size": 3191
   },
   "Fallout2_Gameplay/ecco_config/combat.ini": {
-    "size": 4845,
-    "sha256": "fa7e96639fad2849562853c45018cdc1f5b77bd4887ff74170c64902842f4550"
+    "size": 5125,
+    "sha256": "bf5c5ad6a4ae7c6497c5ccc2ccd30b3ef69688a90208ddb7d8964f60302f89cd"
   },
   "Fallout2_Gameplay/ecco_config/loot.ini": {
     "sha256": "1764ef7006bd5cb68191280aa7013d5fbf0f44cb6a98b0fd0d727991c778dd7f",
@@ -60,16 +60,16 @@
     "size": 34217387
   },
   "Fallout2_Gameplay/mods/combat_ballistics.dat": {
-    "size": 40477,
-    "sha256": "30428d6bb01a614b4b26f505f9c10c6fe4e383b703a7429c34bfe0cc013c6743"
+    "sha256": "628c346196cfe2425dc4e90bf257de5a164bea38364c4ede08aecd6d4a40c6a0",
+    "size": 53180
   },
   "Fallout2_Gameplay/mods/combat_ballistics.ini": {
-    "size": 4652,
-    "sha256": "9c5aeaeb8617ea16eee3564d8ba6170a23dae5e7fdee9626ce001b44e631d631"
+    "sha256": "6572d4b401984af4abbdfe5815e770efe7be433370bf573ba2024acc31884bb4",
+    "size": 5932
   },
   "Fallout2_Gameplay/mods/companion_revive.ini": {
-    "sha256": "3ce3684a53932eade878d4fac08f5890fcbb4477c4dae41806f676119187fd41",
-    "size": 979
+    "sha256": "53983bdc97be45caf1eabafb025d83f430265779c3ee0439341fbe49a12081b1",
+    "size": 1147
   },
   "Fallout2_Gameplay/mods/dynamic_theft.dat": {
     "sha256": "d9fa7f5a16be7d065bd655630b14f22d043801cb92d17403ea3a61430cb4b8e3",
@@ -80,8 +80,8 @@
     "size": 2756
   },
   "Fallout2_Gameplay/mods/ecco_top_compat.dat": {
-    "size": 272371,
-    "sha256": "56db372eb7682d9b957c23901f18718040ef544d974641ad442b89c71d10292e"
+    "sha256": "96de1d7eb8252f270f42d1031adb86c1a5c84039a6e221f19e68e1da57ebda56",
+    "size": 272932
   },
   "Fallout2_Gameplay/mods/en_Cassidy_Voice.dat": {
     "sha256": "347c0f59289d679e30dd8629f54f6fe3bbb789bb0b6e294df2c8bea351c6f6b0",
@@ -149,8 +149,8 @@
     "size": 82677313
   },
   "Fallout2_Gameplay/mods/npc_variety.dat": {
-    "sha256": "f146ecd709b46b7dd8b1a6b6c535274bcfaf61ccfa43c919c3b9c5e9a57cffdd",
-    "size": 70266344
+    "sha256": "e09478cde7313166258aeaf8bf7fb5d02f66691c2629d11cc266c79136eae511",
+    "size": 71859355
   },
   "Fallout2_Gameplay/mods/party_equip.dat": {
     "size": 5368,
@@ -165,23 +165,23 @@
     "size": 30067
   },
   "Fallout2_Gameplay/mods/qa_ecCo_apcost_fix.dat": {
-    "size": 3872,
-    "sha256": "c82c90cffdd5f8e5f23c35efafea5da1438f9a33b75ac0dff84565bba67e080a"
+    "size": 3876,
+    "sha256": "d2aff429a4339fb95ba6ade083eb66815ef1226f29b024d2792db583f66075e1"
   },
   "Fallout2_Gameplay/mods/qa_medicine_nagor_revive.dat": {
-    "size": 57194,
-    "sha256": "ccd7f64af18cc75c1b86cc3dc60505076f2135f854e8653eba21c0af6d068372"
+    "size": 57641,
+    "sha256": "2b9befe9100df2a88c2ca0996eeadf9f628ea2e60d243a18ed3750700cc49060"
   },
   "Fallout2_Gameplay/mods/qa_phase4_fidgets.dat": {
     "sha256": "76fc3bfbc2da7f6dc7b593a56a4b913b7a232064a829396931597e9b5d562fe3",
     "size": 305530
   },
   "Fallout2_Gameplay/mods/qa_phase4_input.dat": {
-    "sha256": "f7645709d72beea7904700bb8a57c70a72fe090832273777fb31bbbb56b7a060",
-    "size": 4981
+    "sha256": "eb6d13dc4ec34285e4a55f124d08347033b2108a02eb4630f25f932f29041df1",
+    "size": 10781
   },
   "Fallout2_Gameplay/mods/resurrection_interface.dat": {
-    "sha256": "b93618f6c698bfaaf3f3cae9d5e220c624fa9b7679495d3882527a9ff9302454",
+    "sha256": "f3c0882acc7bf89b14cb33c899c24df3e7d0beaa6139d2a557a423e015adfdee",
     "size": 731512
   },
   "Fallout2_Gameplay/mods/rpu.dat": {
@@ -217,7 +217,7 @@
     "size": 12924
   },
   "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/scripts/gl_laststand.int": {
-    "sha256": "59d4ad61fa29dfa9bdb44a1ce55a02775e0dc156a5c1c01fabda1fec47a92f71",
+    "sha256": "92f7830003eb9d720e48595cfaf1f118c1ee5b7e5977edf402e1f69e7c5e770d",
     "size": 14264
   },
   "Fallout2_Gameplay/mods/rpu_russian_uncensored.dat/scripts/gl_qol_interface.int": {
@@ -309,8 +309,8 @@
     "size": 1026
   },
   "Fallout2_Gameplay/mods/status_hud_bleeding.dat": {
-    "size": 14294,
-    "sha256": "6800d87bfb6c296f6cb3c1dca0ac1f7319ae07ec0b6bc2435bd4f5ac1ac9dc01"
+    "size": 14670,
+    "sha256": "8b5439598b0c74bdc071c688d533855690db7b7e9669dd766a6dc38ac3e6bc79"
   },
   "Fallout2_Gameplay/mods/survival_rest.ini": {
     "sha256": "91ab292c7fc3ed0e90b592e96c1c20835c01ceb4d2509d837790b35a773c3be0",
@@ -325,16 +325,16 @@
     "size": 223884855
   },
   "Fallout2_Gameplay/mods/talking_heads_that_rpu_map_update_patch.dat": {
-    "sha256": "19173dad3f5ff214d07ad3be310f0f6ba9bf9ec4316f658e42db7d93ea09b219",
-    "size": 826650
+    "sha256": "0070f0383949c89c6ef31a58cb6cd006de6290cbeb5f0bc79857e127ef860ce7",
+    "size": 841340
   },
   "Fallout2_Gameplay/mods/tray_head_fix.dat": {
     "sha256": "f279b3f0496b505a08cb55ee46cd1b1710a48fc0378e5e8bf55e73eaee79b2db",
     "size": 1008
   },
   "Fallout2_Gameplay/mods/turn07_gameplay_fixes.dat": {
-    "sha256": "c27f73f0fe02f7079210b4a2b986981b66023fd22ca8db720a9124ff57286283",
-    "size": 279820
+    "sha256": "1e5f88f966597473daad9ed7f9c3f9531d93098aa3a6b7b64a8194c2067b73a6",
+    "size": 340925
   },
   "Fallout2_Gameplay/mods/upu_russian_sound.dat": {
     "sha256": "11b008f4f4eb511fa0b9337881364333622b7073ed488b4486a3fff418bc8ea1",
@@ -444,7 +444,7 @@
     "size": 305530
   },
   "Fallout2_HD/mods/resurrection_interface.dat": {
-    "sha256": "b93618f6c698bfaaf3f3cae9d5e220c624fa9b7679495d3882527a9ff9302454",
+    "sha256": "f3c0882acc7bf89b14cb33c899c24df3e7d0beaa6139d2a557a423e015adfdee",
     "size": 731512
   },
   "Fallout2_HD/mods/rpu.dat": {
@@ -564,12 +564,12 @@
     "size": 223884855
   },
   "Fallout2_HD/mods/talking_heads_that_rpu_map_update_patch.dat": {
-    "sha256": "19173dad3f5ff214d07ad3be310f0f6ba9bf9ec4316f658e42db7d93ea09b219",
-    "size": 826650
+    "sha256": "0070f0383949c89c6ef31a58cb6cd006de6290cbeb5f0bc79857e127ef860ce7",
+    "size": 841340
   },
   "Fallout2_HD/mods/turn07_hd_common_fixes.dat": {
-    "sha256": "bc76cafba398229e6a43cbe5f200d0f61423b327a38c77e3a3f074a6f5f4b86a",
-    "size": 243590
+    "sha256": "55f28be88933428a4f3266b009acdf399978a0152c3bb819305fdcd5b0b0f4a0",
+    "size": 247295
   },
   "Fallout2_HD/mods/upu_russian_sound.dat": {
     "sha256": "11b008f4f4eb511fa0b9337881364333622b7073ed488b4486a3fff418bc8ea1",

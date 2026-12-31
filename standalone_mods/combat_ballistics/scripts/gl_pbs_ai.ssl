@@ -27,12 +27,158 @@
 variable begin
    ini_bestweapon_ref_armor_pid;
    ini_weapon_role_ai := 1;
+   ini_throw_ai_guards := 0;
    role_turn_actor := 0;
    role_turn_kind := 0; // 0 = neutral, 1 = shotgun, 2 = rifle
 end
 
 #define SHOTGUN_CALIBER  (11)
 #define ROLE_TEAM_PLAYER (0)
+
+procedure tv1_ai_ini(variable key) begin
+   variable v := get_ini_setting("mods\\combat_ballistics.ini|" + key);
+   if (v < 0) then v := get_ini_setting("combat_ballistics.ini|" + key);
+   return v;
+end
+
+procedure is_ordinary_knife_pid(variable pid) begin
+   return (pid == 4 or pid == 236 or pid == 319 or pid == 383);
+end
+
+procedure is_dual_role_throw_pid(variable pid) begin
+   return (pid == 7 or pid == 280 or pid == 611);
+end
+
+procedure is_primitive_throw_pid(variable pid) begin
+   return (pid == 320 or pid == 7 or pid == 280 or pid == 4 or pid == 236 or pid == 319 or pid == 383);
+end
+
+procedure tv1_ai_heave_ho(variable actor) begin
+   if (actor == dude_obj or party_member_obj(obj_pid(actor)) == actor) then
+      return has_trait(TRAIT_PERK, actor, PERK_heave_ho);
+   return 0;
+end
+
+procedure tv1_ai_soft_range(variable actor, variable pid) begin
+   variable st := get_critter_stat(actor, STAT_st);
+   variable h := tv1_ai_heave_ho(actor);
+   variable sk := has_skill(actor, SKILL_THROWING);
+   variable eff_st, b_val, h_val, e_cap, step, base, min_st, r_cap, st_bonus, s_hex;
+   if (sk < 0) then sk := 0;
+   if (pid == 7 or pid == 280) then begin
+      eff_st := st + 2 * h;
+      if (eff_st < 1) then eff_st := 1;
+      if (eff_st > 10) then eff_st := 10;
+      if (eff_st == 1) then begin b_val := 3; h_val := 5; end
+      else if (eff_st == 2) then begin b_val := 4; h_val := 7; end
+      else if (eff_st == 3) then begin b_val := 5; h_val := 9; end
+      else if (eff_st == 4) then begin b_val := 6; h_val := 11; end
+      else if (eff_st == 5) then begin b_val := 8; h_val := 13; end
+      else if (eff_st == 6) then begin b_val := 9; h_val := 14; end
+      else if (eff_st == 7) then begin b_val := 10; h_val := 15; end
+      else if (eff_st == 8) then begin b_val := 11; h_val := 16; end
+      else if (eff_st == 9) then begin b_val := 12; h_val := 16; end
+      else begin b_val := 13; h_val := 16; end
+      e_cap := h_val if h_val < 14 else 14;
+      step := sk - 100;
+      if (step < -80) then step := -80;
+      if (step > 80) then step := 80;
+      s_hex := (40 * b_val + step) / 40;
+      if (s_hex < 1) then s_hex := 1;
+      if (s_hex > e_cap) then s_hex := e_cap;
+      return s_hex;
+   end
+   if (pid == 320) then begin base := 6; min_st := 4; r_cap := 14; end
+   else if (pid == 4) then begin base := 4; min_st := 2; r_cap := 10; end
+   else if (pid == 236) then begin base := 5; min_st := 2; r_cap := 10; end
+   else if (pid == 319) then begin base := 4; min_st := 1; r_cap := 8; end
+   else if (pid == 383) then begin base := 3; min_st := 1; r_cap := 8; end
+   else return 0;
+   step := -1 if sk < 60 else ((sk - 60) / 40);
+   if (step > 3) then step := 3;
+   st_bonus := (st - min_st) / 2 if st > min_st else 0;
+   s_hex := base + step + st_bonus + 2 * h;
+   if (s_hex < 1) then s_hex := 1;
+   if (s_hex > r_cap) then s_hex := r_cap;
+   return s_hex;
+end
+
+procedure tv1_ai_throw_limit(variable actor) begin
+   variable eff_st := get_critter_stat(actor, STAT_st) + 2 * tv1_ai_heave_ho(actor);
+   if (eff_st < 0) then eff_st := 0;
+   if (eff_st > 10) then eff_st := 10;
+   return 3 * eff_st;
+end
+
+procedure has_reserve_ammo_for_weapon(variable actor, variable wpid, variable min_ammo) begin
+   variable wcal := get_proto_data(wpid, PROTO_WP_CALIBER), i, cnt, obj, apid, psz, qty, tail, total := 0;
+   if (min_ammo < 1) then min_ammo := 1;
+   cnt := inven_count(actor);
+   for (i := 0; i < cnt; i++) begin
+      obj := inven_ptr(actor, i);
+      if (not obj or obj_type(obj) != OBJ_TYPE_ITEM or obj_item_subtype(obj) != item_type_ammo) then continue;
+      apid := obj_pid(obj);
+      if (get_proto_data(apid, PROTO_AM_CALIBER) != wcal) then continue;
+      psz := get_proto_data(apid, PROTO_AM_PACK_SIZE);
+      if (psz <= 0) then psz := 1;
+      qty := obj_is_carrying_obj(actor, obj);
+      tail := get_weapon_ammo_count(obj);
+      if (tail < 0) then tail := 0;
+      if (tail > psz) then tail := psz;
+      if (qty > 0) then total += (qty - 1) * psz + tail;
+      if (total >= min_ammo) then return 1;
+   end
+   return 0;
+end
+
+procedure is_alt_slot_usable(variable actor, variable w, variable wpid, variable slot) begin
+   variable mode, ap_cost, ammo_pid, min_ammo;
+   if (slot == 2) then begin
+      mode := weapon_attack_mode2(wpid);
+      ap_cost := get_proto_data(wpid, PROTO_WP_APCOST_2);
+   end else begin
+      mode := weapon_attack_mode1(wpid);
+      ap_cost := get_proto_data(wpid, PROTO_WP_APCOST_1);
+   end
+   if (mode == ATTACK_MODE_NONE or ap_cost <= 0) then return 0;
+   ammo_pid := get_proto_data(wpid, PROTO_WP_AMMO_PID);
+   if (ammo_pid <= 0) then return 1;
+   if (mode == ATTACK_MODE_BURST or mode == ATTACK_MODE_FLAME) then begin
+      min_ammo := 1;
+   end else if (mode == ATTACK_MODE_SINGLE) then begin
+      min_ammo := get_ini_setting("ecco_config\\combat.ini|AMMOCOST|" + wpid);
+      if (min_ammo < 1) then min_ammo := 1;
+   end else begin
+      return 1;
+   end
+   if (get_weapon_ammo_count(w) >= min_ammo) then return 1;
+   return has_reserve_ammo_for_weapon(actor, wpid, min_ammo);
+end
+
+// Non-recursive alternate weapon usability check (never triggers HOOK_CANUSEWEAPON #48).
+procedure is_alt_weapon_usable(variable actor, variable w) begin
+   variable wpid;
+   if (not w or w == -1 or obj_type(w) != OBJ_TYPE_ITEM or obj_item_subtype(w) != item_type_weapon) then return 0;
+   if (weapon_is_unusable(w)) then return 0;
+   wpid := obj_pid(w);
+   if (is_alt_slot_usable(actor, w, wpid, 1)) then return 1;
+   if (is_alt_slot_usable(actor, w, wpid, 2)) then return 1;
+   return 0;
+end
+
+procedure has_other_usable_weapon(variable actor, variable excluded_item) begin
+   variable i, cnt, obj, hand;
+   hand := critter_inven_obj(actor, INVEN_TYPE_RIGHT_HAND);
+   if (hand and hand != excluded_item and is_alt_weapon_usable(actor, hand)) then return 1;
+   hand := critter_inven_obj(actor, INVEN_TYPE_LEFT_HAND);
+   if (hand and hand != excluded_item and is_alt_weapon_usable(actor, hand)) then return 1;
+   cnt := inven_count(actor);
+   for (i := 0; i < cnt; i++) begin
+      obj := inven_ptr(actor, i);
+      if (obj and obj != excluded_item and is_alt_weapon_usable(actor, obj)) then return 1;
+   end
+   return 0;
+end
 
 procedure is_shotgun_wpn(variable weapon) begin
    variable pid;
@@ -66,6 +212,11 @@ end
 #define ref_armor_dtdr(offset, dmgType)    (get_proto_data(ini_bestweapon_ref_armor_pid, offset + dmgType * 4) if ini_bestweapon_ref_armor_pid > 0 else 0)
 
 
+procedure bestweapon_ap(variable weapon) begin
+   variable pid := obj_pid(weapon);
+   return get_proto_data(pid, PROTO_WP_APCOST_2) if (weapon_attack_mode2(pid) == ATTACK_MODE_BURST) else get_proto_data(pid, PROTO_WP_APCOST_1);
+end
+
 procedure weapon_rank(variable critter, variable weapon, variable target) begin
    // TODO: vanilla uses combat_safety_invalidate_weapon to account for potential friendly fire, this code does not
    variable
@@ -88,8 +239,8 @@ procedure weapon_rank(variable critter, variable weapon, variable target) begin
       positiveRolls := math_max(0, maxDmg - firstDmg + 1),
       avgNetDmg := positiveRolls * ((firstDmg + maxDmg) / 2.0 - finalDTDR[0]) / math_max(1, maxDmg - minDmg + 1),
       expectedDmgPerAttack := avgBurstSize * avgNetDmg * ammoDmgMult * (100 - finalDTDR[1]) / 100,
-      attackAP := get_proto_data(pid, PROTO_WP_APCOST_2) if (weapon_attack_mode2(pid) == ATTACK_MODE_BURST) else get_proto_data(pid, PROTO_WP_APCOST_1),
-      expectedDmgPerAP := expectedDmgPerAttack / attackAP,
+      attackAP := bestweapon_ap(weapon),
+      expectedDmgPerAP := (expectedDmgPerAttack / attackAP) if attackAP > 0 else 0,
       range := get_proto_data(pid, PROTO_WP_RANGE_1),
       dmgFactor := expectedDmgPerAP * 10,
       rangeFactor;
@@ -111,6 +262,11 @@ procedure weapon_rank(variable critter, variable weapon, variable target) begin
             if (dist >= 8) then rangeFactor += 6;
             else if (dist <= 3) then rangeFactor -= 6;
          end
+      end
+      // [ThrowingV1] Penalize primitive thrown weapons beyond their soft range
+      if (ini_throw_ai_guards and is_primitive_throw_pid(pid) and (weapon_attack_mode1(pid) == ATTACK_MODE_THROW or weapon_attack_mode2(pid) == ATTACK_MODE_THROW)) then begin
+         variable soft_r := tv1_ai_soft_range(critter, pid);
+         if (soft_r > 0 and dist > soft_r) then rangeFactor -= (dist - soft_r) * 4;
       end
    end else 
       rangeFactor := range;
@@ -164,6 +320,9 @@ procedure bestweapon_handler begin
       or weapon_type(weapon1) != weapon_type(weapon2)
       or proto_item_is_hidden(obj_pid(weapon1)) or proto_item_is_hidden(obj_pid(weapon2))) then return;
 
+   // Guard against zero/negative APCOST (e.g. EcCo PID 205 AP1/AP2=0): preserve native choice.
+   if (bestweapon_ap(weapon1) <= 0 or bestweapon_ap(weapon2) <= 0) then return;
+
    variable
       weapon1rank := weapon_rank(critter, weapon1, target),
       weapon2rank := weapon_rank(critter, weapon2, target);
@@ -184,6 +343,15 @@ procedure combatturn_handler begin
    variable event := get_sfall_arg_at(0),
             actor := get_sfall_arg_at(1),
             wpn;
+   if (event == 2) then begin
+      // TeamX sFall 5.1.5.1 fires event 1 -> event 2 -> HOOK_FINDTARGET.
+      // Preserve role_turn_actor across phase 2 unless overridden or ineligible.
+      if (actor != role_turn_actor or not is_role_ai_eligible(actor) or get_sfall_arg_at(3)) then begin
+         role_turn_actor := 0;
+         role_turn_kind := 0;
+      end
+      return;
+   end
    if (event != 1 or not is_role_ai_eligible(actor)) then begin
       role_turn_actor := 0;
       role_turn_kind := 0;
@@ -208,49 +376,162 @@ targets for riflemen among the engine's candidate list.
 */
 procedure findtarget_handler begin
    variable critter := get_sfall_arg_at(0),
-            k, cand, best := 0, best_score := -9999,
-            w, wrange, dist, armor_pen, score;
-   if (not is_role_ai_eligible(critter) or critter != role_turn_actor or role_turn_kind == 0) then return;
+            k, j, cand, best := 0, best_score := -9999,
+            w, wpid, m1, m2, r1, r2, wrange := 0, dist, armor_pen, score, role := 0,
+            cands, uniq, ucnt := 0, dup, list_dirty := 0, out_idx, out_val;
+   if (not is_role_ai_eligible(critter) or critter != role_turn_actor) then return;
    if (sfall_func0("get_sfall_return")) then return;
+   // Re-evaluate active weapon role at HOOK_FINDTARGET time (after any weapon swap).
    w := critter_inven_obj(critter, INVEN_TYPE_RIGHT_HAND);
    if (not w or obj_item_subtype(w) != item_type_weapon) then
       w := critter_inven_obj(critter, INVEN_TYPE_LEFT_HAND);
    if (not w or obj_item_subtype(w) != item_type_weapon) then return;
-   wrange := get_proto_data(obj_pid(w), PROTO_WP_RANGE_1);
+   wpid := obj_pid(w);
+   if (get_proto_data(wpid, PROTO_WP_MAG_SIZE) > 0 and get_weapon_ammo_count(w) <= 0) then return;
+   if (is_shotgun_wpn(w)) then role := 1;
+   else if (is_rifle_wpn(w)) then role := 2;
+   else if (ini_throw_ai_guards and is_primitive_throw_pid(wpid) and (weapon_attack_mode1(wpid) == ATTACK_MODE_THROW or weapon_attack_mode2(wpid) == ATTACK_MODE_THROW)) then role := 3;
+   else role := 0;
+   if (role == 0) then return;
+   role_turn_kind := role;
+   m1 := weapon_attack_mode1(wpid);
+   m2 := weapon_attack_mode2(wpid);
+   if (role == 3) then begin
+      variable hard_r := tv1_ai_throw_limit(critter);
+      if (m1 == ATTACK_MODE_THROW) then begin
+         r1 := get_proto_data(wpid, PROTO_WP_RANGE_1);
+         if (r1 > wrange) then wrange := r1;
+      end
+      if (m2 == ATTACK_MODE_THROW) then begin
+         r2 := get_proto_data(wpid, PROTO_WP_RANGE_2);
+         if (r2 > wrange) then wrange := r2;
+      end
+      if (wrange > hard_r) then wrange := hard_r;
+   end else begin
+      if (m1 == ATTACK_MODE_SINGLE or m1 == ATTACK_MODE_BURST) then begin
+         r1 := get_proto_data(wpid, PROTO_WP_RANGE_1);
+         if (r1 > wrange) then wrange := r1;
+      end
+      if (m2 == ATTACK_MODE_SINGLE or m2 == ATTACK_MODE_BURST) then begin
+         r2 := get_proto_data(wpid, PROTO_WP_RANGE_2);
+         if (r2 > wrange) then wrange := r2;
+      end
+   end
    if (wrange <= 0) then return;
-   for (k := 1; k <= 4; k++) begin
-      cand := get_sfall_arg_at(k);
-      if (cand <= 0 or obj_type(cand) != OBJ_TYPE_CRITTER) then continue;
+   cands := [get_sfall_arg_at(1), get_sfall_arg_at(2), get_sfall_arg_at(3), get_sfall_arg_at(4)];
+   uniq := [0, 0, 0, 0];
+   for (k := 0; k < 4; k++) begin
+      cand := cands[k];
+      if (cand <= 0) then begin
+         if (k < 3 and cands[k + 1] > 0) then list_dirty := 1;
+         continue;
+      end
+      dup := 0;
+      for (j := 0; j < ucnt; j++) begin
+         if (uniq[j] == cand) then begin dup := 1; list_dirty := 1; break; end
+      end
+      if (dup) then continue;
+      uniq[ucnt] := cand;
+      ucnt += 1;
+   end
+   for (k := 0; k < ucnt; k++) begin
+      cand := uniq[k];
+      if (obj_type(cand) != OBJ_TYPE_CRITTER) then continue;
       if (is_critter_dead(cand) or elevation(cand) != elevation(critter)) then continue;
       if (not obj_can_see_obj(critter, cand)) then continue;
       dist := tile_distance_objs(critter, cand);
       if (dist <= 0 or dist > wrange) then continue;
       if (obj_blocking_line(critter, tile_num(cand), BLOCKING_TYPE_SHOOT) != cand) then continue;
-      if (role_turn_kind == 1) then begin
+      if (role == 1) then begin
          // Shotgun: prefer closer and softer target (lower normal DT/DR)
          armor_pen := get_critter_stat(cand, STAT_dmg_thresh) + (get_critter_stat(cand, STAT_dmg_resist) / 2);
          score := (24 - dist) * 2 - armor_pen;
-      end else begin
+      end else if (role == 2) then begin
          // Rifle: prefer clear mid/long-range target over point-blank
          score := 10 if dist >= 6 else (dist * 2 - 4);
+      end else begin
+         // Primitive thrown weapon: prefer clear targets within soft range
+         variable t_soft := tv1_ai_soft_range(critter, wpid);
+         score := (100 - dist) if dist <= t_soft else (20 - (dist - t_soft) * 5);
       end
       if (score > best_score) then begin
          best_score := score;
          best := cand;
       end
    end
-   if (best > 0) then set_sfall_return(best);
+   // Emit all 4 compacted unique slots when best changed or input had dup/middle zeros.
+   if (best > 0 and (best != cands[0] or list_dirty)) then begin
+      set_sfall_return(best);
+      out_idx := 1;
+      for (k := 0; k < ucnt; k++) begin
+         out_val := uniq[k];
+         if (out_val == best) then continue;
+         if (out_idx < 4) then begin
+            set_sfall_return(out_val);
+            out_idx += 1;
+         end
+      end
+      while (out_idx < 4) do begin
+         set_sfall_return(0);
+         out_idx += 1;
+      end
+   end
+end
+
+/*
+HOOK_CANUSEWEAPON (48)
+Critter arg0 - the critter doing the check
+Item    arg1 - the item being checked
+int     arg2 - attack type (ATKTYPE_*), or -1 for dude_obj
+int     arg3 - original result: 1 = can use, 0 = cannot use
+int     ret0 - override: 0 = cannot use, non-zero = can use
+*/
+procedure canuseweapon_handler begin
+   variable actor, item, hitmode, orig_can_use, pid, cnt;
+   if (not ini_throw_ai_guards) then return;
+   actor := get_sfall_arg_at(0);
+   item := get_sfall_arg_at(1);
+   hitmode := get_sfall_arg_at(2);
+   orig_can_use := get_sfall_arg_at(3);
+   if (actor <= 0 or actor == dude_obj or obj_type(actor) != OBJ_TYPE_CRITTER) then return;
+   if (orig_can_use == 0) then return; // never override native denial
+   if (hitmode < 0 or hitmode > ATKTYPE_RWEP2) then return;
+   if (not item or item == -1 or obj_type(item) != OBJ_TYPE_ITEM or obj_item_subtype(item) != item_type_weapon) then return;
+   pid := obj_pid(item);
+   if (weapon_attack_mode(pid, hitmode) != ATTACK_MODE_THROW) then return;
+   cnt := obj_is_carrying_obj_pid(actor, pid);
+   if (is_ordinary_knife_pid(pid)) then begin
+      if (cnt < 2) then begin
+         set_sfall_return(0);
+         return;
+      end
+   end else if (is_dual_role_throw_pid(pid)) then begin
+      if (cnt < 2 and not has_other_usable_weapon(actor, item)) then begin
+         set_sfall_return(0);
+         return;
+      end
+   end
 end
 
 procedure start begin
    if not game_loaded then return;
+   role_turn_actor := 0;
+   role_turn_kind := 0;
    ini_weapon_role_ai := get_ini_value_def(INI_FILE, INI_SECTION, "weapon_role_ai", 1);
+   ini_throw_ai_guards := (
+      get_ini_setting("mods\\rpg_balance_2026.ini|BalanceMode|ClassicCombat") <= 0
+      and tv1_ai_ini("ThrowingV1|Enabled") != 0
+      and tv1_ai_ini("ThrowingV1|AiGuards") != 0
+   );
    if (get_ini_value_def(INI_FILE, INI_SECTION, "bestweapon_tweaks", 0)) then begin
       load_num_from_ini_unclamped(bestweapon_ref_armor_pid, 0);
       register_hook_proc(HOOK_BESTWEAPON, bestweapon_handler);
    end
-   if (ini_weapon_role_ai) then begin
+   if (ini_weapon_role_ai or ini_throw_ai_guards) then begin
       register_hook_proc(HOOK_COMBATTURN, combatturn_handler);
       register_hook_proc(HOOK_FINDTARGET, findtarget_handler);
+   end
+   if (ini_throw_ai_guards) then begin
+      register_hook_proc(HOOK_CANUSEWEAPON, canuseweapon_handler);
    end
 end

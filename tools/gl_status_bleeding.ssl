@@ -31,7 +31,10 @@
 #define SG_PS_PER       "PS_PER"
 #define SG_PS_DMG       "PS_DMG"
 
-#define BOMB_ARRAY_KEY  "bl.bmb.1"
+#define BOMB_ARRAY_LEGACY_KEY "bl.bmb.1"
+#define BOMB_KEYS_ARRAY       "bl.bmb.k"
+#define BOMB_VALS_ARRAY       "bl.bmb.v"
+#define BOMB_STRIDE           (8)
 #define BOMB_IDX_END    (0)
 #define BOMB_IDX_MAP    (1)
 #define BOMB_IDX_ELEV   (2)
@@ -109,8 +112,9 @@ variable tag_bleed_on := 0;
 variable tag_poison_on := 0;
 variable tag_bomb_on := 0;
 
-// Persistent bomb map (integers only — zero Object* pointers saved to .sav)
-variable bomb_map := 0;
+// Persistent flat parallel bomb arrays (zero nested fix_array IDs saved to .sav)
+variable bomb_keys := 0;
+variable bomb_vals := 0;
 variable bomb_seq := 0;
 // Session-only temp map: key -> live item Object* (NEVER saved; cleared on load/map change)
 variable bomb_live_objs := 0;
@@ -472,31 +476,84 @@ procedure hide_all_tags begin
    if (tag_bomb >= 5 and tag_bomb_on) then begin hide_iface_tag(tag_bomb); tag_bomb_on := 0; end
 end
 
-procedure prune_bombs begin
-   variable k, rec, cur_map, end_t, ok_f, to_del, n := 0, i;
-   if (not bomb_map) then return;
-   cur_map := cur_map_index;
-   to_del := temp_array_list(0);
-   foreach (k: rec in bomb_map) begin
-      if (not rec or len_array(rec) < 7) then begin
-         resize_array(to_del, n + 1); to_del[n] := k; n += 1;
-         continue;
-      end
-      end_t := rec[BOMB_IDX_END];
-      ok_f  := rec[BOMB_IDX_OK];
-      if (rec[BOMB_IDX_MAP] != cur_map or (ok_f == 1 and game_time > end_t + 20) or (ok_f == 0 and game_time > rec[BOMB_IDX_ARM] + 18000)) then begin
-         resize_array(to_del, n + 1); to_del[n] := k; n += 1;
+procedure bomb_count begin
+   if (not bomb_keys or not bomb_vals) then return 0;
+   return len_array(bomb_keys);
+end
+
+procedure bomb_find(variable key) begin
+   variable i, n;
+   if (not bomb_keys or not bomb_vals) then return -1;
+   n := len_array(bomb_keys);
+   for (i := 0; i < n; i += 1) begin
+      if (bomb_keys[i] == key) then return i;
+   end
+   return -1;
+end
+
+procedure bomb_set(variable key, variable end_t, variable map_i, variable elev_i, variable ok_i, variable pid_i, variable tile_i, variable arm_i, variable st_i) begin
+   variable idx, base;
+   if (not bomb_keys or not bomb_vals) then return;
+   idx := bomb_find(key);
+   if (idx < 0) then begin
+      idx := len_array(bomb_keys);
+      resize_array(bomb_keys, idx + 1);
+      resize_array(bomb_vals, (idx + 1) * BOMB_STRIDE);
+      bomb_keys[idx] := key;
+   end
+   base := idx * BOMB_STRIDE;
+   bomb_vals[base + BOMB_IDX_END]    := end_t;
+   bomb_vals[base + BOMB_IDX_MAP]    := map_i;
+   bomb_vals[base + BOMB_IDX_ELEV]   := elev_i;
+   bomb_vals[base + BOMB_IDX_OK]     := ok_i;
+   bomb_vals[base + BOMB_IDX_PID]    := pid_i;
+   bomb_vals[base + BOMB_IDX_TILE]   := tile_i;
+   bomb_vals[base + BOMB_IDX_ARM]    := arm_i;
+   bomb_vals[base + BOMB_IDX_STATUS] := st_i;
+end
+
+procedure bomb_remove_idx(variable idx) begin
+   variable n, last, b, last_b, j;
+   if (not bomb_keys or not bomb_vals) then return;
+   n := len_array(bomb_keys);
+   if (idx < 0 or idx >= n) then return;
+   last := n - 1;
+   if (idx != last) then begin
+      bomb_keys[idx] := bomb_keys[last];
+      b := idx * BOMB_STRIDE;
+      last_b := last * BOMB_STRIDE;
+      for (j := 0; j < BOMB_STRIDE; j += 1) begin
+         bomb_vals[b + j] := bomb_vals[last_b + j];
       end
    end
-   for (i := 0; i < n; i += 1) begin
-      unset_array(bomb_map, to_del[i]);
-      if (bomb_live_objs) then unset_array(bomb_live_objs, to_del[i]);
+   resize_array(bomb_keys, last);
+   resize_array(bomb_vals, last * BOMB_STRIDE);
+end
+
+procedure bomb_remove_key(variable key) begin
+   variable idx := bomb_find(key);
+   if (idx >= 0) then call bomb_remove_idx(idx);
+end
+
+procedure prune_bombs begin
+   variable cur_map, i, base, end_t, ok_f, k;
+   if (not bomb_keys or not bomb_vals) then return;
+   cur_map := cur_map_index;
+   for (i := len_array(bomb_keys) - 1; i >= 0; i -= 1) begin
+      base := i * BOMB_STRIDE;
+      end_t := bomb_vals[base + BOMB_IDX_END];
+      ok_f  := bomb_vals[base + BOMB_IDX_OK];
+      if (bomb_vals[base + BOMB_IDX_MAP] != cur_map or (ok_f == 1 and game_time > end_t + 20) or (ok_f == 0 and game_time > bomb_vals[base + BOMB_IDX_ARM] + 18000)) then begin
+         k := bomb_keys[i];
+         if (bomb_live_objs) then unset_array(bomb_live_objs, k);
+         call bomb_remove_idx(i);
+      end
    end
 end
 
 procedure sync_live_bombs(variable allow_demote) begin
-   variable glist, gset, gobj, k, ptr, rec, st, dead_k, dn := 0, i, t, e;
-   if (not bomb_map or not bomb_live_objs or len_array(bomb_live_objs) == 0) then return;
+   variable glist, gset, gobj, k, ptr, idx, base, st, dead_k, dn := 0, i, t, e;
+   if (not bomb_keys or not bomb_vals or not bomb_live_objs or len_array(bomb_live_objs) == 0) then return;
    // Verify every tracked raw pointer against LIST_GROUNDITEMS before calling tile_num/elevation (zero dangling deref).
    glist := list_as_array(LIST_GROUNDITEMS);
    gset := temp_array_map;
@@ -507,26 +564,27 @@ procedure sync_live_bombs(variable allow_demote) begin
    end
    dead_k := temp_array_list(0);
    foreach (k: ptr in bomb_live_objs) begin
-      rec := bomb_map[k];
-      if (not rec or len_array(rec) < 7) then begin
+      idx := bomb_find(k);
+      if (idx < 0) then begin
          resize_array(dead_k, dn + 1); dead_k[dn] := k; dn += 1;
          continue;
       end
-      st := rec[BOMB_IDX_STATUS] if len_array(rec) >= 8 else (1 if rec[BOMB_IDX_TILE] >= 0 else 0);
+      base := idx * BOMB_STRIDE;
+      st := bomb_vals[base + BOMB_IDX_STATUS];
       if (ptr and gset[ptr]) then begin
          t := tile_num(ptr);
          e := elevation(ptr);
          if (t >= 0 and e >= 0) then begin
-            rec[BOMB_IDX_MAP]  := cur_map_index;
-            rec[BOMB_IDX_TILE] := t;
-            rec[BOMB_IDX_ELEV] := e;
-            if (len_array(rec) >= 8) then rec[BOMB_IDX_STATUS] := 1;
+            bomb_vals[base + BOMB_IDX_MAP]    := cur_map_index;
+            bomb_vals[base + BOMB_IDX_TILE]   := t;
+            bomb_vals[base + BOMB_IDX_ELEV]   := e;
+            bomb_vals[base + BOMB_IDX_STATUS] := 1;
          end
       end else if (allow_demote and st == 1) then begin
          // Was placed on ground on this map and left LIST_GROUNDITEMS (picked up, disarmed, moved to other floor/container).
-         rec[BOMB_IDX_TILE] := -1;
-         rec[BOMB_IDX_ELEV] := -1;
-         if (len_array(rec) >= 8) then rec[BOMB_IDX_STATUS] := 2;
+         bomb_vals[base + BOMB_IDX_TILE]   := -1;
+         bomb_vals[base + BOMB_IDX_ELEV]   := -1;
+         bomb_vals[base + BOMB_IDX_STATUS] := 2;
       end
    end
    for (i := 0; i < dn; i += 1) begin
@@ -537,7 +595,7 @@ end
 procedure refresh_hud begin
    variable mode, wnd, has_lbp, bct, target_calls, rem_calls, mtr, rem_sec, cur_hp, fl, txt, clr;
    variable ps, ps_tick, ps_per, ps_dmg, ps_eta;
-   variable k, rec, b_cnt := 0, b_best := -1, b_fault := 0, b_sec, b_min, b_rnd;
+   variable bi, b_base, b_n, b_cnt := 0, b_best := -1, b_fault := 0, b_sec, b_min, b_rnd;
 
    if (not cfg_enabled or not cfg_hud_tags) then begin
       call hide_all_tags;
@@ -632,18 +690,20 @@ procedure refresh_hud begin
 
    // --- 3. BOMB TIMER TAG ---
    txt := ""; clr := CLR_BOMB;
-   if (cfg_show_bomb and bomb_map) then begin
+   if (cfg_show_bomb and bomb_keys and bomb_vals) then begin
       call prune_bombs;
       call sync_live_bombs(1);
-      foreach (k: rec in bomb_map) begin
-         if (rec[BOMB_IDX_MAP] != cur_map_index) then continue;
+      b_n := bomb_count;
+      for (bi := 0; bi < b_n; bi += 1) begin
+         b_base := bi * BOMB_STRIDE;
+         if (bomb_vals[b_base + BOMB_IDX_MAP] != cur_map_index) then continue;
          // Skip ambiguous/moved records (status==2) so HUD never displays a misleading countdown
-         if (len_array(rec) >= 8 and rec[BOMB_IDX_STATUS] == 2) then continue;
+         if (bomb_vals[b_base + BOMB_IDX_STATUS] == 2) then continue;
          b_cnt += 1;
-         if (rec[BOMB_IDX_OK] == 0) then begin
+         if (bomb_vals[b_base + BOMB_IDX_OK] == 0) then begin
             b_fault := 1;
-         end else if (b_best < 0 or rec[BOMB_IDX_END] < b_best) then begin
-            b_best := rec[BOMB_IDX_END];
+         end else if (b_best < 0 or bomb_vals[b_base + BOMB_IDX_END] < b_best) then begin
+            b_best := bomb_vals[b_base + BOMB_IDX_END];
          end
       end
       if (b_cnt > 0) then begin
@@ -870,9 +930,9 @@ procedure explosivetimer_hook begin
    variable ticks := get_sfall_arg;
    variable item := get_sfall_arg;
    variable res := get_sfall_arg;
-   variable pid := 0, tile_h := -1, elev_h := -1, status_h := 0, key := "", rec, k, ptr;
+   variable pid := 0, tile_h := -1, elev_h := -1, status_h := 0, ok_h := 0, key := "", k, ptr;
 
-   if (not cfg_enabled or not cfg_show_bomb or not bomb_map) then return;
+   if (not cfg_enabled or not cfg_show_bomb or not bomb_keys or not bomb_vals) then return;
    if (item and obj_type(item) == OBJ_TYPE_ITEM) then begin
       pid := obj_pid(item);
       tile_h := tile_num(item);
@@ -887,7 +947,7 @@ procedure explosivetimer_hook begin
       // Reuse existing record if re-arming the same live item object
       if (bomb_live_objs) then begin
          foreach (k: ptr in bomb_live_objs) begin
-            if (ptr == item and bomb_map[k]) then begin
+            if (ptr == item and bomb_find(k) >= 0) then begin
                key := k;
                break;
             end
@@ -898,21 +958,12 @@ procedure explosivetimer_hook begin
       bomb_seq += 1;
       key := "" + cur_map_index + ":" + game_time + ":" + bomb_seq;
    end
-   rec := create_array_list(8);
-   rec[BOMB_IDX_END]    := game_time + ticks;
-   rec[BOMB_IDX_MAP]    := cur_map_index;
-   rec[BOMB_IDX_ELEV]   := elev_h;
-   rec[BOMB_IDX_OK]     := 1 if (res == 2) else 0;
-   rec[BOMB_IDX_PID]    := pid;
-   rec[BOMB_IDX_TILE]   := tile_h;
-   rec[BOMB_IDX_ARM]    := game_time;
-   rec[BOMB_IDX_STATUS] := status_h;
-   fix_array(rec);
-   bomb_map[key] := rec;
+   ok_h := 1 if (res == 2) else 0;
+   call bomb_set(key, game_time + ticks, cur_map_index, elev_h, ok_h, pid, tile_h, game_time, status_h);
    if (bomb_live_objs and item and obj_type(item) == OBJ_TYPE_ITEM) then
       bomb_live_objs[key] := item;
    if (cfg_debug) then
-      debug_msg("BOMB: armed key=" + key + " ticks=" + ticks + " ok=" + rec[BOMB_IDX_OK] + " pid=" + pid + " tile=" + tile_h + " elev=" + elev_h + " st=" + status_h);
+      debug_msg("BOMB: armed key=" + key + " ticks=" + ticks + " ok=" + ok_h + " pid=" + pid + " tile=" + tile_h + " elev=" + elev_h + " st=" + status_h);
    call refresh_hud;
 end
 
@@ -922,7 +973,7 @@ procedure removeinvenobj_hook begin
    variable count := get_sfall_arg;
    variable reason := get_sfall_arg;
    variable dest_obj := get_sfall_arg;
-   variable k, ptr, rec, matched := "";
+   variable k, ptr, idx, base, matched := "";
 
    if (not cfg_enabled or not bomb_live_objs or len_array(bomb_live_objs) == 0 or not item) then return;
    // Skip temporary UI/view swaps (equipment screen, barter preview, steal view, weapon unload, sub-container scan)
@@ -937,25 +988,26 @@ procedure removeinvenobj_hook begin
       end
    end
    if (matched == "") then return;
-   rec := bomb_map[matched];
-   if (not rec or len_array(rec) < 8) then begin
+   idx := bomb_find(matched);
+   if (idx < 0) then begin
       unset_array(bomb_live_objs, matched);
       return;
    end
+   base := idx * BOMB_STRIDE;
    if (reason == RMOBJ_ITEM_DESTROYED or reason == RMOBJ_ITEM_DESTROY_MULTI or reason == RMOBJ_ITEM_DESTROY_HIDDEN) then begin
       // Disarmed/destroyed item: remove tracked timer cleanly
-      unset_array(bomb_map, matched);
+      call bomb_remove_idx(idx);
       unset_array(bomb_live_objs, matched);
    end else if (reason == RMOBJ_ITEM_MOVE or reason == RMOBJ_DROP_INTO_CONTAINER or (dest_obj and dest_obj > 0)) then begin
       // Transferred to container/critter/trade: coordinates unknown/ambiguous, hide countdown
-      rec[BOMB_IDX_TILE]   := -1;
-      rec[BOMB_IDX_ELEV]   := -1;
-      rec[BOMB_IDX_STATUS] := 2;
+      bomb_vals[base + BOMB_IDX_TILE]   := -1;
+      bomb_vals[base + BOMB_IDX_ELEV]   := -1;
+      bomb_vals[base + BOMB_IDX_STATUS] := 2;
    end else begin
       // Drop/remove from inventory: reset to unplaced; sync_live_bombs upgrades to status=1 if found on ground
-      rec[BOMB_IDX_TILE]   := -1;
-      rec[BOMB_IDX_ELEV]   := -1;
-      rec[BOMB_IDX_STATUS] := 0;
+      bomb_vals[base + BOMB_IDX_TILE]   := -1;
+      bomb_vals[base + BOMB_IDX_ELEV]   := -1;
+      bomb_vals[base + BOMB_IDX_STATUS] := 0;
    end
    call refresh_hud;
 end
@@ -968,10 +1020,10 @@ procedure onexplosion_hook begin
    variable first_obj := get_sfall_arg;
    variable tgt := get_sfall_arg;
    variable is_thrown := get_sfall_arg;
-   variable k, rec, st, exp_elev := -1, best_k := "", best_dist := 999, best_diff := 999999, best_arm := 2147483647, dist, diff;
+   variable i, n, base, st, exp_elev := -1, best_k := "", best_dist := 999, best_diff := 999999, best_arm := 2147483647, dist, diff;
 
    // Only actual explosions (0), never drop-preview (1) or thrown grenades (is_thrown == 1)
-   if (evt_type != 0 or is_thrown != 0 or not bomb_map) then return;
+   if (evt_type != 0 or is_thrown != 0 or not bomb_keys or not bomb_vals) then return;
 
    // Derive actual explosion elevation strictly from hook objects (actions.cc:1595-1646).
    // Never substitute elevation(dude_obj).
@@ -983,28 +1035,30 @@ procedure onexplosion_hook begin
    // Promote freshly dropped bombs without demoting a ground bomb that may have just been consumed by explode.
    call sync_live_bombs(0);
 
-   foreach (k: rec in bomb_map) begin
-      if (len_array(rec) < 7 or rec[BOMB_IDX_MAP] != cur_map_index) then continue;
-      st := rec[BOMB_IDX_STATUS] if len_array(rec) >= 8 else (1 if rec[BOMB_IDX_TILE] >= 0 else 0);
+   n := bomb_count;
+   for (i := 0; i < n; i += 1) begin
+      base := i * BOMB_STRIDE;
+      if (bomb_vals[base + BOMB_IDX_MAP] != cur_map_index) then continue;
+      st := bomb_vals[base + BOMB_IDX_STATUS];
       if (st != 1) then continue;
-      if (rec[BOMB_IDX_ELEV] < 0 or rec[BOMB_IDX_ELEV] != exp_elev) then continue;
-      if (rec[BOMB_IDX_TILE] < 0) then continue;
-      dist := tile_distance(exp_tile, rec[BOMB_IDX_TILE]);
-      diff := abs(rec[BOMB_IDX_END] - game_time);
-      if (dist <= 2 and (rec[BOMB_IDX_OK] == 0 or diff < 600)) then begin
+      if (bomb_vals[base + BOMB_IDX_ELEV] < 0 or bomb_vals[base + BOMB_IDX_ELEV] != exp_elev) then continue;
+      if (bomb_vals[base + BOMB_IDX_TILE] < 0) then continue;
+      dist := tile_distance(exp_tile, bomb_vals[base + BOMB_IDX_TILE]);
+      diff := abs(bomb_vals[base + BOMB_IDX_END] - game_time);
+      if (dist <= 2 and (bomb_vals[base + BOMB_IDX_OK] == 0 or diff < 600)) then begin
          if (dist < best_dist or
              (dist == best_dist and diff < best_diff) or
-             (dist == best_dist and diff == best_diff and rec[BOMB_IDX_ARM] < best_arm)) then begin
+             (dist == best_dist and diff == best_diff and bomb_vals[base + BOMB_IDX_ARM] < best_arm)) then begin
             best_dist := dist;
             best_diff := diff;
-            best_arm := rec[BOMB_IDX_ARM];
-            best_k := k;
+            best_arm := bomb_vals[base + BOMB_IDX_ARM];
+            best_k := bomb_keys[i];
          end
       end
    end
    // Never delete an unmatched or sole bomb by time proximity alone.
    if (best_k != "") then begin
-      unset_array(bomb_map, best_k);
+      call bomb_remove_key(best_k);
       if (bomb_live_objs) then unset_array(bomb_live_objs, best_k);
       call refresh_hud;
    end
@@ -1055,7 +1109,7 @@ procedure map_enter_p_proc begin
 end
 
 procedure start begin
-   variable mode, prv, step_ticks, mtr;
+   variable mode, prv, step_ticks, mtr, old_bmb;
    if (game_loaded) then begin
       call load_cfg;
       msg_id := add_extra_msg_file(MSG_FILE);
@@ -1086,10 +1140,30 @@ procedure start begin
          set_sfall_global(SG_PRV, game_time);
       end
 
-      bomb_map := load_array(BOMB_ARRAY_KEY);
-      if (not bomb_map) then begin
-         bomb_map := create_array_map;
-         save_array(BOMB_ARRAY_KEY, bomb_map);
+      // Discard legacy nested bl.bmb.1 safely (save_array(key, 0) is a no-op in sFall).
+      old_bmb := load_array(BOMB_ARRAY_LEGACY_KEY);
+      if (old_bmb) then begin
+         unsave_array(old_bmb);
+         free_array(old_bmb);
+      end
+      bomb_keys := load_array(BOMB_KEYS_ARRAY);
+      bomb_vals := load_array(BOMB_VALS_ARRAY);
+      if (not bomb_keys or not bomb_vals) then begin
+         if (bomb_keys) then begin
+            unsave_array(bomb_keys);
+            free_array(bomb_keys);
+         end
+         if (bomb_vals) then begin
+            unsave_array(bomb_vals);
+            free_array(bomb_vals);
+         end
+         bomb_keys := create_array_list(0);
+         bomb_vals := create_array_list(0);
+         save_array(BOMB_KEYS_ARRAY, bomb_keys);
+         save_array(BOMB_VALS_ARRAY, bomb_vals);
+      end else if (len_array(bomb_vals) != len_array(bomb_keys) * BOMB_STRIDE) then begin
+         clear_array(bomb_keys);
+         clear_array(bomb_vals);
       end
       if (bomb_live_objs) then free_array(bomb_live_objs);
       bomb_live_objs := create_array_map;
