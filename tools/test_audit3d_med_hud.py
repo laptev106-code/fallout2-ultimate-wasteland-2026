@@ -21,8 +21,10 @@ import sys
 import zlib
 from pathlib import Path
 
-ROOT = Path(r"E:\FALLOUT Ult pjt")
-GAME = Path(r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay")
+from _uwe_paths import REPO_ROOT, resolve_gameplay_dir
+
+ROOT = REPO_ROOT
+GAME = resolve_gameplay_dir()
 
 HEAL_SSL = ROOT / "tools" / "_pbs_fork" / "gl_pbs_healing_skills.ssl"
 REV_SSL = ROOT / "tools" / "gl_companion_revive.ssl"

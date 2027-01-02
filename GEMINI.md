@@ -3,7 +3,7 @@
 > **Scope:** Project engineering & design laws for Fallout 2 UWE (repository root, portable across Home PC `E:` and Work PC `C:`). Multi-agent sync, locks, handoff passport, and PC environment mapping live in [AGENTS.md](AGENTS.md). Master navigation lives in [DOCS_INDEX.md](DOCS_INDEX.md).
 
 ## 1. Mandatory Boot, Hierarchy of Truth & Anti-Bloat Guard
-- **Skills note (current environment limit):** Project-specific skills `fallout2-modder` and `fallout2-balance-lore-director` exist only on the Home PC user profile and are not committed to this repository or present on the Work PC. Until they are verified for transfer and added to the repo, treat this file, [FALLOUT_LORE_CANON.md](FALLOUT_LORE_CANON.md), and [Docs/SYSTEM_MAP_AND_STATE.md](Docs/SYSTEM_MAP_AND_STATE.md) as the mandatory baseline on all machines.
+- **Project skills (synced in repo):** Portable copies of `fallout2-modder` and `fallout2-balance-lore-director` now live in `.gemini/skills/` inside this repository (aligned with `DEC-003`, `DEC-009`, `DEC-023`, and `AGENTS.md`), so both Home PC and Work PC agents share the exact same skill baseline alongside this file, [FALLOUT_LORE_CANON.md](FALLOUT_LORE_CANON.md), and [Docs/SYSTEM_MAP_AND_STATE.md](Docs/SYSTEM_MAP_AND_STATE.md).
 - **Unified boot order (must answer 4 questions before work):**
   1. [NEXT_PATCH.md](NEXT_PATCH.md) (top banner + task table: which build is under test right now, who holds write locks on target files/DATs).
   2. [Fallout.md](Fallout.md) (**§0 top ~80 lines** + latest handoff by task ID and touched systems, even if older than the last 15 entries).

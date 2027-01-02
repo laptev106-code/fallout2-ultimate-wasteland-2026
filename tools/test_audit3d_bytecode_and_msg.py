@@ -14,10 +14,14 @@ import struct
 import sys
 import zlib
 
-GP_MODS = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods"
-HD_MODS = r"E:\Games\Fallout2_Ultimate\Fallout2_HD\mods"
-BACKUP_DIR = r"E:\FALLOUT Ult pjt\Backups\pre_audit3d_fixes_20261231"
-EXE_PATH = r"E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\fallout2.exe"
+from _uwe_paths import REPO_ROOT, resolve_game_root, resolve_gameplay_dir
+
+_GAME_ROOT = resolve_game_root()
+_GP_DIR = resolve_gameplay_dir()
+GP_MODS = str(_GP_DIR / "mods")
+HD_MODS = str(_GAME_ROOT / "Fallout2_HD" / "mods")
+BACKUP_DIR = str(REPO_ROOT / "Backups" / "pre_audit3d_fixes_20261231")
+EXE_PATH = str(_GP_DIR / "fallout2.exe")
 
 
 def sha256(b: bytes) -> str:

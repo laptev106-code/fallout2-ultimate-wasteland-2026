@@ -56,15 +56,18 @@ Do **not** rely on static file counts. Determine protected release paths from th
 
 | File | Status | Scope / Notes |
 | --- | --- | --- |
-| [Docs/DECISIONS_AND_QUESTIONS.md](Docs/DECISIONS_AND_QUESTIONS.md) | **Active core** | Decisions, revisions, deferrals, rejections, open questions (`DEC-001..022`) |
+| [Docs/DECISIONS_AND_QUESTIONS.md](Docs/DECISIONS_AND_QUESTIONS.md) | **Active core** | Decisions, revisions, deferrals, rejections, open questions (`DEC-001..029`) |
 | [Docs/SYSTEM_MAP_AND_STATE.md](Docs/SYSTEM_MAP_AND_STATE.md) | **Active core** | Live subsystem providers, mode isolation, shared files, cross-system impact matrix |
 | [Docs/UWE_BALANCE_AND_PLAYTEST_POLICY_RU.md](Docs/UWE_BALANCE_AND_PLAYTEST_POLICY_RU.md) | **Active policy** | Owner's balance & playtest philosophy (`DEC-023`: 6 questions, cross-system balance, AI self-check vs whole-build playtest) |
 | [Docs/MASTER_ROADMAP_IMPLEMENTATION_MAP_RU.md](Docs/MASTER_ROADMAP_IMPLEMENTATION_MAP_RU.md) | **Active roadmap** | Single stage/priority map (Stages 1-5; replaces competing queues) |
-| [Docs/PLAYTEST_FIX_QUEUE_20261230_RU.md](Docs/PLAYTEST_FIX_QUEUE_20261230_RU.md) | **Active queue** | Live playtest intake queue (`FIX-210..215` done in `1.1.5`; `FIX-220` open; `FIX-214`/`Q-REP-KARMA` mapped to Stage 3) |
+| [Docs/PLAYTEST_FIX_QUEUE_20261230_RU.md](Docs/PLAYTEST_FIX_QUEUE_20261230_RU.md) | **Active queue** | Live playtest intake queue (`FIX-210..215` done in `1.1.5`; `FIX-220`, `FIX-221` open; `FIX-214`/`Q-REP-KARMA` mapped to Stage 3) |
 | [Docs/PATCH_ARCHIVE.md](Docs/PATCH_ARCHIVE.md) | Active | Closed patch summaries (currently `v1.1.2`; archive `v1.1.3` on planned board rotation `DEC-020`) |
 | [Docs/PATCH_INPUTS.json](Docs/PATCH_INPUTS.json) | Active (`1.1.3` board) | Pinned inputs for `tools/check_patch_board.py` (69 paths, `1.1.3` accounting window) |
 | [Docs/PATCH_INPUTS_1_1_5.json](Docs/PATCH_INPUTS_1_1_5.json) | Active (`1.1.5 RC2` manifest) | `v1.1.5 RC2` inventory (`29` replaced / `4` migrated vs `1.1.4`); differs from later `WorkSync` (`qa_phase4_input.dat 4a27fcda03df`, see `DEC-019`, `DEC-020`) |
-| [Docs/UWE_VS_RPU_GUIDE_RU.md](Docs/UWE_VS_RPU_GUIDE_RU.md) | Active player guide | Single source for PDF [Fallout2_UWE_vs_RPU_Guide_RU.pdf](Docs/Fallout2_UWE_vs_RPU_Guide_RU.pdf) via `tools/build_uwe_vs_rpu_pdf.py` (pending `QuickPickup` `6/G -> 20/Hotkey=0` sync, `DEC-022`) |
+| [Docs/UWE_VS_RPU_GUIDE_RU.md](Docs/UWE_VS_RPU_GUIDE_RU.md) | Active player guide | Single source for PDF [Fallout2_UWE_vs_RPU_Guide_RU.pdf](Docs/Fallout2_UWE_vs_RPU_Guide_RU.pdf) via `tools/build_uwe_vs_rpu_pdf.py` (`DEC-022` synced) |
+| [Docs/GEMINI_TWO_DOCS_FULL_AUDIT_RU.md](Docs/GEMINI_TWO_DOCS_FULL_AUDIT_RU.md) | **Active donor catalog** | Complete zero-omission audit of both Google Gemini docs vs live `EcCo 1.0.0` / UWE files, owner rules (`DEC-026..029`), `UWE Balance Lab`, 4 symbiosis contours |
+| [Docs/UWE_LAW_AND_PRISON_DESIGN_RU.md](Docs/UWE_LAW_AND_PRISON_DESIGN_RU.md) | Active design (`Priority #1`) | Wasteland Law & Prison design + Redding pilot math models (synced from Work PC) |
+| [Docs/UWE_115_AI_ADAPTATION_AND_MR_STUDY_RU.md](Docs/UWE_115_AI_ADAPTATION_AND_MR_STUDY_RU.md) | Active study | UWE RC2 combat AI adaptation & Mutants Rising AI study (synced from Work PC) |
 | [Docs/ANTIGRAVITY_115_FINAL_PICKUP_RELEASE_RU.md](Docs/ANTIGRAVITY_115_FINAL_PICKUP_RELEASE_RU.md) | Implemented (`FIX-219` / `RC2`) | Final `1.1.5 RC2` spec: `QuickPickup` (`20/5/Hotkey=0`), Day-1 throwing crits, launcher `mods_order_prev.txt`, 4 channels |
 | [Docs/UWE_AI_ENEMIES_AND_COMPANIONS_MASTER_AUDIT_RU.md](Docs/UWE_AI_ENEMIES_AND_COMPANIONS_MASTER_AUDIT_RU.md) | Reference audit (`280 KB`) | 6-agent Astra audit of enemy & companion AI (`1.1.4 RC1` snapshot; do not apply old ballistics binary findings to `1.1.5` blindly) |
 | [Docs/UWE_115_REPAIRS_AND_THROWING_RU.md](Docs/UWE_115_REPAIRS_AND_THROWING_RU.md) | Implemented (`1.1.5`) | `1.1.5` repairs & spear curve spec (§А + §Б implemented) |

@@ -31,7 +31,8 @@ def run():
                 for k in sub.namelist():
                     assert updater.allowed(k) and z.read('payload/'+k)==sub.read(k),k
     # Compare compiled INTs against live combat_ballistics.dat (not obsolete AI_RC2 archive).
-    live_cb = P(r'E:\Games\Fallout2_Ultimate\Fallout2_Gameplay\mods\combat_ballistics.dat')
+    from _uwe_paths import resolve_gameplay_dir
+    live_cb = resolve_gameplay_dir() / 'mods/combat_ballistics.dat'
     cb_int = (ROOT / 'standalone_mods/combat_ballistics/scripts/gl_combat_ballistics.int').read_bytes()
     rng_int = (ROOT / 'standalone_mods/combat_ballistics/scripts/gl_uwe_range.int').read_bytes()
     with tempfile.TemporaryDirectory() as td:
