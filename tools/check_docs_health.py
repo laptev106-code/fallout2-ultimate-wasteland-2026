@@ -408,6 +408,9 @@ def check_links_and_coverage(
         for d in sorted(sm_dir.iterdir()):
             if not d.is_dir():
                 continue
+            # integrate_foxx_enrichments packs this ignored sound-only staging tree verbatim.
+            if d.name == "armored_speech_staging" and {f.name for f in d.iterdir()} == {"sound"}:
+                continue
             readmes = [f for f in d.iterdir() if f.is_file() and f.name.lower().startswith("readme") and f.suffix.lower() == ".md"]
             if not readmes:
                 report.add("ERROR", "MISSING_MOD_README", f"standalone_mods/{d.name}", f"No README*.md in standalone_mods/{d.name}")

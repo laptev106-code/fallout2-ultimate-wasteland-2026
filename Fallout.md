@@ -25,6 +25,11 @@
 Сохранять удачные решения. Для каждой правки указать конкретную причину, минимальный объём адаптации и ожидаемую разницу в игре. Не объявлять оригинал сломанным без доказательств. В существующей записи задачи дать ссылки на источники и короткую проверку результата. Один содержательный разбор, затем реализация по согласованию и целевой игровой тест с разрешения владельца. Повторять анализ при новых данных, изменении входов или расхождении с игрой.
 
 ### Журнал обмена статусами (Live Sync Log):
+- 1. 2027-01-02 01:03 UTC | HOME-WORK-PARITY | Astra, Home PC | VERIFIED LOCAL + WORKSYNC | Work PC
+  2. Основа | main 8aad26c, tracked clean, локальные ресурсы и временные сборки вне индекса | Gameplay 1.1.5, GitHub Draft v1.1.5-rc2-work-sync, Patch_UWE_v1.1.5_WorkSync_20261231.zip SHA-256 0e64dcdc59af465d83ae2457f2a9e90028efb1588e4fe55921b1445dc4efa930
+  3. Изменено | launcher_nextgen/checksums.json и домашний checksums.json приведены к WorkSync f0bc30494653 для qa_phase4_input.dat 4a27fcda03df. Старый RC2 и встроенный EXE не пересобирались.
+  4. Проверено | SHA GitHub совпал с ZIP, 171/171 payload совпали с домом. Все 2004 неиндексированные FRM доступны в npc_variety.dat под art/critters. Сверка файлов, без запуска. Отдельная проверка рабочего ПК после pull ещё нужна.
+  5. Дальше | git pull --ff-only на работе, сохранить локальный QHD EXE, сверить [состояние](Docs/SYSTEM_MAP_AND_STATE.md). Перед выпуском перепроверить FIX-219b — pending_orig_ids записывается без увеличения массива, отсутствующий ключ thrown_orig_map может привести к записи ID 0, автозамена привязана к границе хода. Не считать тест подбора доказательством этих сценариев. Блокировки сняты.
 - **2026-12-31 13:42 UTC · [Antigravity (Work PC)] · `WORKPC-DRIVE-AND-GH-115-LIVE` (публикация `1.1.5` патча, PDF и инструкций на Google Диске + GitHub Release `v1.1.5` pre-release) · `[UPLOADED · HOME PC FINAL: FULL INSTALLER + ED25519 SIGN]`**
   1. `2026-12-31 13:42 UTC` | `WORKPC-DRIVE-AND-GH-115-LIVE` | `Antigravity, Work PC, 2nd dev` | `UPLOADED (Drive + GH pre-release)` | `Домашний ПК (подпись Ed25519 + пересборка полного установщика 4.9 ГБ)`
   2. Основа | `main f3b89ea` + этот паспорт | Google Диск `bboygenix@gmail.com` (`1gN7yytTzJigFZbeRVnTQLg7kRpRVydLA`) + GitHub `v1.1.5` (`--prerelease`, `Latest=v1.1.3` сохранён до подписи `manifest.json.sig`)
@@ -33,7 +38,7 @@
   5. Дальше | на домашнем ПК: (1) `git pull --ff-only`; (2) собрать полный установщик `1.1.5` с `E:\Games\Fallout2_Ultimate\` (`Gameplay` + `HD`) и загрузить в папку `2. СКАЧАТЬ ИГРУ` на Google Диске; (3) подписать `manifest.json` ключом `D:\Fallout2_Release_Keys\release_signer_ed25519.pem`, доложить `manifest.json` + `manifest.json.sig` в релиз `v1.1.5` и перевести `v1.1.5` в `Latest` | активных захватов нет
 - 1. 2026-12-31 13:37 UTC | Q-OWNER-1-CONCEPT | Codex, рабочий ПК | CONCEPT | Владелец
   2. Основа | main 641ba61, чисто до правок | Gameplay 1.1.5, без изменений пакетов
-  3. [Концепция «Закон Пустоши»](Docs/UWE_WASTELAND_LAW_CONCEPT_RU.md) | DEC-025, карты и индекс | кража, полиция, тюрьма, потасовки, ИИ
+  3. [Доступная карта «Закон Пустоши»](Docs/UWE_LAW_AND_PRISON_DESIGN_RU.md) | исходная ссылка UWE_WASTELAND_LAW_CONCEPT_RU.md и DEC-025 не найдены в main, сверить на Work PC | кража, полиция, тюрьма, потасовки, ИИ
   4. Сверено с [исследованием](Docs/UWE_LAW_AND_PRISON_DESIGN_RU.md) | расчёты кандидата не приняты, игра не запускалась
   5. Далее | согласовать границы пилота по §12, отдельно проверить выход из камеры | захватов нет, RELEASE_HOLD сохранён
 

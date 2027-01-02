@@ -1,5 +1,8 @@
 # DOCS_INDEX.md - Master Navigation Hub (Fallout 2 UWE 2026)
 
+- [Закон Пустоши, полиция и тюрьмы](Docs/UWE_LAW_AND_PRISON_DESIGN_RU.md) — проектирование.
+- [Боевой ИИ и исследование MR](Docs/UWE_115_AI_ADAPTATION_AND_MR_STUDY_RU.md) — технический разбор.
+
 > **Purpose:** Single concise routing entry point so every agent (`Antigravity`, `Codex / Astra`, `Dot`) finds the right file fast, avoids stale snapshots, tracks decisions and cross-system dependencies, and preserves context across chats and PCs.
 > **Last audited:** 2026-12-31 | **Repo:** portable root (`Home PC: E:\FALLOUT Ult pjt\`, `Work PC: C:\AG Projekt\Fallout2_Ultimate_Installer\`)
 
